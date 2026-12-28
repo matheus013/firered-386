@@ -72,6 +72,13 @@ def install(game, hns):
             tiles = list(words((hns/ref['blockdata_filepath']).read_bytes()))
             border = list(words((hns/ref['border_filepath']).read_bytes()))
             if area == LOWER:
+                # Surf can launch only from elevation 3. Lower the isolated
+                # shelf between the two falls without changing its artwork.
+                for y in range(20, 26):
+                    for x in range(8, 26):
+                        i = y * width + x
+                        if tiles[i] & 0xFC00 == 0x4000:
+                            tiles[i] -= 0x1000
                 tiles[30*width+44] = 0x68C
                 tiles[31*width+44] = 0x294
                 for x,y in [(53,10),(51,27),(49,35),(30,1)]:
