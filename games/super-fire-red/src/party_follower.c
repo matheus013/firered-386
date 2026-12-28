@@ -186,6 +186,25 @@ static bool8 IsFloatingIcon(u16 species)
     return FALSE;
 }
 
+// A short pair of hops during a quiet pause, before the existing glances.
+// Use display offsets only. A greeting or a new stride cancels both hops.
+static u8 BirdHopHeight(u16 species, u8 tick)
+{
+    static const u8 sHeight[] = {1, 2, 3, 4, 5, 5, 5, 4, 3, 2, 1,
+                                 0, 0, 0, 0, 0, 1, 2, 3, 3, 3, 2, 1};
+    if (tick < 24 || tick >= 24 + ARRAY_COUNT(sHeight))
+        return 0;
+    switch (species)
+    {
+    case SPECIES_PIDGEY:
+    case SPECIES_PIDGEOT:
+    case SPECIES_SPEAROW:
+    case SPECIES_FEAROW:
+        return sHeight[tick - 24];
+    }
+    return 0;
+}
+
 static void DrawFollower(struct Sprite *sprite, s16 remaining)
 {
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
@@ -227,7 +246,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         size = info->images[frame].size;
         // The field sheets repeat the standing pose for both feet. Lift
         // gradually by two pixels, using distance so running stays in sync.
-        sprite->y += 2;
+        sprite->y += 2 - BirdHopHeight(sprite->sIcon, tick);
         if (remaining >= 2 && remaining <= 14)
             sprite->y--;
         if (remaining >= 6 && remaining <= 10)

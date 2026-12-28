@@ -123,3 +123,22 @@ git show 954e487:games/super-fire-red/src/party_follower.c > /tmp/hg25-before.c
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg25-before --hover --baseline --source /tmp/hg25-before.c
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg25-after --hover
 ```
+
+## Dois saltos em repouso
+
+Pidgey, Pidgeot, Spearow e Fearow dão dois saltos após 24 atualizações
+parados. O primeiro alcança cinco pixels e o segundo, três. Entre eles
+há cinco atualizações no chão. A animação usa a folha direcional anterior
+e mantém as coordenadas da trilha. O início de uma caminhada ou de uma
+saudação cancela a sequência.
+
+O mGBA registrou 80 alturas e 40 capturas de Pidgey em Dewford por versão.
+As capturas 30 e 44 mostram os dois saltos. A comparação visual cobre
+Pidgey, sem medições individuais das outras três aves. Use uma cópia
+descartável compilada.
+
+```sh
+git show ee7d6d04:games/super-fire-red/src/party_follower.c > /tmp/hg26-before.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg26-before --bird --baseline --source /tmp/hg26-before.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg26-after --bird
+```
