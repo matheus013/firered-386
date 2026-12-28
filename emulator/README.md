@@ -1,5 +1,19 @@
 # VBA Link 1.8
 
+## VBA Link Modern
+
+O [fork SDL2](modern/BUILD.md) reaproveita o núcleo 1.8. O
+[lançador de mods](modern/MODS.md) permite escolher uma ROM GBA, combinar
+patches IPS e BPS e manter perfis de save separados. Abra `modern/launcher.pyw`
+com Python 3.10+ e Tkinter. Selecione o executável compilado e a ROM local.
+Use Alt+F6 para trocar de filtro e Alt+F8 para alternar a resolução.
+
+As versões Linux e Windows x64 foram testadas com o driver SDL de teste,
+incluindo saída em 1080p e dois perfis de 128 KiB. O teste não inclui
+trocas de Pokémon, áudio em alto-falantes ou aceleração física da GPU.
+
+## Base original
+
 Port Linux do **VBA Link 1.8 LAN/WiFi** (VisualBoyAdvance 1.8.0 com Link para até 4 jogadores), com transporte TCP corrigido e build para macOS.
 
 - `vba-link/`: código do emulador. `src/LinkTransport.h` traz o transporte com limites e tratamento de erros; `src/GBALink.cpp`, a integração nos métodos de cliente e servidor.
