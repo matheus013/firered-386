@@ -66,8 +66,12 @@ def install(game, hns):
                     battle_scene='MAP_BATTLE_SCENE_NORMAL',object_events=[],coord_events=[],bg_events=[],
                     connections=None,floor_number=0)
         folder = data/'maps'/name
+        # Keep local story NPCs and scripts when refreshing the cave geometry.
+        if (folder/'map.json').is_file():
+            area['object_events'] = read(folder/'map.json')['object_events']
         write(folder/'map.json',area)
-        (folder/'scripts.inc').write_bytes((name+'_MapScripts::\n\t.byte 0\n').encode())
+        if not (folder/'scripts.inc').exists():
+            (folder/'scripts.inc').write_bytes((name+'_MapScripts::\n\t.byte 0\n').encode())
         register_map(groups,JOHTO_ROOMS,name)
         include = f'\t.include "data/maps/{name}/scripts.inc"\n'
         if include not in scripts:

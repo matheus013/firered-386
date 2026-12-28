@@ -48,6 +48,9 @@ JohtoInvasion_Alert::
 	return
 
 JohtoInvasion_Safe::
+	goto_if_eq VAR_0x402F, 0, DragonRadio_Start
+	goto_if_eq VAR_0x402F, 1, DragonRadio_Repeat
+	goto_if_eq VAR_0x402F, 2, DragonRadio_Report
 	msgbox JohtoRelay_Text_Air, MSGBOX_DEFAULT
 	release
 	end
@@ -125,3 +128,31 @@ JohtoInvasion_Text_Clear::
 
 JohtoInvasion_Text_Pair::
 	.string "Come back with two POKéMON\nready to fight!$"
+
+DragonRadio_Start::
+	setvar VAR_0x402F, 1
+	msgbox DragonRadio_Text_Start, MSGBOX_DEFAULT
+	release
+	end
+
+DragonRadio_Repeat::
+	msgbox DragonRadio_Text_Repeat, MSGBOX_DEFAULT
+	release
+	end
+
+DragonRadio_Report::
+	setvar VAR_0x402F, 3
+	msgbox DragonRadio_Text_Report, MSGBOX_DEFAULT
+	release
+	end
+
+DragonRadio_Text_Start::
+	.string "ROCKET called kindness weak.\p"
+	.string "For our next show, ask the\nelder at the DRAGON'S DEN\lshrine what strength means.$"
+
+DragonRadio_Text_Repeat::
+	.string "Surf north of BLACKTHORN to\nreach the DRAGON'S DEN shrine.$"
+
+DragonRadio_Text_Report::
+	.string "We're live! A lesson from\nthe DRAGON'S DEN...\p"
+	.string "Real strength is protecting\neven a rival in danger!$"
