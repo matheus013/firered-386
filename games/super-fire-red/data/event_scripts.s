@@ -683,6 +683,10 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_CliffEdgeGate/scripts.inc"
 	.include "data/maps/Johto_CliffEdgeCave/scripts.inc"
 	.include "data/maps/Johto_Route30_MrPokemonsHouse/scripts.inc"
+	.include "data/maps/Johto_CherrygroveCity_House1/scripts.inc"
+	.include "data/maps/Johto_CherrygroveCity_House2/scripts.inc"
+	.include "data/maps/Johto_CherrygroveCity_House3/scripts.inc"
+	.include "data/maps/Johto_Route30_House/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"

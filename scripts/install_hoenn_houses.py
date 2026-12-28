@@ -72,6 +72,30 @@ def install_tiles(game, source, used, *, secondary='generic_building', target_na
     return {v+512:640+i for i,v in enumerate(ids)}
 
 
+# Reuse the Kanto services and the friendship check from Devon (no Daisy dialogue).
+SERVICES = {
+    'FallarborTown_MoveRelearnersHouse': (4, 4, 'BLACK_BELT', 'TwoIsland_House_EventScript_MoveManiac'),
+    'LilycoveCity_MoveDeletersHouse': (4, 4, 'OLD_MAN_1', 'FuchsiaCity_House3_EventScript_MoveDeleter'),
+    'SlateportCity_NameRatersHouse': (7, 5, 'OLD_MAN_2', 'LavenderTown_House2_EventScript_NameRater'),
+    'VerdanturfTown_FriendshipRatersHouse': (3, 4, 'WOMAN_2', 'Hoenn_RustboroCity_DevonCorp_2F_Friendship'),
+}
+
+
+def install_service(header):
+    service = SERVICES.get(header['name'].removeprefix('Hoenn_'))
+    if service is None:
+        return
+    x, y, sprite, label = service
+    staff = header['object_events']
+    if not any(o['script'] == label for o in staff):
+        if any((o['x'], o['y']) == (x, y) for o in staff):
+            raise ValueError(f"{header['name']}: service position occupied")
+        staff.append(dict(type='object', graphics_id='OBJ_EVENT_GFX_'+sprite,
+                          x=x, y=y, elevation=3, movement_type='MOVEMENT_TYPE_FACE_DOWN',
+                          movement_range_x=0, movement_range_y=0, trainer_type='TRAINER_TYPE_NONE',
+                          trainer_sight_or_berry_tree_id='0', script=label, flag='0'))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path, help='Local Emerald reference')
@@ -137,10 +161,11 @@ def main():
             for w in header['warp_events']:
                 if w['dest_map']==city['id']:
                     w['dest_warp_id']=str(index)
-        write(dest, header)
         script = dest.with_name('scripts.inc')
         if not script.exists():
             script.write_bytes(f'{name}_MapScripts::\n\t.byte 0\n'.encode())
+        install_service(header)
+        write(dest, header)
         if name not in groups[GROUP]:
             groups[GROUP].append(name)
         include = f'\t.include "data/maps/{name}/scripts.inc"\n'

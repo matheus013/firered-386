@@ -380,10 +380,12 @@ def main():
         # Events come from install_pilot_events.py; a rerun of this installer keeps them.
         if (g / f'data/maps/{name}/map.json').exists():
             previous = json.loads((g / f'data/maps/{name}/map.json').read_text(encoding='utf-8'))
-            # Route 30 has a project-only interior, registered separately from the HNS map set.
-            if m == 'Route30':
+            # These two maps only have doors registered by local interior installers.
+            # Keep their slot order, including the Center and Mart before the houses.
+            if m in ('Route30', 'CherrygroveCity'):
+                active = {w['dest_map'] for w in out['warp_events']}
                 for slot, door in enumerate(previous['warp_events']):
-                    if door['dest_map'] == 'MAP_JOHTO_ROUTE30_MR_POKEMONS_HOUSE':
+                    if door['dest_map'] not in active:
                         out['warp_events'].insert(slot, door)
             for key in ('object_events', 'coord_events', 'bg_events'):
                 out[key] = previous.get(key) or []

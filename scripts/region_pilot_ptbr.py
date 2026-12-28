@@ -13,6 +13,15 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Johto_CherrygroveCity_House1_Text_Tip': 'No cais de NEW BARK TOWN há uma\nbalsa para VERMILION CITY.',
+    'Johto_CherrygroveCity_House1_Text_Note': 'Mapa antigo.\nA ROTA 29 leva a NEW BARK, a leste.',
+    'Johto_CherrygroveCity_House2_Text_Tip': 'Nosso CENTRO POKéMON tem um\ninstrutor. Pergunte sobre EVs!',
+    'Johto_CherrygroveCity_House2_Text_Note': 'Treino de EVs.\nAté 252 por atributo e 510 no total.',
+    'Johto_CherrygroveCity_House3_Text_Tip': 'Meu irmão pesca a oeste da cidade.\nUse SURF e vá dar um oi!',
+    'Johto_CherrygroveCity_House3_Text_Note': 'Bilhete na janela.\nMYSTIC WATER reforça golpes de Água.',
+    'Johto_CherrygroveCity_House3_Text_AfterGift': 'Conheceu meu irmão? Dê o presente\na quem usa golpes de Água.',
+    'Johto_Route30_House_Text_Tip': 'O Sr. Pokémon mora mais ao norte.\nEle avalia a amizade.',
+    'Johto_Route30_House_Text_Note': 'Guia de trilhas.\nSiga a oeste na ROTA 31 até VIOLET.',
     'Johto_Route30_MrPokemonsHouse_Text_Visitor': 'Seu parceiro ainda está tímido.\nTentem caminhar juntos!',
     'Johto_Route30_MrPokemonsHouse_Text_Partner': 'Seu parceiro anda no seu ritmo.\nA amizade está crescendo!',
     'Johto_Route30_MrPokemonsHouse_Text_Close': 'Seu parceiro confia em você.\nQue belo time vocês formam!',

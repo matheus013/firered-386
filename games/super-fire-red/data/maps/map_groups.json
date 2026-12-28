@@ -919,7 +919,11 @@
     "Johto_ReceptionGate",
     "Johto_CliffEdgeGate",
     "Johto_CliffEdgeCave",
-    "Johto_Route30_MrPokemonsHouse"
+    "Johto_Route30_MrPokemonsHouse",
+    "Johto_CherrygroveCity_House1",
+    "Johto_CherrygroveCity_House2",
+    "Johto_CherrygroveCity_House3",
+    "Johto_Route30_House"
   ],
   "gMapGroup_HoennInteriors": [
     "Hoenn_PacifidlogTown_House1",

@@ -188,13 +188,7 @@
         "y": 8
       },
       "world_map_flag": "FLAG_WORLD_MAP_CHERRYGROVE_CITY",
-      "closed_doors": [
-        "CherrygroveCity_House1",
-        "CherrygroveCity_House2",
-        "CherrygroveCity_House3",
-        "Route30_House",
-        "DarkCave_SouthSide"
-      ]
+      "closed_doors": []
     },
     "VioletCity": {
       "heal_location": {

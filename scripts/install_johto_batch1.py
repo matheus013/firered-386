@@ -24,8 +24,7 @@ TOWNS = [
     {'town': 'CherrygroveCity', 'doors': [((47, 7), 'PokemonCenter_1F'), ((41, 7), 'Mart')],
      'mart': ['ITEM_POKE_BALL', 'ITEM_POTION', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL', 'ITEM_AWAKENING'],
      'heal': (47, 8), 'flag': 'FLAG_0x8C7',
-     'closed': ['CherrygroveCity_House1', 'CherrygroveCity_House2', 'CherrygroveCity_House3', 'Route30_House',
-                'DarkCave_SouthSide']},
+     'closed': []},
     {'town': 'VioletCity', 'doors': [((39, 45), 'PokemonCenter_1F'), ((16, 35), 'Mart')],
      'mart': ['ITEM_POKE_BALL', 'ITEM_POTION', 'ITEM_ESCAPE_ROPE', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL',
               'ITEM_AWAKENING', 'ITEM_X_DEFEND', 'ITEM_X_ATTACK', 'ITEM_X_SPEED'],
@@ -112,15 +111,16 @@ def install_town(g, cfg, groups, report):
     heal_id = 'HEAL_LOCATION_' + snake(cfg['town'])
     interiors = {kind: f'{town_id}_{snake(kind)}' for _cell, kind in cfg['doors']}
 
-    # Exterior: keep the other warps first, then the two doors (to the middle of each doormat, warp 1).
+    # Keep all warp slots stable, including houses installed after the Center and Mart.
     ext_path = g / f'data/maps/{town}/map.json'
     ext = json.loads(ext_path.read_text(encoding='utf-8'))
-    kept = [w for w in ext['warp_events'] if w['dest_map'] not in interiors.values()]
+    doors = ext['warp_events']
     door_index = {}
     for (x, y), kind in cfg['doors']:
-        door_index[kind] = len(kept)
-        kept.append({'x': x, 'y': y, 'elevation': 0, 'dest_map': interiors[kind], 'dest_warp_id': '1'})
-    ext['warp_events'] = kept
+        slot = next((i for i, w in enumerate(doors) if w['dest_map'] == interiors[kind]), len(doors))
+        door_index[kind] = slot
+        door = {'x': x, 'y': y, 'elevation': 0, 'dest_map': interiors[kind], 'dest_warp_id': '1'}
+        doors[slot:slot+1] = [door]
     write_json(ext_path, ext)
 
     for _cell, kind in cfg['doors']:

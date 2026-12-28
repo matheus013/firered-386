@@ -118,6 +118,13 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_ROUTE30_MR_POKEMONS_HOUSE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 26,
+      "y": 39,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ROUTE30_HOUSE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
