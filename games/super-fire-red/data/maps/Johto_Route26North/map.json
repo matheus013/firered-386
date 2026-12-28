@@ -18,6 +18,11 @@
       "map": "MAP_JOHTO_ROUTE26",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_JOHTO_ROUTE28",
+      "offset": -29,
+      "direction": "left"
     }
   ],
   "object_events": [
@@ -64,7 +69,15 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 12,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_RECEPTION_GATE",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": []
 }

@@ -21,6 +21,7 @@ extern const struct Tileset gTileset_JohtoPilotGoldenrod;
 extern const struct Tileset gTileset_JohtoPilotNorthWest;
 extern const struct Tileset gTileset_JohtoPilotEcruteakCity;
 extern const struct Tileset gTileset_JohtoPilotOlivineCity;
+extern const struct Tileset gTileset_JohtoPilotViridianCity;
 extern const struct Tileset gTileset_JohtoPilotNorthEast;
 extern const struct Tileset gTileset_JohtoPilotMahoganyTown;
 extern const struct Tileset gTileset_JohtoPilotBlackthorn;
@@ -47,5 +48,7 @@ static const struct DoorTilesetBinding sDoorTilesetBindings[] = {
     {&gTileset_HoennPilotGeneral, &gTileset_HoennPilotFortree, sHoennPilotDoors_Fortree},
     {&gTileset_HoennPilotGeneral, &gTileset_HoennPilotLilycove, sHoennPilotDoors_Lilycove},
     {&gTileset_HoennPilotGeneral, &gTileset_HoennPilotDewford, sHoennPilotDoors_Dewford},
+    {&gTileset_JohtoPilotGeneral, &gTileset_JohtoPilotViridianCity, sJohtoPilotDoors_Goldenrod},
+    {&gTileset_JohtoPilotNorthEast, &gTileset_JohtoPilotViridianCity, sJohtoPilotDoors_Goldenrod},
     {NULL, NULL, NULL}
 };

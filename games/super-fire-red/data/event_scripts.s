@@ -660,6 +660,12 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_MtMortar_1F_North/scripts.inc"
 	.include "data/maps/Johto_TohjoFalls_Cavern/scripts.inc"
 	.include "data/maps/Johto_Route26North/scripts.inc"
+	.include "data/maps/Johto_Route28/scripts.inc"
+	.include "data/maps/Johto_Route47/scripts.inc"
+	.include "data/maps/Johto_Route48/scripts.inc"
+	.include "data/maps/Johto_ReceptionGate/scripts.inc"
+	.include "data/maps/Johto_CliffEdgeGate/scripts.inc"
+	.include "data/maps/Johto_CliffEdgeCave/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"

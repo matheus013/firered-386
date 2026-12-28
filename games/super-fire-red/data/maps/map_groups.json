@@ -700,7 +700,10 @@
     "Hoenn_Route132",
     "Hoenn_Route133",
     "Hoenn_Route134",
-    "Hoenn_PacifidlogTown"
+    "Hoenn_PacifidlogTown",
+    "Johto_Route28",
+    "Johto_Route47",
+    "Johto_Route48"
   ],
   "gMapGroup_Hoenn": [
     "Hoenn_LittlerootTown",
@@ -852,6 +855,12 @@
     "Johto_MtMortar_1F_South",
     "Johto_MtMortar_1F_North",
     "Johto_TohjoFalls_Cavern",
-    "Johto_Route26North"
+    "Johto_Route26North",
+    "Johto_Route28",
+    "Johto_Route47",
+    "Johto_Route48",
+    "Johto_ReceptionGate",
+    "Johto_CliffEdgeGate",
+    "Johto_CliffEdgeCave"
   ]
 }

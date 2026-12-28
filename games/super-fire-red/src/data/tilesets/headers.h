@@ -1208,3 +1208,14 @@ const struct Tileset gTileset_HoennPilotPacifidlog =
     .metatileAttributes = gMetatileAttributes_HoennPilotPacifidlog,
     .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
 };
+
+const struct Tileset gTileset_JohtoPilotReception =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoPilotReception,
+    .palettes = gTilesetPalettes_JohtoPilotReception,
+    .metatiles = gMetatiles_JohtoPilotReception,
+    .metatileAttributes = gMetatileAttributes_JohtoPilotReception,
+    .callback = NULL,
+};
