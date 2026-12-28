@@ -375,6 +375,22 @@
       "y": 49,
       "respawn_map": "MAP_HOENN_EVER_GRANDE_CITY_POKEMON_CENTER_1F",
       "respawn_npc": 1
+    },
+    {
+      "id": "HEAL_LOCATION_SAFARI_ZONE_GATE",
+      "map": "MAP_JOHTO_SAFARI_ZONE_GATE",
+      "x": 11,
+      "y": 16,
+      "respawn_map": "MAP_JOHTO_SAFARI_ZONE_GATE_POKEMON_CENTER_1F",
+      "respawn_npc": 1
+    },
+    {
+      "id": "HEAL_LOCATION_MT_SILVER_OUTSIDE",
+      "map": "MAP_JOHTO_MT_SILVER_OUTSIDE",
+      "x": 25,
+      "y": 15,
+      "respawn_map": "MAP_JOHTO_MT_SILVER_OUTSIDE_POKEMON_CENTER_1F",
+      "respawn_npc": 1
     }
   ]
 }

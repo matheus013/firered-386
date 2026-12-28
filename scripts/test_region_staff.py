@@ -15,7 +15,7 @@ GAME = Path(__file__).resolve().parents[1]/'games/super-fire-red'
 class StaffTest(unittest.TestCase):
     def test_registered_centers(self):
         registry = (GAME/'src/data/training_centers.h').read_text()
-        for region, count in [('Johto', 10), ('Hoenn', 15)]:
+        for region, count in [('Johto', 12), ('Hoenn', 15)]:
             centers = set(re.findall(r'MAP_'+region.upper()+r'_\w+_POKEMON_CENTER_1F', registry))
             self.assertEqual(len(centers), count)
             for p in sorted((GAME/'data/maps').glob(region+'_*_PokemonCenter_1F/map.json')):

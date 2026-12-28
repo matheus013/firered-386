@@ -1,16 +1,15 @@
-"""Verify the four eastern Hoenn nurses, HP/PP and respawn on a disposable build."""
+"""Verify the eastern Hoenn or Johto route nurses, HP/PP and respawn on a disposable build."""
 import argparse
 from pathlib import Path
 import re
 from unittest.mock import patch
 
 import test_dewford_journey as driver
-from test_hoenn_services import DOORS
 from test_victory_road import run_paths
 
 
-def path_for(city, x, y):
-    outside = ('MAP_HOENN_' + city, x, y)
+def path_for(city, x, y, prefix='MAP_HOENN_'):
+    outside = (prefix + city, x, y)
     center = outside[0] + '_POKEMON_CENTER_1F'
     return [outside,
             *(('UP', center, 7, row) for row in range(8, 3, -1)),
@@ -62,14 +61,21 @@ NURSE = """
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
-    build = parser.parse_args().build.resolve()
+    parser.add_argument('--johto', action='store_true', help='Check Safari Gate and Mt Silver')
+    args = parser.parse_args()
+    build = args.build.resolve()
     if build == driver.GAME or not (build / 'pokefirered.elf').is_file() or driver.ACTIVE:
         parser.error('Use a disposable compiled copy with DEWFORD_ACTIVE unset')
-    out = build / 'nurses'
+    out = build / ('johto-nurses' if args.johto else 'nurses')
     out.mkdir(exist_ok=True)
-    paths = [path_for(city, x, y) for city, x, y, kind in DOORS if kind == 'POKEMON_CENTER_1F']
-    if len(paths) != 4:
-        raise ValueError('Expected four centers')
+    if args.johto:
+        paths = [path_for('SAFARI_ZONE_GATE', 11, 16, 'MAP_JOHTO_'),
+                 path_for('MT_SILVER_OUTSIDE', 25, 15, 'MAP_JOHTO_')]
+    else:
+        paths = [path_for('MOSSDEEP_CITY', 28, 17),
+                 path_for('SOOTOPOLIS_CITY', 43, 32),
+                 path_for('PACIFIDLOG_TOWN', 8, 16),
+                 path_for('EVER_GRANDE_CITY', 27, 49)]
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook = driver.replace_once(driver.HOOK, anchor, NURSE + anchor)
     flag = '    FlagSet(FLAG_BADGE05_GET);'
@@ -81,7 +87,7 @@ def main():
         row = bytes.fromhex(data)
         if list(row[8:12]) != [1, 1, 15, 1]:
             raise RuntimeError((number, 'initial injury, full HP, Surf PP, respawn', list(row[8:12])))
-    print('PASS four nurses, HP, Surf PP and last heal coordinates')
+    print(f'PASS {len(paths)} nurses, HP, Surf PP and last heal coordinates')
 
 
 if __name__ == '__main__':

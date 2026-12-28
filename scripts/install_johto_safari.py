@@ -1,5 +1,6 @@
 """Connect Route 48 through the Johto Safari gate to six habitat maps."""
 import argparse
+import install_johto_route_centers
 from pathlib import Path
 
 from install_johto_routes import RULES, SETS, reception_tiles, install_maps
@@ -23,6 +24,7 @@ def install(game, hns):
     sets = {**SETS, **NEW, 'gTileset_WhirlIslands': WHIRL}
     rules = {**RULES, 'MB_POKEBLOCK_FEEDER': (0, 'decorative feeder')}
     install_maps(hns, game, AREAS, ('Route48',), sets, JOHTO_ROOMS, 'MAPSEC_ROUTE_48', rules)
+    install_johto_route_centers.safari(game)
 
 
 if __name__ == '__main__':

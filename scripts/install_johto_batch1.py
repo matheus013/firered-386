@@ -155,7 +155,7 @@ def install_town(g, cfg, groups, report):
                       f'{name}_EventScript_Clerk::\n\tgoto_if_questlog EventScript_ReleaseEnd\n\tlock\n\tfaceplayer\n\tmessage Text_MayIHelpYou\n\twaitmessage\n'
                       f'\tpokemart {name}_Items\n\tmsgbox Text_PleaseComeAgain\n\trelease\n\tend\n\n\t.align 2\n{name}_Items::\n{items}\t.2byte ITEM_NONE\n\trelease\n\tend\n')
         (folder / 'scripts.inc').write_text(script, encoding='utf-8', newline='\n')
-        register_map(groups, 'gMapGroup_Johto', name)
+        register_map(groups, cfg.get('group', 'gMapGroup_Johto'), name)
         report['maps'][name] = {'layout': layout, 'npc': npc[0], **({'heal_location': heal_id} if center else {'items': cfg['mart']})}
 
     # Heal location in front of the Pokemon Center; respawn by the nurse.
@@ -165,6 +165,10 @@ def install_town(g, cfg, groups, report):
         heals['heal_locations'].append({'id': heal_id, 'map': town_id, 'x': cfg['heal'][0], 'y': cfg['heal'][1],
                                         'respawn_map': f'{town_id}_POKEMON_CENTER_1F', 'respawn_npc': 1})
     write_json(heal_path, heals)
+
+    if cfg.get('shared_section'):
+        # The neighboring route already owns the map marker.
+        return
 
     # World map flag (set on entry by install_pilot_events.py) and the Fly destination. A route with a
     # Pokemon Center (flag None) only gets its map section row, like Routes 30/31: no Fly, as in HGSS.

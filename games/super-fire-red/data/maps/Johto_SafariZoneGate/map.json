@@ -27,6 +27,13 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_SAFARI_ZONE_GATE_SAFARI_ZONE_ENTRANCE",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 11,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_SAFARI_ZONE_GATE_POKEMON_CENTER_1F",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

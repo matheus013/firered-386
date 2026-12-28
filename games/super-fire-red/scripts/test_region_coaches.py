@@ -46,7 +46,7 @@ def main():
     out = build/'coaches'
     out.mkdir(exist_ok=True)
     paths = []
-    for region, count in [('Hoenn', 15), ('Johto', 10)]:
+    for region, count in [('Hoenn', 15), ('Johto', 12)]:
         maps = sorted((driver.GAME/'data/maps').glob(region+'_*_PokemonCenter_1F/map.json'))
         assert len(maps) == count
         for p in maps:

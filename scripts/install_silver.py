@@ -1,5 +1,6 @@
 """Connect Route 28 to a compact Mt. Silver ascent with an icy summit."""
 import argparse
+import install_johto_route_centers
 from collections import defaultdict
 from pathlib import Path
 import struct
@@ -118,6 +119,7 @@ def install(game, hns):
     write(data/'layouts/layouts.json',layouts)
     write(route_file,route)
     (data/'event_scripts.s').write_bytes(scripts.encode())
+    install_johto_route_centers.silver(game)
 
 
 if __name__ == '__main__':
