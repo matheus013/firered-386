@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 import test_dewford_journey as driver
 from test_sea_routes import run_cases
+from region_battle_save import add_save_check, verify_save
 
 ROOM = 'MAP_HOENN_SLATEPORT_CITY_STERNS_SHIPYARD_2F'
 # Start with the hiker, who must refuse battle until the sailor is beaten.
@@ -90,9 +91,15 @@ def main():
     steps = [(key, 'POS', ROOM, x, 4, 0) for key,x in PATH]
     if args.baseline:
         steps = [('LEFT','POS',ROOM,5,4,0)]
+    if not args.baseline:
+        hook = add_save_check(hook, 'VAR_HOENN_STORY', 9,
+                              ('TRAINER_HOENN_AQUA_SCOUT', 'TRAINER_HOENN_MAGMA_SCOUT'))
     with patch.object(driver,'HOOK',hook), patch.object(driver,'SETUP',setup), patch.object(driver,'ACTIVE',True):
         driver.instrument(build, steps, (ROOM,6,4))
-    run_cases(build,out,1)
+    if args.baseline:
+        run_cases(build, out, 1)
+    else:
+        verify_save(build, out)
     match = re.search(r'case=1 stage=3 text=([0-9a-f]+)',(out/'emulator.log').read_text())
     if not match:
         raise RuntimeError('Emulator did not finish')

@@ -5,7 +5,7 @@ import re
 from unittest.mock import patch
 import test_dewford_journey as driver
 from test_rocket_radio import ROUTES, plan
-from test_sea_routes import run_cases
+from region_battle_save import add_save_check, verify_save
 
 
 def main():
@@ -77,9 +77,11 @@ def main():
                 || !FlagGet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN)))
                 gPilotResult[7] = 6;
 """ + marker)
+    hook = add_save_check(hook, 'VAR_0x402D', 3,
+                          ('TRAINER_JOHTO_ROCKET_SCOUT', 'TRAINER_JOHTO_ROCKET_ADMIN'))
     with patch.object(driver, "HOOK", hook), patch.object(driver, "SETUP", setup), patch.object(driver, "ACTIVE", True):
         driver.instrument(build, steps, start)
-    run_cases(build, out, 1)
+    verify_save(build, out)
     match = re.search(r"case=1 stage=3 text=([0-9a-f]+)", (out/"emulator.log").read_text())
     if not match:
         raise RuntimeError("No final emulator record")
