@@ -119,7 +119,7 @@ def run_cases(build, out, count):
     with (out/'emulator.log').open('w') as log:
         subprocess.run([str(runner),str(build/'pokefirered.gba'),str(out/'sea'),str(count),
                         *[symbols[k] for k in ('gPilotCase','gPilotStage','gPilotResult','gPilotKeys','gPilotShot')]],
-                       stdout=log,stderr=subprocess.STDOUT,check=True,timeout=180)
+                       stdout=log,stderr=subprocess.STDOUT,check=True,timeout=max(180, count * 10))
 
 
 if __name__ == '__main__':
