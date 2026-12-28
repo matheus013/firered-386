@@ -2077,3 +2077,25 @@ const struct Tileset gTileset_HoennPilotFarawayinterior =
     .metatileAttributes = gMetatileAttributes_HoennPilotFarawayinterior,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotFossildig =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotFossildig,
+    .palettes = gTilesetPalettes_HoennPilotFossildig,
+    .metatiles = gMetatiles_HoennPilotFossildig,
+    .metatileAttributes = gMetatileAttributes_HoennPilotFossildig,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotUnderpass =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotUnderpass,
+    .palettes = gTilesetPalettes_HoennPilotUnderpass,
+    .metatiles = gMetatiles_HoennPilotUnderpass,
+    .metatileAttributes = gMetatileAttributes_HoennPilotUnderpass,
+    .callback = NULL,
+};

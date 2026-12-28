@@ -549,3 +549,9 @@ const u32 gMetatileAttributes_HoennPilotFarawayentrance[] = INCBIN_U32("data/til
 
 const u16 gMetatiles_HoennPilotFarawayinterior[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_farawayinterior/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotFarawayinterior[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_farawayinterior/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotFossildig[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_fossildig/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotFossildig[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_fossildig/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotUnderpass[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_underpass/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotUnderpass[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_underpass/metatile_attributes.bin");

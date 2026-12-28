@@ -1821,6 +1821,8 @@ Text_TestMsg::
 	.include "data/maps/Hoenn_Route119_House/scripts.inc"
 	.include "data/maps/Hoenn_Route104_MrBrineysHouse/scripts.inc"
 	.include "data/maps/Hoenn_Route104_PrettyPetalFlowerShop/scripts.inc"
+	.include "data/maps/Hoenn_Route114_FossilManiacsTunnel/scripts.inc"
+	.include "data/maps/Hoenn_DesertUnderpass/scripts.inc"
 	.include "data/maps/Hoenn_Route114_FossilManiacsHouse/scripts.inc"
 	.include "data/maps/Hoenn_Route114_LanettesHouse/scripts.inc"
 	.include "data/maps/Hoenn_Route116_TunnelersRestHouse/scripts.inc"

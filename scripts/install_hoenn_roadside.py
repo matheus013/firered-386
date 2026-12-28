@@ -14,7 +14,7 @@ BUILDINGS = {
 PEOPLE = {
     'MrBrineysHouse': ('OLD_MAN_1',5,3),
     'PrettyPetalFlowerShop': ('WOMAN_1',7,3),
-    'FossilManiacsHouse': ('HIKER',4,2),
+    'FossilManiacsHouse': ('HIKER',3,2),
     'LanettesHouse': ('WOMAN_2',5,4),
     'TunnelersRestHouse': ('HIKER',6,5),
     'BerryMastersHouse': ('OLD_MAN_2',4,4),
@@ -26,7 +26,7 @@ SHOPS = {
 }
 GUIDES = {
     'MrBrineysHouse': 'BRINEY: Surf south on ROUTE 105,\nthen east on 106 for DEWFORD.',
-    'FossilManiacsHouse': 'The dig is closed. To revive a\nfossil, try the lab on CINNABAR.',
+    'FossilManiacsHouse': 'The dig is open! To revive a\nfossil, try the lab on CINNABAR.',
     'TunnelersRestHouse': 'Head east to RUSTURF TUNNEL.\nIt leads to VERDANTURF.',
 }
 TRADES = [('RED','FIRE'),('BLUE','WATER'),('YELLOW','THUNDER'),('GREEN','LEAF')]
@@ -35,9 +35,6 @@ TRADES = [('RED','FIRE'),('BLUE','WATER'),('YELLOW','THUNDER'),('GREEN','LEAF')]
 def activities(key,area):
     name = area['name']
     area['object_events'] = [person(*PEOPLE[key],name+'_Talk')]
-    if key == 'FossilManiacsHouse':
-        # The researcher guards the sealed excavation. No dangling cave warp.
-        area['warp_events'] = [w for w in area['warp_events'] if w['dest_map']=='MAP_HOENN_ROUTE114']
     lines = [name+'_MapScripts::','\t.byte 0','',name+'_Talk::','\tgoto_if_questlog EventScript_ReleaseEnd',
              '\tlock','\tfaceplayer']
     texts = {}

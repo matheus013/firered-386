@@ -10,4 +10,4 @@ Hoenn_Route114_FossilManiacsHouse_Talk::
 	end
 
 Hoenn_Route114_FossilManiacsHouse_Text_Guide::
-	.string "The dig is closed. To revive a\nfossil, try the lab on CINNABAR.$"
+	.string "The dig is open! To revive a\nfossil, try the lab on CINNABAR.$"
