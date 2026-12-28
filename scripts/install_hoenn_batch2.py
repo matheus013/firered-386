@@ -180,7 +180,7 @@ def main():
     if (g / 'data/maps/Hoenn_EverGrandeCity_PokemonLeague_1F/map.json').is_file():
         em_ids['MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F'] = 'EverGrandeCity_PokemonLeague_1F'
 
-    for cave in ('CaveOfOrigin_Entrance', 'SkyPillar_Entrance'):
+    for cave in ('CaveOfOrigin_Entrance', 'SkyPillar_Entrance', 'GraniteCave_1F'):
         if (g / 'data/maps' / ('Hoenn_' + cave) / 'map.json').is_file():
             em_ids['MAP_' + snake(cave)] = cave
 

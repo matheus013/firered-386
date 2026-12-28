@@ -1736,3 +1736,14 @@ const struct Tileset gTileset_HoennPilotMystery =
     .metatileAttributes = gMetatileAttributes_HoennPilotMystery,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotGranite =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotGranite,
+    .palettes = gTilesetPalettes_HoennPilotGranite,
+    .metatiles = gMetatiles_HoennPilotGranite,
+    .metatileAttributes = gMetatileAttributes_HoennPilotGranite,
+    .callback = NULL,
+};

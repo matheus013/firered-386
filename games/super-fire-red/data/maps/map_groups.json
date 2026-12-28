@@ -1085,7 +1085,11 @@
     "Hoenn_MauvilleCity_GameCorner",
     "Hoenn_MossdeepCity_GameCorner_1F",
     "Hoenn_SootopolisCity_MysteryEventsHouse_1F",
-    "Hoenn_SootopolisCity_MysteryEventsHouse_B1F"
+    "Hoenn_SootopolisCity_MysteryEventsHouse_B1F",
+    "Hoenn_GraniteCave_1F",
+    "Hoenn_GraniteCave_B1F",
+    "Hoenn_GraniteCave_B2F",
+    "Hoenn_GraniteCave_StevensRoom"
   ],
   "gMapGroup_JohtoInteriors": [
     "Johto_EcruteakCity_SageOffice2",

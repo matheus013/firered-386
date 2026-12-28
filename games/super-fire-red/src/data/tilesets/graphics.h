@@ -3173,3 +3173,23 @@ const u16 gTilesetPalettes_HoennPilotMystery[][16] = {
     INCBIN_U16("data/tilesets/secondary/hoenn_pilot_mystery/palettes/14.gbapal"),
     INCBIN_U16("data/tilesets/secondary/hoenn_pilot_mystery/palettes/15.gbapal"),
 };
+
+const u32 gTilesetTiles_HoennPilotGranite[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_granite/tiles.4bpp.lz");
+const u16 gTilesetPalettes_HoennPilotGranite[][16] = {
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/palettes/15.gbapal"),
+};

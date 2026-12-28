@@ -456,3 +456,6 @@ const u32 gMetatileAttributes_HoennPilotMinigame[] = INCBIN_U32("data/tilesets/s
 
 const u16 gMetatiles_HoennPilotMystery[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_mystery/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotMystery[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_mystery/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotGranite[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotGranite[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_granite/metatile_attributes.bin");

@@ -1733,3 +1733,7 @@ Text_TestMsg::
 	.include "data/maps/Hoenn_MossdeepCity_GameCorner_1F/scripts.inc"
 	.include "data/maps/Hoenn_SootopolisCity_MysteryEventsHouse_1F/scripts.inc"
 	.include "data/maps/Hoenn_SootopolisCity_MysteryEventsHouse_B1F/scripts.inc"
+	.include "data/maps/Hoenn_GraniteCave_1F/scripts.inc"
+	.include "data/maps/Hoenn_GraniteCave_B1F/scripts.inc"
+	.include "data/maps/Hoenn_GraniteCave_B2F/scripts.inc"
+	.include "data/maps/Hoenn_GraniteCave_StevensRoom/scripts.inc"
