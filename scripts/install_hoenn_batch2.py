@@ -160,6 +160,9 @@ def main():
     groups = json.loads((g / 'data/maps/map_groups.json').read_text(encoding='utf-8'))
     headers = {m: json.loads((em / f'data/maps/{m}/map.json').read_text()) for m in INSTALLED}
     em_ids = {headers[m]['id']: m for m in INSTALLED}
+    # The two exterior doors retain the original 1F warp indices.
+    if (g / 'data/maps/Hoenn_VictoryRoad_1F/map.json').is_file():
+        em_ids['MAP_VICTORY_ROAD_1F'] = 'VictoryRoad_1F'
 
     # Warps kept per new exterior: to another installed exterior, or a town door to a FireRed interior.
     kept, renumber = {}, {}

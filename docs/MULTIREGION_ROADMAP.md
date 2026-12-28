@@ -440,9 +440,9 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
 | Johto | 80 | 70 conexões direcionadas e 214 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
-| Hoenn | 82 | 114 conexões horizontais e verticais na superfície e no fundo, 10 de mergulho e 113 saídas. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
+| Hoenn | 96 | 114 conexões de borda, 12 de mergulho e 159 saídas. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 162 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+Os 176 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
 (26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
@@ -455,7 +455,24 @@ com início preparado e Surf ativo. Execute games/super-fire-red/scripts/test_se
 apenas em uma cópia descartável compilada, pois ele instrumenta o código.
 Falta percorrer as correntes até Slateport em uma sessão contínua.
 As novas áreas ainda precisam de encontros, treinadores e eventos.
-Faltam os interiores de Sootopolis, Ever Grande, Mossdeep e Pacifidlog, a subida da cachoeira e as cavernas marinhas.
+Faltam os edifícios de Sootopolis, Ever Grande, Mossdeep e Pacifidlog.
+A [Seafloor Cavern](map-audits/hoenn-seafloor.md) foi percorrida até a primeira sala e de volta.
+
+### Ever Grande e Victory Road
+
+No mGBA, o teste test_ever_grande.py com --victory-road percorreu 282 comandos
+da água em (20, 69) até a saída norte em (18, 28), com 16 capturas. Subiu a
+cachoeira, desembarcou e cruzou 1F, B1F e B2F com Surf e Waterfall. Apenas a
+partida é preparada. O teste usa Repel, treinadores marcados como vencidos,
+Surf aprendido, insígnias 5 e 7 e HM07 na mochila. Não mede a dificuldade
+da campanha. Use uma cópia compilada descartável nova por execução.
+
+Sem argumentos opcionais, o teste sobe e desce a cachoeira de Ever Grande.
+Foram verificados os bloqueios sem a insígnia, sem HM07 e sem Pokémon
+compatível. O golpe aprendido funciona sem a HM. A consulta do golpe para
+uso em campo também considera a HM07 na mochila em outras regiões.
+O teste test_victory_road.py cobre as duas portas e sete pares de escadas
+em nove sessões independentes. Reinstalar o lote 18 preserva as portas.
 
 ```sh
 python -B -m unittest scripts.test_johto_connectivity scripts.test_johto_routes scripts.test_hoenn_east_coast scripts.test_hoenn_connectivity scripts.test_hoenn_west_coast scripts.test_region_coast scripts.test_coast_encounters

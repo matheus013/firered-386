@@ -33,8 +33,12 @@ def cases():
 
 class RegionMarkers(unittest.TestCase):
     def test_section_positions(self):
-        overlays = {'MAPSEC_PETALBURG_WOODS': [0, 8, 1, 1],
-                    'MAPSEC_RUSTURF_TUNNEL': [2, 5, 1, 1]}
+        overlays = {
+            'MAPSEC_PETALBURG_WOODS': ([0, 8, 1, 1], 'MAPSEC_ROUTE_104'),
+            'MAPSEC_RUSTURF_TUNNEL': ([2, 5, 1, 1], 'MAPSEC_ROUTE_116'),
+            'MAPSEC_VICTORY_ROAD': ([27, 9, 1, 1], 'MAPSEC_EVER_GRANDE_CITY'),
+            'MAPSEC_SEAFLOOR_CAVERN': ([24, 9, 1, 1], 'MAPSEC_ROUTE_128'),
+        }
         for name, section, box, width, height in cases():
             x, y, w, h = box
             self.assertTrue(min(w, h, width, height) > 0, name)
@@ -43,8 +47,9 @@ class RegionMarkers(unittest.TestCase):
                     (DATA / f'region_map_layout_{region}.h').read_text().splitlines()
                     if line.startswith('    {')]
             if section in overlays:
-                self.assertEqual(box, overlays[section])
-                self.assertIn(grid[y][x], ('MAPSEC_ROUTE_104', 'MAPSEC_ROUTE_116'))
+                expected_box, surface = overlays[section]
+                self.assertEqual(box, expected_box)
+                self.assertEqual(grid[y][x], surface)
             else:
                 points = [(i, j) for j, row in enumerate(grid) for i, s in enumerate(row) if s == section]
                 self.assertTrue(points, name)
@@ -114,6 +119,8 @@ static void check(int region,int section,int left,int top,int w,int h,int width,
         int tile=GetPageMapSection(region,LAYER_MAP,cursor.y,cursor.x+scroll);
         if(section==MAPSEC_PETALBURG_WOODS) assert(tile==MAPSEC_ROUTE_104);
         else if(section==MAPSEC_RUSTURF_TUNNEL) assert(tile==MAPSEC_ROUTE_116);
+        else if(section==MAPSEC_VICTORY_ROAD) assert(tile==MAPSEC_EVER_GRANDE_CITY);
+        else if(section==MAPSEC_SEAFLOOR_CAVERN) assert(tile==MAPSEC_ROUTE_128);
         else assert(tile==section);
     }
 }

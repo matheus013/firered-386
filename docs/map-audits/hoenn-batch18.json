@@ -10,7 +10,7 @@
       "layout": "LAYOUT_HOENN_EVER_GRANDE_CITY",
       "secondary": "gTileset_HoennPilotEverGrande",
       "music": "MUS_VERMILLION",
-      "warps": 0
+      "warps": 2
     }
   },
   "closed_doors": {
@@ -31,9 +31,7 @@
     ],
     "EverGrandeCity": [
       "MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F",
-      "MAP_EVER_GRANDE_CITY_POKEMON_CENTER_1F",
-      "MAP_VICTORY_ROAD_1F",
-      "MAP_VICTORY_ROAD_1F"
+      "MAP_EVER_GRANDE_CITY_POKEMON_CENTER_1F"
     ]
   }
 }
