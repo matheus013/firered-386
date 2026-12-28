@@ -16,7 +16,7 @@
       "layout": "LAYOUT_HOENN_VERDANTURF_TOWN",
       "secondary": "gTileset_HoennPilotMauville",
       "music": "MUS_PALLET",
-      "warps": 3
+      "warps": 6
     },
     "Hoenn_VerdanturfTown_PokemonCenter_1F": {
       "layout": "LAYOUT_POKEMON_CENTER_1F",
@@ -47,10 +47,7 @@
     ],
     "RusturfTunnel": [],
     "VerdanturfTown": [
-      "MAP_VERDANTURF_TOWN_BATTLE_TENT_LOBBY",
-      "MAP_VERDANTURF_TOWN_WANDAS_HOUSE",
-      "MAP_VERDANTURF_TOWN_FRIENDSHIP_RATERS_HOUSE",
-      "MAP_VERDANTURF_TOWN_HOUSE"
+      "MAP_VERDANTURF_TOWN_BATTLE_TENT_LOBBY"
     ]
   }
 }

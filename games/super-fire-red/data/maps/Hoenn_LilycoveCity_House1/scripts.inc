@@ -1,0 +1,2 @@
+Hoenn_LilycoveCity_House1_MapScripts::
+	.byte 0

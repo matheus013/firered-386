@@ -135,19 +135,13 @@
     }
   ],
   "closed_doors": {
-    "Hoenn_OldaleTown": [
-      "MAP_OLDALE_TOWN_HOUSE1",
-      "MAP_OLDALE_TOWN_HOUSE2"
-    ],
+    "Hoenn_OldaleTown": [],
     "Hoenn_Route102": [],
     "Hoenn_Route103": [
       "MAP_ALTERING_CAVE"
     ],
     "Hoenn_PetalburgCity": [
-      "MAP_PETALBURG_CITY_HOUSE1",
-      "MAP_PETALBURG_CITY_WALLYS_HOUSE",
-      "MAP_PETALBURG_CITY_GYM",
-      "MAP_PETALBURG_CITY_HOUSE2"
+      "MAP_PETALBURG_CITY_GYM"
     ]
   }
 }

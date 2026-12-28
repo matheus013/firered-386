@@ -1,0 +1,15 @@
+"""Preserve the numeric door slots referenced by maps in the second Hoenn group."""
+import re
+
+
+def preserve_interior_warps(old, groups, warps, closed):
+    destinations = {'MAP_' + re.sub(r'(?<=[a-z])(?=[A-Z])', '_', name).upper()
+                    for name in groups.get('gMapGroup_HoennInteriors', [])}
+    for index, warp in enumerate(old['warp_events']):
+        target = warp['dest_map']
+        if target not in destinations:
+            continue
+        if index != len(warps):
+            raise ValueError(f"{old['name']}: reinstall would shift interior slot {index}")
+        warps.append(warp)
+        closed.remove(target.replace('MAP_HOENN_', 'MAP_', 1))

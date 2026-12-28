@@ -4,7 +4,7 @@
       "layout": "LAYOUT_HOENN_SOOTOPOLIS_CITY",
       "secondary": "gTileset_HoennPilotSootopolis",
       "music": "MUS_LAVENDER",
-      "warps": 11
+      "warps": 12
     },
     "Hoenn_EverGrandeCity": {
       "layout": "LAYOUT_HOENN_EVER_GRANDE_CITY",
@@ -37,7 +37,6 @@
   },
   "closed_doors": {
     "SootopolisCity": [
-      "MAP_SOOTOPOLIS_CITY_GYM_1F",
       "MAP_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_1F"
     ],
     "EverGrandeCity": []

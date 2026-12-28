@@ -3,8 +3,8 @@
 Terrain comes from the staged blocks of scripts/prepare_region_pilot.py (Emerald's 512-metatile split
 remapped to FireRed's 640) and uses the already converted pilot tilesets (General + Petalburg).
 Pokemon Centers and Marts are FireRed's own (LAYOUT_POKEMON_CENTER_1F / LAYOUT_MART) with a nurse and
-a clerk selling Emerald's expanded list; their upstairs link rooms are not part of the batch. Houses,
-Wally's house and the Petalburg Gym keep their doors closed until their tilesets are converted; the
+a clerk selling Emerald's expanded list; their upstairs link rooms are not part of the batch. Previously installed
+interior doors keep their slots. The
 Route 103 warp to Altering Cave is dropped (FireRed's Altering Cave is on Six Island). Connections to
 maps outside the installed set are left out. Idempotent.
 """
@@ -15,6 +15,11 @@ import re
 import shutil
 
 from PIL import Image
+
+if __package__:
+    from .hoenn_doors import preserve_interior_warps
+else:
+    from hoenn_doors import preserve_interior_warps
 
 EXTERIORS = {
     # map: (FireRed name, music, kept warps (door x, y, interior))
@@ -108,6 +113,7 @@ def main():
         path = mdir / 'map.json'
         if path.exists():  # keep events written by later installers
             old = json.loads(path.read_text(encoding='utf-8'))
+            preserve_interior_warps(old, groups, warps, closed)
             for k in ('object_events', 'bg_events', 'coord_events'):
                 header[k] = old.get(k, [])
         header['_emerald_connections'] = emh.get('connections') or []

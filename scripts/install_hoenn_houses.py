@@ -1,4 +1,4 @@
-"""Append eastern houses without changing old map numbers or existing exterior warp slots."""
+"""Append single-floor Hoenn buildings without renumbering maps or exterior exits."""
 import argparse
 import json
 import struct
@@ -8,9 +8,13 @@ from PIL import Image
 from convert_hoenn_interiors import packed_sheet, palettes, write_palettes, rendered_entry
 from region_tilesets import behavior_names, convert_attributes, convert_entries, words
 
-TOWNS = ('PacifidlogTown', 'MossdeepCity', 'SootopolisCity')
+TOWNS = ('PacifidlogTown', 'MossdeepCity', 'SootopolisCity', 'DewfordTown',
+         'FallarborTown', 'FortreeCity', 'LavaridgeTown', 'LilycoveCity',
+         'MauvilleCity', 'OldaleTown', 'PetalburgCity', 'RustboroCity',
+         'SlateportCity', 'VerdanturfTown')
 GROUP = 'gMapGroup_HoennInteriors'
-BEHAVIORS = {'MB_NORMAL': 0, 'MB_BOOKSHELF': 0x81, 'MB_PICTURE_BOOK_SHELF': 0x81,
+BEHAVIORS = {'MB_NORMAL': 0, 'MB_COUNTER': 0x80, 'MB_IMPASSABLE_SOUTH_AND_NORTH': 0xD2,
+             'MB_BOOKSHELF': 0x81, 'MB_PICTURE_BOOK_SHELF': 0x81,
              'MB_TELEVISION': 0x86, 'MB_SOUTH_ARROW_WARP': 0x65, 'MB_VASE': 0}
 
 
@@ -87,12 +91,14 @@ def main():
             if layout['secondary_tileset'] != 'gTileset_GenericBuilding':
                 continue
             doors = [w for w in outside['warp_events'] if w['dest_map']==entry['id']]
-            if not doors:
+            if not doors or len(entry['warp_events']) != 2:
                 continue
+            if len(doors) != 1 or any(w['dest_map'] != outside['id'] for w in entry['warp_events']):
+                raise ValueError(f"Check exits for {entry['name']}")
             homes.append((town, entry, layout, doors[0]))
             for field in ('border_filepath','blockdata_filepath'):
                 used.update(v & 1023 for v in words((source/layout[field]).read_bytes()))
-    if len(homes) != 18:
+    if len(homes) != 52:
         raise ValueError('Unexpected number of houses')
     remap = install_tiles(game, source, used)
     if GROUP not in groups['group_order']:

@@ -10,11 +10,13 @@ from test_victory_road import run_paths
 def paths(baseline):
     maps = driver.GAME / 'data/maps'
     names = json.loads((maps / 'map_groups.json').read_text())['gMapGroup_HoennInteriors']
+    layouts = json.loads((maps.parent/'layouts/layouts.json').read_text())['layouts']
+    generic = {l['id'] for l in layouts if l.get('secondary_tileset') == 'gTileset_HoennPilotHouse'}
     count = 0
     for name in names:
-        if 'House' not in name:
-            continue
         house = json.loads((maps / name / 'map.json').read_text())
+        if house['layout'] not in generic:
+            continue
         town = json.loads((maps / name.rsplit('_', 1)[0] / 'map.json').read_text())
         door, = [w for w in town['warp_events'] if w['dest_map'] == house['id']]
         start = (town['id'], door['x'], door['y'] + 1)
@@ -26,7 +28,7 @@ def paths(baseline):
         if not baseline:
             yield [start, inside, (side, house['id'], other['x'], other['y']), ('DOWN', *start)]
         count += 1
-    if count < 18:
+    if count != 52:
         raise ValueError('Incomplete house coverage')
 
 

@@ -1,0 +1,2 @@
+Hoenn_FortreeCity_House1_MapScripts::
+	.byte 0

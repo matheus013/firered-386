@@ -1,0 +1,8 @@
+{
+  "map": "MossdeepCity_SpaceCenter_2F",
+  "cells": 160,
+  "pixels": 40960,
+  "status": "passed",
+  "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+  "target_layout_sha256": "515b1a77dac8b674e33440d9fee496303dd05cf9c9cedbf2651eb0e7259805f1"
+}

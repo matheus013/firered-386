@@ -10,7 +10,7 @@
       "layout": "LAYOUT_HOENN_FORTREE_CITY",
       "secondary": "gTileset_HoennPilotFortree",
       "music": "MUS_PALLET",
-      "warps": 2
+      "warps": 8
     },
     "Hoenn_FortreeCity_PokemonCenter_1F": {
       "layout": "LAYOUT_POKEMON_CENTER_1F",
@@ -38,13 +38,7 @@
       "MAP_ROUTE119_HOUSE"
     ],
     "FortreeCity": [
-      "MAP_FORTREE_CITY_HOUSE1",
-      "MAP_FORTREE_CITY_GYM",
-      "MAP_FORTREE_CITY_HOUSE2",
-      "MAP_FORTREE_CITY_HOUSE3",
-      "MAP_FORTREE_CITY_HOUSE4",
-      "MAP_FORTREE_CITY_HOUSE5",
-      "MAP_FORTREE_CITY_DECORATION_SHOP"
+      "MAP_FORTREE_CITY_GYM"
     ]
   }
 }

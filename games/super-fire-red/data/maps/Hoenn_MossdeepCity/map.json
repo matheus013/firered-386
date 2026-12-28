@@ -79,6 +79,20 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_MOSSDEEP_CITY_STEVENS_HOUSE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 64,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_MOSSDEEP_CITY_SPACE_CENTER_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 38,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_MOSSDEEP_CITY_GYM",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

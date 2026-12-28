@@ -173,6 +173,48 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_LILYCOVE_CITY_POKEMON_CENTER_1F",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 42,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_LILYCOVE_CITY_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 55,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_LILYCOVE_CITY_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_LILYCOVE_CITY_HOUSE3",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_LILYCOVE_CITY_HOUSE4",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 36,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_LILYCOVE_CITY_MOVE_DELETERS_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 39,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_LILYCOVE_CITY_POKEMON_TRAINER_FAN_CLUB",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

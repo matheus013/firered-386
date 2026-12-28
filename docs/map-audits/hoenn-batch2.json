@@ -16,7 +16,7 @@
       "layout": "LAYOUT_HOENN_RUSTBORO_CITY",
       "secondary": "gTileset_HoennPilotRustboro",
       "music": "MUS_VERMILLION",
-      "warps": 2
+      "warps": 6
     },
     "Hoenn_RustboroCity_PokemonCenter_1F": {
       "layout": "LAYOUT_POKEMON_CENTER_1F",
@@ -52,11 +52,7 @@
       "MAP_RUSTBORO_CITY_POKEMON_SCHOOL",
       "MAP_RUSTBORO_CITY_DEVON_CORP_1F",
       "MAP_RUSTBORO_CITY_DEVON_CORP_1F",
-      "MAP_RUSTBORO_CITY_HOUSE1",
-      "MAP_RUSTBORO_CITY_CUTTERS_HOUSE",
-      "MAP_RUSTBORO_CITY_HOUSE2",
-      "MAP_RUSTBORO_CITY_FLAT2_1F",
-      "MAP_RUSTBORO_CITY_HOUSE3"
+      "MAP_RUSTBORO_CITY_FLAT2_1F"
     ]
   }
 }

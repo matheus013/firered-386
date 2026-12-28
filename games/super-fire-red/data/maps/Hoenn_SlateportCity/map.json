@@ -241,6 +241,20 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_SLATEPORT_CITY_MART",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 21,
+      "y": 44,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_SLATEPORT_CITY_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 5,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_SLATEPORT_CITY_NAME_RATERS_HOUSE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

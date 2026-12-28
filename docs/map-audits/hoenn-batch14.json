@@ -16,7 +16,7 @@
       "layout": "LAYOUT_HOENN_DEWFORD_TOWN",
       "secondary": "gTileset_HoennPilotDewford",
       "music": "MUS_PALLET",
-      "warps": 1
+      "warps": 4
     },
     "Hoenn_Route107": {
       "layout": "LAYOUT_HOENN_ROUTE107",
@@ -37,10 +37,7 @@
       "MAP_GRANITE_CAVE_1F"
     ],
     "DewfordTown": [
-      "MAP_DEWFORD_TOWN_HALL",
-      "MAP_DEWFORD_TOWN_GYM",
-      "MAP_DEWFORD_TOWN_HOUSE1",
-      "MAP_DEWFORD_TOWN_HOUSE2"
+      "MAP_DEWFORD_TOWN_GYM"
     ],
     "Route107": []
   }

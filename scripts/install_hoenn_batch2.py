@@ -7,8 +7,7 @@ as gTileset_HoennPilotGeneral + gTileset_HoennPilotRustboro.
 
 Warps between installed maps (Route 104 <-> Petalburg Woods) are kept and renumbered; Rustboro's Pokemon
 Center and Mart lead to FireRed's own layouts (nurse with respawn, clerk with Emerald's expanded list).
-Mr. Briney's house, the Pretty Petal flower shop, the Gym, Devon Corp., the school, flats and houses stay
-closed. Connections of every installed Hoenn exterior are recomputed from the Emerald headers, so
+Installed interiors keep their exterior warp indices. Other doors stay closed. Connections of every installed Hoenn exterior are recomputed from the Emerald headers, so
 Petalburg City gains its west link to Route 104.
 """
 import argparse
@@ -16,6 +15,11 @@ import json
 from pathlib import Path
 import re
 import shutil
+
+if __package__:
+    from .hoenn_doors import preserve_interior_warps
+else:
+    from hoenn_doors import preserve_interior_warps
 import struct
 
 GROUP = 'gMapGroup_Hoenn'
@@ -240,16 +244,7 @@ def main():
         if (mdir / 'map.json').exists():  # keep events written by install_pilot_events.py
             old = json.loads((mdir / 'map.json').read_text(encoding='utf-8'))
             header['connections'] = old.get('connections')
-            # House exits refer to the appended slots, after the original service doors.
-            if src in ('MossdeepCity', 'PacifidlogTown', 'SootopolisCity'):
-                extra = groups.get('gMapGroup_HoennInteriors', [])
-                destinations = {mid(n.removeprefix('Hoenn_')) for n in extra}
-                for index, warp in enumerate(old['warp_events']):
-                    if warp['dest_map'] in destinations:
-                        if index != len(warps):
-                            raise ValueError(f'{src}: reinstall would shift house slot {index}')
-                        warps.append(warp)
-                        report['closed_doors'][src].remove(warp['dest_map'].replace('MAP_HOENN_', 'MAP_', 1))
+            preserve_interior_warps(old, groups, warps, report['closed_doors'][src])
             for k in ('object_events', 'bg_events', 'coord_events'):
                 header[k] = old.get(k, [])
         write_json(mdir / 'map.json', header)
