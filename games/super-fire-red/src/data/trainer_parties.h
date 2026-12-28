@@ -6657,6 +6657,54 @@ static const struct TrainerMonItemCustomMoves sParty_LeaderGiovanni[] = {
 };
 
 // HYPNOSIS: suporte de abertura + pressão e cobertura do parceiro
+static const struct TrainerMonItemCustomMoves sParty_JohtoRocketScout[] = {
+    {
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_WEEZING,
+        .heldItem = ITEM_SITRUS_BERRY,
+        .moves = {MOVE_SLUDGE_BOMB, MOVE_HAZE, MOVE_SMOKESCREEN, MOVE_PROTECT},
+    },
+    {
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_RATICATE,
+        .heldItem = ITEM_SITRUS_BERRY,
+        .moves = {MOVE_STRENGTH, MOVE_QUICK_ATTACK, MOVE_SHADOW_BALL, MOVE_FACADE},
+    },
+};
+
+static const struct TrainerMonItemCustomMoves sParty_JohtoRocketAdmin[] = {
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_CROBAT,
+        .heldItem = ITEM_SITRUS_BERRY,
+        .moves = {MOVE_WING_ATTACK, MOVE_BITE, MOVE_CONFUSE_RAY, MOVE_PROTECT},
+    },
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_NIDOQUEEN,
+        .heldItem = ITEM_SITRUS_BERRY,
+        .moves = {MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_SLUDGE_BOMB, MOVE_PROTECT},
+    },
+    {
+        .iv = 255,
+        .lvl = 69,
+        .species = SPECIES_HOUNDOOM,
+        .heldItem = ITEM_SITRUS_BERRY,
+        .moves = {MOVE_FLAMETHROWER, MOVE_CRUNCH, MOVE_SUNNY_DAY, MOVE_PROTECT},
+    },
+    {
+        .iv = 255,
+        .lvl = 69,
+        .species = SPECIES_VILEPLUME,
+        .heldItem = ITEM_SITRUS_BERRY,
+        .moves = {MOVE_SOLAR_BEAM, MOVE_GIGA_DRAIN, MOVE_SLEEP_POWDER, MOVE_PROTECT},
+    },
+};
+
 static const struct TrainerMonItemCustomMoves sParty_TeamRocketGrunt[] = {
     {
         .iv = 120,
@@ -19690,4 +19738,14 @@ static const struct TrainerMonNoItemDefaultMoves sParty_HoennCory[] = {
     .lvl = 84,
     .species = SPECIES_TENTACOOL,
     }
+};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_HoennAquaScout[] = {
+    { .iv = 160, .lvl = 80, .species = SPECIES_SHARPEDO },
+    { .iv = 160, .lvl = 80, .species = SPECIES_GOLBAT },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_HoennMagmaScout[] = {
+    { .iv = 160, .lvl = 81, .species = SPECIES_CAMERUPT },
+    { .iv = 160, .lvl = 81, .species = SPECIES_MIGHTYENA },
 };
