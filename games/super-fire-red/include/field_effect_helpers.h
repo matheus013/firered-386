@@ -14,6 +14,8 @@ enum {
 };
 
 u8 CreateWarpArrowSprite(void);
+void SetSurfMount(u8 slot);
+void ClearSurfMount(void);
 void SetSurfBlob_BobState(u8 spriteId, u8 bobState);
 void SetSurfBlob_DontSyncAnim(u8 spriteId, bool8 value);
 void StartAshFieldEffect(s16, s16, u16, s16);

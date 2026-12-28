@@ -1,6 +1,7 @@
 #include "global.h"
 #include "quest_log.h"
 #include "fieldmap.h"
+#include "field_effect_helpers.h"
 #include "field_player_avatar.h"
 #include "metatile_behavior.h"
 
@@ -141,6 +142,7 @@ void QL_TryStopSurfing(void)
             struct ObjectEvent * objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
             SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
             DestroySprite(&gSprites[objectEvent->fieldEffectSpriteId]);
+            ClearSurfMount();
         }
     }
 }
