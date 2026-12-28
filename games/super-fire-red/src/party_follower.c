@@ -159,31 +159,64 @@ static u8 UpdateGreeting(struct Sprite *sprite, s16 remaining)
     return step;
 }
 
-// Floating icons glide continuously, even when the trainer stops or turns.
-static bool8 IsFloatingIcon(u16 species)
+// Select by sprite, not type. Grounded birds and two-legged runners keep
+// their walking animation. No extra palette, sprite or per-frame type lookup.
+enum { FLIGHT_NONE, FLIGHT_HOVER, FLIGHT_GLIDE, FLIGHT_FLUTTER };
+static const u8 sFlightMotion[] = {
+    [SPECIES_MAGNEMITE] = FLIGHT_HOVER,
+    [SPECIES_MAGNETON] = FLIGHT_HOVER,
+    [SPECIES_GASTLY] = FLIGHT_HOVER,
+    [SPECIES_HAUNTER] = FLIGHT_HOVER,
+    [SPECIES_KOFFING] = FLIGHT_HOVER,
+    [SPECIES_WEEZING] = FLIGHT_HOVER,
+    [SPECIES_MISDREAVUS] = FLIGHT_HOVER,
+    [SPECIES_MEW] = FLIGHT_HOVER,
+    [SPECIES_CELEBI] = FLIGHT_HOVER,
+    [SPECIES_LUNATONE] = FLIGHT_HOVER,
+    [SPECIES_SOLROCK] = FLIGHT_HOVER,
+    [SPECIES_BALTOY] = FLIGHT_HOVER,
+    [SPECIES_CLAYDOL] = FLIGHT_HOVER,
+    [SPECIES_CASTFORM] = FLIGHT_HOVER,
+    [SPECIES_DUSKULL] = FLIGHT_HOVER,
+    [SPECIES_CHIMECHO] = FLIGHT_HOVER,
+    [SPECIES_JIRACHI] = FLIGHT_HOVER,
+    [SPECIES_ZUBAT] = FLIGHT_GLIDE,
+    [SPECIES_GOLBAT] = FLIGHT_GLIDE,
+    [SPECIES_CROBAT] = FLIGHT_GLIDE,
+    [SPECIES_MURKROW] = FLIGHT_GLIDE,
+    [SPECIES_NOCTOWL] = FLIGHT_GLIDE,
+    [SPECIES_TAILLOW] = FLIGHT_GLIDE,
+    [SPECIES_SWELLOW] = FLIGHT_GLIDE,
+    [SPECIES_WINGULL] = FLIGHT_GLIDE,
+    [SPECIES_SWABLU] = FLIGHT_GLIDE,
+    [SPECIES_BUTTERFREE] = FLIGHT_FLUTTER,
+    [SPECIES_BEEDRILL] = FLIGHT_FLUTTER,
+    [SPECIES_VENOMOTH] = FLIGHT_FLUTTER,
+    [SPECIES_LEDYBA] = FLIGHT_FLUTTER,
+    [SPECIES_LEDIAN] = FLIGHT_FLUTTER,
+    [SPECIES_YANMA] = FLIGHT_FLUTTER,
+    [SPECIES_BEAUTIFLY] = FLIGHT_FLUTTER,
+    [SPECIES_DUSTOX] = FLIGHT_FLUTTER,
+    [SPECIES_NINJASK] = FLIGHT_FLUTTER,
+    [SPECIES_MASQUERAIN] = FLIGHT_FLUTTER,
+    [SPECIES_VOLBEAT] = FLIGHT_FLUTTER,
+    [SPECIES_ILLUMISE] = FLIGHT_FLUTTER,
+};
+
+static u8 FlightHeight(u8 motion, u8 tick, s16 dy, u8 greeting)
 {
-    switch (species)
-    {
-    case SPECIES_MAGNEMITE:
-    case SPECIES_MAGNETON:
-    case SPECIES_GASTLY:
-    case SPECIES_HAUNTER:
-    case SPECIES_KOFFING:
-    case SPECIES_WEEZING:
-    case SPECIES_MISDREAVUS:
-    case SPECIES_MEW:
-    case SPECIES_CELEBI:
-    case SPECIES_LUNATONE:
-    case SPECIES_SOLROCK:
-    case SPECIES_BALTOY:
-    case SPECIES_CLAYDOL:
-    case SPECIES_CASTFORM:
-    case SPECIES_DUSKULL:
-    case SPECIES_CHIMECHO:
-    case SPECIES_JIRACHI:
-        return TRUE;
-    }
-    return FALSE;
+    static const u8 sHover[] = {1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 3, 3, 2, 2, 1};
+    static const u8 sGlide[] = {1, 1, 2, 3, 4, 4, 4, 4, 3, 3, 3, 2, 2, 2, 1, 1};
+    static const u8 sFlutter[] = {1, 2, 3, 3, 3, 2, 2, 1};
+    u8 height;
+
+    if (motion == FLIGHT_HOVER)
+        return sHover[(tick >> 2) & 15];
+    if (greeting)
+        return 0;
+    height = motion == FLIGHT_FLUTTER ? sFlutter[(tick >> 1) & 7] : sGlide[(tick >> 1) & 15];
+    // Behind a northbound trainer the lift narrows the gap between sprites.
+    return dy < 0 ? height >> 1 : height;
 }
 
 // A short pair of hops during a quiet pause, before the existing glances.
@@ -383,7 +416,8 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     s16 dy = sprite->sLeaderY - sprite->sTrailY;
     u8 frame, tick = IdleTick(sprite);
     u8 greeting = UpdateGreeting(sprite, remaining);
-    bool8 floating = !info && IsFloatingIcon(sprite->sIcon);
+    u8 flight = !info && sprite->sIcon < ARRAY_COUNT(sFlightMotion)
+        ? sFlightMotion[sprite->sIcon] : FLIGHT_NONE;
     const void *tiles;
     u16 size;
 
@@ -431,13 +465,16 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     else
     {
         // Do not resume a half-finished idle motion after greeting the player.
-        if (greeting && !floating)
+        if (greeting && !flight)
             tick = 0;
         frame = (tick >> 4) & 1;
-        if (floating)
+        if (flight)
         {
-            static const u8 sHoverHeight[] = {1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 3, 3, 2, 2, 1};
-            sprite->y -= sHoverHeight[(tick >> 2) & 15];
+            // Follow the trainer's heading even during a turn, when the icon
+            // still faces down the previous leg and is closest to the trainer.
+            sprite->y -= FlightHeight(flight, tick, sprite->sLeaderY - sprite->sTrailY, greeting);
+            if (flight == FLIGHT_FLUTTER)
+                frame = (tick >> 3) & 1;
         }
         else if (remaining)
         {
@@ -455,7 +492,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     }
     if (sprite->invisible || ((sprite->sPose >> 5) & 3) != frame)
         RequestSpriteCopy(tiles, (u8 *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), size);
-    tick = remaining && !floating ? 0 : tick + 1;
+    tick = remaining && !flight ? 0 : tick + 1;
     sprite->sPose = (greeting << 7) | (frame << 5)
                   | ((tick & 0xE0) << 6) | (tick & 31);
     sprite->invisible = FALSE;

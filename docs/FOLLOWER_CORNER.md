@@ -228,3 +228,19 @@ python3 games/super-fire-red/scripts/test_starter_motion.py "$BUILD" /tmp/curren
 ~~~
 
 A opção --quick --portraits testa os três iniciais de Kanto e o controle em uma praça de Dewford onde os telhados não encobrem o acompanhante. Nos passos 38 e 58 aparecem as duas metades do movimento, e o passo 74 registra o retorno. Um cumprimento reinicia o ciclo dos ícones em terra para o acompanhante não retomar um salto pela metade.
+
+## Voo de ícones e bordas de telhados
+
+No voo de Taillow, Swellow, Wingull, Swablu, Murkrow, Noctowl, Zubat, Golbat e Crobat, cada pose dura 16 quadros. Butterfree, Beedrill, Venomoth, Ledyba, Ledian, Yanma, Beautifly, Dustox, Ninjask, Masquerain, Volbeat e Illumise alternam a cada oito quadros. As poses usam os dois quadros originais. O movimento continua ao andar e tocar uma curva. A elevação fica limitada à metade ao seguir rumo norte, inclusive durante o giro, e dá lugar à saudação ao virar para o acompanhante.
+
+A seleção usa uma tabela fixa na ROM. As duas compilações descartáveis equivalentes sem instrumentação tiveram os mesmos 261.104 bytes de EWRAM e 29.824 de IWRAM. A ocupação da ROM passou de 16.699.916 para 16.700.352 bytes, acréscimo de 436 bytes. Não há novos slots de sprite ou paleta. A validação conferiu os intervalos de troca de pose, sem medir FPS ou tempo de CPU em hardware.
+
+Em Dewford, o teste test_follower_flight.py executou 25 percursos junto ao telhado e mais 25 na praça. Foram 88 amostras de pose e altura para cada espécie nova em cada percurso, com passos durante o ciclo e saudação ao virar, seguida de A e retomada do movimento. O acompanhante é cosmético e não abre uma conversa. Doduo, Rattata, Natu e Magnemite mantiveram os mesmos registros das duas referências de seis casos. A inspeção de Taillow e Butterfree mostrou que o telhado continua cobrindo parcialmente o ícone no canto, como na versão anterior. A praça permite ver o ciclo sem esse obstáculo.
+
+~~~sh
+git show a75661d6:games/super-fire-red/src/party_follower.c > /tmp/flight-pre.c
+python3 games/super-fire-red/scripts/test_follower_flight.py "$BUILD" /tmp/flight-before --quick --baseline /tmp/flight-pre.c --plaza
+python3 games/super-fire-red/scripts/test_follower_flight.py "$BUILD" /tmp/flight-after --reference /tmp/flight-before/emulator.log --plaza
+~~~
+
+Retire --plaza dos dois comandos para repetir junto ao telhado. Os passos 20 e 22 mostram o avanço e a curva. Os passos 23 e 24 mostram o repouso e a saudação.
