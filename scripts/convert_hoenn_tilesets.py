@@ -50,6 +50,8 @@ def main():
     p.add_argument('--primary-out', type=Path, required=True)
     p.add_argument('--secondary-out', type=Path, required=True)
     p.add_argument('--report', type=Path, required=True)
+    p.add_argument('--compact-used', action='store_true',
+                   help='Keep only the metatiles and tiles used by the selected layouts')
     p.add_argument('--maps', nargs='*', default=[],
                    help='Emerald maps using this pair: when the referenced tiles do not fit, keep only the tiles of the '
                         'metatiles these maps use (other metatiles stay empty; test_region_metatiles.py guards it)')
@@ -76,16 +78,16 @@ def main():
     # in source order; the report's metatile_order lets the installers remap blocks and attributes.
     sec_metatiles = len(sec_raw) // 16
     mt_order = None
-    if sec_metatiles > FR_SECONDARY:
+    if sec_metatiles > FR_SECONDARY or a.compact_used:
         if not used:
             raise ValueError(f'{a.secondary}: {sec_metatiles} metatiles do not fit; pass --maps')
         mt_order = sorted(m - SPLIT for m in used)
-    if len(referenced) > FR_SECONDARY and a.maps:
+    if (len(referenced) > FR_SECONDARY or a.compact_used) and a.maps:
         entries = words(sec_raw)
         referenced = sorted({entries[(m - SPLIT) * 8 + q] & 1023 for m in used if (m - SPLIT) * 8 < len(entries) for q in range(8)
                              if SPLIT <= (entries[(m - SPLIT) * 8 + q] & 1023) < SPLIT + sec_count})
         limited_to = a.maps
-    compact = sec_count > FR_SECONDARY
+    compact = sec_count > FR_SECONDARY or a.compact_used
     order = [t - SPLIT for t in referenced] if compact else list(range(sec_count))
     if len(order) > FR_SECONDARY:
         raise ValueError(f'{a.secondary}: {len(order)} secondary tiles do not fit in {FR_SECONDARY}')

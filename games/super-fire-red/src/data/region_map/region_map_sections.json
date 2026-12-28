@@ -53,7 +53,8 @@
       "hoenn_x": 17,
       "hoenn_y": 10,
       "hoenn_width": 1,
-      "hoenn_height": 1
+      "hoenn_height": 1,
+      "hoenn_name": "PACIFIDLOG TOWN"
     },
     {
       "id": "MAPSEC_PETALBURG_CITY",
@@ -313,77 +314,88 @@
       "hoenn_x": 20,
       "hoenn_y": 3,
       "hoenn_width": 4,
-      "hoenn_height": 3
+      "hoenn_height": 3,
+      "hoenn_name": "ROUTE 124"
     },
     {
       "id": "MAPSEC_ROUTE_125",
       "hoenn_x": 24,
       "hoenn_y": 3,
       "hoenn_width": 2,
-      "hoenn_height": 2
+      "hoenn_height": 2,
+      "hoenn_name": "ROUTE 125"
     },
     {
       "id": "MAPSEC_ROUTE_126",
       "hoenn_x": 20,
       "hoenn_y": 6,
       "hoenn_width": 3,
-      "hoenn_height": 3
+      "hoenn_height": 3,
+      "hoenn_name": "ROUTE 126"
     },
     {
       "id": "MAPSEC_ROUTE_127",
       "hoenn_x": 23,
       "hoenn_y": 6,
       "hoenn_width": 3,
-      "hoenn_height": 3
+      "hoenn_height": 3,
+      "hoenn_name": "ROUTE 127"
     },
     {
       "id": "MAPSEC_ROUTE_128",
       "hoenn_x": 23,
       "hoenn_y": 9,
       "hoenn_width": 4,
-      "hoenn_height": 1
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 128"
     },
     {
       "id": "MAPSEC_ROUTE_129",
       "hoenn_x": 24,
       "hoenn_y": 10,
       "hoenn_width": 2,
-      "hoenn_height": 1
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 129"
     },
     {
       "id": "MAPSEC_ROUTE_130",
       "hoenn_x": 21,
       "hoenn_y": 10,
       "hoenn_width": 3,
-      "hoenn_height": 1
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 130"
     },
     {
       "id": "MAPSEC_ROUTE_131",
       "hoenn_x": 18,
       "hoenn_y": 10,
       "hoenn_width": 3,
-      "hoenn_height": 1
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 131"
     },
     {
       "id": "MAPSEC_ROUTE_132",
       "hoenn_x": 15,
       "hoenn_y": 10,
       "hoenn_width": 2,
-      "hoenn_height": 1
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 132"
     },
     {
       "id": "MAPSEC_ROUTE_133",
       "hoenn_x": 12,
       "hoenn_y": 10,
       "hoenn_width": 3,
-      "hoenn_height": 1
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 133"
     },
     {
       "id": "MAPSEC_ROUTE_134",
       "hoenn_x": 9,
       "hoenn_y": 10,
       "hoenn_width": 3,
-      "hoenn_height": 1
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 134"
     },
     {
       "id": "MAPSEC_UNDERWATER_124"

@@ -21,6 +21,14 @@ LAYOUTS = ['LAYOUT_HOENN_OLDALE_TOWN', 'LAYOUT_HOENN_ROUTE102', 'LAYOUT_HOENN_RO
 # Emerald behavior -> FireRed attribute (without layer bits). Values are the ones FireRed's own
 # tilesets use most for that behavior (water: surf terrain bit 10 and water encounters bit 25).
 RULES = {
+    'MB_DEEP_WATER': (0x02000412, 'surfable deep water, no Dive transition'),
+    'MB_INTERIOR_DEEP_WATER': (0x02000412, 'surfable deep water, no Dive transition'),
+    'MB_EASTWARD_CURRENT': (0x02000450, 'FireRed eastward current'),
+    'MB_WESTWARD_CURRENT': (0x02000451, 'FireRed westward current'),
+    'MB_NORTHWARD_CURRENT': (0x02000452, 'FireRed northward current'),
+    'MB_SOUTHWARD_CURRENT': (0x02000453, 'FireRed southward current'),
+    **{f'MB_PACIFIDLOG_{part}': (0, 'walkable fixed plank without wobble animation')
+       for part in ('VERTICAL_LOG_TOP', 'VERTICAL_LOG_BOTTOM', 'HORIZONTAL_LOG_LEFT', 'HORIZONTAL_LOG_RIGHT')},
     'MB_CAVE': (0x01000008, 'cave floor with land encounters, as in FireRed caves'),
     'MB_SHORT_GRASS': (0x00000000, 'FireRed has no short grass (Emerald only draws a step effect)'),
     'MB_IMPASSABLE_NORTH': (0x00000032, 'same name'),
@@ -131,6 +139,13 @@ LAYOUTS_15 = ['LAYOUT_HOENN_ROUTE108']
 TABLES_15 = [TABLES_14[0],
     (640, 'data/tilesets/secondary/slateport/metatile_attributes.bin', 'data/tilesets/secondary/hoenn_pilot_route108/metatile_attributes.bin', 'gTileset_HoennPilotRoute108', 'route108'),
 ]
+LAYOUTS_16 = [f'LAYOUT_HOENN_ROUTE{i}' for i in range(124, 135)] + ['LAYOUT_HOENN_PACIFIDLOG_TOWN']
+TABLES_16 = [TABLES_14[0]] + [
+    (640, f'data/tilesets/secondary/{name}/metatile_attributes.bin',
+     f'data/tilesets/secondary/hoenn_pilot_{name}/metatile_attributes.bin',
+     'gTileset_HoennPilot' + name.title(), name)
+    for name in ('mossdeep', 'pacifidlog')
+]
 TABLES_3 = [
     (0, 'data/tilesets/primary/general/metatile_attributes.bin', 'data/tilesets/primary/hoenn_pilot/metatile_attributes.bin'),
     (640, 'data/tilesets/secondary/rustboro/metatile_attributes.bin', 'data/tilesets/secondary/hoenn_pilot_rustboro/metatile_attributes.bin', 'gTileset_HoennPilotRustboro'),
@@ -150,10 +165,10 @@ TABLES = [  # (offset, source table, installed table)
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--source', type=Path, required=True)
-    p.add_argument('--batch', type=int, choices=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15), default=1)
+    p.add_argument('--batch', type=int, choices=range(1, 17), default=1)
     p.add_argument('--report', type=Path)
     a = p.parse_args()
-    layouts_used, tables = {1: (LAYOUTS, TABLES), 2: (LAYOUTS_2, TABLES_2), 3: (LAYOUTS_3, TABLES_3), 4: (LAYOUTS_4, TABLES_4), 5: (LAYOUTS_5, TABLES_5), 6: (LAYOUTS_6, TABLES_6), 7: (LAYOUTS_7, TABLES_7), 8: (LAYOUTS_8, TABLES_8), 9: (LAYOUTS_9, TABLES_9), 10: (LAYOUTS_10, TABLES_10), 11: (LAYOUTS_11, TABLES_11), 12: (LAYOUTS_12, TABLES_12), 13: (LAYOUTS_13, TABLES_13), 14: (LAYOUTS_14, TABLES_14), 15: (LAYOUTS_15, TABLES_15)}[a.batch]
+    layouts_used, tables = {1: (LAYOUTS, TABLES), 2: (LAYOUTS_2, TABLES_2), 3: (LAYOUTS_3, TABLES_3), 4: (LAYOUTS_4, TABLES_4), 5: (LAYOUTS_5, TABLES_5), 6: (LAYOUTS_6, TABLES_6), 7: (LAYOUTS_7, TABLES_7), 8: (LAYOUTS_8, TABLES_8), 9: (LAYOUTS_9, TABLES_9), 10: (LAYOUTS_10, TABLES_10), 11: (LAYOUTS_11, TABLES_11), 12: (LAYOUTS_12, TABLES_12), 13: (LAYOUTS_13, TABLES_13), 14: (LAYOUTS_14, TABLES_14), 15: (LAYOUTS_15, TABLES_15), 16: (LAYOUTS_16, TABLES_16)}[a.batch]
     report_path = a.report or Path(f'docs/map-audits/hoenn-batch{a.batch}-attributes.json')
     names = behavior_names(a.source / 'include/constants/metatile_behaviors.h')
     layouts = {l['id']: l for l in json.loads((GAME / 'data/layouts/layouts.json').read_text())['layouts'] if 'id' in l}

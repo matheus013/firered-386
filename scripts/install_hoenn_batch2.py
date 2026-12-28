@@ -106,11 +106,21 @@ BATCHES = {
           'MAPSEC_ROUTE_107': 'ROUTE 107'}),
     15: ({'Route108': ('MUS_ROUTE24', 'gTileset_HoennPilotRoute108', 'route108')}, {},
          {'MAPSEC_ROUTE_108': 'ROUTE 108'}),
+    # Route 130 uses General alone (no secondary blocks, including its border).
+    # Keep it on the adjacent Pacifidlog pair to avoid loading an unused Cave set.
+    16: ({**{f'Route{i}': ('MUS_ROUTE24', 'gTileset_HoennPilotMossdeep', 'mossdeep')
+             for i in range(124, 130)},
+          **{f'Route{i}': ('MUS_ROUTE24', 'gTileset_HoennPilotPacifidlog', 'pacifidlog')
+             for i in range(130, 135)},
+          'PacifidlogTown': ('MUS_PALLET', 'gTileset_HoennPilotPacifidlog', 'pacifidlog')}, {},
+         {**{f'MAPSEC_ROUTE_{i}': f'ROUTE {i}' for i in range(124, 135)},
+          'MAPSEC_PACIFIDLOG_TOWN': 'PACIFIDLOG TOWN'}),
 }
 # Every Hoenn exterior in the expansion, in install order (connections only link the installed ones).
 ALL_EXTERIORS = ['LittlerootTown', 'Route101', 'OldaleTown', 'Route102', 'Route103', 'PetalburgCity',
                  'Route104', 'PetalburgWoods', 'RustboroCity', 'Route116', 'RusturfTunnel', 'VerdanturfTown',
                  'Route117', 'MauvilleCity', 'Route110', 'SlateportCity', 'Route118', 'Route111', 'Route109', 'Route112', 'LavaridgeTown', 'Route113', 'FallarborTown', 'Route114', 'Route115', 'Route119', 'FortreeCity', 'Route120', 'Route121', 'LilycoveCity', 'Route122', 'Route123', 'Route105', 'Route106', 'DewfordTown', 'Route107', 'Route108']
+ALL_EXTERIORS.extend(BATCHES[16][0])
 DOORS = [  # metatile, symbol in hoenn_pilot_doors.h (already defined for the Petalburg pair)
     (0x061, 'PokeCenter', 'DOOR_SOUND_SLIDING'), (0x041, 'PokeMart', 'DOOR_SOUND_SLIDING')]
 
@@ -192,7 +202,9 @@ def main():
                 dest, dest_id = mid(target), str(renumber.get(target, {}).get(int(w['dest_warp_id']), int(w['dest_warp_id'])))
             warps.append({'x': w['x'], 'y': w['y'], 'elevation': w['elevation'], 'dest_map': dest, 'dest_warp_id': dest_id})
         header = {'id': mid(src), 'name': name, 'layout': lid, 'music': music, 'region_map_section': h['region_map_section'],
-                  'requires_flash': False, 'weather': h['weather'], 'map_type': h['map_type'], 'allow_cycling': True,
+                  'requires_flash': False, 'weather': h['weather'],
+                  'map_type': 'MAP_TYPE_ROUTE' if h['map_type'] == 'MAP_TYPE_OCEAN_ROUTE' else h['map_type'],
+                  'allow_cycling': True,
                   'allow_escaping': False, 'allow_running': True, 'show_map_name': True, 'battle_scene': 'MAP_BATTLE_SCENE_NORMAL',
                   'connections': [], 'object_events': [], 'warp_events': warps, 'coord_events': [], 'bg_events': [], 'floor_number': 0}
         mdir = g / 'data/maps' / name
@@ -203,7 +215,7 @@ def main():
                 header[k] = old.get(k, [])
         write_json(mdir / 'map.json', header)
         if not (mdir / 'scripts.inc').exists():
-            (mdir / 'scripts.inc').write_text(f'@ Hoenn batch 2 (scripts/install_hoenn_batch2.py).\n{name}_MapScripts::\n\t.byte 0\n', encoding='utf-8', newline='\n')
+            (mdir / 'scripts.inc').write_text(f'@ Hoenn batch {a.batch} (scripts/install_hoenn_batch2.py).\n{name}_MapScripts::\n\t.byte 0\n', encoding='utf-8', newline='\n')
         if name not in groups[GROUP]:
             groups[GROUP].append(name)
         report['maps'][name] = {'layout': lid, 'secondary': secondary, 'music': music, 'warps': len(warps)}

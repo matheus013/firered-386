@@ -393,6 +393,9 @@ $(ELF): $(LD_SCRIPT) $(LD_SCRIPT_DEPS) $(OBJS)
 # Builds the rom from the elf file
 $(ROM): $(ELF)
 	$(OBJCOPY) -O binary --gap-fill 0xFF --pad-to 0x9000000 $< $@
+	@if [ "$$(wc -c < "$@")" -gt 16777216 ]; then \
+		$(OBJCOPY) -O binary --gap-fill 0xFF --pad-to 0xA000000 $< $@; \
+	fi
 
 # Symbol file (`make syms`)
 $(SYM): $(ELF)

@@ -688,7 +688,19 @@
     "Hoenn_Route106",
     "Hoenn_DewfordTown",
     "Hoenn_Route107",
-    "Hoenn_Route108"
+    "Hoenn_Route108",
+    "Hoenn_Route124",
+    "Hoenn_Route125",
+    "Hoenn_Route126",
+    "Hoenn_Route127",
+    "Hoenn_Route128",
+    "Hoenn_Route129",
+    "Hoenn_Route130",
+    "Hoenn_Route131",
+    "Hoenn_Route132",
+    "Hoenn_Route133",
+    "Hoenn_Route134",
+    "Hoenn_PacifidlogTown"
   ],
   "gMapGroup_Hoenn": [
     "Hoenn_LittlerootTown",
@@ -752,7 +764,19 @@
     "Hoenn_DewfordTown",
     "Hoenn_Route107",
     "Hoenn_DewfordTown_PokemonCenter_1F",
-    "Hoenn_Route108"
+    "Hoenn_Route108",
+    "Hoenn_Route124",
+    "Hoenn_Route125",
+    "Hoenn_Route126",
+    "Hoenn_Route127",
+    "Hoenn_Route128",
+    "Hoenn_Route129",
+    "Hoenn_Route130",
+    "Hoenn_Route131",
+    "Hoenn_Route132",
+    "Hoenn_Route133",
+    "Hoenn_Route134",
+    "Hoenn_PacifidlogTown"
   ],
   "gMapGroup_Johto": [
     "Johto_NewBarkTown",

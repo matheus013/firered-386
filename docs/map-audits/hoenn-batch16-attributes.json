@@ -1,0 +1,1146 @@
+{
+  "layouts": [
+    "LAYOUT_HOENN_ROUTE124",
+    "LAYOUT_HOENN_ROUTE125",
+    "LAYOUT_HOENN_ROUTE126",
+    "LAYOUT_HOENN_ROUTE127",
+    "LAYOUT_HOENN_ROUTE128",
+    "LAYOUT_HOENN_ROUTE129",
+    "LAYOUT_HOENN_ROUTE130",
+    "LAYOUT_HOENN_ROUTE131",
+    "LAYOUT_HOENN_ROUTE132",
+    "LAYOUT_HOENN_ROUTE133",
+    "LAYOUT_HOENN_ROUTE134",
+    "LAYOUT_HOENN_PACIFIDLOG_TOWN"
+  ],
+  "entries": [
+    {
+      "metatile": "0x013",
+      "source_behavior": "MB_SECRET_BASE_WALL",
+      "attribute": "0x00000000",
+      "reason": "FireRed has no secret bases"
+    },
+    {
+      "metatile": "0x0df",
+      "source_behavior": "MB_MOUNTAIN_TOP",
+      "attribute": "0x0000000c",
+      "reason": "FR MB_MOUNTAIN_TOP"
+    },
+    {
+      "metatile": "0x147",
+      "source_behavior": "MB_INTERIOR_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x14e",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x14f",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x156",
+      "source_behavior": "MB_INTERIOR_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x157",
+      "source_behavior": "MB_SHALLOW_WATER",
+      "attribute": "0x00000017",
+      "reason": "batch 12: Lilycove shore; same name in FireRed (walkable, splash)"
+    },
+    {
+      "metatile": "0x1a0",
+      "source_behavior": "MB_SECRET_BASE_SPOT_RED_CAVE",
+      "attribute": "0x00000000",
+      "reason": "FireRed has no secret bases"
+    },
+    {
+      "metatile": "0x1a8",
+      "source_behavior": "MB_SECRET_BASE_SPOT_YELLOW_CAVE",
+      "attribute": "0x00000000",
+      "reason": "FireRed has no secret bases"
+    },
+    {
+      "metatile": "0x280",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x281",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x282",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x283",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x284",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x285",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x286",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x287",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x288",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x289",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x28a",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x28b",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x28c",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x28d",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x28e",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x28f",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x290",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x291",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x292",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x293",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x294",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x295",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x296",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x297",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x298",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x299",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x29a",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x29b",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x29c",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x29d",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x29e",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x29f",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2a0",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2a1",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2a2",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2a3",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2a4",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2a5",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2a6",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2a7",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2a8",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2a9",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2aa",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2ab",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2ac",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2ad",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2ae",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2af",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2b0",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2b1",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2b2",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2b3",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2b4",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2b5",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2b6",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2b7",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2b8",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2b9",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2ba",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2bb",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2bc",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2bd",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2be",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2bf",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2c0",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2c1",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2c2",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2c3",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2c4",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2c5",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2c6",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2c7",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2c8",
+      "source_behavior": "MB_DEEP_WATER",
+      "attribute": "0x22000412",
+      "reason": "surfable deep water, no Dive transition"
+    },
+    {
+      "metatile": "0x2c9",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2ca",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2cb",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2cc",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2cd",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2ce",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2cf",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2d0",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2d1",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2d2",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2d3",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2d4",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2d5",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2d6",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2d7",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2d8",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2d9",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2da",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2db",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2dc",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2dd",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2de",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2df",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2e8",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x2ea",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x2ed",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x2ee",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x2ef",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x2f0",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2f1",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2f2",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2f3",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2f4",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2f5",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2f6",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x2f9",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x2fa",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x2fb",
+      "source_behavior": "MB_SHALLOW_WATER",
+      "attribute": "0x00000017",
+      "reason": "batch 12: Lilycove shore; same name in FireRed (walkable, splash)"
+    },
+    {
+      "metatile": "0x2fc",
+      "source_behavior": "MB_SHALLOW_WATER",
+      "attribute": "0x00000017",
+      "reason": "batch 12: Lilycove shore; same name in FireRed (walkable, splash)"
+    },
+    {
+      "metatile": "0x2fd",
+      "source_behavior": "MB_SHALLOW_WATER",
+      "attribute": "0x20000017",
+      "reason": "batch 12: Lilycove shore; same name in FireRed (walkable, splash)"
+    },
+    {
+      "metatile": "0x2fe",
+      "source_behavior": "MB_SHALLOW_WATER",
+      "attribute": "0x20000017",
+      "reason": "batch 12: Lilycove shore; same name in FireRed (walkable, splash)"
+    },
+    {
+      "metatile": "0x2ff",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x305",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x02000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x306",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x02000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x307",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x02000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x30a",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x30b",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x30c",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x30d",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x311",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x312",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x313",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x314",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x315",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x318",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x319",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x280",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x02000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x281",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x282",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x283",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x02000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x284",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x02000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x285",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x02000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x286",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x287",
+      "source_behavior": "MB_NO_RUNNING",
+      "attribute": "0x20000000",
+      "reason": "batch 8: two Lavaridge tiles; FireRed has no no-running behavior"
+    },
+    {
+      "metatile": "0x28b",
+      "source_behavior": "MB_NO_RUNNING",
+      "attribute": "0x20000000",
+      "reason": "batch 8: two Lavaridge tiles; FireRed has no no-running behavior"
+    },
+    {
+      "metatile": "0x28c",
+      "source_behavior": "MB_NO_RUNNING",
+      "attribute": "0x20000000",
+      "reason": "batch 8: two Lavaridge tiles; FireRed has no no-running behavior"
+    },
+    {
+      "metatile": "0x28d",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x28e",
+      "source_behavior": "MB_ANIMATED_DOOR",
+      "attribute": "0x20000069",
+      "reason": "FR MB_WARP_DOOR"
+    },
+    {
+      "metatile": "0x28f",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x290",
+      "source_behavior": "MB_NO_RUNNING",
+      "attribute": "0x20000000",
+      "reason": "batch 8: two Lavaridge tiles; FireRed has no no-running behavior"
+    },
+    {
+      "metatile": "0x291",
+      "source_behavior": "MB_NO_RUNNING",
+      "attribute": "0x20000000",
+      "reason": "batch 8: two Lavaridge tiles; FireRed has no no-running behavior"
+    },
+    {
+      "metatile": "0x292",
+      "source_behavior": "MB_NO_RUNNING",
+      "attribute": "0x20000000",
+      "reason": "batch 8: two Lavaridge tiles; FireRed has no no-running behavior"
+    },
+    {
+      "metatile": "0x293",
+      "source_behavior": "MB_NO_RUNNING",
+      "attribute": "0x20000000",
+      "reason": "batch 8: two Lavaridge tiles; FireRed has no no-running behavior"
+    },
+    {
+      "metatile": "0x294",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x295",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x296",
+      "source_behavior": "MB_NO_RUNNING",
+      "attribute": "0x20000000",
+      "reason": "batch 8: two Lavaridge tiles; FireRed has no no-running behavior"
+    },
+    {
+      "metatile": "0x297",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x22000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x298",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x02000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x299",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x02000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x29a",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x02000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x29b",
+      "source_behavior": "MB_OCEAN_WATER",
+      "attribute": "0x02000415",
+      "reason": "FR ocean water: surfable, water encounters"
+    },
+    {
+      "metatile": "0x29c",
+      "source_behavior": "MB_SHALLOW_WATER",
+      "attribute": "0x20000017",
+      "reason": "batch 12: Lilycove shore; same name in FireRed (walkable, splash)"
+    },
+    {
+      "metatile": "0x29d",
+      "source_behavior": "MB_SHALLOW_WATER",
+      "attribute": "0x20000017",
+      "reason": "batch 12: Lilycove shore; same name in FireRed (walkable, splash)"
+    },
+    {
+      "metatile": "0x29e",
+      "source_behavior": "MB_SHALLOW_WATER",
+      "attribute": "0x20000017",
+      "reason": "batch 12: Lilycove shore; same name in FireRed (walkable, splash)"
+    },
+    {
+      "metatile": "0x29f",
+      "source_behavior": "MB_WESTWARD_CURRENT",
+      "attribute": "0x22000451",
+      "reason": "FireRed westward current"
+    },
+    {
+      "metatile": "0x2a0",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x2a1",
+      "source_behavior": "MB_NORMAL",
+      "attribute": "0x20000000",
+      "reason": "layer type only"
+    },
+    {
+      "metatile": "0x2a2",
+      "source_behavior": "MB_WESTWARD_CURRENT",
+      "attribute": "0x22000451",
+      "reason": "FireRed westward current"
+    },
+    {
+      "metatile": "0x2a3",
+      "source_behavior": "MB_WESTWARD_CURRENT",
+      "attribute": "0x22000451",
+      "reason": "FireRed westward current"
+    },
+    {
+      "metatile": "0x2a4",
+      "source_behavior": "MB_PACIFIDLOG_HORIZONTAL_LOG_LEFT",
+      "attribute": "0x20000000",
+      "reason": "walkable fixed plank without wobble animation"
+    },
+    {
+      "metatile": "0x2a5",
+      "source_behavior": "MB_PACIFIDLOG_HORIZONTAL_LOG_RIGHT",
+      "attribute": "0x20000000",
+      "reason": "walkable fixed plank without wobble animation"
+    },
+    {
+      "metatile": "0x2a6",
+      "source_behavior": "MB_WESTWARD_CURRENT",
+      "attribute": "0x22000451",
+      "reason": "FireRed westward current"
+    },
+    {
+      "metatile": "0x2a7",
+      "source_behavior": "MB_WESTWARD_CURRENT",
+      "attribute": "0x22000451",
+      "reason": "FireRed westward current"
+    },
+    {
+      "metatile": "0x2a8",
+      "source_behavior": "MB_PACIFIDLOG_VERTICAL_LOG_TOP",
+      "attribute": "0x20000000",
+      "reason": "walkable fixed plank without wobble animation"
+    },
+    {
+      "metatile": "0x2a9",
+      "source_behavior": "MB_NORTHWARD_CURRENT",
+      "attribute": "0x22000452",
+      "reason": "FireRed northward current"
+    },
+    {
+      "metatile": "0x2aa",
+      "source_behavior": "MB_WESTWARD_CURRENT",
+      "attribute": "0x22000451",
+      "reason": "FireRed westward current"
+    },
+    {
+      "metatile": "0x2ab",
+      "source_behavior": "MB_WESTWARD_CURRENT",
+      "attribute": "0x22000451",
+      "reason": "FireRed westward current"
+    },
+    {
+      "metatile": "0x2ac",
+      "source_behavior": "MB_PACIFIDLOG_VERTICAL_LOG_BOTTOM",
+      "attribute": "0x20000000",
+      "reason": "walkable fixed plank without wobble animation"
+    },
+    {
+      "metatile": "0x2ad",
+      "source_behavior": "MB_WESTWARD_CURRENT",
+      "attribute": "0x22000451",
+      "reason": "FireRed westward current"
+    },
+    {
+      "metatile": "0x2ae",
+      "source_behavior": "MB_WESTWARD_CURRENT",
+      "attribute": "0x22000451",
+      "reason": "FireRed westward current"
+    },
+    {
+      "metatile": "0x2af",
+      "source_behavior": "MB_WESTWARD_CURRENT",
+      "attribute": "0x22000451",
+      "reason": "FireRed westward current"
+    },
+    {
+      "metatile": "0x2b0",
+      "source_behavior": "MB_SOUTHWARD_CURRENT",
+      "attribute": "0x22000453",
+      "reason": "FireRed southward current"
+    },
+    {
+      "metatile": "0x2b1",
+      "source_behavior": "MB_NORTHWARD_CURRENT",
+      "attribute": "0x22000452",
+      "reason": "FireRed northward current"
+    },
+    {
+      "metatile": "0x2b2",
+      "source_behavior": "MB_EASTWARD_CURRENT",
+      "attribute": "0x22000450",
+      "reason": "FireRed eastward current"
+    },
+    {
+      "metatile": "0x2b3",
+      "source_behavior": "MB_WESTWARD_CURRENT",
+      "attribute": "0x22000451",
+      "reason": "FireRed westward current"
+    },
+    {
+      "metatile": "0x2b4",
+      "source_behavior": "MB_SOUTHWARD_CURRENT",
+      "attribute": "0x22000453",
+      "reason": "FireRed southward current"
+    }
+  ]
+}
