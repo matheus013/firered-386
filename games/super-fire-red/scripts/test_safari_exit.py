@@ -1,4 +1,4 @@
-"""Test Johto retirement and a simulated final failed ball in a disposable mGBA build."""
+"""Test Johto retirement, time limit and simulated last-ball outcomes in a disposable mGBA build."""
 import argparse
 from pathlib import Path
 import re
@@ -15,10 +15,15 @@ EXIT = """
             EnterSafariMode();
             if (gPilotCase == 1)
                 ScriptContext_SetupScript(SafariZone_EventScript_Exit);
+            else if (gPilotCase == 3)
+            {
+                gSafariZoneStepCounter = 1;
+                SafariZoneTakeStep();
+            }
             else
             {
                 gNumSafariBalls = 0;
-                gBattleOutcome = B_OUTCOME_NO_SAFARI_BALLS;
+                gBattleOutcome = gPilotCase == 2 ? B_OUTCOME_NO_SAFARI_BALLS : B_OUTCOME_CAUGHT;
                 CB2_EndSafariBattle();
             }
         }
@@ -39,15 +44,23 @@ def main():
     hook = '#include "safari_zone.h"\nextern const u8 SafariZone_EventScript_Exit[];\n'
     anchor = '        if (++sCoastIdle < 30) return;'
     hook += driver.replace_once(driver.HOOK, anchor, anchor + EXIT)
+    # Dismiss the time limit and last-ball notices after returning to the field.
+    anchor = '    if (step->surfing && !surf)'
+    hook = driver.replace_once(hook, anchor, '''    if (!field && !gPaletteFade.active)
+    {
+        gPilotKeys = sCoastFrames % 8 < 3 ? A_BUTTON : 0;
+        return;
+    }
+''' + anchor)
     with patch.object(driver, 'HOOK', hook):
         driver.instrument(build, path, START)
-    run_cases(build, out, 2)
+    run_cases(build, out, 4)
     rows = re.findall(r'case=(\d+) stage=3 text=([0-9a-f]+)', (out/'emulator.log').read_text())
-    assert [i for i, _ in rows] == ['1', '2'], rows
+    assert [i for i, _ in rows] == ['1', '2', '3', '4'], rows
     for case, raw in rows:
         row = bytes.fromhex(raw)
         assert row[:2] == bytes([3, 0]) and row[4:8] == bytes([14, 7, 0, 0]), (case, list(row[:8]))
-    print('PASS Johto retirement, failed last ball, counter reset and movement')
+    print('PASS Johto retirement, timeout, both last-ball outcomes, counter reset and movement')
 
 
 if __name__ == '__main__':
