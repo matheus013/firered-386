@@ -13,6 +13,36 @@ static EWRAM_DATA u16 sSaveType = SAVE_NORMAL;
 static EWRAM_DATA u16 sUnused = 0;
 static EWRAM_DATA u8 sSaveFailedScreenState = 0;
 
+// The retry screen must work even if the heap is full. Only the 28 x 10
+// text tiles, blank tile and 32 x 20 visible screen entries are overwritten.
+// Store part of the backup between the text and map in the scratch buffer.
+#define SAVE_TEXT_SIZE (28 * 10 * 32)
+#define SAVE_TILES_END (32 + SAVE_TEXT_SIZE)
+#define SAVE_SCREEN_OFFSET 0x3800
+#define SAVE_SCREEN_SIZE (32 * 20 * sizeof(u16))
+#define SAVE_SCRATCH_SIZE (SAVE_SCREEN_OFFSET - SAVE_TILES_END)
+#define SAVE_TAIL_SIZE (SAVE_TILES_END - SAVE_SCRATCH_SIZE)
+static EWRAM_DATA u16 sSaveScreenBackup[(SAVE_TAIL_SIZE + SAVE_SCREEN_SIZE) / sizeof(u16)] = {0};
+
+static void TransferSaveScreen(bool8 restore)
+{
+    u8 *tiles = (u8 *)BG_CHAR_ADDR(3);
+    u8 *scratch = gDecompressionBuffer + SAVE_TILES_END;
+    u8 *map = (u8 *)BG_SCREEN_ADDR(31);
+    if (restore)
+    {
+        CpuCopy16(scratch, tiles, SAVE_SCRATCH_SIZE);
+        CpuCopy16(sSaveScreenBackup, tiles + SAVE_SCRATCH_SIZE, SAVE_TAIL_SIZE);
+        CpuCopy16(sSaveScreenBackup + SAVE_TAIL_SIZE / sizeof(u16), map, SAVE_SCREEN_SIZE);
+    }
+    else
+    {
+        CpuCopy16(tiles, scratch, SAVE_SCRATCH_SIZE);
+        CpuCopy16(tiles + SAVE_SCRATCH_SIZE, sSaveScreenBackup, SAVE_TAIL_SIZE);
+        CpuCopy16(map, sSaveScreenBackup + SAVE_TAIL_SIZE / sizeof(u16), SAVE_SCREEN_SIZE);
+    }
+}
+
 static void BlankPalettes(void);
 static void UpdateMapBufferWithText(void);
 static void ClearMapBuffer(void);
@@ -45,7 +75,6 @@ bool32 RunSaveFailedScreen(void)
         sSaveFailedScreenState = 1;
         break;
     case 1:
-        SaveMapTiles();
         SaveMapGPURegs();
         SaveMapTextColors();
         BlankPalettes();
@@ -53,7 +82,8 @@ bool32 RunSaveFailedScreen(void)
         sSaveFailedScreenState = 2;
         break;
     case 2:
-        RequestDma3Fill(0, (void *)BG_CHAR_ADDR(3), BG_CHAR_SIZE, DMA3_16BIT);
+        TransferSaveScreen(FALSE);
+        RequestDma3Fill(0, (void *)BG_CHAR_ADDR(3), SAVE_TILES_END, DMA3_16BIT);
         RequestDma3Copy(sSaveFailedScreenPals, (void *)PLTT, 0x20, DMA3_16BIT);
         sSaveFailedScreenState = 3;
         break;
@@ -90,11 +120,11 @@ bool32 RunSaveFailedScreen(void)
         break;
     case 7:
         SetGpuReg(REG_OFFSET_DISPCNT, 0);
-        RestoreMapTiles();
         BlankPalettes();
         sSaveFailedScreenState = 8;
         break;
     case 8:
+        TransferSaveScreen(TRUE);
         m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 256);
         RestoreMapTextColors();
         RestoreGPURegs();
@@ -118,12 +148,12 @@ static void BlankPalettes(void)
 
 static void RequestDmaCopyFromScreenBuffer(void)
 {
-    RequestDma3Copy(gDecompressionBuffer + 0x3800, (void *)BG_SCREEN_ADDR(31), 0x500, DMA3_16BIT);
+    RequestDma3Copy(gDecompressionBuffer + SAVE_SCREEN_OFFSET, (void *)BG_SCREEN_ADDR(31), SAVE_SCREEN_SIZE, DMA3_16BIT);
 }
 
 static void RequestDmaCopyFromCharBuffer(void)
 {
-    RequestDma3Copy(gDecompressionBuffer + 0x020, (void *)BG_CHAR_ADDR(3) + 0x20, 0x2300, DMA3_16BIT);
+    RequestDma3Copy(gDecompressionBuffer + 0x020, (void *)BG_CHAR_ADDR(3) + 0x20, SAVE_TEXT_SIZE, DMA3_16BIT);
 }
 
 static void FillBgMapBufferRect(u16 baseBlock, u8 left, u8 top, u8 width, u8 height, u16 blockOffset)
@@ -134,7 +164,7 @@ static void FillBgMapBufferRect(u16 baseBlock, u8 left, u8 top, u8 width, u8 hei
     {
         for (j = left; j < left + width; j++)
         {
-            *((u16 *)(gDecompressionBuffer + 0x3800 + 64 * i + 2 * j)) = baseBlock;
+            *((u16 *)(gDecompressionBuffer + SAVE_SCREEN_OFFSET + 64 * i + 2 * j)) = baseBlock;
             baseBlock += blockOffset;
         }
     }
@@ -154,7 +184,7 @@ static void ClearMapBuffer(void)
 static void PrintTextOnSaveFailedScreen(const u8 *str)
 {
     GenerateFontHalfRowLookupTable(TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
-    CpuFill16(PIXEL_FILL(1) | (PIXEL_FILL(1) << 8), gDecompressionBuffer + 0x20, 0x2300);
+    CpuFill16(PIXEL_FILL(1) | (PIXEL_FILL(1) << 8), gDecompressionBuffer + 0x20, SAVE_TEXT_SIZE);
     HelpSystemRenderText(2, gDecompressionBuffer + 0x20, str, 2, 2, 28, 10);
     RequestDmaCopyFromCharBuffer();
 }
