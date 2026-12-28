@@ -253,6 +253,28 @@ static void DrawIdlePeek(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     *dy = tick < 52 ? sideY : -sideY;
 }
 
+// Two short practice hops with alternating turns. Only change the drawn pose.
+static void DrawIdleSpar(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
+{
+    static const u8 sHeight[] = {1, 2, 3, 3, 3, 3, 2, 1};
+    s16 forwardX;
+    u8 phase;
+
+    if (tick < 32 || tick >= 64)
+        return;
+    if (sprite->sIcon != SPECIES_MACHOP && sprite->sIcon != SPECIES_MACHOKE
+        && sprite->sIcon != SPECIES_POLIWRATH && sprite->sIcon != SPECIES_CUBONE)
+        return;
+    phase = (tick - 32) % 16;
+    if (phase >= 12)
+        return;
+    if (phase < ARRAY_COUNT(sHeight))
+        sprite->y -= sHeight[phase];
+    forwardX = *dx;
+    *dx = tick < 48 ? -*dy : *dy;
+    *dy = tick < 48 ? forwardX : -forwardX;
+}
+
 static void DrawFollower(struct Sprite *sprite, s16 remaining)
 {
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
@@ -290,6 +312,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         }
         DrawIdleTwirl(sprite, tick, &dx, &dy);
         DrawIdlePeek(sprite, tick, &dx, &dy);
+        DrawIdleSpar(sprite, tick, &dx, &dy);
         sprite->oam.matrixNum = dx > 0 ? 8 : 0;
         frame = dx ? 2 : (dy < 0);
         tiles = info->images[frame].data;

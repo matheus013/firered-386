@@ -174,3 +174,15 @@ git show aba5be94:games/super-fire-red/src/party_follower.c > /tmp/hg28-pre.c
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg28-before --peek meowth --baseline --source /tmp/hg28-pre.c
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg28-after --peek meowth
 ```
+
+## Treino em repouso
+
+Machop, Machoke, Poliwrath e Cubone fazem dois saltos curtos de treino, um para cada lado, com elevação de até três pixels. A posição do acompanhante no mapa não muda. O desenho volta a olhar para o treinador entre os saltos e após o segundo pouso.
+
+Em Dewford, com o jogador olhando para o norte, a opção --spar confere 80 pares de direção e altura por espécie. Os quadros 36, 52 e 66 mostram o primeiro salto, o segundo e o retorno ao repouso. A inspeção visual das outras orientações segue pendente.
+
+~~~sh
+git show ec7d9172:games/super-fire-red/src/party_follower.c > /tmp/motion30-pre.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg30-before --source /tmp/motion30-pre.c --baseline --spar machoke
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg30-after --spar machoke
+~~~

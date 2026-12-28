@@ -80,7 +80,7 @@ PEEK_PROBE = TWIRL_PROBE.replace(
     '(sprite->oam.matrixNum ? 3 : ((sprite->sPose >> 5) & 3))')
 
 
-def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False, hover=False, bird=False, twirl=None, peek=None):
+def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False, hover=False, bird=False, twirl=None, peek=None, spar=None):
     if build.resolve() == journey.GAME.resolve() or not (build / 'Makefile').is_file():
         raise ValueError('Expected a disposable, preconfigured build')
     out.mkdir(exist_ok=True, parents=True)
@@ -90,8 +90,8 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_CHARMANDER' if icon else 'SPECIES_PIKACHU'
     if bird:
         species = 'SPECIES_PIDGEY'
-    if twirl or peek:
-        species = 'SPECIES_' + (twirl or peek).upper()
+    if twirl or peek or spar:
+        species = 'SPECIES_' + (twirl or peek or spar).upper()
     setup = journey.SETUP.replace('SPECIES_BLASTOISE', species)
     with patch.object(journey, 'SETUP', setup):
         journey.instrument(build, steps, (map_id, 2, 7))
@@ -106,13 +106,13 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
             if (++sCoastIdle < 90) return;
         }
         else if (++sCoastIdle < 30) return;''')
-    if idle or hover or bird or twirl or peek:
+    if idle or hover or bird or twirl or peek or spar:
         code = journey.replace_once(code, 'if (++sCoastIdle < 30) return;',
             'if (++sCoastIdle < (sCoastIndex == 4 ? 175 : 30)) return;')
     main.write_text(code)
     anchor = '    sprite->invisible = FALSE;'
     probe = IDLE_PROBE if idle else GREETING_PROBE if greeting or hover or bird else PROBE
-    if twirl:
+    if twirl or spar:
         probe = TWIRL_PROBE
     if peek:
         probe = PEEK_PROBE
@@ -144,6 +144,18 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         assert samples == expected, samples
         assert all((out / f'corner-case1-step{i}.png').stat().st_size for i in range(0, 80, 2))
         print('PASS', peek, '80 sidestep positions, heights and poses')
+        return
+    if spar:
+        assert row[23] >= 80
+        samples = [(v & 15, v >> 4) for v in row[24:104]]
+        (out / 'motion.json').write_text(json.dumps(samples))
+        expected = [(1, 0)] * 80
+        if not baseline:
+            for start, pose in [(32, 10), (48, 2)]:
+                expected[start:start+12] = [(pose, h) for h in [1, 2, 3, 3, 3, 3, 2, 1, 0, 0, 0, 0]]
+        assert samples == expected, samples
+        assert all((out / f'corner-case1-step{i}.png').stat().st_size for i in range(0, 80, 2))
+        print('PASS', spar, '80 practice poses and heights')
         return
     if twirl:
         assert row[23] >= 80
@@ -243,7 +255,10 @@ if __name__ == '__main__':
     parser.add_argument('--bird', action='store_true', help='Check two Pidgey hops at rest')
     parser.add_argument('--twirl', choices=['clefairy', 'jigglypuff', 'wigglytuff'])
     parser.add_argument('--peek', choices=['meowth', 'nidoran_f', 'nidoran_m', 'nidorino'])
+    parser.add_argument('--spar', choices=['machop', 'machoke', 'poliwrath', 'cubone'])
     args = parser.parse_args()
+    if args.spar and (args.icon or args.greeting or args.idle or args.hover or args.bird or args.twirl or args.peek):
+        parser.error('--spar needs a separate run')
     if args.idle and (args.icon or args.greeting):
         parser.error('--idle needs the directional Pikachu sheet and no greeting')
     if args.hover and (args.icon or args.greeting or args.idle):
@@ -254,4 +269,4 @@ if __name__ == '__main__':
         parser.error('--twirl needs a separate run')
     if args.peek and (args.icon or args.greeting or args.idle or args.hover or args.bird or args.twirl):
         parser.error('--peek needs a separate run')
-    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek)
+    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek, args.spar)
