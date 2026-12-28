@@ -8334,6 +8334,30 @@
       "secondary_tileset": "gTileset_JohtoPilotCaveGray",
       "blockdata_filepath": "data/layouts/Johto_MtSilver_1F_ItemRoom/map.bin",
       "border_filepath": "data/layouts/Johto_MtSilver_1F_ItemRoom/border.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_ROUTE39_FARM_HOUSE",
+      "name": "Johto_Route39_FarmHouse_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotHouseLab",
+      "border_filepath": "data/layouts/Johto_Route39_FarmHouse/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_Route39_FarmHouse/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_ROUTE39_BARN",
+      "name": "Johto_Route39_Barn_Layout",
+      "width": 17,
+      "height": 22,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotBarn",
+      "border_filepath": "data/layouts/Johto_Route39_Barn/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_Route39_Barn/map.bin"
     }
   ]
 }

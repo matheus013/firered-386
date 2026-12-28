@@ -3516,3 +3516,20 @@ const u16 gTilesetPalettes_JohtoPilotSafariGate[][16] = {
     INCBIN_U16("data/tilesets/secondary/johto_pilot_safari_gate/palettes/11.gbapal"),
     INCBIN_U16("data/tilesets/secondary/johto_pilot_safari_gate/palettes/12.gbapal"),
 };
+
+const u32 gTilesetTiles_JohtoPilotBarn[] = INCBIN_U32("data/tilesets/secondary/johto_pilot_barn/tiles.4bpp.lz");
+const u16 gTilesetPalettes_JohtoPilotBarn[][16] = {
+    INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/palettes/12.gbapal"),
+};

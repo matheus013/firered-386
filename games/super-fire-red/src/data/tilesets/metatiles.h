@@ -516,3 +516,6 @@ const u32 gMetatileAttributes_JohtoPilotSafari[] = INCBIN_U32("data/tilesets/sec
 
 const u16 gMetatiles_JohtoPilotSafariGate[] = INCBIN_U16("data/tilesets/secondary/johto_pilot_safari_gate/metatiles.bin");
 const u32 gMetatileAttributes_JohtoPilotSafariGate[] = INCBIN_U32("data/tilesets/secondary/johto_pilot_safari_gate/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoPilotBarn[] = INCBIN_U16("data/tilesets/secondary/johto_pilot_barn/metatiles.bin");
+const u32 gMetatileAttributes_JohtoPilotBarn[] = INCBIN_U32("data/tilesets/secondary/johto_pilot_barn/metatile_attributes.bin");

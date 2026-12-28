@@ -1956,3 +1956,14 @@ const struct Tileset gTileset_JohtoPilotSafariGate =
     .metatileAttributes = gMetatileAttributes_JohtoPilotSafariGate,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_JohtoPilotBarn =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoPilotBarn,
+    .palettes = gTilesetPalettes_JohtoPilotBarn,
+    .metatiles = gMetatiles_JohtoPilotBarn,
+    .metatileAttributes = gMetatileAttributes_JohtoPilotBarn,
+    .callback = NULL,
+};
