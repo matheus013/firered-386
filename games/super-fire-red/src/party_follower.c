@@ -683,6 +683,12 @@ static void DrawIdleWaddle(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     }
 }
 
+static bool8 IsFieldGlider(u16 species)
+{
+    return species == SPECIES_LAPRAS || species == SPECIES_KABUTO
+        || species == SPECIES_OMANYTE || species == SPECIES_VOLTORB;
+}
+
 // Glide to each side of the trail, turning back before the return stroke.
 static void DrawIdleGlide(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 {
@@ -692,8 +698,7 @@ static void DrawIdleGlide(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
     if (tick < 32 || tick >= 70 || tick == 50 || tick == 51)
         return;
-    if (sprite->sIcon != SPECIES_LAPRAS && sprite->sIcon != SPECIES_KABUTO
-        && sprite->sIcon != SPECIES_OMANYTE && sprite->sIcon != SPECIES_VOLTORB)
+    if (!IsFieldGlider(sprite->sIcon))
         return;
     phase = (tick < 50 ? tick - 32 : tick - 52) / 2;
     sideX = tick < 50 ? -*dy : *dy;
@@ -1080,12 +1085,19 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     // Only lift on a right-angle turn. Keep straight steps and reversals level.
     s16 dot = sprite->sFromX * dx + sprite->sFromY * dy;
     u8 turnAt = 4;
+    bool8 gliding = FALSE;
     if (remaining && remaining <= 16 && info && (sprite->sFromX || sprite->sFromY) && !dot)
     {
         if (IsFieldBird(sprite->sIcon))
         {
             u8 lift = (remaining < 8 ? remaining : 16 - remaining) / 2;
             sprite->y -= lift > 3 ? 3 : lift;
+            turnAt = 8;
+        }
+        else if (IsFieldGlider(sprite->sIcon))
+        {
+            // Ease into the new heading at mid-stride with a low, level glide.
+            gliding = TRUE;
             turnAt = 8;
         }
         else if (IsFieldHopper(sprite->sIcon))
@@ -1153,10 +1165,15 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         // The field sheets repeat the standing pose for both feet. Lift
         // gradually by two pixels, using distance so running stays in sync.
         sprite->y += 2;
-        if (remaining >= 2 && remaining <= 14)
-            sprite->y--;
-        if (remaining >= 6 && remaining <= 10)
-            sprite->y--;
+        if (gliding)
+            sprite->y -= remaining >= 4 && remaining <= 12;
+        else
+        {
+            if (remaining >= 2 && remaining <= 14)
+                sprite->y--;
+            if (remaining >= 6 && remaining <= 10)
+                sprite->y--;
+        }
     }
     else
     {

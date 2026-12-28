@@ -328,6 +328,9 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
             turn = 4 if baseline else 6
             if not baseline:
                 rise += int(3 <= i <= 9) + int(5 <= i <= 7)
+        elif bank in GLIDE:
+            turn = 4 if baseline else 8
+            rise = (int(2 <= i <= 14) + int(6 <= i <= 10)) if baseline else int(4 <= i <= 12)
         elif bank:
             rise = int(2 <= i <= 14) + int(6 <= i <= 10)
             turn = 4 if baseline else 8
@@ -355,7 +358,7 @@ if __name__ == '__main__':
     parser.add_argument('--bound', choices=HOPPERS + GLIDE + BIRDS)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     parser.add_argument('--glance', action='store_true', help='Verify the second 80 frames of --bound')
-    parser.add_argument('--bank', choices=BIRDS + HOPPERS, help='Check a banking bird or a corner hop')
+    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE, help='Check banking, hopping or gliding into a bend')
     args = parser.parse_args()
     if args.bank and any((args.bound, args.icon, args.idle, args.greeting, args.bird, args.hover,
                           args.twirl, args.peek, args.spar, args.waddle)):
