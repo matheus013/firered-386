@@ -32,7 +32,20 @@ Os totais acima preservam o diagnóstico inicial. Os seis P1 receberam correçõ
 | [GEO-01](review-world.md) | Permitir recuar do resgate de Birch com equipe e caixas lotadas. | Falha de entrega com saídas restritas. Verificar escapes alternativos. |
 | [GEO-02](review-world.md) | Conferir o resultado da batalha antes de concluir o resgate. | O script não diferencia fuga. Verificar o retorno da engine. |
 
-## P2 · Prioridade média
+## P2 · Implementação e testes
+
+Dos 21 itens originais, nove receberam mudanças completas no código, um recebeu orientação parcial e 11 permanecem abertos. As limitações dos testes estão registradas abaixo.
+
+| Item | Entrega | Teste e limites |
+|---|---|---|
+| HC03 · f9dd80eb | Editor em 15 Centros de Hoenn e 10 de Johto. | No mGBA, cada teste começou dentro do Centro em Normal antes da Liga. Aproximação, abertura, cancelamento e movimento passaram nos 25. Edição real testada separadamente em Viridian. |
+| UX02–UX05 · f0f81af3 | Disponibilidade acompanha a seleção, aviso de sucesso sai ao navegar, cursor começa em EVs quando necessário e B prevalece sobre A. | Testes em PT-BR com ovo, troca de membro, bloqueios, cancelamento simultâneo e aplicação. As 25 telas de Natureza passaram no teste de cores do Hardcore. |
+| GEO-03 · 3a71cbd3 | Parcial. Museu de Slateport ensina A para descer e B para subir. | Ainda falta orientar no local do primeiro mergulho. |
+| GEO-04 e GEO-07 · 2743401d | Placa da Rota 30 indica fechamento. Na Rota 101, a bolsa informa o destino do inicial e a dificuldade antes da escolha. | As duas mensagens foram verificadas no mGBA. A casa continua fechada. |
+| GEO-05 · de1f95d2 | O guia no topo do Sky Pillar registra a primeira visita em VAR_SKY_PILLAR_LOG. | Duas conversas com respostas distintas e percurso de ida e volta desde a Rota 131. Falta reabrir o save. |
+| GEO-06 · 2d4315a0 | Menu único de embarque em Vermilion. | Desembarques em Littleroot e New Bark, B, Sair e ausência do marinheiro antes da Liga verificados no mGBA. |
+
+## P2 · Diagnóstico original
 
 | Área e relatório | Pontos de melhoria |
 |---|---|
