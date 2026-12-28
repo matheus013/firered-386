@@ -35,6 +35,26 @@ int main()
     assert(!(row[1770]&0xffffff) && (row[1769]&0xffffff)==0xffffff);
     SDL_FreeSurface(rgb);
     SDL_FreeSurface(shot);
+    modernVideoQuit();
+    // At 9x a 3x prescale should blend only the two samples next to an edge.
+    SDL_setenv("VBA_FILTER","sharp",1);
+    SDL_setenv("VBA_RESOLUTION","1440",1);
+    src=modernVideoMode(240,160,32,0);
+    assert(src);
+    SDL_Rect right{120,0,120,160};
+    SDL_FillRect(src,nullptr,0);
+    SDL_FillRect(src,&right,0x00ffffff);
+    assert(modernPresent(src)==0);
+    shot=SDL_LoadBMP(path.c_str());
+    assert(shot && shot->w==2560 && shot->h==1440);
+    rgb=SDL_ConvertSurfaceFormat(shot,SDL_PIXELFORMAT_RGB888,0);
+    assert(rgb);
+    row=(Uint32*)((Uint8*)rgb->pixels+720*rgb->pitch);
+    assert((row[1277]&255)==0 && (row[1282]&255)==255);
+    assert((row[1279]&255)>0 && (row[1280]&255)<255);
+    assert((row[1279]&255)<(row[1280]&255));
+    SDL_FreeSurface(rgb);
+    SDL_FreeSurface(shot);
     std::filesystem::remove(path);
     std::filesystem::remove(dir);
     modernVideoQuit();
