@@ -84,3 +84,22 @@ python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg2
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg23-after --greeting
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg23-icon --greeting --icon
 ```
+
+## Acompanhante em repouso
+
+Após 96 atualizações sem caminhar, os acompanhantes com sprites direcionais
+olham para um lado por 20 atualizações, voltam para o treinador por 12 e
+olham para o outro lado por 20. O ciclo tem 256 atualizações. O movimento
+é interrompido ao caminhar ou ao virar para o Pokémon para cumprimentá-lo.
+Os ícones de duas poses conservam a animação anterior.
+
+O teste no mGBA registra 80 amostras em Dewford, uma a cada duas atualizações.
+As capturas em 106 e 138 mostram as duas direções de Pikachu. As posições
+da curva e as duas saudações foram verificadas com Pikachu e Charmander.
+Use uma cópia descartável já compilada.
+
+```sh
+git show 9d3645a:games/super-fire-red/src/party_follower.c > /tmp/hg24-old.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg24-before --idle --baseline --source /tmp/hg24-old.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg24-after --idle
+```

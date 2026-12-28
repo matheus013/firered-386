@@ -50,7 +50,23 @@ GREETING_PROBE = """
 """
 
 
-def run(build, source, out, baseline=False, icon=False, greeting=False):
+IDLE_PROBE = """
+    if (sprite->sLeaderX == MAP_OFFSET + 5 && sprite->sLeaderY == MAP_OFFSET + 6 && !remaining)
+    {
+        extern u8 gPilotResult[];
+        extern volatile u32 gPilotShot;
+        u8 i = gPilotResult[23]++;
+        if (i < 160 && !(i & 1))
+        {
+            gPilotResult[24 + i / 2] = ((sprite->sPose >> 5) & 3) | sprite->oam.matrixNum;
+            if (i == 60 || i == 106 || i == 122 || i == 138 || i == 156)
+                gPilotShot = i + 1;
+        }
+    }
+"""
+
+
+def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False):
     if build.resolve() == journey.GAME.resolve() or not (build / 'Makefile').is_file():
         raise ValueError('Expected a disposable, preconfigured build')
     out.mkdir(exist_ok=True, parents=True)
@@ -71,9 +87,12 @@ def run(build, source, out, baseline=False, icon=False, greeting=False):
             if (++sCoastIdle < 90) return;
         }
         else if (++sCoastIdle < 30) return;''')
+    if idle:
+        code = journey.replace_once(code, 'if (++sCoastIdle < 30) return;',
+            'if (++sCoastIdle < (sCoastIndex == 4 ? 175 : 30)) return;')
     main.write_text(code)
     anchor = '    sprite->invisible = FALSE;'
-    probe = GREETING_PROBE if greeting else PROBE
+    probe = IDLE_PROBE if idle else GREETING_PROBE if greeting else PROBE
     (build / 'src/party_follower.c').write_text(journey.replace_once(source.read_text(), anchor, anchor + probe))
     with (out / 'build.log').open('w') as log:
         subprocess.run(['make', '-j4'], cwd=build, stdout=log, stderr=subprocess.STDOUT, check=True)
@@ -90,6 +109,19 @@ def run(build, source, out, baseline=False, icon=False, greeting=False):
         timeout=60, text=True)
     row = bytes.fromhex(re.search('case=1 stage=3 text=([0-9a-f]+)', result)[1])
     assert row[:2] == bytes([5, 0]) and row[4:8] == bytes([5, 6, 0, 0]), row[:8]
+    if idle:
+        poses = list(row[24:104])
+        (out / 'motion.json').write_text(json.dumps(poses))
+        assert row[23] >= 160
+        expected = [1] * 80
+        if not baseline:
+            expected[48:58] = [10] * 10
+            expected[64:74] = [2] * 10
+        assert poses == expected, poses
+        for i in (60, 106, 122, 138, 156):
+            assert (out / f'corner-case1-step{i}.png').stat().st_size > 0
+        print('PASS 80 idle poses')
+        return
     if greeting:
         lifts = [(22 if icon else 24) - v for v in row[24:24 + min(row[23], 80)]]
         print(lifts)
@@ -132,5 +164,8 @@ if __name__ == '__main__':
     parser.add_argument('--baseline', action='store_true')
     parser.add_argument('--icon', action='store_true', help='Check the two-frame Charmander icon')
     parser.add_argument('--greeting', action='store_true', help='Turn toward the follower twice')
+    parser.add_argument('--idle', action='store_true', help='Check both directional glances at rest')
     args = parser.parse_args()
-    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting)
+    if args.idle and (args.icon or args.greeting):
+        parser.error('--idle needs the directional Pikachu sheet and no greeting')
+    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting, args.idle)

@@ -76,7 +76,12 @@ static const struct SpriteTemplate sFollowerTemplate = {
 #define sTrailY data[4]
 #define sFromX data[5]
 #define sFromY data[6]
-#define sPose data[7] // Idle tick (0-4), uploaded frame (5-6), greeting progress (7-10).
+#define sPose data[7] // Idle tick (0-4,11-13), uploaded frame (5-6), greeting progress (7-10).
+
+static u8 IdleTick(const struct Sprite *sprite)
+{
+    return (sprite->sPose & 31) | ((sprite->sPose >> 6) & 0xE0);
+}
 
 static u16 GetWalkingIcon(bool8 gameplay)
 {
@@ -142,7 +147,7 @@ static u8 UpdateGreeting(struct Sprite *sprite, s16 remaining)
 {
     static const u8 sHeight[] = {0, 1, 2, 3, 4, 4, 4, 4, 3, 2, 1, 0};
     s16 x, y;
-    u8 step = sprite->sPose >> 7;
+    u8 step = (sprite->sPose >> 7) & 15;
     if (remaining || sprite->invisible)
         return 0;
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
@@ -159,7 +164,8 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
     s16 dx = sprite->sLeaderX - sprite->sTrailX;
     s16 dy = sprite->sLeaderY - sprite->sTrailY;
-    u8 frame, tick = sprite->sPose & 31;
+    u8 frame, tick = IdleTick(sprite);
+    u8 greeting = UpdateGreeting(sprite, remaining);
     const void *tiles;
     u16 size;
 
@@ -177,6 +183,17 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         sprite->oam.matrixNum = dx > 0 ? 8 : 0;
     if (info)
     {
+        // Glance to either side after a pause. Rotate the facing vector
+        // without moving the trail or interrupting eye contact.
+        if (remaining || greeting || sprite->invisible)
+            tick = 0;
+        else if ((tick >= 96 && tick < 116) || (tick >= 128 && tick < 148))
+        {
+            s16 oldX = dx;
+            dx = tick < 128 ? -dy : dy;
+            dy = tick < 128 ? oldX : -oldX;
+            sprite->oam.matrixNum = dx > 0 ? 8 : 0;
+        }
         frame = dx ? 2 : (dy < 0);
         tiles = info->images[frame].data;
         size = info->images[frame].size;
@@ -193,14 +210,15 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         // Give the push-off a small lift before the second pose lands.
         if (remaining >= 9 && remaining <= 14)
             sprite->y--;
-        frame = remaining ? (remaining <= 8) : (tick >> 4);
+        frame = remaining ? (remaining <= 8) : ((tick >> 4) & 1);
         tiles = GetMonIconTiles(sprite->sIcon, TRUE) + frame * ICON_BYTES;
         size = ICON_BYTES;
     }
     if (sprite->invisible || ((sprite->sPose >> 5) & 3) != frame)
         RequestSpriteCopy(tiles, (u8 *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), size);
-    sprite->sPose = (UpdateGreeting(sprite, remaining) << 7)
-                  | (frame << 5) | (remaining ? 0 : ((tick + 1) & 31));
+    tick = remaining ? 0 : tick + 1;
+    sprite->sPose = (greeting << 7) | (frame << 5)
+                  | ((tick & 0xE0) << 6) | (tick & 31);
     sprite->invisible = FALSE;
 }
 
