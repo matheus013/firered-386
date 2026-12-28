@@ -13,6 +13,13 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'AzaleaRain_Text_Request': 'Dizem que o bocejo de um SLOWPOKE trouxe chuva a AZALEA.\\pConsegue ouvir? Veja a margem a oeste da escada no B1F do POÇO SLOWPOKE.',
+    'AzaleaRain_Text_Thanks': 'Você ouviu também! Vou contar a KURT que a lenda ainda vive.\\pLeve estas NET BALLS para a próxima visita ao poço.',
+    'AzaleaRain_Text_Echo': 'Um bocejo ecoa pelo poço! Gotas caem na água.\\pAvise o montanhista na casa em AZALEA.',
+    'AzaleaRain_Text_Rest': 'SLOWPOKE observa as ondas na água.',
+    'SafariRelief_Text_Wait': 'O navio com os remédios sumiu no mar!\\pFale com o navegador no 2F do estaleiro de SLATEPORT.',
+    'SafariRelief_Text_Crate': 'Você guiou nosso navio! Os remédios chegaram.\\pLeve isto para sua equipe.',
+    'SafariRelief_Text_Thanks': 'Os POKéMON feridos melhoraram graças a você!\\pA reserva ainda está fechada.',
     'ShipLog_Text_Celio': 'Vimos um meteoro! Ajude CELIO em ONE ISLAND para obter o RAINBOW PASS.',
     'ShipLog_Text_Mossdeep': 'Enviei o diário de bordo ao CENTRO ESPACIAL de MOSSDEEP.\\pPergunte sobre o meteoro à equipe do 1F.',
     'ShipLog_Text_Ferry': 'Embarque em VERMILION para BIRTH ISLAND.\\pSiga a pedra com o menor número de passos possível!',
