@@ -439,10 +439,10 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
-| Johto | 202 | 94 conexões direcionadas e 548 saídas. [Safari, Mt. Silver e Equipe Rocket](map-audits/region-interiors.md#safari-mt-silver-e-equipe-rocket) com percursos de ida e volta. [Cavernas e ilhas](map-audits/region-interiors.md#cavernas-e-ilhas) com quatro acessos pela Rota 41. [Ruínas de Alph e torres](map-audits/region-interiors.md#ruínas-de-alph-e-torres-de-ecruteak) validadas por percursos locais. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
+| Johto | 204 | 94 conexões direcionadas e 556 saídas. [Safari, Mt. Silver e Equipe Rocket](map-audits/region-interiors.md#safari-mt-silver-e-equipe-rocket) com percursos de ida e volta. [Cavernas e ilhas](map-audits/region-interiors.md#cavernas-e-ilhas) com quatro acessos pela Rota 41. [Ruínas de Alph e torres](map-audits/region-interiors.md#ruínas-de-alph-e-torres-de-ecruteak) validadas por percursos locais. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
 | Hoenn | 246 | 114 conexões de borda, 12 de mergulho e 700 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 448 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+Os 450 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
 (26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
@@ -542,7 +542,7 @@ Os instaladores de 15 lotes externos preservaram a ordem das passagens. A [revis
 
 ## Interiores, serviços e orientação
 
-Os museus de Slateport e Lilycove oferecem 34 interações em 62 pontos com 33 textos distintos. O mGBA validou um ponto de cada interação em inglês e PT-BR, incluindo as instruções de mergulho. Os 25 Centros das duas regiões têm um cientista que abre o editor de atributos. Os testes de cada Centro começaram no próprio interior.
+Os museus de Slateport e Lilycove oferecem 34 interações em 62 pontos com 33 textos distintos. O mGBA validou um ponto de cada interação em inglês e PT-BR, incluindo as instruções de mergulho. Os 27 Centros das duas regiões têm um cientista que abre o editor de atributos. Os testes de cada Centro começaram no próprio interior.
 
 O porto de Vermilion mostra os dois destinos após a Liga. Na Rota 30, a casa do Sr. Pokémon oferece uma avaliação de amizade e um diário de viagem. A bolsa de Birch avisa sobre o PC e o combate antes da escolha. O guia do Sky Pillar registra a chegada. O percurso de Surf desde a Rota 131, subida e volta passou com 298 comandos e 23 capturas no mGBA. O [relatório de design](GAME_DESIGN_REVIEW.md) detalha cobertura e pendências.
 
@@ -562,7 +562,7 @@ mudanças de grupo, a reinstalação e a recusa quando faltam IDs de grupo.
 | 43 · Hoenn | 125 | 3 |
 | 44 · Johto | 127 | 1 |
 | 45 · Interiores de Hoenn | 121 | 7 |
-| 46 · Interiores de Johto | 75 | 53 |
+| 46 · Interiores de Johto | 77 | 51 |
 
 ### Memória e restauração da tela
 
