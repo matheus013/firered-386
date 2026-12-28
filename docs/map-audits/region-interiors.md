@@ -15,7 +15,7 @@ recebe comandos de movimento e de Surf, com repelente e treinadores inativos.
 |---|---|---|
 | `test_dragons_den.py` | 230 comandos do ginásio de Blackthorn ao santuário, com quatro usos de Surf. | A entrada, a caverna e o santuário usam o marcador de Blackthorn. Sem evento do ancião. |
 | `test_ice_path.py` | 378 comandos entre a Rota 44 e Blackthorn pelos cinco mapas. | A queda virou escada bidirecional, o piso rachado permanece estável e uma rocha já está posicionada no B2F. |
-| `test_union_cave.py` | 268 comandos da Rota 33 até o lago no B2F, incluindo três pares de escadas. | Duas saídas aguardam o exterior das Ruínas de Alph. |
+| `test_union_cave.py` | 268 comandos da Rota 33 até o lago no B2F, incluindo três pares de escadas. | As duas passagens para Alph têm teste próprio com Surf. |
 
 O teste `test_johto_cave_save.py` grava em terra firme no santuário de
 Dragon’s Den, no B4F de Ice Path e no B2F de Union Cave. Em cada caso,
@@ -26,6 +26,23 @@ Após o piloto de Johto, aplique `scripts/install_dragons_den.py`,
 `scripts/install_ice_path.py` e `scripts/install_union_cave.py` nessa ordem,
 a partir da raiz. A repetição dos três instaladores não alterou arquivos.
 Os novos andares cobrem a geografia. Ainda faltam eventos e encontros.
+
+## Ruínas de Alph e torres de Ecruteak
+
+| Teste no mGBA | Percurso | Limite |
+|---|---|---|
+| `test_alph.py` | Portões das rotas 32 e 36, laboratório, subsolo e dois acessos de Union Cave. | Os marcadores usam as rotas vizinhas. |
+| `test_alph_surf.py` | 236 comandos da Rota 33 até as duas clareiras via Union Cave e de volta com Surf. | Repelente e treinadores inativos. |
+| `test_alph_chambers.py` | Quatro percursos pelas salas de inscrições até o subsolo e quatro retornos pela porta de entrada. | As portas internas ficam abertas. Faltam os quebra-cabeças, recompensas e encontros. |
+| `test_burned_tower.py` | 175 comandos do ginásio à queda no piso central e de volta pela escada lateral. | O buraco fica aberto antes dos eventos de história. |
+| `test_bell_tower.py` | 493 comandos da rua até o telhado e de volta pelas salas dos sábios, Bellchime Trail e nove andares. | Telhado diurno, sem eventos de história. A entrada fica no anexo dos sábios. |
+| `test_johto_tower_save.py` | Gravação, reinicialização, leitura da memória flash e saída no B1F da Burned Tower, no 8F da Bell Tower e na quarta sala de inscrições. | Um ponto por local. |
+
+Os instaladores `scripts/install_burned_tower.py`, `scripts/install_alph.py` e
+`scripts/install_bell_tower.py` reutilizam o registro de mapas versionado.
+Reaplicar os três na árvore atual preserva os índices. Ao regenerar Union Cave,
+reaplique o instalador de Alph para reconectar as duas saídas. A contagem
+de saídas usa os registros de mapa e exclui quedas acionadas por script.
 
 ## Pontos de interesse
 
