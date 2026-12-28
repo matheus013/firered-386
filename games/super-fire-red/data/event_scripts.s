@@ -740,6 +740,9 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_MahoganyTown_Gym/scripts.inc"
 	.include "data/maps/Johto_BlackthornCity_Gym/scripts.inc"
 	.include "data/maps/Johto_GoldenrodCity_TrainStation/scripts.inc"
+	.include "data/maps/Johto_DragonsDen_Entrance/scripts.inc"
+	.include "data/maps/Johto_DragonsDen_Cavern/scripts.inc"
+	.include "data/maps/Johto_DragonsDen_Shrine/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"

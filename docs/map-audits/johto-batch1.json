@@ -279,9 +279,7 @@
         "y": 49
       },
       "world_map_flag": "FLAG_WORLD_MAP_BLACKTHORN_CITY",
-      "closed_doors": [
-        "DragonsDenEntrance"
-      ]
+      "closed_doors": []
     },
     "CianwoodCity": {
       "heal_location": {

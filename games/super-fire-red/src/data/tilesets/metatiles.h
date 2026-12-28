@@ -480,3 +480,9 @@ const u32 gMetatileAttributes_JohtoGymSootopolisGym[] = INCBIN_U32("data/tileset
 
 const u16 gMetatiles_JohtoGymBlackthornGym[] = INCBIN_U16("data/tilesets/secondary/johto_gym_blackthorn_gym/metatiles.bin");
 const u32 gMetatileAttributes_JohtoGymBlackthornGym[] = INCBIN_U32("data/tilesets/secondary/johto_gym_blackthorn_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoCaveDragonsDen[] = INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/metatiles.bin");
+const u32 gMetatileAttributes_JohtoCaveDragonsDen[] = INCBIN_U32("data/tilesets/secondary/johto_cave_dragons_den/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoDragonsDenShrine[] = INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/metatiles.bin");
+const u32 gMetatileAttributes_JohtoDragonsDenShrine[] = INCBIN_U32("data/tilesets/secondary/johto_dragons_den_shrine/metatile_attributes.bin");

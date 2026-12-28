@@ -1824,3 +1824,25 @@ const struct Tileset gTileset_JohtoGymBlackthornGym =
     .metatileAttributes = gMetatileAttributes_JohtoGymBlackthornGym,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_JohtoCaveDragonsDen =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoCaveDragonsDen,
+    .palettes = gTilesetPalettes_JohtoCaveDragonsDen,
+    .metatiles = gMetatiles_JohtoCaveDragonsDen,
+    .metatileAttributes = gMetatileAttributes_JohtoCaveDragonsDen,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoDragonsDenShrine =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoDragonsDenShrine,
+    .palettes = gTilesetPalettes_JohtoDragonsDenShrine,
+    .metatiles = gMetatiles_JohtoDragonsDenShrine,
+    .metatileAttributes = gMetatileAttributes_JohtoDragonsDenShrine,
+    .callback = NULL,
+};

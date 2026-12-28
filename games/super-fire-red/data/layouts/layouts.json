@@ -7554,6 +7554,42 @@
       "blockdata_filepath": "data/layouts/Johto_BlackthornCity_Gym/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_DRAGONS_DEN_ENTRANCE",
+      "name": "Johto_DragonsDen_Entrance_Layout",
+      "width": 10,
+      "height": 18,
+      "primary_tileset": "gTileset_JohtoPilotGeneral",
+      "secondary_tileset": "gTileset_JohtoCaveDragonsDen",
+      "border_filepath": "data/layouts/Johto_DragonsDen_Entrance/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_DragonsDen_Entrance/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_DRAGONS_DEN_CAVERN",
+      "name": "Johto_DragonsDen_Cavern_Layout",
+      "width": 60,
+      "height": 54,
+      "primary_tileset": "gTileset_JohtoPilotNorthEast",
+      "secondary_tileset": "gTileset_JohtoCaveDragonsDen",
+      "border_filepath": "data/layouts/Johto_DragonsDen_Cavern/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_DragonsDen_Cavern/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_DRAGONS_DEN_SHRINE",
+      "name": "Johto_DragonsDen_Shrine_Layout",
+      "width": 14,
+      "height": 18,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoDragonsDenShrine",
+      "border_filepath": "data/layouts/Johto_DragonsDen_Shrine/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_DragonsDen_Shrine/map.bin",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }

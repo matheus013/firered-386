@@ -3312,3 +3312,37 @@ const u16 gTilesetPalettes_JohtoGymBlackthornGym[][16] = {
     INCBIN_U16("data/tilesets/secondary/johto_gym_blackthorn_gym/palettes/11.gbapal"),
     INCBIN_U16("data/tilesets/secondary/johto_gym_blackthorn_gym/palettes/12.gbapal"),
 };
+
+const u32 gTilesetTiles_JohtoCaveDragonsDen[] = INCBIN_U32("data/tilesets/secondary/johto_cave_dragons_den/tiles.4bpp.lz");
+const u16 gTilesetPalettes_JohtoCaveDragonsDen[][16] = {
+    INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_cave_dragons_den/palettes/12.gbapal"),
+};
+
+const u32 gTilesetTiles_JohtoDragonsDenShrine[] = INCBIN_U32("data/tilesets/secondary/johto_dragons_den_shrine/tiles.4bpp.lz");
+const u16 gTilesetPalettes_JohtoDragonsDenShrine[][16] = {
+    INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/12.gbapal"),
+};

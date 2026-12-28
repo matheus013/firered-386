@@ -48,9 +48,10 @@ def symbol(key):
     return 'JohtoGym' + ''.join(word.title() for word in key.split('_'))
 
 
-def tileset(game, hns, key, used, names):
+def tileset(game, hns, key, used, names, *, rules=RULES, prefix="johto_gym_", label=None):
+    label = label or symbol(key)
     src = hns/'data/tilesets/secondary'/key
-    folder = 'johto_gym_' + key
+    folder = prefix + key
     dst = game/'data/tilesets/secondary'/folder
     (dst/'palettes').mkdir(parents=True, exist_ok=True)
     for file in ['tiles.png', 'metatiles.bin', *(f'palettes/{i:02}.pal' for i in range(13))]:
@@ -60,7 +61,7 @@ def tileset(game, hns, key, used, names):
     for i in used:
         value = attrs[i]
         kind = value & 255
-        out[i*4:i*4+4] = convert_attributes(struct.pack('<H', value), {kind: RULES[names[kind]]})
+        out[i*4:i*4+4] = convert_attributes(struct.pack('<H', value), {kind: rules[names[kind]]})
         if key == 'ecruteak_city_gym':
             # Keep the dark cover over the path, but below the player and follower.
             out[i*4+3] = (out[i*4+3] & ~0x60) | 0x20
@@ -68,12 +69,12 @@ def tileset(game, hns, key, used, names):
     for file in ('graphics.h', 'headers.h', 'metatiles.h'):
         path = game/'src/data/tilesets'/file
         text = path.read_text(encoding='utf8')
-        if symbol(key) in text:
+        if label in text:
             continue
         start = text.rindex('const ', 0, text.index('JohtoPilotGateStandard'))
         end = text.index('\n', text.index('metatile_attributes.bin', start)) if file == 'metatiles.h' else text.index('};', start) + 2
         template = text[start:end]
-        block = template.replace('JohtoPilotGateStandard', symbol(key)).replace('johto_pilot_gate_standard', folder)
+        block = template.replace('JohtoPilotGateStandard', label).replace('johto_pilot_gate_standard', folder)
         path.write_bytes((text.rstrip() + '\n\n' + block + '\n').encode())
 
 
