@@ -79,6 +79,7 @@ static const struct SpriteTemplate sFollowerTemplate = {
 #define sFromY data[6]
 #define sPose data[7] // Idle tick (0-4,11-13), uploaded frame (5-6), greeting progress (7-10).
 #define FOLLOWER_EAVE (1 << 14)
+#define FOLLOWER_DOUBLE_HOP (1 << 15)
 
 static u8 IdleTick(const struct Sprite *sprite)
 {
@@ -143,21 +144,36 @@ static struct Sprite *NewFollower(u16 icon, s16 x, s16 y)
     return sprite;
 }
 
-// One greeting per turn toward the companion. Saturate at the last sample
-// until the player looks away or resumes walking.
+// Face the companion for one greeting. A repeats it after landing, with
+// a second hop at the friendship evolution threshold. Never consume input.
 static u8 UpdateGreeting(struct Sprite *sprite, s16 remaining)
 {
     static const u8 sHeight[] = {0, 1, 2, 3, 4, 4, 4, 4, 3, 2, 1, 0};
+    static const u8 sDoubleHeight[] = {0, 1, 2, 3, 3, 2, 1, 0, 1, 2, 3, 4, 3, 2, 1, 0};
     s16 x, y;
     u8 step = (sprite->sPose >> 7) & 15;
+    bool8 doubleHop = (sprite->sPose & FOLLOWER_DOUBLE_HOP) != 0;
+    sprite->sPose &= ~FOLLOWER_DOUBLE_HOP;
     if (remaining || sprite->invisible)
         return 0;
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
     if (x != sprite->sTrailX || y != sprite->sTrailY)
         return 0;
-    if (step < ARRAY_COUNT(sHeight) - 1)
-        step++;
-    sprite->y -= sHeight[step];
+    if (!doubleHop && step == ARRAY_COUNT(sHeight) - 1)
+    {
+        if (!JOY_NEW(A_BUTTON))
+            return step;
+        doubleHop = GetMonData(&gPlayerParty[0], MON_DATA_FRIENDSHIP) >= 220;
+        step = 0;
+    }
+    step++;
+    if (doubleHop)
+    {
+        if (step == ARRAY_COUNT(sDoubleHeight) - 1)
+            return ARRAY_COUNT(sHeight) - 1;
+        sprite->sPose |= FOLLOWER_DOUBLE_HOP;
+    }
+    sprite->y -= doubleHop ? sDoubleHeight[step] : sHeight[step];
     return step;
 }
 
@@ -555,7 +571,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     if (sprite->invisible || ((sprite->sPose >> 5) & 3) != frame)
         RequestSpriteCopy(tiles, (u8 *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), size);
     tick = remaining && !flight ? 0 : tick + 1;
-    sprite->sPose = (sprite->sPose & FOLLOWER_EAVE) | (greeting << 7) | (frame << 5)
+    sprite->sPose = (sprite->sPose & (FOLLOWER_EAVE | FOLLOWER_DOUBLE_HOP)) | (greeting << 7) | (frame << 5)
                   | ((tick & 0xE0) << 6) | (tick & 31);
     sprite->invisible = FALSE;
 }

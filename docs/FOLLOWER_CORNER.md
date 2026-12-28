@@ -288,3 +288,25 @@ e sua paleta na rua, a liberação de ambos nos interiores e o retorno visível
 a um bloco do jogador após o primeiro passo. Há uma verificação extra com o
 menu do elevador aberto. As capturas e o log ficam em $BUILD/follower-interiors.
 O teste não examina cada quadro dos fades nem valida o restante da campanha.
+
+## Gesto de amizade com A
+
+Na rua, vire para o acompanhante e espere o salto de saudação terminar.
+Aperte A para receber outro salto. A partir de 220 de amizade, ele dá dois
+saltos curtos seguidos. O limite acompanha a evolução por amizade do jogo.
+O gesto não aumenta a amizade, não abre diálogo e não captura o comando A.
+Andar ou olhar para outro lado encerra o gesto. Segurar A não o repete.
+A consulta de amizade acontece apenas ao iniciar uma resposta. A animação
+reaproveita o sprite e o espaço de estado existentes.
+
+Em uma cópia descartável, rode com DEWFORD_ACTIVE sem definir:
+
+~~~sh
+python3 games/super-fire-red/scripts/test_follower_affection.py "$BUILD" /tmp/after
+~~~
+
+Para medir a diferença, repita com outra pasta de saída e a opção
+--baseline /tmp/before.c apontando para a versão anterior de party_follower.c.
+O teste no mGBA compara as alturas quadro a quadro para Rattata (0, 219, 220
+e 255 com interrupção), Pikachu (255) e Taillow (70 e 255). São 374 quadros
+por versão. Os casos completos gravam os saltos em step20 e step21.
