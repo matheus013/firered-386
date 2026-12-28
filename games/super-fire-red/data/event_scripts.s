@@ -749,6 +749,8 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_IcePath_B4F/scripts.inc"
 	.include "data/maps/Johto_UnionCave_B1F/scripts.inc"
 	.include "data/maps/Johto_UnionCave_B2F/scripts.inc"
+	.include "data/maps/Johto_BurnedTower_1F/scripts.inc"
+	.include "data/maps/Johto_BurnedTower_B1F/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"

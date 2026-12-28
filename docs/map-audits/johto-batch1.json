@@ -239,7 +239,6 @@
       },
       "world_map_flag": "FLAG_WORLD_MAP_ECRUTEAK_CITY",
       "closed_doors": [
-        "BurnedTower_1F",
         "EcruteakCity_SageOffice2",
         "TinTower_1F",
         "BattleFrontier_BattleTowerLobby"

@@ -3346,3 +3346,20 @@ const u16 gTilesetPalettes_JohtoDragonsDenShrine[][16] = {
     INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/11.gbapal"),
     INCBIN_U16("data/tilesets/secondary/johto_dragons_den_shrine/palettes/12.gbapal"),
 };
+
+const u32 gTilesetTiles_JohtoBurnedTower[] = INCBIN_U32("data/tilesets/secondary/johto_burned_tower/tiles.4bpp.lz");
+const u16 gTilesetPalettes_JohtoBurnedTower[][16] = {
+    INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/12.gbapal"),
+};

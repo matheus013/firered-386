@@ -1846,3 +1846,14 @@ const struct Tileset gTileset_JohtoDragonsDenShrine =
     .metatileAttributes = gMetatileAttributes_JohtoDragonsDenShrine,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_JohtoBurnedTower =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoBurnedTower,
+    .palettes = gTilesetPalettes_JohtoBurnedTower,
+    .metatiles = gMetatiles_JohtoBurnedTower,
+    .metatileAttributes = gMetatileAttributes_JohtoBurnedTower,
+    .callback = NULL,
+};

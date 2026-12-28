@@ -7662,6 +7662,30 @@
       "blockdata_filepath": "data/layouts/Johto_UnionCave_B2F/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_BURNED_TOWER_1F",
+      "name": "Johto_BurnedTower_1F_Layout",
+      "width": 27,
+      "height": 25,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoBurnedTower",
+      "border_filepath": "data/layouts/Johto_BurnedTower_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_BurnedTower_1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_BURNED_TOWER_B1F",
+      "name": "Johto_BurnedTower_B1F_Layout",
+      "width": 28,
+      "height": 19,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoBurnedTower",
+      "border_filepath": "data/layouts/Johto_BurnedTower_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_BurnedTower_B1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }

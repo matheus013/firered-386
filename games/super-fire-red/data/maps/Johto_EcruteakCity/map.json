@@ -221,6 +221,13 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_ECRUTEAK_CITY_GYM",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_BURNED_TOWER_1F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
