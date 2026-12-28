@@ -4,6 +4,7 @@ FireRed draws townspeople with four shared palettes (blue, pink, green, white) i
 single "special" slot per map, so, like FireRed's own Ruby/Sapphire Brendan, an imported sprite is
 redrawn on whichever of the four palettes fits it best: every used colour goes to the nearest colour
 of that palette (index 0 stays transparent). The colour error is reported so the choice is auditable.
+Three Johto NPCs use dedicated palettes in the special slot on separate maps.
 A 9-frame Emerald sheet gets a tenth frame (a copy of frame 0) because FireRed's standard animation
 table also uses frame 9 (raise hand).
 """
@@ -18,6 +19,14 @@ PALETTES = {  # FireRed tag -> (palette file, slot)
     'OBJ_EVENT_PAL_TAG_NPC_PINK': ('npc_pink.pal', 'PALSLOT_NPC_2'),
     'OBJ_EVENT_PAL_TAG_NPC_GREEN': ('npc_green.pal', 'PALSLOT_NPC_3'),
     'OBJ_EVENT_PAL_TAG_NPC_WHITE': ('npc_white.pal', 'PALSLOT_NPC_4'),
+}
+
+
+# HNS gObjectEventPal_Npc3 points at npc_blue.pal, not npc_3.pal.
+SPECIAL = {
+    'PROF_ELM': ('elm.pal', 'johto_elm', 'OBJ_EVENT_PAL_TAG_JOHTO_ELM'),
+    'SILVER': ('silver.pal', 'johto_silver', 'OBJ_EVENT_PAL_TAG_JOHTO_SILVER'),
+    'JOHTO_MOM': ('npc_blue.pal', 'johto_mom', 'OBJ_EVENT_PAL_TAG_JOHTO_MOM'),
 }
 
 
@@ -98,6 +107,8 @@ def main():
         order = list(range(10))
     else:
         raise ValueError(f'{frames} frames; expected 9 or 10, or pass --frames')
+    if a.const in SPECIAL:
+        a.pal = a.pal.with_name(SPECIAL[a.const][0])
     source = jasc(a.pal)
     choices = {}
     for tag, (file, slot) in PALETTES.items():
@@ -105,6 +116,13 @@ def main():
         choices[tag] = (*remap(image, source, target), target, slot)
     tag = min(choices, key=lambda t: choices[t][1])
     mapping, cost, worst, target, slot = choices[tag]
+    if a.const in SPECIAL:
+        _, filename, tag = SPECIAL[a.const]
+        target = [rgb or (0, 0, 0) for rgb in source]
+        mapping = dict(enumerate(range(16)))
+        slot, cost, worst = 'PALSLOT_NPC_SPECIAL', 0, 0
+        pal = g / 'graphics/object_events/palettes' / (filename + '.pal')
+        pal.write_text('JASC-PAL\n0100\n16\n' + ''.join('%d %d %d\n' % rgb for rgb in target), newline='\n')
     out = Image.new('P', image.size)
     out.putdata([mapping[v] for v in image.get_flattened_data()])
     out.putpalette([c for colour in target for c in colour])
@@ -147,6 +165,8 @@ def main():
         'palette_tag': tag, 'frames_in_source': frames, 'mean_squared_rgb_error_per_pixel':
         round(cost / max(1, sum(1 for v in image.get_flattened_data() if v)), 2), 'worst_colour_distance': round(worst, 1),
         'alternatives': {t: round(c[1]) for t, c in choices.items()}}
+    if a.const in SPECIAL:
+        report['sprites'][const].update(source_palette=a.pal.name, palette_slot=slot)
     a.report.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(const, tag, 'worst colour distance', round(worst, 1))
 

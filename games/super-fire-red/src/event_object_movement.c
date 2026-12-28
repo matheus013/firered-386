@@ -468,6 +468,9 @@ static const u8 gInitialMovementTypeFacingDirections[MOVEMENT_TYPES_COUNT] = {
 #define OBJ_EVENT_PAL_TAG_RS_GROUDON                  0x1119
 #define OBJ_EVENT_PAL_TAG_RS_GROUDON_REFLECTION       0x111A
 #define OBJ_EVENT_PAL_TAG_RS_SUBMARINE_SHADOW         0x111B
+#define OBJ_EVENT_PAL_TAG_JOHTO_ELM                   0x111C
+#define OBJ_EVENT_PAL_TAG_JOHTO_SILVER                0x111D
+#define OBJ_EVENT_PAL_TAG_JOHTO_MOM                   0x111E
 #define OBJ_EVENT_PAL_TAG_NONE                        0x11FF
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -496,6 +499,9 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_PlayerReflection,        OBJ_EVENT_PAL_TAG_PLAYER_GREEN_REFLECTION},
     {gObjectEventPal_Meteorite,               OBJ_EVENT_PAL_TAG_METEORITE},
     {gObjectEventPal_SSAnne,                  OBJ_EVENT_PAL_TAG_SS_ANNE},
+    {gObjectEventPal_ProfElm, OBJ_EVENT_PAL_TAG_JOHTO_ELM},
+    {gObjectEventPal_Silver, OBJ_EVENT_PAL_TAG_JOHTO_SILVER},
+    {gObjectEventPal_JohtoMom, OBJ_EVENT_PAL_TAG_JOHTO_MOM},
     {gObjectEventPal_Seagallop,               OBJ_EVENT_PAL_TAG_SEAGALLOP},
     {},
 };
@@ -598,7 +604,22 @@ static const u16 sGreenNPCReflectionPaletteTags[] = {
     OBJ_EVENT_PAL_TAG_NPC_GREEN_REFLECTION,
 };
 
+static const u16 sProfElmReflectionPaletteTags[] = {
+    OBJ_EVENT_PAL_TAG_JOHTO_ELM, OBJ_EVENT_PAL_TAG_JOHTO_ELM, OBJ_EVENT_PAL_TAG_JOHTO_ELM, OBJ_EVENT_PAL_TAG_JOHTO_ELM,
+};
+
+static const u16 sSilverReflectionPaletteTags[] = {
+    OBJ_EVENT_PAL_TAG_JOHTO_SILVER, OBJ_EVENT_PAL_TAG_JOHTO_SILVER, OBJ_EVENT_PAL_TAG_JOHTO_SILVER, OBJ_EVENT_PAL_TAG_JOHTO_SILVER,
+};
+
+static const u16 sJohtoMomReflectionPaletteTags[] = {
+    OBJ_EVENT_PAL_TAG_JOHTO_MOM, OBJ_EVENT_PAL_TAG_JOHTO_MOM, OBJ_EVENT_PAL_TAG_JOHTO_MOM, OBJ_EVENT_PAL_TAG_JOHTO_MOM,
+};
+
 static const struct PairedPalettes gSpecialObjectReflectionPaletteSets[] = {
+    {OBJ_EVENT_PAL_TAG_JOHTO_MOM, sJohtoMomReflectionPaletteTags},
+    {OBJ_EVENT_PAL_TAG_JOHTO_SILVER, sSilverReflectionPaletteTags},
+    {OBJ_EVENT_PAL_TAG_JOHTO_ELM, sProfElmReflectionPaletteTags},
     {OBJ_EVENT_PAL_TAG_PLAYER_RED,          sPlayerReflectionPaletteTags},
     {OBJ_EVENT_PAL_TAG_PLAYER_GREEN,        sPlayerReflectionPaletteTags},
     {OBJ_EVENT_PAL_TAG_RS_QUINTY_PLUMP,     sRSQuintyPlumpReflectionPaletteTags},

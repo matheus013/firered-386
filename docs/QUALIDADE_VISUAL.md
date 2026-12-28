@@ -26,7 +26,7 @@ passar atrás de árvores, placas e telhados sem cortar a cabeça do personagem.
 ## Sprites
 
 A [auditoria de 13 sprites](map-audits/pilot-sprites.json) mede a distância entre
-as cores originais e as quatro paletas compartilhadas de NPCs. A ordem inicial
+as cores originais e as quatro paletas compartilhadas de NPCs. Antes das correções, a ordem inicial
 de revisão por erro quadrático médio RGB é Twin (1.868,94), Silver (1.163,46),
 as duas versões de Vigoroth (1.012,11) e a mãe de Johto (808,22).
 Essa medida ajuda a escolher onde olhar primeiro. Ela não mede a legibilidade
@@ -70,3 +70,18 @@ a travessia dessa rota. A conferência de 26 quadros em 4bpp e 160 transferênci
 em 512 ciclos cobre a sequência de atualização. A aparência de cada cachoeira
 ainda precisa de inspeção no próprio mapa. Os números indicam referências
 a tiles, sem medir quantos pixels ficam visíveis sob as camadas superiores.
+
+
+## Cores restauradas em Johto
+
+Silver, Elm e a mãe em New Bark usam as paletas próprias da referência HNS.
+Cada personagem usa o banco especial em um mapa diferente. A mãe usa
+`npc_blue.pal`, conforme o vínculo da referência. As quatro paletas
+compartilhadas permanecem intactas.
+
+Os 32 bytes do banco de cores de cada personagem foram conferidos no mGBA.
+Nas capturas antes e depois, as diferenças ficaram dentro da área dos sprites.
+Mudaram 163 pixels em Silver, 150 em Elm e 104 na mãe. As imagens locais ficam
+em `games/super-fire-red/output/tests/npc-colors/`. Para novas revisões, mostrar
+o mesmo enquadramento antes e depois e incluir dois instantes quando houver
+animação. Verificar também a convivência com outros usuários do banco especial.

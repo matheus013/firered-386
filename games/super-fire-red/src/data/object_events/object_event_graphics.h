@@ -256,3 +256,9 @@ const u16 gObjectEventPic_Silver[] = INCBIN_U16("graphics/object_events/pics/peo
 const u16 gObjectEventPic_Zigzagoon[] = INCBIN_U16("graphics/object_events/pics/people/zigzagoon.4bpp"); // pokeemerald 731ad5b graphics/object_events/pics/pokemon/zigzagoon.png
 
 const u16 gObjectEventPic_BirchsBag[] = INCBIN_U16("graphics/object_events/pics/people/birchs_bag.4bpp"); // pokeemerald 731ad5b graphics/object_events/pics/misc/birchs_bag.png
+
+const u16 gObjectEventPal_ProfElm[] = INCBIN_U16("graphics/object_events/palettes/johto_elm.gbapal");
+
+const u16 gObjectEventPal_Silver[] = INCBIN_U16("graphics/object_events/palettes/johto_silver.gbapal");
+
+const u16 gObjectEventPal_JohtoMom[] = INCBIN_U16("graphics/object_events/palettes/johto_mom.gbapal");

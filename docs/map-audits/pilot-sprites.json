@@ -115,44 +115,50 @@
     "OBJ_EVENT_GFX_JOHTO_MOM": {
       "source": "HNS_modern bf25b6e graphics/object_events/pics/people/mom.png",
       "source_png": "HNS_modern/graphics/object_events/pics/people/mom.png",
-      "palette_tag": "OBJ_EVENT_PAL_TAG_NPC_GREEN",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_JOHTO_MOM",
       "frames_in_source": 9,
-      "mean_squared_rgb_error_per_pixel": 808.22,
-      "worst_colour_distance": 66.9,
+      "mean_squared_rgb_error_per_pixel": 0.0,
+      "worst_colour_distance": 0,
       "alternatives": {
-        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 2734947,
-        "OBJ_EVENT_PAL_TAG_NPC_PINK": 3736096,
-        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 1654422,
-        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 1711221
-      }
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 0,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 1902139,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 2617945,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 1630104
+      },
+      "source_palette": "npc_blue.pal",
+      "palette_slot": "PALSLOT_NPC_SPECIAL"
     },
     "OBJ_EVENT_GFX_PROF_ELM": {
       "source": "HNS_modern bf25b6e graphics/object_events/pics/people/special/elm.png",
       "source_png": "HNS_modern/graphics/object_events/pics/people/special/elm.png",
-      "palette_tag": "OBJ_EVENT_PAL_TAG_NPC_WHITE",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_JOHTO_ELM",
       "frames_in_source": 9,
-      "mean_squared_rgb_error_per_pixel": 750.85,
-      "worst_colour_distance": 53.5,
+      "mean_squared_rgb_error_per_pixel": 0.0,
+      "worst_colour_distance": 0,
       "alternatives": {
         "OBJ_EVENT_PAL_TAG_NPC_BLUE": 3103563,
         "OBJ_EVENT_PAL_TAG_NPC_PINK": 2051341,
         "OBJ_EVENT_PAL_TAG_NPC_GREEN": 2792061,
         "OBJ_EVENT_PAL_TAG_NPC_WHITE": 1595561
-      }
+      },
+      "source_palette": "elm.pal",
+      "palette_slot": "PALSLOT_NPC_SPECIAL"
     },
     "OBJ_EVENT_GFX_SILVER": {
       "source": "HNS_modern bf25b6e graphics/object_events/pics/people/special/silver.png",
       "source_png": "HNS_modern/graphics/object_events/pics/people/special/silver.png",
-      "palette_tag": "OBJ_EVENT_PAL_TAG_NPC_BLUE",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_JOHTO_SILVER",
       "frames_in_source": 9,
-      "mean_squared_rgb_error_per_pixel": 1163.46,
-      "worst_colour_distance": 45.5,
+      "mean_squared_rgb_error_per_pixel": 0.0,
+      "worst_colour_distance": 0,
       "alternatives": {
         "OBJ_EVENT_PAL_TAG_NPC_BLUE": 2450247,
         "OBJ_EVENT_PAL_TAG_NPC_PINK": 5187474,
         "OBJ_EVENT_PAL_TAG_NPC_GREEN": 4830690,
         "OBJ_EVENT_PAL_TAG_NPC_WHITE": 2595745
-      }
+      },
+      "source_palette": "silver.pal",
+      "palette_slot": "PALSLOT_NPC_SPECIAL"
     },
     "OBJ_EVENT_GFX_ZIGZAGOON": {
       "source": "pokeemerald 731ad5b graphics/object_events/pics/pokemon/zigzagoon.png",

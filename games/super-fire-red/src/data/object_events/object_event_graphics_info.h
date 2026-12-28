@@ -3084,15 +3084,15 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VigorothFacingAway
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-// HNS_modern bf25b6e graphics/object_events/pics/people/mom.png; redrawn on FireRed palette OBJ_EVENT_PAL_TAG_NPC_GREEN.
+// HNS_modern bf25b6e graphics/object_events/pics/people/mom.png; original HNS palette in the special NPC slot.
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoMom = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_GREEN,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JOHTO_MOM,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 256,
     .width = 16,
     .height = 32,
-    .paletteSlot = PALSLOT_NPC_3,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .disableReflectionPaletteLoad = FALSE,
@@ -3104,15 +3104,15 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoMom = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-// HNS_modern bf25b6e graphics/object_events/pics/people/special/elm.png; redrawn on FireRed palette OBJ_EVENT_PAL_TAG_NPC_WHITE.
+// HNS_modern bf25b6e graphics/object_events/pics/people/special/elm.png; original HNS palette in the special NPC slot.
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ProfElm = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_WHITE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JOHTO_ELM,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 256,
     .width = 16,
     .height = 32,
-    .paletteSlot = PALSLOT_NPC_4,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .disableReflectionPaletteLoad = FALSE,
@@ -3124,15 +3124,15 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ProfElm = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-// HNS_modern bf25b6e graphics/object_events/pics/people/special/silver.png; redrawn on FireRed palette OBJ_EVENT_PAL_TAG_NPC_BLUE.
+// HNS_modern bf25b6e graphics/object_events/pics/people/special/silver.png; original HNS palette in the special NPC slot.
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Silver = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_BLUE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JOHTO_SILVER,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 256,
     .width = 16,
     .height = 32,
-    .paletteSlot = PALSLOT_NPC_1,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .disableReflectionPaletteLoad = FALSE,
