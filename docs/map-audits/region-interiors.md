@@ -27,6 +27,24 @@ Após o piloto de Johto, aplique `scripts/install_dragons_den.py`,
 a partir da raiz. A repetição dos três instaladores não alterou arquivos.
 Os novos andares cobrem a geografia. Ainda faltam eventos e encontros.
 
+## Cavernas e ilhas
+
+O lote acrescenta 11 mapas e 54 saídas. Os scripts em `games/super-fire-red/scripts` passaram no mGBA em percursos separados com posição inicial preparada, HMs, repelente e treinadores já vencidos.
+
+| Teste | Percurso verificado | Comandos |
+| --- | --- | ---: |
+| test_slowpoke_well.py | Centro de Azalea até a margem oposta de B2F e volta, com Surf nos dois pisos | 300 |
+| test_mortar.py | Rota 42, 1F sul, B1F, 1F norte, 2F e retorno pela cachoeira | 335 |
+| test_mortar_falls.py | Subida com HM07 e insígnia 7, seguida de descida | 82 |
+| test_whirl.py --city | Centro de Cianwood, quatro entradas da Rota 41 e retorno ao Centro | 424 |
+| test_whirl_deep.py | Praia sudeste até a câmara de Lugia e volta pela mesma entrada | 598 |
+
+`test_johto_island_save.py` gravou e recarregou em Slowpoke Well B2F, Mt. Mortar 2F e durante o Surf na Rota 41. Cada ponto teve uma etapa de gravação e uma de retomada após reiniciar.
+
+Os testes cobrem circulação. Faltam rotas alternativas entre escadas, eventos de história, NPCs, itens, encontros e a batalha de Lugia. A campanha completa segue sem validação.
+
+Os acompanhantes receberam 14 animações de nado e 13 de pulsação suave com duas poses. Os 64 casos de movimento no mGBA incluem curvas, interrupções e Surf na Rota 107.
+
 ## Ruínas de Alph e torres de Ecruteak
 
 | Teste no mGBA | Percurso | Limite |
