@@ -25,6 +25,18 @@ usando apenas os controles do jogo após a preparação. Foram registrados
 42 comandos e 15 capturas em uma sessão. O mesmo teste sem a opção
 `--seafloor` verificou a passagem de Sootopolis.
 
-As salas 2 a 9 ainda precisam de travessia no emulador. Faltam os
-quebra-cabeças de pedras, personagens, encontros, itens e eventos da
-campanha. O percurso com encontros ativos não foi avaliado.
+## Travessia integral
+
+```sh
+python3 -B games/super-fire-red/scripts/test_sootopolis_dive.py /tmp/sea-floor --all-rooms
+```
+
+O teste integral passou no mGBA com 396 comandos e 39 capturas em uma
+sessão. A partir do mesmo ponto preparado na Rota 128, percorreu as salas
+1 → 5 → 4 → 5 → 4 → 2 → 6 → 3 → 8 → 9, chegou à margem interna em
+(13, 41) e voltou pelas salas 8 → 3 → 7 → 2 → 1. As correntes das salas
+6 e 7 deslocaram o jogador automaticamente. O teste verificou posição,
+mapa e estado de Surf em cada etapa e terminou em (38, 27) na Rota 128.
+
+Faltam os quebra-cabeças de pedras, personagens, encontros, itens e eventos
+da campanha. O percurso com encontros ativos não foi avaliado.
