@@ -94,6 +94,8 @@ def bound_probe(x, y, dx, dy):
         '                | (sprite->oam.matrixNum ? 3 : ((sprite->sPose >> 5) & 3));')
 
 
+GLIDE = ["lapras", "omanyte", "kabuto", "voltorb"]
+
 def check_bound(row, out, species, direction, baseline):
     def pose(x, y):
         return 3 if x > 0 else 2 if x < 0 else int(y < 0)
@@ -102,7 +104,13 @@ def check_bound(row, out, species, direction, baseline):
     samples = [(((v >> 5) + 4) % 8 - 4, ((v >> 2) & 7) - 5, v & 3) for v in row[24:104]]
     (out / 'motion.json').write_text(json.dumps(samples))
     expected = [(0, 0, pose(dx, dy))] * 80
-    if not baseline:
+    if not baseline and species in GLIDE:
+        for i, dist in enumerate([0, 1, 1, 2, 2, 2, 1, 1, 0]):
+            for start, sign in ((32, 1), (52, -1)):
+                for tick in (start+2*i, start+2*i+1):
+                    side = sign if i < 5 else -sign
+                    expected[tick] = (-dy*dist*sign, dx*dist*sign-int(2 <= i <= 6), pose(-dy*side, dx*side))
+    elif not baseline:
         heights = [0]*3 + [1, 2, 2, 3, 3, 3, 3, 2, 2, 1] + [0]*5
         offsets = [0]*6 + [1]*4 + [2]*8
         for i, (height, dist) in enumerate(zip(heights, offsets)):
@@ -113,7 +121,7 @@ def check_bound(row, out, species, direction, baseline):
     for tick, (actual, target) in enumerate(zip(samples, expected)):
         assert actual == target, (tick, actual, target)
     assert all((out / f'corner-case1-step{i}.png').stat().st_size for i in range(0, 80, 2))
-    print('PASS', species, direction, '80 bound offsets and poses')
+    print('PASS', species, direction, '80 directional offsets and poses')
 
 
 def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False, hover=False, bird=False, twirl=None, peek=None, spar=None, waddle=None, bound=None, direction="north"):
@@ -315,7 +323,7 @@ if __name__ == '__main__':
     parser.add_argument('--peek', choices=['meowth', 'nidoran_f', 'nidoran_m', 'nidorino'])
     parser.add_argument('--spar', choices=['machop', 'machoke', 'poliwrath', 'cubone'])
     parser.add_argument('--waddle', choices=['psyduck', 'slowpoke', 'slowbro', 'seel'])
-    parser.add_argument('--bound', choices=['pikachu', 'chansey', 'kangaskhan', 'doduo'])
+    parser.add_argument('--bound', choices=['pikachu', 'chansey', 'kangaskhan', 'doduo'] + GLIDE)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     args = parser.parse_args()
     if args.bound and any((args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek, args.spar, args.waddle)):

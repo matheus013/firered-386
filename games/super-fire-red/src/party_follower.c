@@ -678,6 +678,27 @@ static void DrawIdleWaddle(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     }
 }
 
+// Glide to each side of the trail, turning back before the return stroke.
+static void DrawIdleGlide(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
+{
+    static const u8 sDistance[] = {0, 1, 1, 2, 2, 2, 1, 1, 0};
+    s16 sideX, sideY;
+    u8 phase;
+
+    if (tick < 32 || tick >= 70 || tick == 50 || tick == 51)
+        return;
+    if (sprite->sIcon != SPECIES_LAPRAS && sprite->sIcon != SPECIES_KABUTO
+        && sprite->sIcon != SPECIES_OMANYTE && sprite->sIcon != SPECIES_VOLTORB)
+        return;
+    phase = (tick < 50 ? tick - 32 : tick - 52) / 2;
+    sideX = tick < 50 ? -*dy : *dy;
+    sideY = tick < 50 ? *dx : -*dx;
+    sprite->x += sideX * sDistance[phase];
+    sprite->y += sideY * sDistance[phase] - (phase >= 2 && phase <= 6);
+    *dx = phase < 5 ? sideX : -sideX;
+    *dy = phase < 5 ? sideY : -sideY;
+}
+
 // Look to the right, bound sideways and spring back with a smaller hop.
 // The lift is screen-relative but the step follows the direction of the trail.
 static void DrawIdleBound(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
@@ -1074,6 +1095,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         DrawIdlePeek(sprite, tick, &dx, &dy);
         DrawIdleSpar(sprite, tick, &dx, &dy);
         DrawIdleWaddle(sprite, tick, &dx, &dy);
+        DrawIdleGlide(sprite, tick, &dx, &dy);
         DrawIdleBound(sprite, tick, &dx, &dy);
         sprite->oam.matrixNum = dx > 0 ? 8 : 0;
         frame = dx ? 2 : (dy < 0);
