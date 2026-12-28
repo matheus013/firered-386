@@ -1,0 +1,82 @@
+# Super FireRed 386
+
+**A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
+
+[Visão geral](../README.md) · [Mudanças](CHANGELOG.md) · [Validação](TEST_CHECKLIST.md)
+
+A versão em `main` inclui a expansão de Johto e Hoenn em desenvolvimento. Para jogar, confira a versão do download antes de seguir os guias. Os resultados de cada teste valem para a versão e o percurso indicados. O diário e as revisões registram decisões anteriores à integração.
+
+## Guias e planejamento
+
+- [FireRed 386](../README.md)
+- [Histórico de versões](CHANGELOG.md)
+- [Créditos de mapas e gráficos regionais](CREDITS.md)
+- [FireRed — projeto de melhorias](DESIGN.md)
+- [Elite Four — adaptações de equipes campeãs](E4_CHAMPIONS.md)
+- [Encontros por rota e área — FireRed 386](ENCOUNTERS.md)
+- [Passos e curvas do acompanhante em terra](FOLLOWER_CORNER.md)
+- [Normal e Hardcore Nuzlocke](HARDCORE.md)
+- [IA de duplas e migração dos golpes — desenvolvimento](MODERNIZATION.md)
+- [Compilação para GBA e PC](NATIVE_BUILD.md)
+- [Progressão e treinamento — estado em v0.4.0-dev](PROGRESSION.md)
+- [Qualidade visual do Super FireRed](QUALIDADE_VISUAL.md)
+- [Raids, hordas e Pokémon Alpha](RAIDS_HORDAS_ALPHA.md)
+- [Combate em tempo real no Super FireRed](REALTIME_COMBAT.md)
+- [Plano de remaster para desktop em Godot — Super FireRed](REMASTER_PLAN.md)
+- [Idioma, randomizer e interface — v0.4.0-dev](SETTINGS.md)
+- [Onde capturar as 386 espécies — v0.4.0-dev](SPECIES_LOCATIONS.md)
+- [Saída ampliada no VBA Link para Windows](VBA_GPU.md)
+
+## Revisões e evidências por versão
+
+- [Revisão dos líderes e da Elite Four](AI_REVIEW.md)
+- [Balanceamento de Normal e Hardcore — v0.4.0-dev](BALANCE_REVIEW.md)
+- [Campanha e pós-jogo — testes assistidos da v0.3.1-dev](CAMPAIGN_TEST_RESULTS.md)
+- [Captura no Hardcore — v0.3.1-dev](CAPTURE_TEST_RESULTS.md)
+- [Testes dos 35 desafios — v0.4.0-dev](CHALLENGE_BALANCE_TESTS.md)
+- [Equipes e preparação por desafio](CHALLENGE_TEAMS_TESTED.md)
+- [Auditoria de dificuldade e progressão — v0.1.1-dev](DIFFICULTY_REVIEW.md)
+- [Validação das funcionalidades — v0.4.0-dev](FEATURE_TEST_RESULTS.md)
+- [Revisão de game design do Super FireRed](GAME_DESIGN_REVIEW.md)
+- [Revisão da tradução PT-BR](PTBR_REVIEW.md)
+- [Regressão de lojas — validada em v0.3.1-dev](SHOP_TEST_RESULTS.md)
+- [Checklist de testes — FireRed 386](TEST_AUDIT_V0_3_0.md)
+- [Checklist de testes — FireRed 386](TEST_CHECKLIST.md)
+- [Revisão dos treinadores para duplas](TRAINER_REVIEW.md)
+- [Revisão da interface — 23/10/2026](UI_REVIEW.md)
+- [Avaliação do VBA Link](VBA_LINK_AUDIT.md)
+- [Coleção, randomizer, economia e pós-jogo](review-collection.md)
+- [Revisão de combate e dificuldade](review-combat.md)
+- [Revisão de design do Hardcore e dos recursos](review-hardcore.md)
+- [Revisão 3 de 5 — experiência de uso e PT-BR](review-ux.md)
+- [Exploração e progressão geográfica](review-world.md)
+
+## Mapas e viagens
+
+- [Travessia de Dewford a Slateport e volta](DEWFORD_SLATEPORT.md)
+- [Johto a pé de New Bark a Violet e de volta](JOHTO_JOURNEY.md)
+- [Johto — rotas 28, 47 e 48](JOHTO_ROUTES.md)
+- [Super FireRed: Johto e Hoenn como prioridade](MULTIREGION_ROADMAP.md)
+- [Diário de trabalho: Johto e Hoenn no Super FireRed](MULTIREGION_WORKLOG.md)
+- [Desafios dos pilotos regionais](REGION_PILOT_CHALLENGES.md)
+- [Route 108 — persistência do Rare Candy](ROUTE108_HIDDEN_ITEM.md)
+- [Costa leste de Hoenn](map-audits/hoenn-east-coast.md)
+- [Liga de Hoenn](map-audits/hoenn-league.md)
+- [Compras nos Poké Marts do leste de Hoenn](map-audits/hoenn-mart-purchases.md)
+- [Cura nos Centros Pokémon do leste de Hoenn](map-audits/hoenn-nurses.md)
+- [Seafloor Cavern](map-audits/hoenn-seafloor.md)
+- [Fundo do mar e passagem para Sootopolis](map-audits/hoenn-underwater.md)
+- [Costa oeste de Hoenn no mGBA](map-audits/hoenn-west-coast.md)
+- [Cores dos NPCs de New Bark](map-audits/johto-npc-colors.md)
+- [Capturas e acesso aos lendários](map-audits/legendary-access.md)
+- [Interiores de Johto e Hoenn](map-audits/region-interiors.md)
+
+## Compilação e emulador
+
+- [VBA Link 1.8](../emulator/README.md)
+- [VBA Link 1.8 com SDL2](../emulator/modern/BUILD.md)
+- [Mods no VBA Link Modern](../emulator/modern/MODS.md)
+- [Instructions](../games/super-fire-red/INSTALL.md)
+- [Pokémon FireRed and LeafGreen](../games/super-fire-red/README.md)
+- [Bugs and Glitches](../games/super-fire-red/docs/bugs_and_glitches.md)
+- [Setting up WSL1 (Legacy Portion)](../games/super-fire-red/docs/legacy_WSL1_INSTALL.md)

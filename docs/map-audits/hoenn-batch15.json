@@ -1,0 +1,15 @@
+{
+  "maps": {
+    "Hoenn_Route108": {
+      "layout": "LAYOUT_HOENN_ROUTE108",
+      "secondary": "gTileset_HoennPilotRoute108",
+      "music": "MUS_ROUTE24",
+      "warps": 0
+    }
+  },
+  "closed_doors": {
+    "Route108": [
+      "MAP_ABANDONED_SHIP_DECK"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "MAP_HOENN_ROUTE124",
+  "name": "Hoenn_Route124",
+  "layout": "LAYOUT_HOENN_ROUTE124",
+  "music": "MUS_ROUTE24",
+  "region_map_section": "MAPSEC_ROUTE_124",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_HOENN_ROUTE126",
+      "offset": 0,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_HOENN_LILYCOVE_CITY",
+      "offset": 10,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_HOENN_ROUTE125",
+      "offset": 0,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_HOENN_MOSSDEEP_CITY",
+      "offset": 40,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_HOENN_UNDERWATER_ROUTE124",
+      "offset": 0,
+      "direction": "dive"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 70,
+      "y": 48,
+      "elevation": 3,
+      "dest_map": "MAP_HOENN_ROUTE124_DIVING_TREASURE_HUNTERS_HOUSE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "floor_number": 0
+}

@@ -495,6 +495,76 @@ def tower_teams(data):
     return block_re.sub(replace_block, text), records
 
 
+def region_pilot_trainers(parties_text, trainers_text):
+    """Fill the unused Ruby/Sapphire slots used by the region pilot story (hack-data/region_pilot_trainers.json)."""
+    pilot = json.loads((ROOT / "games/super-fire-red/hack-data/region_pilot_trainers.json").read_text(encoding="utf-8"))
+    for trainer, entry in pilot["trainers"].items():
+        if entry.get('slot'):
+            # Region geography trainers in an unused FireRed/Ruby-Sapphire slot (opponents.h aliases the name
+            # to entry['slot']), so MAX_TRAINERS_COUNT and the flag layout of saves stay as they are.
+            slot = entry['slot']
+            match = re.search(r"    \[" + slot + r"\] = \{(.*?)\n    \},\n", trainers_text, re.S)
+            if not match:
+                raise SystemExit(f"{trainer}: slot {slot} not found")
+            party = re.search(r"\.party = \w+\((\w+)\)", match[1])[1]
+            placeholder = f"static const struct TrainerMonNoItemDefaultMoves {party}[] = {{DUMMY_TRAINER_MON}};"
+            if parties_text.count(placeholder) != 1:
+                raise SystemExit(f"{trainer}: slot {slot} is not an unused placeholder ({party})")
+            offset = entry.get('level_offset', pilot['level_offset'])
+            mons = "".join(f"\n    {{\n    .iv = {iv},\n    .lvl = {level + offset},\n    .species = {species},\n    }}," for species, level, iv in entry["team"])
+            parties_text = parties_text.replace(placeholder, f"// Region geography ({trainer} in {slot}): {entry.get('source_repo', 'pokeemerald')} {entry['source']}, levels +{offset}.\n"
+                                                f"static const struct TrainerMonNoItemDefaultMoves {party}[] = {{{mons[:-1]}\n}};")
+            double = 'TRUE' if entry.get('double') else 'FALSE'
+            ai = 'AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY' + (' | AI_SCRIPT_DOUBLE_BATTLE' if entry.get('double') else '')
+            body = (f"\n        .trainerClass = {entry['trainer_class']},\n"
+                    f"        .encounterMusic_gender = {entry.get('music', 'TRAINER_ENCOUNTER_MUSIC_MALE')},\n"
+                    f"        .trainerPic = {entry['trainer_pic']},\n        .trainerName = _(\"{entry['name']}\"),\n"
+                    f"        .items = {{}},\n        .doubleBattle = {double},\n        .aiFlags = {ai},\n"
+                    f"        .party = NO_ITEM_DEFAULT_MOVES({party}),")
+            trainers_text = trainers_text[:match.start(1)] + body + trainers_text[match.end(1):]
+            continue
+        if entry.get('new'):
+            # Region geography trainers: new IDs after the FireRed ones (include/constants/opponents.h).
+            offset = entry.get('level_offset', pilot['level_offset'])
+            mons = "".join(f"\n    {{\n    .iv = {iv},\n    .lvl = {level + offset},\n    .species = {species},\n    }}," for species, level, iv in entry["team"])
+            parties_text = parties_text.rstrip('\n') + (f"\n\n// Region geography: {entry.get('source_repo', 'pokeemerald')} {entry['source']}, levels +{offset}.\n"
+                                                         f"static const struct TrainerMonNoItemDefaultMoves {entry['party']}[] = {{{mons[:-1]}\n}};\n")
+            double = 'TRUE' if entry.get('double') else 'FALSE'
+            ai = 'AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY' + (' | AI_SCRIPT_DOUBLE_BATTLE' if entry.get('double') else '')
+            block = (f"    [{trainer}] = {{\n        .trainerClass = {entry['trainer_class']},\n"
+                     f"        .encounterMusic_gender = {entry.get('music', 'TRAINER_ENCOUNTER_MUSIC_MALE')},\n"
+                     f"        .trainerPic = {entry['trainer_pic']},\n        .trainerName = _(\"{entry['name']}\"),\n"
+                     f"        .items = {{}},\n        .doubleBattle = {double},\n        .aiFlags = {ai},\n"
+                     f"        .party = NO_ITEM_DEFAULT_MOVES({entry['party']}),\n    }},\n")
+            end = trainers_text.rstrip().rfind('};')
+            trainers_text = trainers_text[:end] + block + trainers_text[end:]
+            continue
+        placeholder = f"static const struct TrainerMonNoItemDefaultMoves {entry['party']}[] = {{DUMMY_TRAINER_MON}};"
+        if parties_text.count(placeholder) != 1:
+            raise SystemExit(f"{trainer}: placeholder party {entry['party']} not found")
+        offset = entry.get('level_offset', pilot['level_offset'])
+        custom = isinstance(entry['team'][0], dict)
+        if custom:
+            mons = ''.join(f"\n    {{\n    .iv = {m['iv']},\n    .lvl = {m['level'] + offset},\n    .species = {m['species']},\n"
+                           f"    .heldItem = {m['item']},\n    .moves = {{{', '.join(m['moves'])}}},\n    }}," for m in entry['team'])
+        else:
+            mons = "".join(f"\n    {{\n    .iv = {iv},\n    .lvl = {level + offset},\n    .species = {species},\n    }}," for species, level, iv in entry["team"])
+        party_type = 'TrainerMonItemCustomMoves' if custom else 'TrainerMonNoItemDefaultMoves'
+        parties_text = parties_text.replace(placeholder, f"// Region pilot: {entry.get('source_repo', 'pokeemerald')} {entry['source']}, levels +{offset}.\n"
+                                            f"static const struct {party_type} {entry['party']}[] = {{{mons[:-1]}\n}};")
+        match = re.search(r"    \[" + trainer + r"\] = \{(.*?)\n    \},", trainers_text, re.S)
+        body = match[1].replace('.trainerName = _("")', f'.trainerName = _("{entry["name"]}")')
+        body = re.sub(r"\.trainerClass = [^,]+", '.trainerClass = ' + entry.get('trainer_class', 'TRAINER_CLASS_PKMN_TRAINER'), body)
+        if entry.get('trainer_pic'):
+            body = re.sub(r"\.trainerPic = [^,]+", '.trainerPic = ' + entry['trainer_pic'], body)
+        if custom:
+            body = body.replace('NO_ITEM_DEFAULT_MOVES(', 'ITEM_CUSTOM_MOVES(')
+        body = re.sub(r"\.doubleBattle = \w+", '.doubleBattle = TRUE', body)
+        body = re.sub(r"\.aiFlags = [^,]+", ".aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT | AI_SCRIPT_CHECK_VIABILITY | AI_SCRIPT_DOUBLE_BATTLE", body)
+        trainers_text = trainers_text[:match.start(1)] + body + trainers_text[match.end(1):]
+    return parties_text, trainers_text
+
+
 def outputs():
     data = Data()
     parties_text, trainers_text, originals, trainers = parse()
@@ -515,6 +585,7 @@ def outputs():
         return f"    [{match[1]}] = {{{body}\n    }},"
 
     trainers_text = TRAINER_RE.sub(replace_trainer, trainers_text)
+    parties_text, trainers_text = region_pilot_trainers(parties_text, trainers_text)
     report = ["# Revisão dos treinadores para duplas", "", f"{len(results)} equipes regulares revisadas; três variantes da primeira luta preservadas em singles. Também revisados {len(tower)} elencos internos da Torre de Treinadores.", "", "Base de golpes, tipos e regras: motor atual de geração III. Necessário revisar após a migração moderna. As equipes regulares abaixo não têm EVs/naturezas competitivos configurados nem comprovam decisões perfeitas da IA. Dados externos de e-Reader não fazem parte desta revisão. Na Torre, a seleção de golpes usa nível 50 como referência, e os adversários continuam escalando ao nível da equipe do jogador; os EVs, IVs e naturezas originais foram preservados.", "", "## Critérios", "", "- Duas a seis criaturas; líderes e Elite Four com seis.", "- Suporte na abertura quando disponível, golpes legais por nível/TM e cobertura de tipos.", "- Sem OHKO ou spam de evasão; Earthquake somente nos ginásios curados com parceiros imunes e cobertura alternativa.", "- Níveis recalibrados por etapa da campanha; berries e IVs progressivos, sem lendários adicionados.", "- Líderes e Elite Four respeitam seu tipo de especialidade.", ""]
     report[4] = "Motor de FireRed em migração: categorias e dados numéricos modernos; efeitos ainda parcialmente de geração III. Líderes, rivais (incluindo o laboratório), chefes Rocket, Koichi, sequência dos Bikers, Elite Four e sua revanche, Campeão e Torre recebem IVs 31 e EVs treinados. E4/Campeão mantêm seus spreads definidos; os demais desafios usam função ofensiva/bulk/suporte. Os campos IV/EV das tabelas-base não substituem esse ajuste na criação do adversário. Treinadores comuns mantêm suas regras próprias. Dados externos e-Reader não foram enumerados, mas adversários criados pelo fluxo da Torre também recebem o treino. Times desta página correspondem ao randomizer desligado; ligado, espécies e golpes mudam por save, com novo treino por função."
     report = [line.replace("sem lendários adicionados.", "com lendários das referências históricas na Elite Four.").replace("Líderes e Elite Four respeitam seu tipo de especialidade.", "Líderes mantêm especialidade; Elite Four combina integrantes temáticos com parceiros dos times campeões.") for line in report]

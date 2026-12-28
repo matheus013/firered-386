@@ -1,0 +1,8 @@
+{
+  "map": "MossdeepCity",
+  "cells": 3200,
+  "pixels": 819200,
+  "status": "passed",
+  "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+  "target_layout_sha256": "0270e20e7de018fcee9f58c92d93d11729da235a8ee9330678e973dc79126624"
+}

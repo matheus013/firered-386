@@ -1,0 +1,32 @@
+{
+  "id": "MAP_JOHTO_SAFARI_ZONE_TOP_RIGHT",
+  "name": "Johto_SafariZone_Top_Right",
+  "layout": "LAYOUT_JOHTO_SAFARI_ZONE_TOP_RIGHT",
+  "music": "MUS_ROUTE11",
+  "region_map_section": "MAPSEC_ROUTE_48",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_OCEAN_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_JOHTO_SAFARI_ZONE_TOP_MID",
+      "offset": 0,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_JOHTO_SAFARI_ZONE_LOW_RIGHT",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [],
+  "floor_number": 0
+}

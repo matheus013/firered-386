@@ -1,0 +1,90 @@
+{
+  "id": "MAP_HOENN_PACIFIDLOG_TOWN",
+  "name": "Hoenn_PacifidlogTown",
+  "layout": "LAYOUT_HOENN_PACIFIDLOG_TOWN",
+  "music": "MUS_PALLET",
+  "region_map_section": "MAPSEC_PACIFIDLOG_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_HOENN_ROUTE132",
+      "offset": 0,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_HOENN_ROUTE131",
+      "offset": 0,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_METEORITE",
+      "x": 10,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SkyStone_LATIAS",
+      "flag": "FLAG_0x8FB"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 8,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_PACIFIDLOG_TOWN_POKEMON_CENTER_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 16,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_PACIFIDLOG_TOWN_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 3,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_PACIFIDLOG_TOWN_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_PACIFIDLOG_TOWN_HOUSE3",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 2,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_PACIFIDLOG_TOWN_HOUSE4",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 21,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_PACIFIDLOG_TOWN_HOUSE5",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "floor_number": 0
+}

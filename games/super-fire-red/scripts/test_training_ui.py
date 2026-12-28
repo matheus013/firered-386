@@ -56,6 +56,11 @@ overworld=overworld.replace('#include "game_settings.h"','#include "game_setting
 overworld=overworld.replace('    NewGameInitData();\n    ResetInitialPlayerAvatarState();','''    NewGameInitData();
     Nuzlocke_ChooseMode(GAME_MODE_HARDCORE);
     CreateMon(&gPlayerParty[0], SPECIES_BULBASAUR, 5, 15, TRUE, START_NATURE, OT_ID_PRESET, 0);
+    {
+        u32 egg = TRUE;
+        CreateMon(&gPlayerParty[1], SPECIES_EEVEE, 5, 15, TRUE, 0, OT_ID_PRESET, 0);
+        SetMonData(&gPlayerParty[1], MON_DATA_IS_EGG, &egg);
+    }
     CalculatePlayerPartyCount();
     SetWarpDestination(MAP_GROUP(MAP_VIRIDIAN_CITY_POKEMON_CENTER_1F), MAP_NUM(MAP_VIRIDIAN_CITY_POKEMON_CENTER_1F), -1, 10, 7);
     WarpIntoMap();

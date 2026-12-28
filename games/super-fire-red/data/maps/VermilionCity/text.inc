@@ -129,3 +129,8 @@ VermilionCity_Text_Route2AideHasPackageForYou::
     .string "If you're in the ROUTE 2 area,\n"
     .string "please look for him.$"
 
+
+@ Region pilots (new text, not from a source game; see docs/MULTIREGION_WORKLOG.md).
+VermilionCity_Text_RegionSailorDestinations::
+    .string "HOENN: LITTLEROOT TOWN\n"
+    .string "JOHTO: NEW BARK TOWN$"

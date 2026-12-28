@@ -1,29 +1,50 @@
 # FireRed 386
 
-## Status do Super HeartGold nativo — 03/11/2026
+**A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
 
-**Ainda não jogável.** Objetivo: engine nativa no Windows com single screen.
-Os percentuais das issues #6–#13 são estimativas de avanço dentro de cada escopo,
-baseadas nos testes e pendências documentados; não representam prazo nem parcela
-jogável do jogo. 100% significa apenas que o escopo daquela issue foi concluído.
+## Expansão de Super FireRed para Johto e Hoenn
 
-| Issue | Entrega | Progresso | Estado e evidência / próxima etapa |
-|---|---|---:|---|
-| [#5](https://github.com/matheus013/firered-386/issues/5) | Acompanhamento geral | 25% das entregas encerradas (2/8) | Indicador administrativo; não é percentual de conclusão do jogo. |
-| [#6](https://github.com/matheus013/firered-386/issues/6) | Carregadores Nitro 2D | 100% | Concluída: 17 recursos × 512 ciclos com sanitizadores; limites documentados. |
-| [#7](https://github.com/matheus013/firered-386/issues/7) | Seis fundos da cena 4 | 100% | Concluída: comparação pixel a pixel e alternância single screen. |
-| [#8](https://github.com/matheus013/firered-386/issues/8) | Sprites e animações | 85% | Transferências iniciais/diferidas, troca de recursos no VBlank e SpriteList/OAM originais aprovados em diagnóstico; falta integrar e validar a cena completa. |
-| [#9](https://github.com/matheus013/firered-386/issues/9) | Fades, janelas e HBlank | 75% | Fades 8/9 com BG1 + OBJ e pan original com WIN0/WIN1 validados; faltam 3D, janela OBJ e cena completa. |
-| [#10](https://github.com/matheus013/firered-386/issues/10) | Abertura original e menu | 10% | Janelas + scroll da cena 4 aprovados juntos em diagnóstico; boot e chegada ao menu ainda não executados. |
-| [#11](https://github.com/matheus013/firered-386/issues/11) | Build e execução Windows | 15% | Componentes nativos testados; executável completo e fluxo single screen Windows pendentes. |
-| [#12](https://github.com/matheus013/firered-386/issues/12) | Primeiro trecho jogável e save | 0% | Tarefas de movimento criadas e processadas pela fila original em diagnóstico Linux/Windows; aguardam executor dos passos, sem movimento completo ou campo jogável. |
-| [#13](https://github.com/matheus013/firered-386/issues/13) | Campanha e pós-jogo | 0% | Validação ponta a ponta ainda não iniciada. |
+[Índice da documentação](docs/INDEX.md) · [Histórico](docs/CHANGELOG.md) · [Testes pendentes](docs/TEST_CHECKLIST.md)
 
-[Evidências e critérios por issue](games/super-heartgold/docs/github-issues-plan.md) ·
-[Testes gráficos e limites](games/super-heartgold/docs/scene4-graphics-references.md).
-[Levantamento do mínimo jogável no Windows](games/super-heartgold/docs/minimum-playable.md): primeiro mapa, eventos, batalha e save; a cinematica completa não é requisito desse marco.
-[Validação do parser de eventos e da escada inicial](games/super-heartgold/docs/map-events-validation.md).
-A documentação de FireRed abaixo trata de outro jogo deste repositório.
+O código em `main` tem **493 mapas registrados**, incluindo
+222 em Johto e 271 em Hoenn. A contagem inclui interiores e as 57 rotas
+numeradas das duas regiões. As campanhas regionais continuam em desenvolvimento.
+[Veja os encontros, a descida e os testes de save](docs/map-audits/region-interiors.md#lendários-e-esconderijos).
+[Veja a cobertura de captura das 386 espécies e as exceções dos lendários](docs/map-audits/legendary-access.md).
+Mew em Faraway Island, Jirachi em Mossdeep e Deoxys em Birth Island completam os eventos fixos das 21 espécies lendárias e míticas.
+Os testes usam cópias locais e a versão publicada permanece em separado.
+
+| Área | O que já funciona | Evidência e limites |
+|---|---|---|
+| [Memória e mapas](docs/MULTIREGION_ROADMAP.md#capacidade-para-os-próximos-interiores) | 12.492 bytes de EWRAM estática livres. Os novos interiores de Johto usam o grupo 46. | A Ajuda requer um bloco temporário de 16 KiB no heap. Quatro casos de restauração no mGBA. |
+| [Serviços e interiores](docs/map-audits/region-interiors.md) | Sete ginásios com puzzles e corredor livre em Olivine, Devon e lojas de departamentos | Compras, retornos e saves em locais específicos no mGBA. Elm e Birch indicam a outra região e compartilham pistas de Jirachi e Mew. Ainda faltam eventos de história. |
+| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 27 com sprites de campo e passos laterais e 359 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
+| [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.397 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
+
+| Marco | Estado | Critério de conclusão |
+|---|---|---|
+| Fontes de mapas | Pesquisadas; arquivos reais conferidos | Selecionar origem, registrar créditos e dependências |
+| Inventário técnico | 518/957 mapas auditados; 13/100 IDs coincidentes | Classificar regiões e resolver dependências antes da importação |
+| Importação piloto | Pilotos e percurso contínuo inicial validados | Ampliar os testes à geografia e campanha completas |
+| Johto | 222 mapas, Trainer Hill pela Rota 40, programa de rádio com o ancião de Dragon’s Den, evento de Celebi e cinco encontros lendários fixos, Gyarados vermelho, creche da Rota 34, casas nas Rotas 26 a 28 e no Lake of Rage, fazenda e celeiro da Rota 39, capturas na Safari Zone, Centros no portão da Safari e no Mt. Silver, esconderijo de Mahogany, Radio Tower até o 5º andar, Slowpoke Well, Mt. Mortar, Whirl Islands, Ruínas de Alph ligadas a Union Cave, Burned Tower, Bell Tower, oito ginásios com percurso até o pedestal e volta, trem Goldenrod–Saffron, subterrâneo de Goldenrod e interiores de cidades | Completar interiores, andares restantes, eventos e percurso |
+| Hoenn | 271 mapas, Scorched Slab, Altering Cave, Rayquaza, Latios, Latias, as três ruínas dos Regis, Jagged Pass, 11 mapas dos esconderijos Aqua e Magma, Groudon e Kyogre, teleférico da Rota 112, Mt. Chimney, creche da Rota 117, Granite Cave, oito ginásios, Liga, portos e áreas subaquáticas | Completar áreas restantes, interiores, eventos e travessias aquáticas |
+| Integração multirregional | Balsa, mapas regionais, Fly, cura e save/Continue implementados | Ampliar cobertura das cidades, quest log e saves antigos |
+| Eventos e progressão | May e Silver em duplas, interferência em Mahogany, invasão da Radio Tower, boia falsa e confrontos Aqua e Magma em Slateport e resgate após Rayquaza | Desafios completos e percurso de campanha sem bloqueios |
+
+Validação de 17/11: **1.552 casos instrumentados aprovados**, mais 39 testes Python e 2 testes nativos de portas. Há também um percurso contínuo dos
+pilotos entre Vermilion, Hoenn e Johto com 245 operações de entrada. Os demais casos
+posicionam o jogador no cenário. Nove casos cobrem Surf/desembarque e oito
+conexões marítimas; as interações locais dos nadadores estão cobertas. A batalha
+da Beth de Johto ainda tem uma lacuna de cobertura. Isso **não equivale a concluir as campanhas**.
+
+A [travessia de Dewford a Slateport](docs/DEWFORD_SLATEPORT.md) passou no mGBA
+em 254 passos contínuos, incluindo entrada e saída do Centro de Slateport, com Repel e treinadores já vencidos. A validação dessa etapa incluiu 42 testes Python. Veja o [guia de qualidade visual](docs/QUALIDADE_VISUAL.md).
+
+[Pesquisa de fontes e roadmap de mapas](docs/MULTIREGION_ROADMAP.md).
+[Diário de implementação e testes](docs/MULTIREGION_WORKLOG.md) ·
+[Sequência e times dos desafios dos pilotos](docs/REGION_PILOT_CHALLENGES.md).
+Super Z-A e o projeto Super HeartGold/SoulSilver foram retirados desta cópia do
+repositório e arquivados externamente. Seus workflows também foram retirados.
 
 O README fica na raiz; os guias, relatórios de testes e o histórico de mudanças ficam em `docs/`. Os comandos de reprodução continuam sendo executados na raiz do projeto.
 
@@ -31,7 +52,7 @@ O README fica na raiz; os guias, relatórios de testes e o histórico de mudanç
 
 **Desenvolvimento após v0.4.0:** há revisão da IA/ginásios, categorias por golpe, correção de sobreposição e importação parcial dos learnsets recentes. Estas mudanças ainda não completam a geração IX nem atualizam automaticamente a Release antiga. [Estado exato, testes e pendências](docs/MODERNIZATION.md). [Revisão da IA dos líderes/E4](docs/AI_REVIEW.md).
 
-Hack de Pokémon FireRed para GBA, com história e mapas preservados, foco em duplas e melhorias de qualidade de vida. **Versão de desenvolvimento, ainda incompleta.** As 386 espécies já estão distribuídas em encontros capturáveis; as demais melhorias pendentes estão listadas abaixo.
+Hack de Pokémon FireRed para GBA, com foco em duplas e melhorias de qualidade de vida. O escopo agora inclui expandir o mundo com Johto e Hoenn; a build existente ainda usa os mapas de Kanto/Sevii. **Versão de desenvolvimento, ainda incompleta.** As 386 espécies já estão distribuídas em encontros capturáveis; as demais melhorias pendentes estão listadas abaixo.
 
 Guias: [onde capturar cada uma das 386 espécies](docs/SPECIES_LOCATIONS.md) · [times dos desafios em sequência](#times-dos-desafios-em-sequência) · [encontros por rota, níveis e probabilidades](docs/ENCOUNTERS.md) · [catálogo de todos os treinadores](docs/TRAINER_REVIEW.md).
 
@@ -404,7 +425,7 @@ A revisão melhora a pontuação de ações, mas não garante decisões perfeita
 9. **Limite de nível:** maior nível do primeiro líder ainda sem insígnia, na ordem dos oito ginásios. Após oito insígnias, sobe por membro da Liga: 80 → 83 → 86 → 89 → 92; após a Liga, 100. EXP e Rare Candy não ultrapassam o teto.
 10. **Pokémon acima do teto** mantém o nível, mas fica indisponível até o limite alcançá-lo. Aparece com zero HP disponível nesse período, sem ser marcado como perdido por isso.
 11. **Rare Candy por ₽1** nas lojas comuns, adicionado ao estoque somente no Hardcore. Venda rende ₽0, evitando lucro por revenda. Máquinas, prêmios por moedas e lojas de decoração ficam fora desta regra.
-12. **Três curas por Centro Pokémon**, pela enfermeira, durante toda a partida. Cada um dos 19 Centros tem contador próprio; recusar a cura não gasta uso. O aviso mostra os usos restantes e a quarta cura é recusada. Normal mantém curas ilimitadas. Camas e recuperação pelo PC não entram neste contador.
+12. **Três curas por Centro Pokémon**, pela enfermeira, durante toda a partida. Na branch da expansão, os 19 Centros originais e os 27 adicionais têm contadores independentes. Recusar a cura não gasta uso. O aviso mostra os usos restantes e a quarta cura é recusada. Normal mantém curas ilimitadas. Camas e recuperação pelo PC não entram neste contador.
 13. **Derrota total** encerra a tentativa atual e mostra a tela de fim, com retorno ao menu para iniciar outra partida.
 
 Capturas e perdas começam após as primeiras Poké Balls de Oak; limite, Set e restrição de itens valem desde a criação. Demonstrações, link e instalações de batalha ficam fora da marcação de perdas e da cota de captura.
@@ -428,7 +449,7 @@ Salvar pelo menu persiste o estado. **Não há autosave nem proteção contra re
 | Revanche da Liga inteira | 100 em todos os integrantes |
 
 - Rotas, rivais, esconderijo, Silph, ginásios, Victory Road e treinadores das ilhas foram recalibrados por etapa. A primeira batalha no laboratório permanece simples e com os níveis originais. A Torre mantém seu escalonamento próprio.
-- **NPC cientista nos 19 Centros Pokémon:** ajustes gratuitos. Normal libera EVs desde o início, e IVs/natureza após a primeira vitória na Liga. Hardcore libera os três desde o início.
+- **NPC cientista nos Centros Pokémon** com ajustes gratuitos nos 19 originais e nos 27 adicionais da expansão. Normal libera EVs desde o início, e IVs/natureza após a primeira vitória na Liga. Hardcore libera os três desde o início.
 - EVs de 0 a 252 por atributo, soma máxima 510; IVs de 0 a 31. A interface mostra os valores atuais, permite zerar/maximizar, cancelar e confirmar. EVs ganhos em batalha continuam ativos.
 - O ajuste de natureza muda seu efeito e a natureza exibida, preservando personalidade, shiny, gênero e habilidade. Rotinas de preferências de sabor baseadas diretamente na personalidade mantêm a natureza de origem.
 - Ovos, Pokémon perdidos e, no Hardcore, acima do teto não podem ser editados. Ajustes recalculam atributos sem recuperar HP ou reviver; reduzir o HP máximo pode reduzir o HP atual.
@@ -551,6 +572,8 @@ python3 games/super-fire-red/scripts/test_summary_natures.py
 ## Créditos
 
 Base: [pret/pokefirered](https://github.com/pret/pokefirered). Compilador: [pret/agbcc](https://github.com/pret/agbcc). Testes de execução: [mGBA](https://mgba.io/). Pokémon pertence aos seus respectivos titulares. Projeto de fãs, sem afiliação oficial.
+
+Mapas regionais em desenvolvimento: Hoenn a partir de [pret/pokeemerald](https://github.com/pret/pokeemerald); Johto a partir de [HNS_modern](https://github.com/resetes12/HNS_modern), com tilesets de Kertra (Crystal Advance), Ekat99, TheDeadHeroAlistair e Johto Redrawn Team. [Créditos completos e situação de licença](docs/CREDITS.md).
 
 ## Testes de equipes e dificuldade
 

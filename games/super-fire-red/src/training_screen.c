@@ -25,7 +25,6 @@ struct TrainingScreen
     u16 spriteId;
     u8 spriteSlot;
     bool8 applied;
-    bool8 unavailable;
 };
 static EWRAM_DATA struct TrainingScreen *sTraining = NULL;
 static void CB2_Training(void);
@@ -239,7 +238,10 @@ static void DrawTraining(void)
             GetMonData(&gPlayerParty[i],MON_DATA_NICKNAME,buffer);PrintAt(94,29+15*i,background,2,buffer);
             NumberAt(195,29+15*i,GetMonData(&gPlayerParty[i],MON_DATA_LEVEL),background,10);
         }
-        PrintAt(4,133,0,sTraining->unavailable?9:10,sTraining->unavailable?T(UI_UNAVAILABLE):T(UI_SELECT));
+        if (Training_CanEdit(mon))
+            PrintAt(4,133,0,10,T(UI_SELECT));
+        else
+            PrintAt(4,133,0,9,T(UI_UNAVAILABLE));
     }
     else if(sTraining->page==PAGE_MENU)
     {
@@ -363,19 +365,21 @@ static void CB2_Training(void)
         if (JOY_NEW(B_BUTTON)) { ExitTraining(); return; }
         if (JOY_NEW(DPAD_UP) && sTraining->slot) sTraining->slot--;
         if (JOY_NEW(DPAD_DOWN) && sTraining->slot + 1 < gPlayerPartyCount) sTraining->slot++;
-        if (JOY_NEW(A_BUTTON))
+        if (JOY_NEW(A_BUTTON) && Training_CanEdit(&gPlayerParty[sTraining->slot]))
         {
-            sTraining->unavailable = !Training_CanEdit(&gPlayerParty[sTraining->slot]);
-            if (!sTraining->unavailable)
-            {
-                sTraining->page = PAGE_MENU;
-                sTraining->cursor = 0;
-            }
+            sTraining->page = PAGE_MENU;
+            sTraining->cursor = Training_AreAdvancedEditsUnlocked() ? 0 : 1;
         }
     }
     else if (sTraining->page == PAGE_MENU)
     {
-        if (JOY_NEW(B_BUTTON)) sTraining->page = PAGE_PARTY;
+        sTraining->applied = FALSE;
+        if (JOY_NEW(B_BUTTON))
+        {
+            sTraining->page = PAGE_PARTY;
+            DrawTraining();
+            return;
+        }
         if (JOY_NEW(DPAD_UP)) sTraining->cursor = (sTraining->cursor + 3) % 4;
         if (JOY_NEW(DPAD_DOWN)) sTraining->cursor = (sTraining->cursor + 1) % 4;
         if (JOY_NEW(A_BUTTON))
@@ -394,18 +398,18 @@ static void CB2_Training(void)
     else if (sTraining->page == PAGE_CONFIRM)
     {
         if (JOY_NEW(B_BUTTON)) sTraining->page = sTraining->editing;
-        if (JOY_NEW(A_BUTTON))
+        else if (JOY_NEW(A_BUTTON))
         {
             if (sTraining->editing == PAGE_NATURE) sTraining->applied = Training_SetNature(&gPlayerParty[sTraining->slot], sTraining->nature);
             else if (sTraining->editing == PAGE_EVS) sTraining->applied = Training_SetEVs(&gPlayerParty[sTraining->slot], sTraining->values);
             else sTraining->applied = Training_SetIVs(&gPlayerParty[sTraining->slot], sTraining->values);
             sTraining->page = PAGE_MENU;
-            sTraining->cursor = 0;
+            sTraining->cursor = Training_AreAdvancedEditsUnlocked() ? 0 : 1;
         }
     }
     else
     {
-        if (JOY_NEW(B_BUTTON)) { sTraining->page = PAGE_MENU; sTraining->cursor = 0; }
+        if (JOY_NEW(B_BUTTON)) { sTraining->page = PAGE_MENU; sTraining->cursor = Training_AreAdvancedEditsUnlocked() ? 0 : 1; }
         else if (JOY_NEW(A_BUTTON)) { sTraining->editing = sTraining->page; sTraining->page = PAGE_CONFIRM; }
         else if (sTraining->page == PAGE_NATURE)
         {

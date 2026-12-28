@@ -51,6 +51,7 @@
 #include "constants/cable_club.h"
 #include "constants/event_objects.h"
 #include "constants/maps.h"
+#include "constants/layouts.h"
 #include "constants/region_map_sections.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
@@ -514,7 +515,7 @@ static void ApplyCurrentWarp(void)
     sFixedHoleWarp = sDummyWarpData;
 }
 
-static void SetWarpData(struct WarpData *warp, s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
+static void SetWarpData(struct WarpData *warp, s8 mapGroup, s8 mapNum, s8 warpId, s16 x, s16 y)
 {
     warp->mapGroup = mapGroup;
     warp->mapNum = mapNum;
@@ -559,6 +560,13 @@ static void LoadCurrentMapData(void)
 static void LoadSaveblockMapHeader(void)
 {
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+    // Old Mahogany saves also cache the floor tiles that covered the new stairs.
+    if (gSaveBlock1Ptr->mapLayoutId == LAYOUT_MART
+        && gMapHeader.mapLayoutId == LAYOUT_JOHTO_MAHOGANY_TOWN_MART)
+    {
+        gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
+        memset(gSaveBlock2Ptr->mapView, 0, sizeof(gSaveBlock2Ptr->mapView));
+    }
     gMapHeader.mapLayout = GetMapLayout();
 }
 
@@ -588,7 +596,7 @@ void WarpIntoMap(void)
     SetPlayerCoordsFromWarp();
 }
 
-void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
+void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s16 x, s16 y)
 {
     SetWarpData(&sWarpDestination, mapGroup, mapNum, warpId, x, y);
 }
@@ -603,7 +611,7 @@ void SetDynamicWarp(s32 unused, s8 mapGroup, s8 mapNum, s8 warpId)
     SetWarpData(&gSaveBlock1Ptr->dynamicWarp, mapGroup, mapNum, warpId, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
 }
 
-void SetDynamicWarpWithCoords(s32 unused, s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
+void SetDynamicWarpWithCoords(s32 unused, s8 mapGroup, s8 mapNum, s8 warpId, s16 x, s16 y)
 {
     SetWarpData(&gSaveBlock1Ptr->dynamicWarp, mapGroup, mapNum, warpId, x, y);
 }
@@ -649,7 +657,7 @@ void UpdateEscapeWarp(s16 x, s16 y)
     }
 }
 
-void SetEscapeWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
+void SetEscapeWarp(s8 mapGroup, s8 mapNum, s8 warpId, s16 x, s16 y)
 {
     SetWarpData(&gSaveBlock1Ptr->escapeWarp, mapGroup, mapNum, warpId, x, y);
 }
@@ -659,7 +667,7 @@ void SetWarpDestinationToEscapeWarp(void)
     sWarpDestination = gSaveBlock1Ptr->escapeWarp;
 }
 
-void SetFixedDiveWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
+void SetFixedDiveWarp(s8 mapGroup, s8 mapNum, s8 warpId, s16 x, s16 y)
 {
     SetWarpData(&sFixedDiveWarp, mapGroup, mapNum, warpId, x, y);
 }
@@ -669,7 +677,7 @@ static void SetWarpDestinationToDiveWarp(void)
     sWarpDestination = sFixedDiveWarp;
 }
 
-void SetFixedHoleWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
+void SetFixedHoleWarp(s8 mapGroup, s8 mapNum, s8 warpId, s16 x, s16 y)
 {
     SetWarpData(&sFixedHoleWarp, mapGroup, mapNum, warpId, x, y);
 }
@@ -687,7 +695,7 @@ static void SetWarpDestinationToContinueGameWarp(void)
     sWarpDestination = gSaveBlock1Ptr->continueGameWarp;
 }
 
-static void SetContinueGameWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
+static void SetContinueGameWarp(s8 mapGroup, s8 mapNum, s8 warpId, s16 x, s16 y)
 {
     SetWarpData(&gSaveBlock1Ptr->continueGameWarp, mapGroup, mapNum, warpId, x, y);
 }
@@ -720,12 +728,42 @@ static const struct MapConnection * GetMapConnection(u8 dir)
     return NULL;
 }
 
+bool8 HasDiveConnection(void)
+{
+    return gMapHeader.connections != NULL && GetMapConnection(CONNECTION_DIVE) != NULL;
+}
+
 static bool8 SetDiveWarp(u8 dir, u16 x, u16 y)
 {
     const struct MapConnection *connection = GetMapConnection(dir);
 
     if (connection != NULL)
     {
+        // The caldera and Seafloor Cavern each have a smaller underwater chamber.
+        if (connection->mapGroup == MAP_GROUP(MAP_HOENN_SOOTOPOLIS_CITY)
+            && connection->mapNum == MAP_NUM(MAP_HOENN_SOOTOPOLIS_CITY))
+        {
+            x = 29;
+            y = 53;
+        }
+        else if (connection->mapGroup == MAP_GROUP(MAP_HOENN_UNDERWATER_SOOTOPOLIS_CITY)
+                 && connection->mapNum == MAP_NUM(MAP_HOENN_UNDERWATER_SOOTOPOLIS_CITY))
+        {
+            x = 9;
+            y = 6;
+        }
+        else if (connection->mapGroup == MAP_GROUP(MAP_HOENN_SEAFLOOR_CAVERN_ENTRANCE)
+                 && connection->mapNum == MAP_NUM(MAP_HOENN_SEAFLOOR_CAVERN_ENTRANCE))
+        {
+            x = 10;
+            y = 17;
+        }
+        else if (connection->mapGroup == MAP_GROUP(MAP_HOENN_UNDERWATER_SEAFLOOR_CAVERN)
+                 && connection->mapNum == MAP_NUM(MAP_HOENN_UNDERWATER_SEAFLOOR_CAVERN))
+        {
+            x = 6;
+            y = 5;
+        }
         SetWarpDestination(connection->mapGroup, connection->mapNum, -1, x, y);
     }
     else
@@ -1458,6 +1496,8 @@ void CB1_Overworld(void)
     }
 }
 
+void UpdatePartyFollower(bool8 gameplay);
+
 static void OverworldBasic(void)
 {
     ScriptContext_RunScript();
@@ -1466,6 +1506,8 @@ static void OverworldBasic(void)
     CameraUpdate();
     SetQuestLogEvent_Arrived();
     UpdateCameraPanning();
+    UpdatePartyFollower(gMain.callback2 == CB2_Overworld && gMain.callback1 == CB1_Overworld
+                        && gQuestLogState != QL_STATE_PLAYBACK && QL_GetPlaybackState() != QL_PLAYBACK_STATE_RUNNING);
     BuildOamBuffer();
     UpdatePaletteFade();
     UpdateTilesetAnimations();

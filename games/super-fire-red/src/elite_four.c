@@ -16,11 +16,19 @@ bool8 EliteFour_IsChallenge(u16 trainer)
         return TRUE;
     switch (trainer)
     {
+    case TRAINER_ELITE_FOUR_SIDNEY: case TRAINER_ELITE_FOUR_PHOEBE:
+    case TRAINER_ELITE_FOUR_GLACIA: case TRAINER_ELITE_FOUR_DRAKE:
+    case TRAINER_LEADER_WALLACE:
+        return TRUE;
     case TRAINER_BLACK_BELT_KOICHI:
     case TRAINER_BIKER_GOON: case TRAINER_BIKER_GOON_2: case TRAINER_BIKER_GOON_3:
     case TRAINER_CUE_BALL_PAXTON:
     case TRAINER_TEAM_ROCKET_ADMIN: case TRAINER_TEAM_ROCKET_ADMIN_2:
     case TRAINER_SCIENTIST_GIDEON:
+    // Region pilot rivals (May, Silver): challenge training without the RIVAL class,
+    // whose battle text would print the Kanto rival's name.
+    case TRAINER_MAY: case TRAINER_MAY_2: case TRAINER_MAY_3:
+    case TRAINER_BRENDAN: case TRAINER_BRENDAN_2: case TRAINER_BRENDAN_3:
         return TRUE;
     }
     return FALSE;

@@ -2,6 +2,7 @@
 #include "gflib.h"
 #include "decompress.h"
 #include "m4a.h"
+#include "malloc.h"
 #include "event_data.h"
 #include "help_system.h"
 #include "list_menu.h"
@@ -25,7 +26,8 @@ struct HelpSystemVideoState
     /*0x15*/ u8 state;
 };
 
-static EWRAM_DATA u8 sMapTilesBackup[BG_CHAR_SIZE] = {0};
+// Help pauses normal callbacks. Keep the backup only until the restore DMA finishes.
+static EWRAM_DATA u8 *sMapTilesBackup = NULL;
 EWRAM_DATA u8 gDisableHelpSystemVolumeReduce = 0;
 EWRAM_DATA bool8 gHelpSystemToggleWithRButtonDisabled = FALSE;
 static EWRAM_DATA u8 sDelayTimer = 0;
@@ -56,6 +58,12 @@ u8 RunHelpSystemCallback(void)
                 PlaySE(SE_HELP_ERROR);
                 return 0;
             }
+            sMapTilesBackup = TryAlloc(BG_CHAR_SIZE);
+            if (sMapTilesBackup == NULL)
+            {
+                PlaySE(SE_HELP_ERROR);
+                return 0;
+            }
             m4aMPlayStop(&gMPlayInfo_SE1);
             m4aMPlayStop(&gMPlayInfo_SE2);
             PlaySE(SE_HELP_OPEN);
@@ -67,7 +75,8 @@ u8 RunHelpSystemCallback(void)
         }
         break;
     case 1:
-        SaveMapTiles();
+        if (RequestDma3Copy((void *)BG_CHAR_ADDR(3), sMapTilesBackup, BG_CHAR_SIZE, DMA3_16BIT) < 0)
+            break;
         SaveMapGPURegs();
         SaveMapTextColors();
         (*(vu16 *)PLTT) = sPals[15];
@@ -75,6 +84,8 @@ u8 RunHelpSystemCallback(void)
         sVideoState.state = 2;
         break;
     case 2:
+        if (WaitDma3Request(-1) < 0)
+            break;
         RequestDma3Fill(0, (void *)BG_CHAR_ADDR(3), BG_CHAR_SIZE, DMA3_16BIT);
         RequestDma3Copy(sPals, (void *)PLTT, sizeof(sPals), DMA3_16BIT);
         RequestDma3Copy(sTiles, gDecompressionBuffer + 0x3EE0, sizeof(sTiles), DMA3_16BIT);
@@ -112,7 +123,8 @@ u8 RunHelpSystemCallback(void)
         break;
     case 6:
         SetGpuReg(REG_OFFSET_DISPCNT, 0);
-        RestoreMapTiles();
+        if (RequestDma3Copy(sMapTilesBackup, (void *)BG_CHAR_ADDR(3), BG_CHAR_SIZE, DMA3_16BIT) < 0)
+            break;
         for (i = 0; i < 0x200; i += 2)
         {
             *((vu16 *)(PLTT + 0x000 + i)) = sPals[15];
@@ -121,6 +133,9 @@ u8 RunHelpSystemCallback(void)
         sVideoState.state = 7;
         break;
     case 7:
+        if (WaitDma3Request(-1) < 0)
+            break;
+        FREE_AND_SET_NULL(sMapTilesBackup);
         if (!gDisableHelpSystemVolumeReduce)
             m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 0x100);
         RestoreMapTextColors();
@@ -159,11 +174,6 @@ void SaveMapGPURegs(void)
     sVideoState.savedBldCnt = GetGpuReg(REG_OFFSET_BLDCNT);
 }
 
-void SaveMapTiles(void)
-{
-    RequestDma3Copy((void *)BG_CHAR_ADDR(3), sMapTilesBackup, BG_CHAR_SIZE, DMA3_16BIT);
-}
-
 void SaveMapTextColors(void)
 {
     SaveTextColors(
@@ -186,11 +196,6 @@ void RestoreGPURegs(void)
     SetGpuReg(REG_OFFSET_BG0VOFS, sVideoState.savedBg0Vofs);
     SetGpuReg(REG_OFFSET_BG0CNT, sVideoState.savedBg0Cnt);
     SetGpuReg(REG_OFFSET_DISPCNT, sVideoState.savedDispCnt);
-}
-
-void RestoreMapTiles(void)
-{
-    RequestDma3Copy(sMapTilesBackup, (void *)BG_CHAR_ADDR(3), BG_CHAR_SIZE, DMA3_16BIT);
 }
 
 void RestoreMapTextColors(void)

@@ -458,4 +458,9 @@ gSpecials::
 	def_special Training_CheckCenter
 	def_special Training_UseCenter
 	def_special Randomizer_PrepareStarter
+	def_special BufferMonCategory
+	def_special IsPlayerPartyAndPokemonStorageFull
+	def_special IsJohtoSafariHabitat
+	def_special CreateLakeOfRageGyarados
+	def_special Nuzlocke_IsActive
 gSpecialsEnd::

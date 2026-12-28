@@ -1,0 +1,90 @@
+[
+  {
+    "map": "SeafloorCavern_Entrance",
+    "cells": 400,
+    "pixels": 102400,
+    "status": "passed",
+    "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+    "target_layout_sha256": "f43b39234f46b07a93dc5ea770e0ed41ed7f89ce30d6709f3aa8ea2eca2ae2db"
+  },
+  {
+    "map": "SeafloorCavern_Room1",
+    "cells": 420,
+    "pixels": 107520,
+    "status": "passed",
+    "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+    "target_layout_sha256": "7a15185853589fa1b93f50c5eb4b66fc56691411e9fd771812984a2fea402d40"
+  },
+  {
+    "map": "SeafloorCavern_Room2",
+    "cells": 216,
+    "pixels": 55296,
+    "status": "passed",
+    "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+    "target_layout_sha256": "00e4b4290183ce2c3c83e368b915565def6a9ed4b427ec0ff8958393743df8cf"
+  },
+  {
+    "map": "SeafloorCavern_Room3",
+    "cells": 272,
+    "pixels": 69632,
+    "status": "passed",
+    "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+    "target_layout_sha256": "c747c5cd7a545b9d6315bb5f3b9248a137ced727e9ecdd9fe09e5053e1e7bad4"
+  },
+  {
+    "map": "SeafloorCavern_Room4",
+    "cells": 342,
+    "pixels": 87552,
+    "status": "passed",
+    "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+    "target_layout_sha256": "d39c90493bd64c12de2a156de1f3bf7d0a920385b51f3a874dd53c7a21f573e2"
+  },
+  {
+    "map": "SeafloorCavern_Room5",
+    "cells": 400,
+    "pixels": 102400,
+    "status": "passed",
+    "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+    "target_layout_sha256": "262edd75f112e7c1d10c0bb1f47d3ce44485ed5a40c1f81ea3be479e10e49b9c"
+  },
+  {
+    "map": "SeafloorCavern_Room6",
+    "cells": 552,
+    "pixels": 141312,
+    "status": "passed",
+    "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+    "target_layout_sha256": "42579a3a82a163384ecc2ffdd61c17f673ceeca28cb6b0f420fd4b93a03e1b9b"
+  },
+  {
+    "map": "SeafloorCavern_Room7",
+    "cells": 575,
+    "pixels": 147200,
+    "status": "passed",
+    "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+    "target_layout_sha256": "618111d846b68153ae98c41161b493e60093448a4a5ad8e92d7d0275626f6dbd"
+  },
+  {
+    "map": "SeafloorCavern_Room8",
+    "cells": 154,
+    "pixels": 39424,
+    "status": "passed",
+    "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+    "target_layout_sha256": "567bc227cf9b66f141024ef51f1f077cae4b7bf161f4760f025cd33613502064"
+  },
+  {
+    "map": "SeafloorCavern_Room9",
+    "cells": 1242,
+    "pixels": 317952,
+    "status": "passed",
+    "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+    "target_layout_sha256": "0d6bbc8feda1a3ce6b4b39f42cc99b07e948d968f1facc0351b2c82350bcf72f"
+  },
+  {
+    "map": "Underwater_SeafloorCavern",
+    "cells": 126,
+    "pixels": 32256,
+    "status": "passed",
+    "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+    "target_layout_sha256": "0ec028f23c6125821da131060d925b7fb2f69f7d9c6a32208176f0acfdc24e4f"
+  }
+]

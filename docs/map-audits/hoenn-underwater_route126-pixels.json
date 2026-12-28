@@ -1,0 +1,8 @@
+{
+  "map": "Underwater_Route126",
+  "cells": 6400,
+  "pixels": 1638400,
+  "status": "passed",
+  "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+  "target_layout_sha256": "9f0fa6a931cd86774ab6e0db6bf0e962d45a1f9c1a63f5f13a34a4ad74e1eb06"
+}

@@ -1,0 +1,21 @@
+{
+  "layouts": [
+    "LAYOUT_HOENN_ROUTE104",
+    "LAYOUT_HOENN_PETALBURG_WOODS",
+    "LAYOUT_HOENN_RUSTBORO_CITY"
+  ],
+  "entries": [
+    {
+      "metatile": "0x10c",
+      "source_behavior": "MB_BERRY_TREE_SOIL",
+      "attribute": "0x00000000",
+      "reason": "berry trees are left out of batch 1"
+    },
+    {
+      "metatile": "0x14c",
+      "source_behavior": "MB_BERRY_TREE_SOIL",
+      "attribute": "0x00000000",
+      "reason": "berry trees are left out of batch 1"
+    }
+  ]
+}

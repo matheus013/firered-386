@@ -1,0 +1,29 @@
+{
+  "id": "MAP_HOENN_MAGMA_HIDEOUT_3F_2R",
+  "name": "Hoenn_MagmaHideout_3F_2R",
+  "layout": "LAYOUT_HOENN_MAGMA_HIDEOUT_3F_2R",
+  "music": "MUS_ROCKET_HIDEOUT",
+  "region_map_section": "MAPSEC_JAGGED_PASS2",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 12,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_MAGMA_HIDEOUT_3F_1R",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "floor_number": 0
+}

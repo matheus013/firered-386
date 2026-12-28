@@ -230,3 +230,35 @@ const u16 gFieldEffectObjectPic_Bubbles[] = INCBIN_U16("graphics/field_effects/p
 const u16 gFieldEffectObjectPic_SmallSparkle[] = INCBIN_U16("graphics/field_effects/pics/small_sparkle.4bpp");
 const u16 gFieldEffectPal_SmallSparkle[] = INCBIN_U16("graphics/field_effects/palettes/small_sparkle.gbapal");
 const u16 gFieldEffectObjectPic_Bird[] = INCBIN_U16("graphics/field_effects/pics/bird.4bpp");
+
+const u16 gObjectEventPic_Twin[] = INCBIN_U16("graphics/object_events/pics/people/twin.4bpp"); // pokeemerald 731ad5b graphics/object_events/pics/people/twin.png
+
+const u16 gObjectEventPic_ScientistF[] = INCBIN_U16("graphics/object_events/pics/people/scientist_f.4bpp"); // HNS_modern bf25b6e graphics/object_events/pics/people/scientist_f.png
+
+const u16 gObjectEventPic_EmMom[] = INCBIN_U16("graphics/object_events/pics/people/em_mom.4bpp"); // pokeemerald 731ad5b graphics/object_events/pics/people/mom.png
+
+const u16 gObjectEventPic_Woman4[] = INCBIN_U16("graphics/object_events/pics/people/woman_4.4bpp"); // pokeemerald 731ad5b graphics/object_events/pics/people/woman_4.png
+
+const u16 gObjectEventPic_NinjaBoy[] = INCBIN_U16("graphics/object_events/pics/people/ninja_boy.4bpp"); // pokeemerald 731ad5b graphics/object_events/pics/people/ninja_boy.png
+
+const u16 gObjectEventPic_ProfBirch[] = INCBIN_U16("graphics/object_events/pics/people/prof_birch.4bpp"); // pokeemerald 731ad5b graphics/object_events/pics/people/prof_birch.png
+
+const u16 gObjectEventPic_VigorothCarryingBox[] = INCBIN_U16("graphics/object_events/pics/people/vigoroth_carrying_box.4bpp"); // pokeemerald 731ad5b graphics/object_events/pics/pokemon/vigoroth.png (frames 0-2)
+
+const u16 gObjectEventPic_VigorothFacingAway[] = INCBIN_U16("graphics/object_events/pics/people/vigoroth_facing_away.4bpp"); // pokeemerald 731ad5b graphics/object_events/pics/pokemon/vigoroth.png (frames 3-4)
+
+const u16 gObjectEventPic_JohtoMom[] = INCBIN_U16("graphics/object_events/pics/people/johto_mom.4bpp"); // HNS_modern bf25b6e graphics/object_events/pics/people/mom.png
+
+const u16 gObjectEventPic_ProfElm[] = INCBIN_U16("graphics/object_events/pics/people/prof_elm.4bpp"); // HNS_modern bf25b6e graphics/object_events/pics/people/special/elm.png
+
+const u16 gObjectEventPic_Silver[] = INCBIN_U16("graphics/object_events/pics/people/silver.4bpp"); // HNS_modern bf25b6e graphics/object_events/pics/people/special/silver.png
+
+const u16 gObjectEventPic_Zigzagoon[] = INCBIN_U16("graphics/object_events/pics/people/zigzagoon.4bpp"); // pokeemerald 731ad5b graphics/object_events/pics/pokemon/zigzagoon.png
+
+const u16 gObjectEventPic_BirchsBag[] = INCBIN_U16("graphics/object_events/pics/people/birchs_bag.4bpp"); // pokeemerald 731ad5b graphics/object_events/pics/misc/birchs_bag.png
+
+const u16 gObjectEventPal_ProfElm[] = INCBIN_U16("graphics/object_events/palettes/johto_elm.gbapal");
+
+const u16 gObjectEventPal_Silver[] = INCBIN_U16("graphics/object_events/palettes/johto_silver.gbapal");
+
+const u16 gObjectEventPal_JohtoMom[] = INCBIN_U16("graphics/object_events/palettes/johto_mom.gbapal");

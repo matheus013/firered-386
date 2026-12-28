@@ -31,7 +31,6 @@ hook = r'''
 #include "constants/maps.h"
 #include "constants/moves.h"
 extern void CB2_InitBattle(void);
-extern u8 TMCase_FormatDescription(const u8 *text,bool8 draw);
 extern void TrainingUiAudit(void);
 EWRAM_DATA volatile u32 gLayoutCase = 0, gLayoutDone = 0, gLayoutCount = 0;
 EWRAM_DATA u16 gLayoutRows[64][5] = {0};
@@ -71,7 +70,7 @@ static void LayoutBoot(void)
         for(i=0;i<ARRAY_COUNT(controls);i++)
             LayoutMeasure(4,i,GetStringWidth(FONT_SMALL,controls[i],0),84);
         for(i=ITEM_TM01;i<=ITEM_HM08;i++)
-            LayoutMeasure(5,i,TMCase_FormatDescription(ItemId_GetDescription(i),FALSE),5);
+            LayoutMeasure(5,i,TMCase_FormatDescription(ItemId_GetDescription(i),NULL),5);
         LayoutMeasure(6,0,GetStringWidth(FONT_SMALL,gText_TMCase,0),80);
         LayoutMeasure(6,1,GetStringWidth(FONT_SMALL,gText_PokeSum_PageName_PokemonInfo,0),104);
         LayoutMeasure(6,2,GetStringWidth(FONT_SMALL,gText_PokeSum_PageName_PokemonSkills,0),104);
@@ -102,8 +101,6 @@ static void LayoutBoot(void)
 main = (source / 'src/main.c').read_text()
 main = main.replace('static void InitMainCallbacks(void)\n{', hook + '\nstatic void InitMainCallbacks(void)\n{').replace('SetMainCallback2(CB2_InitCopyrightScreenAfterBootup);','SetMainCallback2(LayoutBoot);')
 (fixture / 'src/main.c').write_text(main)
-tm=(source/'src/tm_case.c').read_text().replace('static u8 TMCase_FormatDescription(', 'u8 TMCase_FormatDescription(')
-(fixture/'src/tm_case.c').write_text(tm)
 player=(source/'src/battle_controller_player.c').read_text().replace('HandleInputChooseAction','LayoutHandleInputChooseAction')
 (fixture/'src/battle_controller_player.c').write_text(player)
 training=(source/'src/training_screen.c').read_text()+r'''

@@ -1,0 +1,8 @@
+{
+  "map": "Underwater_SootopolisCity",
+  "cells": 200,
+  "pixels": 51200,
+  "status": "passed",
+  "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+  "target_layout_sha256": "648096b8f60084893725ba24b5da991f8ff7fbda6a4585713d1424f714408f8a"
+}

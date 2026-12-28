@@ -7,6 +7,8 @@
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "fieldmap.h"
+#include "field_camera.h"
+#include "constants/layouts.h"
 #include "field_control_avatar.h"
 #include "field_fadetransition.h"
 #include "field_player_avatar.h"
@@ -253,6 +255,16 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
             gFieldInputRecord.heldDirection = TRUE;
             return TRUE;
         }
+    }
+
+    if (((input->pressedAButton && metatileBehavior == MB_DEEP_WATER
+          && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) && HasDiveConnection())
+         || (input->pressedBButton && gMapHeader.mapType == MAP_TYPE_UNDERWATER))
+        && dive_warp(&position, metatileBehavior))
+    {
+        gFieldInputRecord.pressedAButton = input->pressedAButton;
+        gFieldInputRecord.pressedBButton = input->pressedBButton;
+        return TRUE;
     }
 
     GetInFrontOfPlayerPosition(&position);
@@ -615,8 +627,55 @@ static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metati
     return NULL;
 }
 
+// This room stores its puzzle state in the map. Leaving resets the ice.
+#define SOOTOPOLIS_HOLE    0x284
+#define SOOTOPOLIS_STAIRS  0x285
+#define SOOTOPOLIS_CRACK   0x28A
+
+static bool8 StepOnSootopolisIce(struct MapPosition *position, u16 behavior)
+{
+    s16 x, y, firstRow, lastRow;
+    s16 row = position->y - MAP_OFFSET;
+
+    if (behavior == MB_CRACKED_ICE)
+    {
+        MapGridSetMetatileIdAt(position->x, position->y, SOOTOPOLIS_HOLE);
+        CurrentMapDrawMetatileAt(position->x, position->y);
+        PlaySE(SE_ICE_BREAK);
+        SetWarpDestination(MAP_GROUP(MAP_HOENN_SOOTOPOLIS_CITY_GYM_B1F),
+                           MAP_NUM(MAP_HOENN_SOOTOPOLIS_CITY_GYM_B1F), -1,
+                           position->x - MAP_OFFSET, row);
+        ResetInitialPlayerAvatarState();
+        ScriptContext_SetupScript(EventScript_DoFallWarp);
+        return TRUE;
+    }
+    if (behavior != MB_THIN_ICE)
+        return FALSE;
+
+    MapGridSetMetatileIdAt(position->x, position->y, SOOTOPOLIS_CRACK);
+    CurrentMapDrawMetatileAt(position->x, position->y);
+    PlaySE(SE_ICE_CRACK);
+    firstRow = row >= 17 ? 17 : row >= 12 ? 12 : 6;
+    lastRow = firstRow == 6 ? 9 : firstRow + 2;
+    for (y = firstRow; y <= lastRow; y++)
+        for (x = 3; x <= 13; x++)
+            if (MapGridGetMetatileBehaviorAt(x + MAP_OFFSET, y + MAP_OFFSET) == MB_THIN_ICE)
+                return FALSE;
+
+    for (y = firstRow - 2; y < firstRow; y++)
+    {
+        MapGridSetMetatileIdAt(8 + MAP_OFFSET, y + MAP_OFFSET, SOOTOPOLIS_STAIRS);
+        CurrentMapDrawMetatileAt(8 + MAP_OFFSET, y + MAP_OFFSET);
+    }
+    PlaySE(SE_ICE_STAIRS);
+    return FALSE;
+}
+
 static bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior, u16 direction)
 {
+    if (gMapHeader.mapLayoutId == LAYOUT_HOENN_SOOTOPOLIS_CITY_GYM_1F
+        && StepOnSootopolisIce(position, metatileBehavior))
+        return TRUE;
     if (TryStartCoordEventScript(position) == TRUE)
         return TRUE;
     if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)
@@ -900,6 +959,9 @@ static bool8 TryStartWarpEventScript(struct MapPosition *position, u16 metatileB
 
 static bool8 IsWarpMetatileBehavior(u16 metatileBehavior)
 {
+    // A submerged threshold with a warp event preserves Surf on both sides.
+    if (metatileBehavior == MB_UNUSED_WATER)
+        return TRUE;
     if (MetatileBehavior_IsWarpDoor(metatileBehavior) == TRUE)
         return TRUE;
     if (MetatileBehavior_IsLadder(metatileBehavior) == TRUE)

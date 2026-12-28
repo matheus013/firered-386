@@ -746,12 +746,344 @@
 #define TRAINER_CHAMPION_REMATCH_BULBASAUR       740
 #define TRAINER_CHAMPION_REMATCH_CHARMANDER      741
 #define TRAINER_CUE_BALL_PAXTON                  742
+// Region geography trainers (Hoenn batch 1), after the FireRed ones.
+#define TRAINER_HOENN_CALVIN                             743
+#define TRAINER_HOENN_RICK                               744
+#define TRAINER_HOENN_TIANA                              745
+#define TRAINER_HOENN_ALLEN                              746
+#define TRAINER_HOENN_DAISY                              747
+#define TRAINER_HOENN_AMY_AND_LIV                        748
+#define TRAINER_HOENN_ANDREW                             749
+#define TRAINER_HOENN_MIGUEL                             750
+#define TRAINER_HOENN_RHETT                              751
+#define TRAINER_HOENN_MARCOS                             752
+#define TRAINER_HOENN_ISABELLE                           753
+#define TRAINER_HOENN_PETE                               754
+#define TRAINER_JOHTO_JOEY                               755
+#define TRAINER_JOHTO_MIKEY                              756
+#define TRAINER_JOHTO_DON                                757
+#define TRAINER_JOHTO_WADE                               758
+#define TRAINER_JOHTO_ALBERT                             759
+#define TRAINER_JOHTO_LIZ                                760
+#define TRAINER_JOHTO_ROLAND                             761
+#define TRAINER_JOHTO_RALPH                              762
+#define TRAINER_JOHTO_HENRY                              763
+#define TRAINER_JOHTO_JUSTIN                             764
+#define TRAINER_JOHTO_GORDON                             765
+#define TRAINER_JOHTO_PETER                              766
+#define TRAINER_JOHTO_HARRY                              767
+#define TRAINER_JOHTO_DANA                               768  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_OLIVIA                             769  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_TOBY                               770  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_CHAD                               771  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_VALERIE                            772  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_NORMAN                             773  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_RUTH                               774  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_DEREK                              775  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_EUGENE                             776  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_JAMIE                              777  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_DYLAN                              778  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_LYDIA                              779  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_ISAAC                              780  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_MARIA                              781  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_DEREK                              782  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_ANNA_AND_MEG                       783  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_BRANDI                             784  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_AISHA                              785  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_MELINA                             786  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_TULLY                              787  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_BENJAMIN                           788  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_SHANE                              789  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_EDWARD                             790  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_JACLYN                             791  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_EDWIN                              792  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_DALE                               793  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_TIMMY                              794  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_ISABEL                             795  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_KALEB                              796  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_ALYSSA                             797  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_JOSEPH                             798  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_SPENCER                            799  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_TIFFANY                            800  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_BEN                                801  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_MARVIN                             802  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_RON                                803  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_BRENT                              804  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_ANDRE                              805  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_RAYMOND                            806  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_LOIS                               807  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_AARON                              808  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_PERRY                              809  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_ROSE                               810  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_WADE                               811  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_CHESTER                            812  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_BARNY                              813  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_DALTON                             814  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_DEANDRE                            815  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_HEIDI                              816  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_DREW                               817  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_DUSTY                              818  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_BEAU                               819  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_BECKY                              820  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_IRENE                              821  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_TRAVIS                             822  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_DAISUKE                            823  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_BROOKE                             824  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_WILTON                             825  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_TYRON                              826  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_CELINA                             827  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_BIANCA                             828  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_HAYDEN                             829  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_BRYAN                              830  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_CELIA                              831  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_BRANDEN                            832  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_PHIL                               833  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_EDGAR                              834  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_WILTON                             835  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_ZACH                               836  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_ALLEN                              837  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_CYBIL                              838  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_VANCE                              839  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_TED                                840  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_ERIN                               841  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_BAILEY                             842  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_DAVID                              843  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_ALICE                              844  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_HUEY                               845  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_EDMOND                             846  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_RICKY                              847  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_LOLA                               848  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_GWEN                               849  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_AUSTINA                            850  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_CARTER                             851  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_MEL_AND_PAUL                       852  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_HAILEY                             853  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_CHANDLER                           854  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_ELIJAH                             855  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_ERIK                               856  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_RYAN                               857  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_MICHAEL                            858  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_KELLY                              859  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_KENJI                              860  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_TIMOTHY                            861  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_PARRY                              862  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_QUENTIN                            863  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_BRICE                              864  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_LARRY                              865  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_CAROL                              866  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_TRENT                              867  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_BRYANT                             868  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_SHAYLA                             869  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_ELAINE                             870  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_SIMON                              871  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_PAULA                              872  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_RANDALL                            873  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_BERKE                              874  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_CHARLIE                            875  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_DENISE                             876  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_KARA                               877  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_KAYLEE                             878  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_GEORGE                             879  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_KIRK                               880  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_SUSIE                              881  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_MATHEW                             882  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_WENDY                              883  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_JAYLEN                             884  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_DILLON                             885  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_MADELINE                           886  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_LAO                                887  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_LUNG                               888  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_TORI_AND_TIA                       889  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_WYATT                              890  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_LAWRENCE                           891  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_SOPHIE                             892  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_COBY                               893  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_MEGAN                              894  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_BRIAN                              895  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_JOSE                               896  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_BLAKE                              897  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_GILBERT                            898  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_REENA                              899  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_SCOTT                              900  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_RICHARD                            901  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_GAVEN                              902  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_LENNY                              903  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_LUCAS                              904  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_SHANE                              905  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_NANCY                              906  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_STEVE                              907  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_NOLAN                              908  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_CLAUDE                             909  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_BERNIE                             910  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_TYRA_AND_IVY                       911  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_CHARLOTTE                          912  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_ANGELINA                           913  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_KAI                                914  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_TIMOTHY                            915  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_NOB                                916  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_CYNDY                              917  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_KOICHI                             918  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_HECTOR                             919  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_KYRA                               920  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_JAIDEN                             921  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_HELENE                             922  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_ALIX                               923  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_MARLENE                            924  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_GREG                               925  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_TAYLOR                             926  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_DONALD                             927  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_JACKSON                            928  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_BRENT                              929  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_CATHERINE                          930  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_DOUG                               931  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_KENT                               932  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_YASU                               933  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_TAKASHI                            934  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_HUGH                               935  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_PHIL                               936  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_HIDEO                              937  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_CHRIS                              938  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_RACHEL                             939  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_DAYTON                             940  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_HOENN_FABIAN                             941  // ids 768+ use EXTRA_TRAINER_FLAGS_START
+#define TRAINER_JOHTO_MARKUS                             942  // ids 768+ use the extra flag blocks
+#define TRAINER_JOHTO_MILLER                             943  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_COLIN                              944  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_ROBERT                             945  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_LORENZO                            946  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_JENNA                              947  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_JEFFREY                            948  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_JENNIFER                           949  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_CHIP                               950  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_CLARISSA                           951  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_ANGELICA                           952  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_KEIGO                              953  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_RILEY                              954  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_CALLIE                             955  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_LEONEL                             956  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_KATE_AND_JOY                       957  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_VANESSA                            958  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_WALTER                             959  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_TAMMY                              960  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_JESSICA                            961  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_CALE                               962  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_MYLES                              963  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_PAT                                964  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_MARCEL                             965  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_CRISTIN                            966  // ids 768+ use the extra flag blocks
+#define TRAINER_JOHTO_BETH                               967  // ids 768+ use the extra flag blocks
+#define TRAINER_JOHTO_JAKE                               968  // ids 768+ use the extra flag blocks
+#define TRAINER_JOHTO_JOYCE                              969  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_WENDY                              970  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_BRAXTON                            971  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_VIOLET                             972  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_MIU_AND_YUKI                       973  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_CAMERON                            974  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_JACKI                              975  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_KINDRA                             976  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_JONAS                              977  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_KAYLEY                             978  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_ED                                 979  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_FERNANDO                           980  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_ALBERTO                            981  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_FREDRICK                           982  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_JAZMYN                             983  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_DAVIS                              984  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_LUIS                               985  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_DOMINIK                            986  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_BEVERLY                            987  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_IMANI                              988  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_FOSTER                             989  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_JOSUE                              990  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_ANDRES                             991  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_DOUGLAS                            992  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_KYLA                               993  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_ELLIOT                             994  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_NED                                995  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_DARRIN                             996  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_TONY                               997  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_DENISE                             998  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_BETH                               999  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_LISA_AND_RAY                       1000  // ids 768+ use the extra flag blocks
+#define TRAINER_HOENN_CAMRON                             1001  // ids 768+ use the extra flag blocks
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is 
 //       only space for 25 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define NUM_TRAINERS                             743
+// Region geography trainers in unused FireRed/Ruby-Sapphire slots (hack-data/region_pilot_trainers.json "slot"):
+// MAX_TRAINERS_COUNT stays 768, so the flag layout of existing saves does not move. Slots named after
+// Hoenn leaders, Elite Four, champions and rivals are kept for the Hoenn gyms.
+#define TRAINER_JOHTO_ANTHONY                            TRAINER_AQUA_GRUNT_M
+#define TRAINER_JOHTO_DANIEL                             TRAINER_AQUA_GRUNT_F
+#define TRAINER_JOHTO_RUSSELL                            TRAINER_RS_AROMA_LADY
+#define TRAINER_JOHTO_BILL                               TRAINER_RS_RUIN_MANIAC
+#define TRAINER_JOHTO_LARRY                              TRAINER_INTERVIEWER
+#define TRAINER_JOHTO_RAY                                TRAINER_HEX_MANIAC
+#define TRAINER_JOHTO_WAYNE                              TRAINER_RS_LADY
+#define TRAINER_JOHTO_SAMUEL                             TRAINER_RS_BEAUTY
+#define TRAINER_JOHTO_IAN                                TRAINER_RICH_BOY
+#define TRAINER_JOHTO_TODD                               TRAINER_RS_POKEMANIAC
+#define TRAINER_JOHTO_GINA                               TRAINER_RS_SWIMMER_M
+#define TRAINER_JOHTO_KEITH                              TRAINER_GUITARIST
+#define TRAINER_JOHTO_BRANDON                            TRAINER_KINDLER
+#define TRAINER_JOHTO_IRENE                              TRAINER_RS_CAMPER
+#define TRAINER_JOHTO_JENN                               TRAINER_BUG_MANIAC
+#define TRAINER_JOHTO_KATE                               TRAINER_RS_PSYCHIC_M
+#define TRAINER_JOHTO_KIM                                TRAINER_RS_PSYCHIC_F
+#define TRAINER_JOHTO_BRYAN                              TRAINER_RS_GENTLEMAN
+#define TRAINER_JOHTO_BROOKE                             TRAINER_SCHOOL_KID_M
+#define TRAINER_JOHTO_ELLIOT                             TRAINER_SCHOOL_KID_F
+#define TRAINER_JOHTO_IVAN                               TRAINER_SR_AND_JR
+#define TRAINER_JOHTO_WALT                               TRAINER_POKEFAN_M
+#define TRAINER_JOHTO_IRWIN                              TRAINER_POKEFAN_F
+#define TRAINER_JOHTO_DIRK                               TRAINER_EXPERT_M
+#define TRAINER_JOHTO_ARNIE                              TRAINER_EXPERT_F
+#define TRAINER_JOHTO_MARK                               TRAINER_RS_YOUNGSTER
+#define TRAINER_JOHTO_ALAN                               TRAINER_RS_FISHERMAN
+#define TRAINER_HOENN_HALEY                              TRAINER_CYCLING_TRIATHLETE_M
+#define TRAINER_HOENN_IVAN                               TRAINER_CYCLING_TRIATHLETE_F
+#define TRAINER_HOENN_GINA_AND_MIA                       TRAINER_RUNNING_TRIATHLETE_M
+#define TRAINER_HOENN_WINSTON                            TRAINER_RUNNING_TRIATHLETE_F
+#define TRAINER_HOENN_CINDY                              TRAINER_SWIMMING_TRIATHLETE_M
+#define TRAINER_HOENN_BILLY                              TRAINER_SWIMMING_TRIATHLETE_F
+#define TRAINER_HOENN_DARIAN                             TRAINER_DRAGON_TAMER
+#define TRAINER_HOENN_LYLE                               TRAINER_RS_BIRD_KEEPER
+#define TRAINER_HOENN_JAMES                              TRAINER_NINJA_BOY
+#define TRAINER_JOHTO_ANN_AND_ANNE                       TRAINER_BATTLE_GIRL
+#define TRAINER_JOHTO_GREG                               TRAINER_PARASOL_LADY
+#define TRAINER_HOENN_JOEY                               TRAINER_RS_SWIMMER_F
+#define TRAINER_HOENN_JOSE                               TRAINER_RS_PICNICKER
+#define TRAINER_HOENN_CLARK                              TRAINER_RS_TWINS
+#define TRAINER_HOENN_JANICE                             TRAINER_RS_SAILOR
+#define TRAINER_HOENN_KAREN                              TRAINER_BOARDER_M
+#define TRAINER_HOENN_JERRY                              TRAINER_BOARDER_F
+#define TRAINER_HOENN_SARAH                              TRAINER_COLLECTOR
+#define TRAINER_HOENN_DAWSON                             TRAINER_RS_PKMN_BREEDER_M
+#define TRAINER_HOENN_JOHNSON                            TRAINER_RS_PKMN_BREEDER_F
+#define TRAINER_HOENN_DEVAN                              TRAINER_MAGMA_GRUNT_M
+#define TRAINER_HOENN_MIKE                               TRAINER_MAMGA_GRUNT_F
+
+#define TRAINER_HOENN_JEROME                             1002
+#define TRAINER_HOENN_TARA                               1003
+#define TRAINER_HOENN_MATTHEW                            1004
+#define TRAINER_HOENN_MISSY                              1005
+#define TRAINER_HOENN_CAROLINA                           1006
+#define TRAINER_HOENN_CORY                               1007
+
+#define TRAINER_JOHTO_ROCKET_SCOUT                        1008
+#define TRAINER_JOHTO_ROCKET_ADMIN                        1009
+#define TRAINER_HOENN_AQUA_SCOUT                          1010
+#define TRAINER_HOENN_MAGMA_SCOUT                         1011
+
+#define TRAINER_JOHTO_HILL_1                            1012
+#define TRAINER_JOHTO_HILL_2                            1013
+#define TRAINER_JOHTO_HILL_3                            1014
+#define TRAINER_JOHTO_HILL_4                            1015
+
+#define NUM_TRAINERS                             1016
 #define MAX_TRAINERS_COUNT                       768
+// Ids from MAX_TRAINERS_COUNT up keep their flags in EXTRA_TRAINER_FLAGS_START, then EXTRA_TRAINER_FLAGS_2_START
+// (constants/flags.h); NUM_TRAINERS must fit in MAX_TRAINERS_COUNT + 216 + 67 = 1051, checked in battle_setup.c.
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

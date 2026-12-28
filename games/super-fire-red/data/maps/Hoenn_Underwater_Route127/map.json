@@ -1,0 +1,32 @@
+{
+  "id": "MAP_HOENN_UNDERWATER_ROUTE127",
+  "name": "Hoenn_Underwater_Route127",
+  "layout": "LAYOUT_HOENN_UNDERWATER_ROUTE127",
+  "music": "MUS_ROUTE24",
+  "region_map_section": "MAPSEC_ROUTE_127",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_UNDERWATER",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_HOENN_ROUTE127",
+      "offset": 0,
+      "direction": "emerge"
+    },
+    {
+      "map": "MAP_HOENN_UNDERWATER_ROUTE128",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [],
+  "floor_number": 0
+}

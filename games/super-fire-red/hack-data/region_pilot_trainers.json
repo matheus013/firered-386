@@ -1,0 +1,7852 @@
+{
+  "note": "Region pilot story trainers, injected by scripts/balance_trainers.py into FireRed's unused Ruby/Sapphire slots. Teams: pokeemerald src/data/trainer_parties.h sParty_MayLilycove* (the strongest May battle in the source), levels raised by 55 into the post-League band. Levels are provisional until the expansion rebalance.",
+  "level_offset": 55,
+  "trainers": {
+    "TRAINER_MAY": {
+      "party": "sParty_May",
+      "name": "MAY",
+      "player_starter": "SPECIES_MUDKIP",
+      "source": "sParty_MayLilycoveMudkip",
+      "team": [
+        [
+          "SPECIES_TROPIUS",
+          31,
+          150
+        ],
+        [
+          "SPECIES_SLUGMA",
+          32,
+          150
+        ],
+        [
+          "SPECIES_PELIPPER",
+          32,
+          150
+        ],
+        [
+          "SPECIES_GROVYLE",
+          34,
+          200
+        ]
+      ]
+    },
+    "TRAINER_MAY_2": {
+      "party": "sParty_May2",
+      "name": "MAY",
+      "player_starter": "SPECIES_TREECKO",
+      "source": "sParty_MayLilycoveTreecko",
+      "team": [
+        [
+          "SPECIES_TROPIUS",
+          31,
+          150
+        ],
+        [
+          "SPECIES_PELIPPER",
+          32,
+          150
+        ],
+        [
+          "SPECIES_LUDICOLO",
+          32,
+          150
+        ],
+        [
+          "SPECIES_COMBUSKEN",
+          34,
+          200
+        ]
+      ]
+    },
+    "TRAINER_MAY_3": {
+      "party": "sParty_May3",
+      "name": "MAY",
+      "player_starter": "SPECIES_TORCHIC",
+      "source": "sParty_MayLilycoveTorchic",
+      "team": [
+        [
+          "SPECIES_TROPIUS",
+          31,
+          150
+        ],
+        [
+          "SPECIES_LUDICOLO",
+          32,
+          150
+        ],
+        [
+          "SPECIES_SLUGMA",
+          32,
+          150
+        ],
+        [
+          "SPECIES_MARSHTOMP",
+          34,
+          200
+        ]
+      ]
+    },
+    "TRAINER_BRENDAN": {
+      "party": "sParty_Brendan",
+      "name": "SILVER",
+      "player_starter": "SPECIES_CHIKORITA",
+      "source": "sParty_Rival_Cyndaquil5",
+      "source_repo": "resetes12/HNS_modern",
+      "level_offset": 40,
+      "trainer_pic": "TRAINER_PIC_SILVER",
+      "trainer_class": "TRAINER_CLASS_PKMN_TRAINER",
+      "team": [
+        {
+          "species": "SPECIES_URSARING",
+          "level": 45,
+          "iv": 100,
+          "item": "ITEM_CHESTO_BERRY",
+          "moves": [
+            "MOVE_SLASH",
+            "MOVE_FAINT_ATTACK",
+            "MOVE_ROCK_SMASH",
+            "MOVE_REST"
+          ]
+        },
+        {
+          "species": "SPECIES_GOLBAT",
+          "level": 45,
+          "iv": 100,
+          "item": "ITEM_NONE",
+          "moves": [
+            "MOVE_TOXIC",
+            "MOVE_DOUBLE_TEAM",
+            "MOVE_CONFUSE_RAY",
+            "MOVE_WING_ATTACK"
+          ]
+        },
+        {
+          "species": "SPECIES_OCTILLERY",
+          "level": 46,
+          "iv": 100,
+          "item": "ITEM_QUICK_CLAW",
+          "moves": [
+            "MOVE_SURF",
+            "MOVE_ICE_BEAM",
+            "MOVE_PSYBEAM",
+            "MOVE_HYPER_BEAM"
+          ]
+        },
+        {
+          "species": "SPECIES_VICTREEBEL",
+          "level": 46,
+          "iv": 100,
+          "item": "ITEM_NONE",
+          "moves": [
+            "MOVE_SLUDGE_BOMB",
+            "MOVE_GIGA_DRAIN",
+            "MOVE_SLEEP_POWDER",
+            "MOVE_GROWTH"
+          ]
+        },
+        {
+          "species": "SPECIES_TYPHLOSION",
+          "level": 47,
+          "iv": 100,
+          "item": "ITEM_CHARCOAL",
+          "moves": [
+            "MOVE_FLAMETHROWER",
+            "MOVE_QUICK_ATTACK",
+            "MOVE_IRON_TAIL",
+            "MOVE_THUNDER_PUNCH"
+          ]
+        },
+        {
+          "species": "SPECIES_TYRANITAR",
+          "level": 48,
+          "iv": 100,
+          "item": "ITEM_NONE",
+          "moves": [
+            "MOVE_CRUNCH",
+            "MOVE_EARTHQUAKE",
+            "MOVE_ROCK_SLIDE",
+            "MOVE_FIRE_PUNCH"
+          ]
+        }
+      ]
+    },
+    "TRAINER_BRENDAN_2": {
+      "party": "sParty_Brendan2",
+      "name": "SILVER",
+      "player_starter": "SPECIES_CYNDAQUIL",
+      "source": "sParty_Rival_Totodile5",
+      "source_repo": "resetes12/HNS_modern",
+      "level_offset": 40,
+      "trainer_pic": "TRAINER_PIC_SILVER",
+      "trainer_class": "TRAINER_CLASS_PKMN_TRAINER",
+      "team": [
+        {
+          "species": "SPECIES_URSARING",
+          "level": 45,
+          "iv": 100,
+          "item": "ITEM_CHESTO_BERRY",
+          "moves": [
+            "MOVE_SLASH",
+            "MOVE_FAINT_ATTACK",
+            "MOVE_ROCK_SMASH",
+            "MOVE_REST"
+          ]
+        },
+        {
+          "species": "SPECIES_GOLBAT",
+          "level": 45,
+          "iv": 100,
+          "item": "ITEM_NONE",
+          "moves": [
+            "MOVE_TOXIC",
+            "MOVE_DOUBLE_TEAM",
+            "MOVE_CONFUSE_RAY",
+            "MOVE_WING_ATTACK"
+          ]
+        },
+        {
+          "species": "SPECIES_VICTREEBEL",
+          "level": 46,
+          "iv": 100,
+          "item": "ITEM_QUICK_CLAW",
+          "moves": [
+            "MOVE_SLUDGE_BOMB",
+            "MOVE_GIGA_DRAIN",
+            "MOVE_SLEEP_POWDER",
+            "MOVE_GROWTH"
+          ]
+        },
+        {
+          "species": "SPECIES_HOUNDOOM",
+          "level": 46,
+          "iv": 100,
+          "item": "ITEM_NONE",
+          "moves": [
+            "MOVE_FLAMETHROWER",
+            "MOVE_IRON_TAIL",
+            "MOVE_CRUNCH",
+            "MOVE_DOUBLE_TEAM"
+          ]
+        },
+        {
+          "species": "SPECIES_FERALIGATR",
+          "level": 47,
+          "iv": 100,
+          "item": "ITEM_MYSTIC_WATER",
+          "moves": [
+            "MOVE_ICE_PUNCH",
+            "MOVE_SURF",
+            "MOVE_SLASH",
+            "MOVE_BITE"
+          ]
+        },
+        {
+          "species": "SPECIES_TYRANITAR",
+          "level": 48,
+          "iv": 100,
+          "item": "ITEM_NONE",
+          "moves": [
+            "MOVE_CRUNCH",
+            "MOVE_EARTHQUAKE",
+            "MOVE_ROCK_SLIDE",
+            "MOVE_FIRE_PUNCH"
+          ]
+        }
+      ]
+    },
+    "TRAINER_BRENDAN_3": {
+      "party": "sParty_Brendan3",
+      "name": "SILVER",
+      "player_starter": "SPECIES_TOTODILE",
+      "source": "sParty_Rival_Chikorita5",
+      "source_repo": "resetes12/HNS_modern",
+      "level_offset": 40,
+      "trainer_pic": "TRAINER_PIC_SILVER",
+      "trainer_class": "TRAINER_CLASS_PKMN_TRAINER",
+      "team": [
+        {
+          "species": "SPECIES_URSARING",
+          "level": 45,
+          "iv": 100,
+          "item": "ITEM_CHESTO_BERRY",
+          "moves": [
+            "MOVE_SLASH",
+            "MOVE_FAINT_ATTACK",
+            "MOVE_ROCK_SMASH",
+            "MOVE_REST"
+          ]
+        },
+        {
+          "species": "SPECIES_GOLBAT",
+          "level": 45,
+          "iv": 100,
+          "item": "ITEM_NONE",
+          "moves": [
+            "MOVE_TOXIC",
+            "MOVE_DOUBLE_TEAM",
+            "MOVE_CONFUSE_RAY",
+            "MOVE_WING_ATTACK"
+          ]
+        },
+        {
+          "species": "SPECIES_OCTILLERY",
+          "level": 46,
+          "iv": 100,
+          "item": "ITEM_QUICK_CLAW",
+          "moves": [
+            "MOVE_SURF",
+            "MOVE_ICE_BEAM",
+            "MOVE_PSYBEAM",
+            "MOVE_HYPER_BEAM"
+          ]
+        },
+        {
+          "species": "SPECIES_HOUNDOOM",
+          "level": 46,
+          "iv": 100,
+          "item": "ITEM_NONE",
+          "moves": [
+            "MOVE_FLAMETHROWER",
+            "MOVE_IRON_TAIL",
+            "MOVE_CRUNCH",
+            "MOVE_SUNNY_DAY"
+          ]
+        },
+        {
+          "species": "SPECIES_MEGANIUM",
+          "level": 47,
+          "iv": 100,
+          "item": "ITEM_MIRACLE_SEED",
+          "moves": [
+            "MOVE_SUNNY_DAY",
+            "MOVE_GIGA_DRAIN",
+            "MOVE_BODY_SLAM",
+            "MOVE_SYNTHESIS"
+          ]
+        },
+        {
+          "species": "SPECIES_TYRANITAR",
+          "level": 48,
+          "iv": 100,
+          "item": "ITEM_NONE",
+          "moves": [
+            "MOVE_CRUNCH",
+            "MOVE_EARTHQUAKE",
+            "MOVE_ROCK_SLIDE",
+            "MOVE_FIRE_PUNCH"
+          ]
+        }
+      ]
+    },
+    "TRAINER_HOENN_CALVIN": {
+      "new": true,
+      "party": "sParty_HoennCalvin",
+      "name": "CALVIN",
+      "source": "TRAINER_CALVIN_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_POOCHYENA",
+          5,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_RICK": {
+      "new": true,
+      "party": "sParty_HoennRick",
+      "name": "RICK",
+      "source": "TRAINER_RICK",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BUG_CATCHER",
+      "trainer_pic": "TRAINER_PIC_BUG_CATCHER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WURMPLE",
+          4,
+          0
+        ],
+        [
+          "SPECIES_WURMPLE",
+          4,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TIANA": {
+      "new": true,
+      "party": "sParty_HoennTiana",
+      "name": "TIANA",
+      "source": "TRAINER_TIANA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_LASS",
+      "trainer_pic": "TRAINER_PIC_LASS",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ZIGZAGOON",
+          4,
+          0
+        ],
+        [
+          "SPECIES_SHROOMISH",
+          4,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ALLEN": {
+      "new": true,
+      "party": "sParty_HoennAllen",
+      "name": "ALLEN",
+      "source": "TRAINER_ALLEN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ZIGZAGOON",
+          4,
+          0
+        ],
+        [
+          "SPECIES_TAILLOW",
+          3,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DAISY": {
+      "new": true,
+      "party": "sParty_HoennDaisy",
+      "name": "DAISY",
+      "source": "TRAINER_DAISY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_AROMA_LADY",
+      "trainer_pic": "TRAINER_PIC_AROMA_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SHROOMISH",
+          14,
+          0
+        ],
+        [
+          "SPECIES_ROSELIA",
+          14,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_AMY_AND_LIV": {
+      "new": true,
+      "party": "sParty_HoennAmyAndLiv",
+      "name": "AMY & LIV",
+      "source": "TRAINER_AMY_AND_LIV_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_TWINS",
+      "trainer_pic": "TRAINER_PIC_TWINS",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": true,
+      "team": [
+        [
+          "SPECIES_PLUSLE",
+          15,
+          0
+        ],
+        [
+          "SPECIES_MINUN",
+          15,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ANDREW": {
+      "new": true,
+      "party": "sParty_HoennAndrew",
+      "name": "ANDREW",
+      "source": "TRAINER_ANDREW",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAGIKARP",
+          5,
+          0
+        ],
+        [
+          "SPECIES_TENTACOOL",
+          10,
+          0
+        ],
+        [
+          "SPECIES_MAGIKARP",
+          15,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MIGUEL": {
+      "new": true,
+      "party": "sParty_HoennMiguel",
+      "name": "MIGUEL",
+      "source": "TRAINER_MIGUEL_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_POKEFAN",
+      "trainer_pic": "TRAINER_PIC_GENTLEMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SKITTY",
+          15,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_RHETT": {
+      "new": true,
+      "party": "sParty_HoennRhett",
+      "name": "RHETT",
+      "source": "TRAINER_RHETT",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BLACK_BELT",
+      "trainer_pic": "TRAINER_PIC_BLACK_BELT",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAKUHITA",
+          15,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MARCOS": {
+      "new": true,
+      "party": "sParty_HoennMarcos",
+      "name": "MARCOS",
+      "source": "TRAINER_MARCOS",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_GUITARIST",
+      "trainer_pic": "TRAINER_PIC_ROCKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_VOLTORB",
+          15,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ISABELLE": {
+      "new": true,
+      "party": "sParty_HoennIsabelle",
+      "name": "ISABELLE",
+      "source": "TRAINER_ISABELLE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MARILL",
+          15,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_PETE": {
+      "new": true,
+      "party": "sParty_HoennPete",
+      "name": "PETE",
+      "source": "TRAINER_PETE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACOOL",
+          15,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_JOEY": {
+      "new": true,
+      "party": "sParty_JohtoJoey",
+      "name": "JOEY",
+      "source": "TRAINER_JOEY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_RATTATA",
+          4,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_MIKEY": {
+      "new": true,
+      "party": "sParty_JohtoMikey",
+      "name": "MIKEY",
+      "source": "TRAINER_MIKEY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_HOOTHOOT",
+          2,
+          0
+        ],
+        [
+          "SPECIES_SENTRET",
+          4,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_DON": {
+      "new": true,
+      "party": "sParty_JohtoDon",
+      "name": "DON",
+      "source": "TRAINER_DON",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BUG_CATCHER",
+      "trainer_pic": "TRAINER_PIC_BUG_CATCHER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_LEDYBA",
+          3,
+          0
+        ],
+        [
+          "SPECIES_SPINARAK",
+          3,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_WADE": {
+      "new": true,
+      "party": "sParty_JohtoWade",
+      "name": "WADE",
+      "source": "TRAINER_WADE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BUG_CATCHER",
+      "trainer_pic": "TRAINER_PIC_BUG_CATCHER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WEEDLE",
+          4,
+          0
+        ],
+        [
+          "SPECIES_PINECO",
+          5,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_ALBERT": {
+      "new": true,
+      "party": "sParty_JohtoAlbert",
+      "name": "ALBERT",
+      "source": "TRAINER_ALBERT",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SENTRET",
+          7,
+          0
+        ],
+        [
+          "SPECIES_ZUBAT",
+          7,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_LIZ": {
+      "new": true,
+      "party": "sParty_JohtoLiz",
+      "name": "LIZ",
+      "source": "TRAINER_LIZ",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NIDORAN_F",
+          9,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_ROLAND": {
+      "new": true,
+      "party": "sParty_JohtoRoland",
+      "name": "ROLAND",
+      "source": "TRAINER_ROLAND",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NIDORAN_M",
+          9,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_RALPH": {
+      "new": true,
+      "party": "sParty_JohtoRalph",
+      "name": "RALPH",
+      "source": "TRAINER_RALPH",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GOLDEEN",
+          8,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_HENRY": {
+      "new": true,
+      "party": "sParty_JohtoHenry",
+      "name": "HENRY",
+      "source": "TRAINER_HENRY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MARILL",
+          7,
+          0
+        ],
+        [
+          "SPECIES_POLIWAG",
+          7,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_JUSTIN": {
+      "new": true,
+      "party": "sParty_JohtoJustin",
+      "name": "JUSTIN",
+      "source": "TRAINER_JUSTIN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACOOL",
+          7,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_GORDON": {
+      "new": true,
+      "party": "sParty_JohtoGordon",
+      "name": "GORDON",
+      "source": "TRAINER_GORDON",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WOOPER",
+          10,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_PETER": {
+      "new": true,
+      "party": "sParty_JohtoPeter",
+      "name": "PETER",
+      "source": "TRAINER_PETER",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SPEAROW",
+          8,
+          0
+        ],
+        [
+          "SPECIES_NATU",
+          8,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_ANTHONY": {
+      "slot": "TRAINER_AQUA_GRUNT_M",
+      "name": "ANTHONY",
+      "source": "TRAINER_ANTHONY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GEODUDE",
+          11,
+          0
+        ],
+        [
+          "SPECIES_MACHOP",
+          11,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_DANIEL": {
+      "slot": "TRAINER_AQUA_GRUNT_F",
+      "name": "DANIEL",
+      "source": "TRAINER_DANIEL",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ONIX",
+          11,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_RUSSELL": {
+      "slot": "TRAINER_RS_AROMA_LADY",
+      "name": "RUSSELL",
+      "source": "TRAINER_RUSSELL",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GEODUDE",
+          9,
+          0
+        ],
+        [
+          "SPECIES_CUBONE",
+          8,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_BILL": {
+      "slot": "TRAINER_RS_RUIN_MANIAC",
+      "name": "BILL",
+      "source": "TRAINER_BILL",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BURGLAR",
+      "trainer_pic": "TRAINER_PIC_BURGLAR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GROWLITHE",
+          11,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_LARRY": {
+      "slot": "TRAINER_INTERVIEWER",
+      "name": "LARRY",
+      "source": "TRAINER_LARRY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_POKEMANIAC",
+      "trainer_pic": "TRAINER_PIC_POKEMANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_LARVITAR",
+          10,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_RAY": {
+      "slot": "TRAINER_HEX_MANIAC",
+      "name": "RAY",
+      "source": "TRAINER_RAY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BURGLAR",
+      "trainer_pic": "TRAINER_PIC_BURGLAR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_VULPIX",
+          9,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_WAYNE": {
+      "slot": "TRAINER_RS_LADY",
+      "name": "WAYNE",
+      "source": "TRAINER_WAYNE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BUG_CATCHER",
+      "trainer_pic": "TRAINER_PIC_BUG_CATCHER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_PARAS",
+          15,
+          0
+        ],
+        [
+          "SPECIES_ODDISH",
+          15,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_SAMUEL": {
+      "slot": "TRAINER_RS_BEAUTY",
+      "name": "SAMUEL",
+      "source": "TRAINER_SAMUEL",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TEDDIURSA",
+          12,
+          0
+        ],
+        [
+          "SPECIES_SANDSHREW",
+          10,
+          0
+        ],
+        [
+          "SPECIES_SPEAROW",
+          12,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_IAN": {
+      "slot": "TRAINER_RICH_BOY",
+      "name": "IAN",
+      "source": "TRAINER_IAN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MANKEY",
+          12,
+          0
+        ],
+        [
+          "SPECIES_DIGLETT",
+          14,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_TODD": {
+      "slot": "TRAINER_RS_POKEMANIAC",
+      "name": "TODD",
+      "source": "TRAINER_TODD",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_AZUMARILL",
+          15,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_GINA": {
+      "slot": "TRAINER_RS_SWIMMER_M",
+      "name": "GINA",
+      "source": "TRAINER_GINA",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SKIPLOOM",
+          14,
+          0
+        ],
+        [
+          "SPECIES_BULBASAUR",
+          14,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_KEITH": {
+      "slot": "TRAINER_GUITARIST",
+      "name": "KEITH",
+      "source": "TRAINER_KEITH",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GROWLITHE",
+          16,
+          0
+        ]
+      ],
+      "note": "HNS Officer; FireRed has no Policeman trainer class"
+    },
+    "TRAINER_JOHTO_BRANDON": {
+      "slot": "TRAINER_KINDLER",
+      "name": "BRANDON",
+      "source": "TRAINER_BRANDON",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_POKEFAN",
+      "trainer_pic": "TRAINER_PIC_POKEFAN_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SNUBBULL",
+          15,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_IRENE": {
+      "slot": "TRAINER_RS_CAMPER",
+      "name": "IRENE",
+      "source": "TRAINER_IRENE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GOLDEEN",
+          22,
+          0
+        ],
+        [
+          "SPECIES_SEAKING",
+          24,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_JENN": {
+      "slot": "TRAINER_BUG_MANIAC",
+      "name": "JENN",
+      "source": "TRAINER_JENN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_STARYU",
+          24,
+          0
+        ],
+        [
+          "SPECIES_STARMIE",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_KATE": {
+      "slot": "TRAINER_RS_PSYCHIC_M",
+      "name": "KATE",
+      "source": "TRAINER_KATE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SHELLDER",
+          26,
+          0
+        ],
+        [
+          "SPECIES_CLOYSTER",
+          28,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_KIM": {
+      "slot": "TRAINER_RS_PSYCHIC_F",
+      "name": "KIM",
+      "source": "TRAINER_KIM",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_VULPIX",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_BRYAN": {
+      "slot": "TRAINER_RS_GENTLEMAN",
+      "name": "BRYAN",
+      "source": "TRAINER_BRYAN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_PIDGEY",
+          16,
+          0
+        ],
+        [
+          "SPECIES_PIDGEOTTO",
+          18,
+          0
+        ],
+        [
+          "SPECIES_SPEAROW",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_BROOKE": {
+      "slot": "TRAINER_SCHOOL_KID_M",
+      "name": "BROOKE",
+      "source": "TRAINER_BROOKE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_PIKACHU",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_ELLIOT": {
+      "slot": "TRAINER_SCHOOL_KID_F",
+      "name": "ELLIOT",
+      "source": "TRAINER_ELLIOT",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SANDSHREW",
+          16,
+          0
+        ],
+        [
+          "SPECIES_MARILL",
+          16,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_IVAN": {
+      "slot": "TRAINER_SR_AND_JR",
+      "name": "IVAN",
+      "source": "TRAINER_IVAN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_EEVEE",
+          16,
+          0
+        ],
+        [
+          "SPECIES_DIGLETT",
+          16,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_WALT": {
+      "slot": "TRAINER_POKEFAN_M",
+      "name": "WALT",
+      "source": "TRAINER_WALT",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BURGLAR",
+      "trainer_pic": "TRAINER_PIC_BURGLAR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAGMAR",
+          15,
+          0
+        ],
+        [
+          "SPECIES_MAGMAR",
+          15,
+          0
+        ]
+      ],
+      "note": "HNS Firebreather; FireRed Burglar class"
+    },
+    "TRAINER_JOHTO_IRWIN": {
+      "slot": "TRAINER_POKEFAN_F",
+      "name": "IRWIN",
+      "source": "TRAINER_IRWIN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_JUGGLER",
+      "trainer_pic": "TRAINER_PIC_JUGGLER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_VOLTORB",
+          16,
+          0
+        ],
+        [
+          "SPECIES_PINECO",
+          16,
+          0
+        ],
+        [
+          "SPECIES_VOLTORB",
+          16,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_DIRK": {
+      "slot": "TRAINER_EXPERT_M",
+      "name": "DIRK",
+      "source": "TRAINER_DIRK",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GROWLITHE",
+          16,
+          0
+        ],
+        [
+          "SPECIES_HOUNDOUR",
+          16,
+          0
+        ]
+      ],
+      "note": "HNS Officer; FireRed has no Policeman trainer class"
+    },
+    "TRAINER_JOHTO_ARNIE": {
+      "slot": "TRAINER_EXPERT_F",
+      "name": "ARNIE",
+      "source": "TRAINER_ARNIE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BUG_CATCHER",
+      "trainer_pic": "TRAINER_PIC_BUG_CATCHER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_YANMA",
+          18,
+          0
+        ],
+        [
+          "SPECIES_VENONAT",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_MARK": {
+      "slot": "TRAINER_RS_YOUNGSTER",
+      "name": "MARK",
+      "source": "TRAINER_MARK",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PSYCHIC",
+      "trainer_pic": "TRAINER_PIC_PSYCHIC_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ABRA",
+          15,
+          0
+        ],
+        [
+          "SPECIES_ABRA",
+          15,
+          0
+        ],
+        [
+          "SPECIES_KADABRA",
+          16,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_ALAN": {
+      "slot": "TRAINER_RS_FISHERMAN",
+      "name": "ALAN",
+      "source": "TRAINER_ALAN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SCHOOL_KID",
+      "trainer_pic": "TRAINER_PIC_SCHOOL_KID_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TANGELA",
+          20,
+          0
+        ],
+        [
+          "SPECIES_GROWLITHE",
+          20,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_HALEY": {
+      "slot": "TRAINER_CYCLING_TRIATHLETE_M",
+      "name": "HALEY",
+      "source": "TRAINER_HALEY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_LASS",
+      "trainer_pic": "TRAINER_PIC_LASS",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_LOTAD",
+          6,
+          0
+        ],
+        [
+          "SPECIES_SHROOMISH",
+          6,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_IVAN": {
+      "slot": "TRAINER_CYCLING_TRIATHLETE_F",
+      "name": "IVAN",
+      "source": "TRAINER_IVAN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAGIKARP",
+          5,
+          0
+        ],
+        [
+          "SPECIES_MAGIKARP",
+          6,
+          0
+        ],
+        [
+          "SPECIES_MAGIKARP",
+          7,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_GINA_AND_MIA": {
+      "slot": "TRAINER_RUNNING_TRIATHLETE_M",
+      "name": "GINA & MIA",
+      "source": "TRAINER_GINA_AND_MIA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_TWINS",
+      "trainer_pic": "TRAINER_PIC_TWINS",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": true,
+      "team": [
+        [
+          "SPECIES_SEEDOT",
+          6,
+          0
+        ],
+        [
+          "SPECIES_LOTAD",
+          6,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_WINSTON": {
+      "slot": "TRAINER_RUNNING_TRIATHLETE_F",
+      "name": "WINSTON",
+      "source": "TRAINER_WINSTON",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RICH_BOY",
+      "trainer_pic": "TRAINER_PIC_RICH_BOY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ZIGZAGOON",
+          7,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CINDY": {
+      "slot": "TRAINER_SWIMMING_TRIATHLETE_M",
+      "name": "CINDY",
+      "source": "TRAINER_CINDY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_LADY",
+      "trainer_pic": "TRAINER_PIC_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ZIGZAGOON",
+          7,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BILLY": {
+      "slot": "TRAINER_SWIMMING_TRIATHLETE_F",
+      "name": "BILLY",
+      "source": "TRAINER_BILLY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ZIGZAGOON",
+          5,
+          0
+        ],
+        [
+          "SPECIES_SEEDOT",
+          7,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DARIAN": {
+      "slot": "TRAINER_DRAGON_TAMER",
+      "name": "DARIAN",
+      "source": "TRAINER_DARIAN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAGIKARP",
+          9,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_LYLE": {
+      "slot": "TRAINER_RS_BIRD_KEEPER",
+      "name": "LYLE",
+      "source": "TRAINER_LYLE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BUG_CATCHER",
+      "trainer_pic": "TRAINER_PIC_BUG_CATCHER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WURMPLE",
+          3,
+          0
+        ],
+        [
+          "SPECIES_WURMPLE",
+          3,
+          0
+        ],
+        [
+          "SPECIES_WURMPLE",
+          3,
+          0
+        ],
+        [
+          "SPECIES_WURMPLE",
+          3,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JAMES": {
+      "slot": "TRAINER_NINJA_BOY",
+      "name": "JAMES",
+      "source": "TRAINER_JAMES",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BUG_CATCHER",
+      "trainer_pic": "TRAINER_PIC_BUG_CATCHER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NINCADA",
+          6,
+          0
+        ],
+        [
+          "SPECIES_NINCADA",
+          6,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_ANN_AND_ANNE": {
+      "slot": "TRAINER_BATTLE_GIRL",
+      "name": "ANN & ANNE",
+      "source": "TRAINER_ANN_AND_ANNE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_TWINS",
+      "trainer_pic": "TRAINER_PIC_TWINS",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": true,
+      "team": [
+        [
+          "SPECIES_CLEFAIRY",
+          18,
+          0
+        ],
+        [
+          "SPECIES_FURRET",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_GREG": {
+      "slot": "TRAINER_PARASOL_LADY",
+      "name": "GREG",
+      "source": "TRAINER_GREG",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PSYCHIC",
+      "trainer_pic": "TRAINER_PIC_PSYCHIC_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_STANTLER",
+          22,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JOEY": {
+      "slot": "TRAINER_RS_SWIMMER_F",
+      "name": "JOEY",
+      "source": "TRAINER_JOEY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MACHOP",
+          9,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JOSE": {
+      "slot": "TRAINER_RS_PICNICKER",
+      "name": "JOSE",
+      "source": "TRAINER_JOSE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BUG_CATCHER",
+      "trainer_pic": "TRAINER_PIC_BUG_CATCHER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WURMPLE",
+          8,
+          0
+        ],
+        [
+          "SPECIES_NINCADA",
+          8,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CLARK": {
+      "slot": "TRAINER_RS_TWINS",
+      "name": "CLARK",
+      "source": "TRAINER_CLARK",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GEODUDE",
+          8,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JANICE": {
+      "slot": "TRAINER_RS_SAILOR",
+      "name": "JANICE",
+      "source": "TRAINER_JANICE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_LASS",
+      "trainer_pic": "TRAINER_PIC_LASS",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MARILL",
+          9,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_KAREN": {
+      "slot": "TRAINER_BOARDER_M",
+      "name": "KAREN",
+      "source": "TRAINER_KAREN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SCHOOL_KID",
+      "trainer_pic": "TRAINER_PIC_SCHOOL_KID_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SHROOMISH",
+          9,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JERRY": {
+      "slot": "TRAINER_BOARDER_F",
+      "name": "JERRY",
+      "source": "TRAINER_JERRY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SCHOOL_KID",
+      "trainer_pic": "TRAINER_PIC_SCHOOL_KID_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_RALTS",
+          9,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_SARAH": {
+      "slot": "TRAINER_COLLECTOR",
+      "name": "SARAH",
+      "source": "TRAINER_SARAH",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_LADY",
+      "trainer_pic": "TRAINER_PIC_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_LOTAD",
+          8,
+          0
+        ],
+        [
+          "SPECIES_ZIGZAGOON",
+          8,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DAWSON": {
+      "slot": "TRAINER_RS_PKMN_BREEDER_M",
+      "name": "DAWSON",
+      "source": "TRAINER_DAWSON",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RICH_BOY",
+      "trainer_pic": "TRAINER_PIC_RICH_BOY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ZIGZAGOON",
+          8,
+          0
+        ],
+        [
+          "SPECIES_POOCHYENA",
+          8,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JOHNSON": {
+      "slot": "TRAINER_RS_PKMN_BREEDER_F",
+      "name": "JOHNSON",
+      "source": "TRAINER_JOHNSON",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SHROOMISH",
+          8,
+          0
+        ],
+        [
+          "SPECIES_LOTAD",
+          8,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DEVAN": {
+      "slot": "TRAINER_MAGMA_GRUNT_M",
+      "name": "DEVAN",
+      "source": "TRAINER_DEVAN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GEODUDE",
+          8,
+          0
+        ],
+        [
+          "SPECIES_GEODUDE",
+          8,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MIKE": {
+      "slot": "TRAINER_MAMGA_GRUNT_F",
+      "name": "MIKE",
+      "source": "TRAINER_MIKE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GEODUDE",
+          16,
+          0
+        ],
+        [
+          "SPECIES_GEODUDE",
+          16,
+          0
+        ],
+        [
+          "SPECIES_MACHOP",
+          16,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_HARRY": {
+      "new": true,
+      "party": "sParty_JohtoHarry",
+      "name": "HARRY",
+      "source": "TRAINER_HARRY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SAILOR",
+      "trainer_pic": "TRAINER_PIC_SAILOR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_QUAGSIRE",
+          23,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_DANA": {
+      "new": true,
+      "party": "sParty_JohtoDana",
+      "name": "DANA",
+      "source": "TRAINER_DANA",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_LASS",
+      "trainer_pic": "TRAINER_PIC_LASS",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_FLAAFFY",
+          19,
+          0
+        ],
+        [
+          "SPECIES_PSYDUCK",
+          20,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_OLIVIA": {
+      "new": true,
+      "party": "sParty_JohtoOlivia",
+      "name": "OLIVIA",
+      "source": "TRAINER_OLIVIA",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BEAUTY",
+      "trainer_pic": "TRAINER_PIC_BEAUTY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_CORSOLA",
+          21,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_TOBY": {
+      "new": true,
+      "party": "sParty_JohtoToby",
+      "name": "TOBY",
+      "source": "TRAINER_TOBY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_DODUO",
+          22,
+          0
+        ],
+        [
+          "SPECIES_DODUO",
+          22,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_CHAD": {
+      "new": true,
+      "party": "sParty_JohtoChad",
+      "name": "CHAD",
+      "source": "TRAINER_CHAD",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SCHOOL_KID",
+      "trainer_pic": "TRAINER_PIC_SCHOOL_KID_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MR_MIME",
+          22,
+          0
+        ],
+        [
+          "SPECIES_MAGNEMITE",
+          22,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_VALERIE": {
+      "new": true,
+      "party": "sParty_JohtoValerie",
+      "name": "VALERIE",
+      "source": "TRAINER_VALERIE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BEAUTY",
+      "trainer_pic": "TRAINER_PIC_BEAUTY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SKIPLOOM",
+          22,
+          0
+        ],
+        [
+          "SPECIES_MILTANK",
+          21,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_NORMAN": {
+      "new": true,
+      "party": "sParty_JohtoNorman",
+      "name": "NORMAN",
+      "source": "TRAINER_NORMAN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PSYCHIC",
+      "trainer_pic": "TRAINER_PIC_PSYCHIC_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SLOWPOKE",
+          22,
+          0
+        ],
+        [
+          "SPECIES_SLOWPOKE",
+          23,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_RUTH": {
+      "new": true,
+      "party": "sParty_JohtoRuth",
+      "name": "RUTH",
+      "source": "TRAINER_RUTH",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PARASOL_LADY",
+      "trainer_pic": "TRAINER_PIC_PARASOL_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_PIKACHU",
+          23,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_DEREK": {
+      "new": true,
+      "party": "sParty_JohtoDerek",
+      "name": "DEREK",
+      "source": "TRAINER_DEREK",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_POKEFAN",
+      "trainer_pic": "TRAINER_PIC_POKEFAN_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_PIKACHU",
+          22,
+          0
+        ],
+        [
+          "SPECIES_PONYTA",
+          22,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_EUGENE": {
+      "new": true,
+      "party": "sParty_JohtoEugene",
+      "name": "EUGENE",
+      "source": "TRAINER_EUGENE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SAILOR",
+      "trainer_pic": "TRAINER_PIC_SAILOR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_POLIWHIRL",
+          20,
+          0
+        ],
+        [
+          "SPECIES_TAUROS",
+          22,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_JAMIE": {
+      "new": true,
+      "party": "sParty_JohtoJamie",
+      "name": "JAMIE",
+      "source": "TRAINER_JAMIE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PARASOL_LADY",
+      "trainer_pic": "TRAINER_PIC_PARASOL_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_UMBREON",
+          20,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DYLAN": {
+      "new": true,
+      "party": "sParty_HoennDylan",
+      "name": "DYLAN",
+      "source": "TRAINER_DYLAN_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_TRIATHLETE",
+      "trainer_pic": "TRAINER_PIC_RUNNING_TRIATHLETE_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_DODUO",
+          17,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_LYDIA": {
+      "new": true,
+      "party": "sParty_HoennLydia",
+      "name": "LYDIA",
+      "source": "TRAINER_LYDIA_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PKMN_BREEDER",
+      "trainer_pic": "TRAINER_PIC_RS_POKEMON_BREEDER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WINGULL",
+          11,
+          0
+        ],
+        [
+          "SPECIES_SHROOMISH",
+          11,
+          0
+        ],
+        [
+          "SPECIES_MARILL",
+          11,
+          0
+        ],
+        [
+          "SPECIES_ROSELIA",
+          11,
+          0
+        ],
+        [
+          "SPECIES_SKITTY",
+          11,
+          0
+        ],
+        [
+          "SPECIES_GOLDEEN",
+          11,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ISAAC": {
+      "new": true,
+      "party": "sParty_HoennIsaac",
+      "name": "ISAAC",
+      "source": "TRAINER_ISAAC_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PKMN_BREEDER",
+      "trainer_pic": "TRAINER_PIC_RS_POKEMON_BREEDER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WHISMUR",
+          11,
+          0
+        ],
+        [
+          "SPECIES_ZIGZAGOON",
+          11,
+          0
+        ],
+        [
+          "SPECIES_ARON",
+          11,
+          0
+        ],
+        [
+          "SPECIES_POOCHYENA",
+          11,
+          0
+        ],
+        [
+          "SPECIES_TAILLOW",
+          11,
+          0
+        ],
+        [
+          "SPECIES_MAKUHITA",
+          11,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MARIA": {
+      "new": true,
+      "party": "sParty_HoennMaria",
+      "name": "MARIA",
+      "source": "TRAINER_MARIA_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_TRIATHLETE",
+      "trainer_pic": "TRAINER_PIC_RUNNING_TRIATHLETE_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_DODUO",
+          17,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DEREK": {
+      "new": true,
+      "party": "sParty_HoennDerek",
+      "name": "DEREK",
+      "source": "TRAINER_DEREK",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BUG_MANIAC",
+      "trainer_pic": "TRAINER_PIC_BUG_MANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_DUSTOX",
+          16,
+          0
+        ],
+        [
+          "SPECIES_BEAUTIFLY",
+          16,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ANNA_AND_MEG": {
+      "new": true,
+      "party": "sParty_HoennAnnaAndMeg",
+      "name": "ANNA & MEG",
+      "source": "TRAINER_ANNA_AND_MEG_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SR_AND_JR",
+      "trainer_pic": "TRAINER_PIC_SR_AND_JR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": true,
+      "team": [
+        [
+          "SPECIES_ZIGZAGOON",
+          15,
+          0
+        ],
+        [
+          "SPECIES_MAKUHITA",
+          17,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BRANDI": {
+      "new": true,
+      "party": "sParty_HoennBrandi",
+      "name": "BRANDI",
+      "source": "TRAINER_BRANDI",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PSYCHIC",
+      "trainer_pic": "TRAINER_PIC_PSYCHIC_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_RALTS",
+          17,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_AISHA": {
+      "new": true,
+      "party": "sParty_HoennAisha",
+      "name": "AISHA",
+      "source": "TRAINER_AISHA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BATTLE_GIRL",
+      "trainer_pic": "TRAINER_PIC_BATTLE_GIRL",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MEDITITE",
+          17,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MELINA": {
+      "new": true,
+      "party": "sParty_HoennMelina",
+      "name": "MELINA",
+      "source": "TRAINER_MELINA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_TRIATHLETE",
+      "trainer_pic": "TRAINER_PIC_RUNNING_TRIATHLETE_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_DODUO",
+          17,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_TULLY": {
+      "new": true,
+      "party": "sParty_JohtoTully",
+      "name": "TULLY",
+      "source": "TRAINER_TULLY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_QWILFISH",
+          24,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_BENJAMIN": {
+      "new": true,
+      "party": "sParty_JohtoBenjamin",
+      "name": "BENJAMIN",
+      "source": "TRAINER_BENJAMIN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GRAVELER",
+          24,
+          0
+        ],
+        [
+          "SPECIES_DUGTRIO",
+          24,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_SHANE": {
+      "new": true,
+      "party": "sParty_JohtoShane",
+      "name": "SHANE",
+      "source": "TRAINER_SHANE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_POKEMANIAC",
+      "trainer_pic": "TRAINER_PIC_POKEMANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NIDORINO",
+          24,
+          0
+        ],
+        [
+          "SPECIES_NIDOKING",
+          24,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_EDWARD": {
+      "new": true,
+      "party": "sParty_HoennEdward",
+      "name": "EDWARD",
+      "source": "TRAINER_EDWARD",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PSYCHIC",
+      "trainer_pic": "TRAINER_PIC_PSYCHIC_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ABRA",
+          15,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JACLYN": {
+      "new": true,
+      "party": "sParty_HoennJaclyn",
+      "name": "JACLYN",
+      "source": "TRAINER_JACLYN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PSYCHIC",
+      "trainer_pic": "TRAINER_PIC_PSYCHIC_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ABRA",
+          16,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_EDWIN": {
+      "new": true,
+      "party": "sParty_HoennEdwin",
+      "name": "EDWIN",
+      "source": "TRAINER_EDWIN_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_COLLECTOR",
+      "trainer_pic": "TRAINER_PIC_COLLECTOR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_LOMBRE",
+          14,
+          0
+        ],
+        [
+          "SPECIES_NUZLEAF",
+          14,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DALE": {
+      "new": true,
+      "party": "sParty_HoennDale",
+      "name": "DALE",
+      "source": "TRAINER_DALE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACOOL",
+          11,
+          0
+        ],
+        [
+          "SPECIES_WAILMER",
+          14,
+          0
+        ],
+        [
+          "SPECIES_TENTACOOL",
+          11,
+          0
+        ],
+        [
+          "SPECIES_WAILMER",
+          14,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TIMMY": {
+      "new": true,
+      "party": "sParty_HoennTimmy",
+      "name": "TIMMY",
+      "source": "TRAINER_TIMMY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ARON",
+          15,
+          0
+        ],
+        [
+          "SPECIES_ELECTRIKE",
+          13,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ISABEL": {
+      "new": true,
+      "party": "sParty_HoennIsabel",
+      "name": "ISABEL",
+      "source": "TRAINER_ISABEL_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_POKEFAN",
+      "trainer_pic": "TRAINER_PIC_POKEFAN_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_TWINS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_PLUSLE",
+          14,
+          0
+        ],
+        [
+          "SPECIES_MINUN",
+          14,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_KALEB": {
+      "new": true,
+      "party": "sParty_HoennKaleb",
+      "name": "KALEB",
+      "source": "TRAINER_KALEB",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_POKEFAN",
+      "trainer_pic": "TRAINER_PIC_POKEFAN_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_TWINS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MINUN",
+          14,
+          0
+        ],
+        [
+          "SPECIES_PLUSLE",
+          14,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ALYSSA": {
+      "new": true,
+      "party": "sParty_HoennAlyssa",
+      "name": "ALYSSA",
+      "source": "TRAINER_ALYSSA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_TRIATHLETE",
+      "trainer_pic": "TRAINER_PIC_CYCLING_TRIATHLETE_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAGNEMITE",
+          15,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JOSEPH": {
+      "new": true,
+      "party": "sParty_HoennJoseph",
+      "name": "JOSEPH",
+      "source": "TRAINER_JOSEPH",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_GUITARIST",
+      "trainer_pic": "TRAINER_PIC_GUITARIST",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ELECTRIKE",
+          14,
+          0
+        ],
+        [
+          "SPECIES_VOLTORB",
+          14,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_SPENCER": {
+      "new": true,
+      "party": "sParty_JohtoSpencer",
+      "name": "SPENCER",
+      "source": "TRAINER_SPENCER",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SANDSLASH",
+          25,
+          0
+        ],
+        [
+          "SPECIES_GOLBAT",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_TIFFANY": {
+      "new": true,
+      "party": "sParty_JohtoTiffany",
+      "name": "TIFFANY",
+      "source": "TRAINER_TIFFANY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_CLEFABLE",
+          24,
+          0
+        ],
+        [
+          "SPECIES_WIGGLYTUFF",
+          24,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_BEN": {
+      "new": true,
+      "party": "sParty_JohtoBen",
+      "name": "BEN",
+      "source": "TRAINER_BEN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_POKEMANIAC",
+      "trainer_pic": "TRAINER_PIC_POKEMANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SLOWBRO",
+          26,
+          0
+        ],
+        [
+          "SPECIES_WARTORTLE",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_MARVIN": {
+      "new": true,
+      "party": "sParty_JohtoMarvin",
+      "name": "MARVIN",
+      "source": "TRAINER_MARVIN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GYARADOS",
+          25,
+          0
+        ],
+        [
+          "SPECIES_GYARADOS",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_RON": {
+      "new": true,
+      "party": "sParty_JohtoRon",
+      "name": "RON",
+      "source": "TRAINER_RON",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_POKEMANIAC",
+      "trainer_pic": "TRAINER_PIC_POKEMANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NIDOKING",
+          26,
+          0
+        ],
+        [
+          "SPECIES_CHARMELEON",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_BRENT": {
+      "new": true,
+      "party": "sParty_JohtoBrent",
+      "name": "BRENT",
+      "source": "TRAINER_BRENT",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_POKEMANIAC",
+      "trainer_pic": "TRAINER_PIC_POKEMANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_LICKITUNG",
+          26,
+          0
+        ],
+        [
+          "SPECIES_IVYSAUR",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_ANDRE": {
+      "new": true,
+      "party": "sParty_JohtoAndre",
+      "name": "ANDRE",
+      "source": "TRAINER_ANDRE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GYARADOS",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_RAYMOND": {
+      "new": true,
+      "party": "sParty_JohtoRaymond",
+      "name": "RAYMOND",
+      "source": "TRAINER_RAYMOND",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_VAPOREON",
+          28,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_LOIS": {
+      "new": true,
+      "party": "sParty_JohtoLois",
+      "name": "LOIS",
+      "source": "TRAINER_LOIS",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SKIPLOOM",
+          28,
+          0
+        ],
+        [
+          "SPECIES_NINETALES",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_AARON": {
+      "new": true,
+      "party": "sParty_JohtoAaron",
+      "name": "AARON",
+      "source": "TRAINER_AARON",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_IVYSAUR",
+          27,
+          0
+        ],
+        [
+          "SPECIES_CHARMELEON",
+          27,
+          0
+        ],
+        [
+          "SPECIES_WARTORTLE",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_PERRY": {
+      "new": true,
+      "party": "sParty_HoennPerry",
+      "name": "PERRY",
+      "source": "TRAINER_PERRY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_RS_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WINGULL",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ROSE": {
+      "new": true,
+      "party": "sParty_HoennRose",
+      "name": "ROSE",
+      "source": "TRAINER_ROSE_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_AROMA_LADY",
+      "trainer_pic": "TRAINER_PIC_AROMA_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ROSELIA",
+          14,
+          0
+        ],
+        [
+          "SPECIES_SHROOMISH",
+          14,
+          0
+        ],
+        [
+          "SPECIES_ROSELIA",
+          14,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_WADE": {
+      "new": true,
+      "party": "sParty_HoennWade",
+      "name": "WADE",
+      "source": "TRAINER_WADE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACOOL",
+          16,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CHESTER": {
+      "new": true,
+      "party": "sParty_HoennChester",
+      "name": "CHESTER",
+      "source": "TRAINER_CHESTER",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_RS_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TAILLOW",
+          25,
+          0
+        ],
+        [
+          "SPECIES_SWELLOW",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BARNY": {
+      "new": true,
+      "party": "sParty_HoennBarny",
+      "name": "BARNY",
+      "source": "TRAINER_BARNY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACOOL",
+          25,
+          0
+        ],
+        [
+          "SPECIES_CARVANHA",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DALTON": {
+      "new": true,
+      "party": "sParty_HoennDalton",
+      "name": "DALTON",
+      "source": "TRAINER_DALTON_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_GUITARIST",
+      "trainer_pic": "TRAINER_PIC_GUITARIST",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAGNEMITE",
+          15,
+          0
+        ],
+        [
+          "SPECIES_WHISMUR",
+          15,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DEANDRE": {
+      "new": true,
+      "party": "sParty_HoennDeandre",
+      "name": "DEANDRE",
+      "source": "TRAINER_DEANDRE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ZIGZAGOON",
+          14,
+          0
+        ],
+        [
+          "SPECIES_ARON",
+          14,
+          0
+        ],
+        [
+          "SPECIES_ELECTRIKE",
+          14,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_HEIDI": {
+      "new": true,
+      "party": "sParty_HoennHeidi",
+      "name": "HEIDI",
+      "source": "TRAINER_HEIDI",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_RS_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SANDSHREW",
+          22,
+          0
+        ],
+        [
+          "SPECIES_BALTOY",
+          22,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DREW": {
+      "new": true,
+      "party": "sParty_HoennDrew",
+      "name": "DREW",
+      "source": "TRAINER_DREW",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_RS_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SANDSHREW",
+          23,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DUSTY": {
+      "new": true,
+      "party": "sParty_HoennDusty",
+      "name": "DUSTY",
+      "source": "TRAINER_DUSTY_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RUIN_MANIAC",
+      "trainer_pic": "TRAINER_PIC_RUIN_MANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SANDSLASH",
+          23,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BEAU": {
+      "new": true,
+      "party": "sParty_HoennBeau",
+      "name": "BEAU",
+      "source": "TRAINER_BEAU",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_RS_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_BALTOY",
+          21,
+          0
+        ],
+        [
+          "SPECIES_SANDSHREW",
+          21,
+          0
+        ],
+        [
+          "SPECIES_BALTOY",
+          21,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BECKY": {
+      "new": true,
+      "party": "sParty_HoennBecky",
+      "name": "BECKY",
+      "source": "TRAINER_BECKY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_RS_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SANDSHREW",
+          22,
+          0
+        ],
+        [
+          "SPECIES_MARILL",
+          22,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_IRENE": {
+      "new": true,
+      "party": "sParty_HoennIrene",
+      "name": "IRENE",
+      "source": "TRAINER_IRENE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_RS_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SHROOMISH",
+          17,
+          0
+        ],
+        [
+          "SPECIES_MARILL",
+          17,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TRAVIS": {
+      "new": true,
+      "party": "sParty_HoennTravis",
+      "name": "TRAVIS",
+      "source": "TRAINER_TRAVIS",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_RS_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SANDSHREW",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DAISUKE": {
+      "new": true,
+      "party": "sParty_HoennDaisuke",
+      "name": "DAISUKE",
+      "source": "TRAINER_DAISUKE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BLACK_BELT",
+      "trainer_pic": "TRAINER_PIC_RS_BLACK_BELT",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MACHOP",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BROOKE": {
+      "new": true,
+      "party": "sParty_HoennBrooke",
+      "name": "BROOKE",
+      "source": "TRAINER_BROOKE_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_RS_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WINGULL",
+          17,
+          0
+        ],
+        [
+          "SPECIES_NUMEL",
+          17,
+          0
+        ],
+        [
+          "SPECIES_ROSELIA",
+          17,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_WILTON": {
+      "new": true,
+      "party": "sParty_HoennWilton",
+      "name": "WILTON",
+      "source": "TRAINER_WILTON_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_RS_COOLTRAINER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ELECTRIKE",
+          17,
+          0
+        ],
+        [
+          "SPECIES_WAILMER",
+          17,
+          0
+        ],
+        [
+          "SPECIES_MAKUHITA",
+          17,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TYRON": {
+      "new": true,
+      "party": "sParty_HoennTyron",
+      "name": "TYRON",
+      "source": "TRAINER_TYRON",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_RS_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SANDSHREW",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CELINA": {
+      "new": true,
+      "party": "sParty_HoennCelina",
+      "name": "CELINA",
+      "source": "TRAINER_CELINA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_AROMA_LADY",
+      "trainer_pic": "TRAINER_PIC_AROMA_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ROSELIA",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BIANCA": {
+      "new": true,
+      "party": "sParty_HoennBianca",
+      "name": "BIANCA",
+      "source": "TRAINER_BIANCA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_RS_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SHROOMISH",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_HAYDEN": {
+      "new": true,
+      "party": "sParty_HoennHayden",
+      "name": "HAYDEN",
+      "source": "TRAINER_HAYDEN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_KINDLER",
+      "trainer_pic": "TRAINER_PIC_KINDLER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NUMEL",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BRYAN": {
+      "new": true,
+      "party": "sParty_HoennBryan",
+      "name": "BRYAN",
+      "source": "TRAINER_BRYAN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RUIN_MANIAC",
+      "trainer_pic": "TRAINER_PIC_RUIN_MANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SANDSHREW",
+          22,
+          0
+        ],
+        [
+          "SPECIES_SANDSLASH",
+          22,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CELIA": {
+      "new": true,
+      "party": "sParty_HoennCelia",
+      "name": "CELIA",
+      "source": "TRAINER_CELIA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_RS_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MARILL",
+          22,
+          0
+        ],
+        [
+          "SPECIES_LOMBRE",
+          22,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BRANDEN": {
+      "new": true,
+      "party": "sParty_HoennBranden",
+      "name": "BRANDEN",
+      "source": "TRAINER_BRANDEN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_RS_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TAILLOW",
+          22,
+          0
+        ],
+        [
+          "SPECIES_NUZLEAF",
+          22,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_PHIL": {
+      "new": true,
+      "party": "sParty_JohtoPhil",
+      "name": "PHIL",
+      "source": "TRAINER_PHIL",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PSYCHIC",
+      "trainer_pic": "TRAINER_PIC_PSYCHIC_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_XATU",
+          36,
+          0
+        ],
+        [
+          "SPECIES_KADABRA",
+          36,
+          0
+        ],
+        [
+          "SPECIES_GIRAFARIG",
+          36,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_EDGAR": {
+      "new": true,
+      "party": "sParty_JohtoEdgar",
+      "name": "EDGAR",
+      "source": "TRAINER_EDGAR",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_OCTILLERY",
+          38,
+          0
+        ],
+        [
+          "SPECIES_GYARADOS",
+          36,
+          0
+        ],
+        [
+          "SPECIES_SEAKING",
+          36,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_WILTON": {
+      "new": true,
+      "party": "sParty_JohtoWilton",
+      "name": "WILTON",
+      "source": "TRAINER_WILTON",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_QWILFISH",
+          38,
+          0
+        ],
+        [
+          "SPECIES_OCTILLERY",
+          36,
+          0
+        ],
+        [
+          "SPECIES_SEAKING",
+          36,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_ZACH": {
+      "new": true,
+      "party": "sParty_JohtoZach",
+      "name": "ZACH",
+      "source": "TRAINER_ZACH",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_POKEMANIAC",
+      "trainer_pic": "TRAINER_PIC_POKEMANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_RHYDON",
+          40,
+          0
+        ],
+        [
+          "SPECIES_PUPITAR",
+          37,
+          0
+        ],
+        [
+          "SPECIES_HERACROSS",
+          38,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_ALLEN": {
+      "new": true,
+      "party": "sParty_JohtoAllen",
+      "name": "ALLEN",
+      "source": "TRAINER_ALLEN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_CHARMELEON",
+          35,
+          0
+        ],
+        [
+          "SPECIES_ELECTABUZZ",
+          37,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_CYBIL": {
+      "new": true,
+      "party": "sParty_JohtoCybil",
+      "name": "CYBIL",
+      "source": "TRAINER_CYBIL",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_BUTTERFREE",
+          40,
+          0
+        ],
+        [
+          "SPECIES_BELLOSSOM",
+          37,
+          0
+        ],
+        [
+          "SPECIES_QUAGSIRE",
+          38,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_VANCE": {
+      "new": true,
+      "party": "sParty_JohtoVance",
+      "name": "VANCE",
+      "source": "TRAINER_VANCE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_PIDGEOT",
+          36,
+          0
+        ],
+        [
+          "SPECIES_MURKROW",
+          36,
+          0
+        ],
+        [
+          "SPECIES_XATU",
+          36,
+          0
+        ],
+        [
+          "SPECIES_SKARMORY",
+          37,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_TED": {
+      "new": true,
+      "party": "sParty_JohtoTed",
+      "name": "TED",
+      "source": "TRAINER_TED",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_URSARING",
+          40,
+          0
+        ],
+        [
+          "SPECIES_PRIMEAPE",
+          40,
+          0
+        ],
+        [
+          "SPECIES_NIDOKING",
+          40,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_ERIN": {
+      "new": true,
+      "party": "sParty_JohtoErin",
+      "name": "ERIN",
+      "source": "TRAINER_ERIN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_RAPIDASH",
+          40,
+          0
+        ],
+        [
+          "SPECIES_NIDOQUEEN",
+          38,
+          0
+        ],
+        [
+          "SPECIES_RAICHU",
+          38,
+          0
+        ],
+        [
+          "SPECIES_RAPIDASH",
+          40,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_BAILEY": {
+      "new": true,
+      "party": "sParty_JohtoBailey",
+      "name": "BAILEY",
+      "source": "TRAINER_BAILEY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GOLEM",
+          40,
+          0
+        ],
+        [
+          "SPECIES_GOLEM",
+          40,
+          0
+        ],
+        [
+          "SPECIES_GOLEM",
+          40,
+          0
+        ],
+        [
+          "SPECIES_GOLEM",
+          40,
+          0
+        ],
+        [
+          "SPECIES_GOLEM",
+          40,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DAVID": {
+      "new": true,
+      "party": "sParty_HoennDavid",
+      "name": "DAVID",
+      "source": "TRAINER_DAVID",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_RS_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACOOL",
+          25,
+          0
+        ],
+        [
+          "SPECIES_CARVANHA",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ALICE": {
+      "new": true,
+      "party": "sParty_HoennAlice",
+      "name": "ALICE",
+      "source": "TRAINER_ALICE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_RS_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GOLDEEN",
+          24,
+          0
+        ],
+        [
+          "SPECIES_WINGULL",
+          24,
+          0
+        ],
+        [
+          "SPECIES_GOLDEEN",
+          24,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_HUEY": {
+      "new": true,
+      "party": "sParty_HoennHuey",
+      "name": "HUEY",
+      "source": "TRAINER_HUEY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_SAILOR",
+      "trainer_pic": "TRAINER_PIC_RS_SAILOR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WINGULL",
+          12,
+          0
+        ],
+        [
+          "SPECIES_MACHOP",
+          12,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_EDMOND": {
+      "new": true,
+      "party": "sParty_HoennEdmond",
+      "name": "EDMOND",
+      "source": "TRAINER_EDMOND",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_SAILOR",
+      "trainer_pic": "TRAINER_PIC_RS_SAILOR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WINGULL",
+          13,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_RICKY": {
+      "new": true,
+      "party": "sParty_HoennRicky",
+      "name": "RICKY",
+      "source": "TRAINER_RICKY_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_TUBER_M",
+      "trainer_pic": "TRAINER_PIC_RS_TUBER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ZIGZAGOON",
+          13,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_LOLA": {
+      "new": true,
+      "party": "sParty_HoennLola",
+      "name": "LOLA",
+      "source": "TRAINER_LOLA_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_TUBER_F",
+      "trainer_pic": "TRAINER_PIC_RS_TUBER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_AZURILL",
+          12,
+          0
+        ],
+        [
+          "SPECIES_AZURILL",
+          12,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_GWEN": {
+      "new": true,
+      "party": "sParty_HoennGwen",
+      "name": "GWEN",
+      "source": "TRAINER_GWEN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_TUBER_F",
+      "trainer_pic": "TRAINER_PIC_RS_TUBER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MARILL",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_AUSTINA": {
+      "new": true,
+      "party": "sParty_HoennAustina",
+      "name": "AUSTINA",
+      "source": "TRAINER_AUSTINA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_TUBER_F",
+      "trainer_pic": "TRAINER_PIC_RS_TUBER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MARILL",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CARTER": {
+      "new": true,
+      "party": "sParty_HoennCarter",
+      "name": "CARTER",
+      "source": "TRAINER_CARTER",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WAILMER",
+          25,
+          0
+        ],
+        [
+          "SPECIES_TENTACRUEL",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MEL_AND_PAUL": {
+      "new": true,
+      "party": "sParty_HoennMelAndPaul",
+      "name": "MEL & PAUL",
+      "source": "TRAINER_MEL_AND_PAUL",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_YOUNG_COUPLE",
+      "trainer_pic": "TRAINER_PIC_RS_YOUNG_COUPLE",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": true,
+      "team": [
+        [
+          "SPECIES_DUSTOX",
+          27,
+          0
+        ],
+        [
+          "SPECIES_BEAUTIFLY",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_HAILEY": {
+      "new": true,
+      "party": "sParty_HoennHailey",
+      "name": "HAILEY",
+      "source": "TRAINER_HAILEY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_TUBER_F",
+      "trainer_pic": "TRAINER_PIC_RS_TUBER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MARILL",
+          13,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CHANDLER": {
+      "new": true,
+      "party": "sParty_HoennChandler",
+      "name": "CHANDLER",
+      "source": "TRAINER_CHANDLER",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_TUBER_M",
+      "trainer_pic": "TRAINER_PIC_RS_TUBER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACOOL",
+          12,
+          0
+        ],
+        [
+          "SPECIES_TENTACOOL",
+          12,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ELIJAH": {
+      "new": true,
+      "party": "sParty_HoennElijah",
+      "name": "ELIJAH",
+      "source": "TRAINER_ELIJAH",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_RS_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SKARMORY",
+          25,
+          0
+        ],
+        [
+          "SPECIES_SKARMORY",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_ERIK": {
+      "new": true,
+      "party": "sParty_JohtoErik",
+      "name": "ERIK",
+      "source": "TRAINER_ERIK",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MACHOKE",
+          37,
+          0
+        ],
+        [
+          "SPECIES_GOLEM",
+          38,
+          0
+        ],
+        [
+          "SPECIES_KANGASKHAN",
+          37,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_RYAN": {
+      "new": true,
+      "party": "sParty_JohtoRyan",
+      "name": "RYAN",
+      "source": "TRAINER_RYAN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_PIDGEOT",
+          37,
+          0
+        ],
+        [
+          "SPECIES_ELECTABUZZ",
+          37,
+          0
+        ],
+        [
+          "SPECIES_MAGMAR",
+          37,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_MICHAEL": {
+      "new": true,
+      "party": "sParty_JohtoMichael",
+      "name": "MICHAEL",
+      "source": "TRAINER_MICHAEL",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_RHYHORN",
+          38,
+          0
+        ],
+        [
+          "SPECIES_DONPHAN",
+          38,
+          0
+        ],
+        [
+          "SPECIES_GOLEM",
+          38,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_KELLY": {
+      "new": true,
+      "party": "sParty_JohtoKelly",
+      "name": "KELLY",
+      "source": "TRAINER_KELLY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TOGETIC",
+          37,
+          0
+        ],
+        [
+          "SPECIES_AMPHAROS",
+          37,
+          0
+        ],
+        [
+          "SPECIES_TANGELA",
+          37,
+          0
+        ],
+        [
+          "SPECIES_BLASTOISE",
+          38,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_KENJI": {
+      "new": true,
+      "party": "sParty_JohtoKenji",
+      "name": "KENJI",
+      "source": "TRAINER_KENJI",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BLACK_BELT",
+      "trainer_pic": "TRAINER_PIC_BLACK_BELT",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ONIX",
+          33,
+          0
+        ],
+        [
+          "SPECIES_MACHAMP",
+          38,
+          0
+        ],
+        [
+          "SPECIES_STEELIX",
+          33,
+          0
+        ],
+        [
+          "SPECIES_HITMONLEE",
+          36,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_TIMOTHY": {
+      "new": true,
+      "party": "sParty_JohtoTimothy",
+      "name": "TIMOTHY",
+      "source": "TRAINER_TIMOTHY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_DUGTRIO",
+          38,
+          0
+        ],
+        [
+          "SPECIES_GLIGAR",
+          39,
+          0
+        ],
+        [
+          "SPECIES_GRAVELER",
+          38,
+          0
+        ],
+        [
+          "SPECIES_DUGTRIO",
+          38,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_PARRY": {
+      "new": true,
+      "party": "sParty_JohtoParry",
+      "name": "PARRY",
+      "source": "TRAINER_PARRY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_PILOSWINE",
+          45,
+          0
+        ],
+        [
+          "SPECIES_DUGTRIO",
+          45,
+          0
+        ],
+        [
+          "SPECIES_STEELIX",
+          48,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_QUENTIN": {
+      "new": true,
+      "party": "sParty_JohtoQuentin",
+      "name": "QUENTIN",
+      "source": "TRAINER_QUENTIN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 50,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_FEAROW",
+          38,
+          0
+        ],
+        [
+          "SPECIES_PRIMEAPE",
+          38,
+          0
+        ],
+        [
+          "SPECIES_TAUROS",
+          38,
+          0
+        ],
+        [
+          "SPECIES_RAICHU",
+          38,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BRICE": {
+      "new": true,
+      "party": "sParty_HoennBrice",
+      "name": "BRICE",
+      "source": "TRAINER_BRICE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NUMEL",
+          17,
+          0
+        ],
+        [
+          "SPECIES_MACHOP",
+          17,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_LARRY": {
+      "new": true,
+      "party": "sParty_HoennLarry",
+      "name": "LARRY",
+      "source": "TRAINER_LARRY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_RS_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NUZLEAF",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CAROL": {
+      "new": true,
+      "party": "sParty_HoennCarol",
+      "name": "CAROL",
+      "source": "TRAINER_CAROL",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_RS_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TAILLOW",
+          17,
+          0
+        ],
+        [
+          "SPECIES_LOMBRE",
+          17,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TRENT": {
+      "new": true,
+      "party": "sParty_HoennTrent",
+      "name": "TRENT",
+      "source": "TRAINER_TRENT_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GEODUDE",
+          16,
+          0
+        ],
+        [
+          "SPECIES_GEODUDE",
+          17,
+          0
+        ],
+        [
+          "SPECIES_GEODUDE",
+          16,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BRYANT": {
+      "new": true,
+      "party": "sParty_HoennBryant",
+      "name": "BRYANT",
+      "source": "TRAINER_BRYANT",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_KINDLER",
+      "trainer_pic": "TRAINER_PIC_KINDLER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NUMEL",
+          18,
+          0
+        ],
+        [
+          "SPECIES_SLUGMA",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_SHAYLA": {
+      "new": true,
+      "party": "sParty_HoennShayla",
+      "name": "SHAYLA",
+      "source": "TRAINER_SHAYLA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_AROMA_LADY",
+      "trainer_pic": "TRAINER_PIC_AROMA_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SHROOMISH",
+          18,
+          0
+        ],
+        [
+          "SPECIES_ROSELIA",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_ELAINE": {
+      "new": true,
+      "party": "sParty_JohtoElaine",
+      "name": "ELAINE",
+      "source": "TRAINER_ELAINE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_STARMIE",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_SIMON": {
+      "new": true,
+      "party": "sParty_JohtoSimon",
+      "name": "SIMON",
+      "source": "TRAINER_SIMON",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACOOL",
+          25,
+          0
+        ],
+        [
+          "SPECIES_TENTACOOL",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_PAULA": {
+      "new": true,
+      "party": "sParty_JohtoPaula",
+      "name": "PAULA",
+      "source": "TRAINER_PAULA",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_STARYU",
+          25,
+          0
+        ],
+        [
+          "SPECIES_SHELLDER",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_RANDALL": {
+      "new": true,
+      "party": "sParty_JohtoRandall",
+      "name": "RANDALL",
+      "source": "TRAINER_RANDALL",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SHELLDER",
+          25,
+          0
+        ],
+        [
+          "SPECIES_WARTORTLE",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_BERKE": {
+      "new": true,
+      "party": "sParty_JohtoBerke",
+      "name": "BERKE",
+      "source": "TRAINER_BERKE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_QWILFISH",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_CHARLIE": {
+      "new": true,
+      "party": "sParty_JohtoCharlie",
+      "name": "CHARLIE",
+      "source": "TRAINER_CHARLIE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_CLOYSTER",
+          26,
+          0
+        ],
+        [
+          "SPECIES_TENTACRUEL",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_DENISE": {
+      "new": true,
+      "party": "sParty_JohtoDenise",
+      "name": "DENISE",
+      "source": "TRAINER_DENISE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_LAPRAS",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_KARA": {
+      "new": true,
+      "party": "sParty_JohtoKara",
+      "name": "KARA",
+      "source": "TRAINER_KARA",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_HORSEA",
+          25,
+          0
+        ],
+        [
+          "SPECIES_STARMIE",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_KAYLEE": {
+      "new": true,
+      "party": "sParty_JohtoKaylee",
+      "name": "KAYLEE",
+      "source": "TRAINER_KAYLEE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SEAKING",
+          24,
+          0
+        ],
+        [
+          "SPECIES_LANTURN",
+          24,
+          0
+        ],
+        [
+          "SPECIES_QUAGSIRE",
+          24,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_GEORGE": {
+      "new": true,
+      "party": "sParty_JohtoGeorge",
+      "name": "GEORGE",
+      "source": "TRAINER_GEORGE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACOOL",
+          26,
+          0
+        ],
+        [
+          "SPECIES_REMORAID",
+          26,
+          0
+        ],
+        [
+          "SPECIES_STARYU",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_KIRK": {
+      "new": true,
+      "party": "sParty_JohtoKirk",
+      "name": "KIRK",
+      "source": "TRAINER_KIRK",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GYARADOS",
+          24,
+          0
+        ],
+        [
+          "SPECIES_GYARADOS",
+          24,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_SUSIE": {
+      "new": true,
+      "party": "sParty_JohtoSusie",
+      "name": "SUSIE",
+      "source": "TRAINER_SUSIE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_PSYDUCK",
+          27,
+          0
+        ],
+        [
+          "SPECIES_SEAKING",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_MATHEW": {
+      "new": true,
+      "party": "sParty_JohtoMathew",
+      "name": "MATHEW",
+      "source": "TRAINER_MATHEW",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_KRABBY",
+          26,
+          0
+        ],
+        [
+          "SPECIES_QWILFISH",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_WENDY": {
+      "new": true,
+      "party": "sParty_JohtoWendy",
+      "name": "WENDY",
+      "source": "TRAINER_WENDY",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_HORSEA",
+          26,
+          0
+        ],
+        [
+          "SPECIES_SEADRA",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JAYLEN": {
+      "new": true,
+      "party": "sParty_HoennJaylen",
+      "name": "JAYLEN",
+      "source": "TRAINER_JAYLEN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TRAPINCH",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DILLON": {
+      "new": true,
+      "party": "sParty_HoennDillon",
+      "name": "DILLON",
+      "source": "TRAINER_DILLON",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_YOUNGSTER",
+      "trainer_pic": "TRAINER_PIC_YOUNGSTER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ARON",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MADELINE": {
+      "new": true,
+      "party": "sParty_HoennMadeline",
+      "name": "MADELINE",
+      "source": "TRAINER_MADELINE_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_PARASOL_LADY",
+      "trainer_pic": "TRAINER_PIC_PARASOL_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NUMEL",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_LAO": {
+      "new": true,
+      "party": "sParty_HoennLao",
+      "name": "LAO",
+      "source": "TRAINER_LAO_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_NINJA_BOY",
+      "trainer_pic": "TRAINER_PIC_NINJA_BOY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_KOFFING",
+          17,
+          0
+        ],
+        [
+          "SPECIES_KOFFING",
+          17,
+          0
+        ],
+        [
+          "SPECIES_KOFFING",
+          17,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_LUNG": {
+      "new": true,
+      "party": "sParty_HoennLung",
+      "name": "LUNG",
+      "source": "TRAINER_LUNG",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_NINJA_BOY",
+      "trainer_pic": "TRAINER_PIC_NINJA_BOY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_KOFFING",
+          18,
+          0
+        ],
+        [
+          "SPECIES_NINJASK",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TORI_AND_TIA": {
+      "new": true,
+      "party": "sParty_HoennToriAndTia",
+      "name": "TORI & TIA",
+      "source": "TRAINER_TORI_AND_TIA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_TWINS",
+      "trainer_pic": "TRAINER_PIC_RS_TWINS",
+      "music": "TRAINER_ENCOUNTER_MUSIC_TWINS",
+      "level_offset": 60,
+      "double": true,
+      "team": [
+        [
+          "SPECIES_SPINDA",
+          19,
+          0
+        ],
+        [
+          "SPECIES_SPINDA",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_WYATT": {
+      "new": true,
+      "party": "sParty_HoennWyatt",
+      "name": "WYATT",
+      "source": "TRAINER_WYATT",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_POKEMANIAC",
+      "trainer_pic": "TRAINER_PIC_RS_POKEMANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ARON",
+          18,
+          0
+        ],
+        [
+          "SPECIES_ARON",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_LAWRENCE": {
+      "new": true,
+      "party": "sParty_HoennLawrence",
+      "name": "LAWRENCE",
+      "source": "TRAINER_LAWRENCE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_RS_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_BALTOY",
+          18,
+          0
+        ],
+        [
+          "SPECIES_SANDSHREW",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_SOPHIE": {
+      "new": true,
+      "party": "sParty_HoennSophie",
+      "name": "SOPHIE",
+      "source": "TRAINER_SOPHIE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_RS_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MARILL",
+          17,
+          0
+        ],
+        [
+          "SPECIES_LOMBRE",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_COBY": {
+      "new": true,
+      "party": "sParty_HoennCoby",
+      "name": "COBY",
+      "source": "TRAINER_COBY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_RS_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SKARMORY",
+          17,
+          0
+        ],
+        [
+          "SPECIES_SWELLOW",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_MEGAN": {
+      "new": true,
+      "party": "sParty_JohtoMegan",
+      "name": "MEGAN",
+      "source": "TRAINER_MEGAN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 45,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TANGELA",
+          44,
+          0
+        ],
+        [
+          "SPECIES_VENUSAUR",
+          44,
+          0
+        ],
+        [
+          "SPECIES_VICTREEBEL",
+          44,
+          0
+        ],
+        [
+          "SPECIES_BELLOSSOM",
+          44,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_BRIAN": {
+      "new": true,
+      "party": "sParty_JohtoBrian",
+      "name": "BRIAN",
+      "source": "TRAINER_BRIAN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 45,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SANDSLASH",
+          45,
+          0
+        ],
+        [
+          "SPECIES_SCIZOR",
+          44,
+          0
+        ],
+        [
+          "SPECIES_SNEASEL",
+          45,
+          0
+        ],
+        [
+          "SPECIES_URSARING",
+          43,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_JOSE": {
+      "new": true,
+      "party": "sParty_JohtoJose",
+      "name": "JOSE",
+      "source": "TRAINER_JOSE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 45,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_FEAROW",
+          45,
+          0
+        ],
+        [
+          "SPECIES_FARFETCHD",
+          45,
+          0
+        ],
+        [
+          "SPECIES_PIDGEOT",
+          45,
+          0
+        ],
+        [
+          "SPECIES_DODRIO",
+          45,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_BLAKE": {
+      "new": true,
+      "party": "sParty_JohtoBlake",
+      "name": "BLAKE",
+      "source": "TRAINER_BLAKE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 45,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAGNETON",
+          43,
+          0
+        ],
+        [
+          "SPECIES_QUAGSIRE",
+          44,
+          0
+        ],
+        [
+          "SPECIES_EXEGGUTOR",
+          43,
+          0
+        ],
+        [
+          "SPECIES_PILOSWINE",
+          44,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_GILBERT": {
+      "new": true,
+      "party": "sParty_JohtoGilbert",
+      "name": "GILBERT",
+      "source": "TRAINER_GILBERT",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PSYCHIC",
+      "trainer_pic": "TRAINER_PIC_PSYCHIC_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 45,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_XATU",
+          42,
+          0
+        ],
+        [
+          "SPECIES_EXEGGUTOR",
+          44,
+          0
+        ],
+        [
+          "SPECIES_GIRAFARIG",
+          44,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_REENA": {
+      "new": true,
+      "party": "sParty_JohtoReena",
+      "name": "REENA",
+      "source": "TRAINER_REENA",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 45,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_STARMIE",
+          44,
+          0
+        ],
+        [
+          "SPECIES_NIDOQUEEN",
+          43,
+          0
+        ],
+        [
+          "SPECIES_VILEPLUME",
+          44,
+          0
+        ],
+        [
+          "SPECIES_ELECTRODE",
+          43,
+          0
+        ],
+        [
+          "SPECIES_STARMIE",
+          45,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_SCOTT": {
+      "new": true,
+      "party": "sParty_JohtoScott",
+      "name": "SCOTT",
+      "source": "TRAINER_SCOTT",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 45,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_QWILFISH",
+          45,
+          0
+        ],
+        [
+          "SPECIES_SEAKING",
+          44,
+          0
+        ],
+        [
+          "SPECIES_GYARADOS",
+          43,
+          0
+        ],
+        [
+          "SPECIES_QUAGSIRE",
+          43,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_RICHARD": {
+      "new": true,
+      "party": "sParty_JohtoRichard",
+      "name": "RICHARD",
+      "source": "TRAINER_RICHARD",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_PSYCHIC",
+      "trainer_pic": "TRAINER_PIC_PSYCHIC_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 45,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ESPEON",
+          45,
+          0
+        ],
+        [
+          "SPECIES_MR_MIME",
+          45,
+          0
+        ],
+        [
+          "SPECIES_SLOWKING",
+          45,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_GAVEN": {
+      "new": true,
+      "party": "sParty_JohtoGaven",
+      "name": "GAVEN",
+      "source": "TRAINER_GAVEN",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 45,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_VICTREEBEL",
+          50,
+          0
+        ],
+        [
+          "SPECIES_KINGLER",
+          50,
+          0
+        ],
+        [
+          "SPECIES_FLAREON",
+          50,
+          0
+        ],
+        [
+          "SPECIES_DONPHAN",
+          50,
+          0
+        ],
+        [
+          "SPECIES_DRAGONAIR",
+          50,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_LENNY": {
+      "new": true,
+      "party": "sParty_HoennLenny",
+      "name": "LENNY",
+      "source": "TRAINER_LENNY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GEODUDE",
+          18,
+          0
+        ],
+        [
+          "SPECIES_MACHOP",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_LUCAS": {
+      "new": true,
+      "party": "sParty_HoennLucas",
+      "name": "LUCAS",
+      "source": "TRAINER_LUCAS_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_HIKER",
+      "trainer_pic": "TRAINER_PIC_HIKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GEODUDE",
+          18,
+          0
+        ],
+        [
+          "SPECIES_NUMEL",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_SHANE": {
+      "new": true,
+      "party": "sParty_HoennShane",
+      "name": "SHANE",
+      "source": "TRAINER_SHANE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_CAMPER",
+      "trainer_pic": "TRAINER_PIC_RS_CAMPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SANDSHREW",
+          18,
+          0
+        ],
+        [
+          "SPECIES_NUZLEAF",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_NANCY": {
+      "new": true,
+      "party": "sParty_HoennNancy",
+      "name": "NANCY",
+      "source": "TRAINER_NANCY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_RS_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MARILL",
+          18,
+          0
+        ],
+        [
+          "SPECIES_LOMBRE",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_STEVE": {
+      "new": true,
+      "party": "sParty_HoennSteve",
+      "name": "STEVE",
+      "source": "TRAINER_STEVE_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_POKEMANIAC",
+      "trainer_pic": "TRAINER_PIC_RS_POKEMANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ARON",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_NOLAN": {
+      "new": true,
+      "party": "sParty_HoennNolan",
+      "name": "NOLAN",
+      "source": "TRAINER_NOLAN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_BARBOACH",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CLAUDE": {
+      "new": true,
+      "party": "sParty_HoennClaude",
+      "name": "CLAUDE",
+      "source": "TRAINER_CLAUDE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAGIKARP",
+          16,
+          0
+        ],
+        [
+          "SPECIES_GOLDEEN",
+          17,
+          0
+        ],
+        [
+          "SPECIES_BARBOACH",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BERNIE": {
+      "new": true,
+      "party": "sParty_HoennBernie",
+      "name": "BERNIE",
+      "source": "TRAINER_BERNIE_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_KINDLER",
+      "trainer_pic": "TRAINER_PIC_KINDLER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SLUGMA",
+          18,
+          0
+        ],
+        [
+          "SPECIES_WINGULL",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TYRA_AND_IVY": {
+      "new": true,
+      "party": "sParty_HoennTyraAndIvy",
+      "name": "TYRA & IVY",
+      "source": "TRAINER_TYRA_AND_IVY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SR_AND_JR",
+      "trainer_pic": "TRAINER_PIC_SR_AND_JR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_TWINS",
+      "level_offset": 60,
+      "double": true,
+      "team": [
+        [
+          "SPECIES_ROSELIA",
+          18,
+          0
+        ],
+        [
+          "SPECIES_GRAVELER",
+          20,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CHARLOTTE": {
+      "new": true,
+      "party": "sParty_HoennCharlotte",
+      "name": "CHARLOTTE",
+      "source": "TRAINER_CHARLOTTE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_RS_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NUZLEAF",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ANGELINA": {
+      "new": true,
+      "party": "sParty_HoennAngelina",
+      "name": "ANGELINA",
+      "source": "TRAINER_ANGELINA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PICNICKER",
+      "trainer_pic": "TRAINER_PIC_RS_PICNICKER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_GIRL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_LOMBRE",
+          18,
+          0
+        ],
+        [
+          "SPECIES_MARILL",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_KAI": {
+      "new": true,
+      "party": "sParty_HoennKai",
+      "name": "KAI",
+      "source": "TRAINER_KAI",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_BARBOACH",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TIMOTHY": {
+      "new": true,
+      "party": "sParty_HoennTimothy",
+      "name": "TIMOTHY",
+      "source": "TRAINER_TIMOTHY_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_EXPERT",
+      "trainer_pic": "TRAINER_PIC_EXPERT_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_HARIYAMA",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_NOB": {
+      "new": true,
+      "party": "sParty_HoennNob",
+      "name": "NOB",
+      "source": "TRAINER_NOB_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BLACK_BELT",
+      "trainer_pic": "TRAINER_PIC_RS_BLACK_BELT",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MACHOP",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CYNDY": {
+      "new": true,
+      "party": "sParty_HoennCyndy",
+      "name": "CYNDY",
+      "source": "TRAINER_CYNDY_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BATTLE_GIRL",
+      "trainer_pic": "TRAINER_PIC_BATTLE_GIRL",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MEDITITE",
+          18,
+          0
+        ],
+        [
+          "SPECIES_MAKUHITA",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_KOICHI": {
+      "new": true,
+      "party": "sParty_HoennKoichi",
+      "name": "KOICHI",
+      "source": "TRAINER_KOICHI",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BLACK_BELT",
+      "trainer_pic": "TRAINER_PIC_RS_BLACK_BELT",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MACHOP",
+          24,
+          0
+        ],
+        [
+          "SPECIES_MACHOKE",
+          28,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_HECTOR": {
+      "new": true,
+      "party": "sParty_HoennHector",
+      "name": "HECTOR",
+      "source": "TRAINER_HECTOR",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_COLLECTOR",
+      "trainer_pic": "TRAINER_PIC_COLLECTOR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ZANGOOSE",
+          18,
+          0
+        ],
+        [
+          "SPECIES_SEVIPER",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_KYRA": {
+      "new": true,
+      "party": "sParty_HoennKyra",
+      "name": "KYRA",
+      "source": "TRAINER_KYRA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_TRIATHLETE",
+      "trainer_pic": "TRAINER_PIC_RUNNING_TRIATHLETE_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_DODUO",
+          26,
+          0
+        ],
+        [
+          "SPECIES_DODRIO",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JAIDEN": {
+      "new": true,
+      "party": "sParty_HoennJaiden",
+      "name": "JAIDEN",
+      "source": "TRAINER_JAIDEN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_NINJA_BOY",
+      "trainer_pic": "TRAINER_PIC_NINJA_BOY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NINJASK",
+          26,
+          0
+        ],
+        [
+          "SPECIES_GULPIN",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_HELENE": {
+      "new": true,
+      "party": "sParty_HoennHelene",
+      "name": "HELENE",
+      "source": "TRAINER_HELENE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BATTLE_GIRL",
+      "trainer_pic": "TRAINER_PIC_BATTLE_GIRL",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MEDITITE",
+          26,
+          0
+        ],
+        [
+          "SPECIES_MAKUHITA",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ALIX": {
+      "new": true,
+      "party": "sParty_HoennAlix",
+      "name": "ALIX",
+      "source": "TRAINER_ALIX",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PSYCHIC",
+      "trainer_pic": "TRAINER_PIC_RS_PSYCHIC_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_KADABRA",
+          26,
+          0
+        ],
+        [
+          "SPECIES_KIRLIA",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MARLENE": {
+      "new": true,
+      "party": "sParty_HoennMarlene",
+      "name": "MARLENE",
+      "source": "TRAINER_MARLENE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PSYCHIC",
+      "trainer_pic": "TRAINER_PIC_RS_PSYCHIC_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MEDITITE",
+          18,
+          0
+        ],
+        [
+          "SPECIES_SPOINK",
+          18,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_GREG": {
+      "new": true,
+      "party": "sParty_HoennGreg",
+      "name": "GREG",
+      "source": "TRAINER_GREG",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BUG_CATCHER",
+      "trainer_pic": "TRAINER_PIC_RS_BUG_CATCHER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_VOLBEAT",
+          25,
+          0
+        ],
+        [
+          "SPECIES_ILLUMISE",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TAYLOR": {
+      "new": true,
+      "party": "sParty_HoennTaylor",
+      "name": "TAYLOR",
+      "source": "TRAINER_TAYLOR",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BUG_MANIAC",
+      "trainer_pic": "TRAINER_PIC_BUG_MANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WURMPLE",
+          27,
+          0
+        ],
+        [
+          "SPECIES_CASCOON",
+          27,
+          0
+        ],
+        [
+          "SPECIES_DUSTOX",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DONALD": {
+      "new": true,
+      "party": "sParty_HoennDonald",
+      "name": "DONALD",
+      "source": "TRAINER_DONALD",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BUG_MANIAC",
+      "trainer_pic": "TRAINER_PIC_BUG_MANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WURMPLE",
+          24,
+          0
+        ],
+        [
+          "SPECIES_SILCOON",
+          24,
+          0
+        ],
+        [
+          "SPECIES_BEAUTIFLY",
+          24,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JACKSON": {
+      "new": true,
+      "party": "sParty_HoennJackson",
+      "name": "JACKSON",
+      "source": "TRAINER_JACKSON_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PKMN_RANGER",
+      "trainer_pic": "TRAINER_PIC_RS_POKEMON_RANGER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_BRELOOM",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BRENT": {
+      "new": true,
+      "party": "sParty_HoennBrent",
+      "name": "BRENT",
+      "source": "TRAINER_BRENT",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BUG_MANIAC",
+      "trainer_pic": "TRAINER_PIC_BUG_MANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SURSKIT",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CATHERINE": {
+      "new": true,
+      "party": "sParty_HoennCatherine",
+      "name": "CATHERINE",
+      "source": "TRAINER_CATHERINE_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PKMN_RANGER",
+      "trainer_pic": "TRAINER_PIC_RS_POKEMON_RANGER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GLOOM",
+          26,
+          0
+        ],
+        [
+          "SPECIES_ROSELIA",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DOUG": {
+      "new": true,
+      "party": "sParty_HoennDoug",
+      "name": "DOUG",
+      "source": "TRAINER_DOUG",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BUG_CATCHER",
+      "trainer_pic": "TRAINER_PIC_RS_BUG_CATCHER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NINCADA",
+          28,
+          0
+        ],
+        [
+          "SPECIES_NINJASK",
+          28,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_KENT": {
+      "new": true,
+      "party": "sParty_HoennKent",
+      "name": "KENT",
+      "source": "TRAINER_KENT",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BUG_CATCHER",
+      "trainer_pic": "TRAINER_PIC_RS_BUG_CATCHER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NINJASK",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_YASU": {
+      "new": true,
+      "party": "sParty_HoennYasu",
+      "name": "YASU",
+      "source": "TRAINER_YASU",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_NINJA_BOY",
+      "trainer_pic": "TRAINER_PIC_NINJA_BOY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NINJASK",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TAKASHI": {
+      "new": true,
+      "party": "sParty_HoennTakashi",
+      "name": "TAKASHI",
+      "source": "TRAINER_TAKASHI",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_NINJA_BOY",
+      "trainer_pic": "TRAINER_PIC_NINJA_BOY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NINJASK",
+          25,
+          0
+        ],
+        [
+          "SPECIES_KOFFING",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_HUGH": {
+      "new": true,
+      "party": "sParty_HoennHugh",
+      "name": "HUGH",
+      "source": "TRAINER_HUGH",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_RS_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WINGULL",
+          25,
+          0
+        ],
+        [
+          "SPECIES_TROPIUS",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_PHIL": {
+      "new": true,
+      "party": "sParty_HoennPhil",
+      "name": "PHIL",
+      "source": "TRAINER_PHIL",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_RS_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SWELLOW",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_HIDEO": {
+      "new": true,
+      "party": "sParty_HoennHideo",
+      "name": "HIDEO",
+      "source": "TRAINER_HIDEO",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_NINJA_BOY",
+      "trainer_pic": "TRAINER_PIC_NINJA_BOY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_KOFFING",
+          25,
+          0
+        ],
+        [
+          "SPECIES_KOFFING",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CHRIS": {
+      "new": true,
+      "party": "sParty_HoennChris",
+      "name": "CHRIS",
+      "source": "TRAINER_CHRIS",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAGIKARP",
+          29,
+          0
+        ],
+        [
+          "SPECIES_TENTACOOL",
+          20,
+          0
+        ],
+        [
+          "SPECIES_FEEBAS",
+          26,
+          0
+        ],
+        [
+          "SPECIES_CARVANHA",
+          23,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_RACHEL": {
+      "new": true,
+      "party": "sParty_HoennRachel",
+      "name": "RACHEL",
+      "source": "TRAINER_RACHEL",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_PARASOL_LADY",
+      "trainer_pic": "TRAINER_PIC_PARASOL_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GOLDEEN",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DAYTON": {
+      "new": true,
+      "party": "sParty_HoennDayton",
+      "name": "DAYTON",
+      "source": "TRAINER_DAYTON",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_KINDLER",
+      "trainer_pic": "TRAINER_PIC_KINDLER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SLUGMA",
+          25,
+          0
+        ],
+        [
+          "SPECIES_NUMEL",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_FABIAN": {
+      "new": true,
+      "party": "sParty_HoennFabian",
+      "name": "FABIAN",
+      "source": "TRAINER_FABIAN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_GUITARIST",
+      "trainer_pic": "TRAINER_PIC_GUITARIST",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MANECTRIC",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_MARKUS": {
+      "new": true,
+      "party": "sParty_JohtoMarkus",
+      "name": "MARKUS",
+      "source": "TRAINER_MARKUS",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_SUPER_NERD",
+      "trainer_pic": "TRAINER_PIC_SUPER_NERD",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SLOWPOKE",
+          19,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_MILLER": {
+      "new": true,
+      "party": "sParty_JohtoMiller",
+      "name": "MILLER",
+      "source": "TRAINER_MILLER",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_POKEMANIAC",
+      "trainer_pic": "TRAINER_PIC_POKEMANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NIDOKING",
+          20,
+          0
+        ],
+        [
+          "SPECIES_NIDOQUEEN",
+          20,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_COLIN": {
+      "new": true,
+      "party": "sParty_HoennColin",
+      "name": "COLIN",
+      "source": "TRAINER_COLIN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_RS_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WINGULL",
+          28,
+          0
+        ],
+        [
+          "SPECIES_NATU",
+          28,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ROBERT": {
+      "new": true,
+      "party": "sParty_HoennRobert",
+      "name": "ROBERT",
+      "source": "TRAINER_ROBERT_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_RS_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SWABLU",
+          29,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_LORENZO": {
+      "new": true,
+      "party": "sParty_HoennLorenzo",
+      "name": "LORENZO",
+      "source": "TRAINER_LORENZO",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PKMN_RANGER",
+      "trainer_pic": "TRAINER_PIC_RS_POKEMON_RANGER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SEEDOT",
+          28,
+          0
+        ],
+        [
+          "SPECIES_NUZLEAF",
+          28,
+          0
+        ],
+        [
+          "SPECIES_LOMBRE",
+          28,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JENNA": {
+      "new": true,
+      "party": "sParty_HoennJenna",
+      "name": "JENNA",
+      "source": "TRAINER_JENNA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PKMN_RANGER",
+      "trainer_pic": "TRAINER_PIC_RS_POKEMON_RANGER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_LOTAD",
+          28,
+          0
+        ],
+        [
+          "SPECIES_LOMBRE",
+          28,
+          0
+        ],
+        [
+          "SPECIES_NUZLEAF",
+          28,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JEFFREY": {
+      "new": true,
+      "party": "sParty_HoennJeffrey",
+      "name": "JEFFREY",
+      "source": "TRAINER_JEFFREY_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BUG_MANIAC",
+      "trainer_pic": "TRAINER_PIC_BUG_MANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SURSKIT",
+          27,
+          0
+        ],
+        [
+          "SPECIES_SURSKIT",
+          27,
+          0
+        ],
+        [
+          "SPECIES_SURSKIT",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JENNIFER": {
+      "new": true,
+      "party": "sParty_HoennJennifer",
+      "name": "JENNIFER",
+      "source": "TRAINER_JENNIFER",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_RS_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SABLEYE",
+          30,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CHIP": {
+      "new": true,
+      "party": "sParty_HoennChip",
+      "name": "CHIP",
+      "source": "TRAINER_CHIP",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RUIN_MANIAC",
+      "trainer_pic": "TRAINER_PIC_RUIN_MANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_BALTOY",
+          27,
+          0
+        ],
+        [
+          "SPECIES_SANDSHREW",
+          27,
+          0
+        ],
+        [
+          "SPECIES_SANDSLASH",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CLARISSA": {
+      "new": true,
+      "party": "sParty_HoennClarissa",
+      "name": "CLARISSA",
+      "source": "TRAINER_CLARISSA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_PARASOL_LADY",
+      "trainer_pic": "TRAINER_PIC_PARASOL_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ROSELIA",
+          28,
+          0
+        ],
+        [
+          "SPECIES_WAILMER",
+          28,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ANGELICA": {
+      "new": true,
+      "party": "sParty_HoennAngelica",
+      "name": "ANGELICA",
+      "source": "TRAINER_ANGELICA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_PARASOL_LADY",
+      "trainer_pic": "TRAINER_PIC_PARASOL_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_CASTFORM",
+          30,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_KEIGO": {
+      "new": true,
+      "party": "sParty_HoennKeigo",
+      "name": "KEIGO",
+      "source": "TRAINER_KEIGO",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_NINJA_BOY",
+      "trainer_pic": "TRAINER_PIC_NINJA_BOY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_KOFFING",
+          28,
+          0
+        ],
+        [
+          "SPECIES_NINJASK",
+          28,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_RILEY": {
+      "new": true,
+      "party": "sParty_HoennRiley",
+      "name": "RILEY",
+      "source": "TRAINER_RILEY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_NINJA_BOY",
+      "trainer_pic": "TRAINER_PIC_NINJA_BOY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_NINCADA",
+          28,
+          0
+        ],
+        [
+          "SPECIES_KOFFING",
+          28,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CALLIE": {
+      "new": true,
+      "party": "sParty_HoennCallie",
+      "name": "CALLIE",
+      "source": "TRAINER_CALLIE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BATTLE_GIRL",
+      "trainer_pic": "TRAINER_PIC_BATTLE_GIRL",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MEDITITE",
+          28,
+          0
+        ],
+        [
+          "SPECIES_MAKUHITA",
+          28,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_LEONEL": {
+      "new": true,
+      "party": "sParty_HoennLeonel",
+      "name": "LEONEL",
+      "source": "TRAINER_LEONEL",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_RS_COOLTRAINER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MANECTRIC",
+          30,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_KATE_AND_JOY": {
+      "new": true,
+      "party": "sParty_HoennKateAndJoy",
+      "name": "KATE & JOY",
+      "source": "TRAINER_KATE_AND_JOY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SR_AND_JR",
+      "trainer_pic": "TRAINER_PIC_SR_AND_JR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_TWINS",
+      "level_offset": 60,
+      "double": true,
+      "team": [
+        [
+          "SPECIES_SPINDA",
+          30,
+          0
+        ],
+        [
+          "SPECIES_SLAKING",
+          32,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_VANESSA": {
+      "new": true,
+      "party": "sParty_HoennVanessa",
+      "name": "VANESSA",
+      "source": "TRAINER_VANESSA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_POKEFAN",
+      "trainer_pic": "TRAINER_PIC_POKEFAN_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_TWINS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_PIKACHU",
+          30,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_WALTER": {
+      "new": true,
+      "party": "sParty_HoennWalter",
+      "name": "WALTER",
+      "source": "TRAINER_WALTER_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_GENTLEMAN",
+      "trainer_pic": "TRAINER_PIC_RS_GENTLEMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_RICH",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MANECTRIC",
+          29,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TAMMY": {
+      "new": true,
+      "party": "sParty_HoennTammy",
+      "name": "TAMMY",
+      "source": "TRAINER_TAMMY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_HEX_MANIAC",
+      "trainer_pic": "TRAINER_PIC_HEX_MANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_DUSKULL",
+          29,
+          0
+        ],
+        [
+          "SPECIES_SHUPPET",
+          29,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JESSICA": {
+      "new": true,
+      "party": "sParty_HoennJessica",
+      "name": "JESSICA",
+      "source": "TRAINER_JESSICA_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BEAUTY",
+      "trainer_pic": "TRAINER_PIC_RS_BEAUTY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_KECLEON",
+          29,
+          0
+        ],
+        [
+          "SPECIES_SEVIPER",
+          29,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CALE": {
+      "new": true,
+      "party": "sParty_HoennCale",
+      "name": "CALE",
+      "source": "TRAINER_CALE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_BUG_MANIAC",
+      "trainer_pic": "TRAINER_PIC_BUG_MANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_DUSTOX",
+          29,
+          0
+        ],
+        [
+          "SPECIES_BEAUTIFLY",
+          29,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MYLES": {
+      "new": true,
+      "party": "sParty_HoennMyles",
+      "name": "MYLES",
+      "source": "TRAINER_MYLES",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PKMN_BREEDER",
+      "trainer_pic": "TRAINER_PIC_RS_POKEMON_BREEDER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAKUHITA",
+          25,
+          0
+        ],
+        [
+          "SPECIES_WINGULL",
+          25,
+          0
+        ],
+        [
+          "SPECIES_TROPIUS",
+          25,
+          0
+        ],
+        [
+          "SPECIES_ZIGZAGOON",
+          25,
+          0
+        ],
+        [
+          "SPECIES_ELECTRIKE",
+          25,
+          0
+        ],
+        [
+          "SPECIES_NUMEL",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_PAT": {
+      "new": true,
+      "party": "sParty_HoennPat",
+      "name": "PAT",
+      "source": "TRAINER_PAT",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PKMN_BREEDER",
+      "trainer_pic": "TRAINER_PIC_RS_POKEMON_BREEDER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_POOCHYENA",
+          25,
+          0
+        ],
+        [
+          "SPECIES_SHROOMISH",
+          25,
+          0
+        ],
+        [
+          "SPECIES_ELECTRIKE",
+          25,
+          0
+        ],
+        [
+          "SPECIES_MARILL",
+          25,
+          0
+        ],
+        [
+          "SPECIES_SANDSHREW",
+          25,
+          0
+        ],
+        [
+          "SPECIES_GULPIN",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MARCEL": {
+      "new": true,
+      "party": "sParty_HoennMarcel",
+      "name": "MARCEL",
+      "source": "TRAINER_MARCEL",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_RS_COOLTRAINER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MANECTRIC",
+          29,
+          0
+        ],
+        [
+          "SPECIES_SHIFTRY",
+          29,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CRISTIN": {
+      "new": true,
+      "party": "sParty_HoennCristin",
+      "name": "CRISTIN",
+      "source": "TRAINER_CRISTIN_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_RS_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_LOUDRED",
+          29,
+          0
+        ],
+        [
+          "SPECIES_VIGOROTH",
+          29,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_BETH": {
+      "new": true,
+      "party": "sParty_JohtoBeth",
+      "name": "BETH",
+      "source": "TRAINER_BETH",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 45,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_RAPIDASH",
+          45,
+          0
+        ],
+        [
+          "SPECIES_AMPHAROS",
+          45,
+          0
+        ],
+        [
+          "SPECIES_MILTANK",
+          45,
+          0
+        ],
+        [
+          "SPECIES_LANTURN",
+          45,
+          0
+        ],
+        [
+          "SPECIES_GENGAR",
+          45,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_JAKE": {
+      "new": true,
+      "party": "sParty_JohtoJake",
+      "name": "JAKE",
+      "source": "TRAINER_JAKE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 45,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_CLOYSTER",
+          45,
+          0
+        ],
+        [
+          "SPECIES_PIDGEOT",
+          47,
+          0
+        ],
+        [
+          "SPECIES_ALAKAZAM",
+          45,
+          0
+        ],
+        [
+          "SPECIES_ARCANINE",
+          45,
+          0
+        ],
+        [
+          "SPECIES_JOLTEON",
+          45,
+          0
+        ]
+      ]
+    },
+    "TRAINER_JOHTO_JOYCE": {
+      "new": true,
+      "party": "sParty_JohtoJoyce",
+      "name": "JOYCE",
+      "source": "TRAINER_JOYCE",
+      "source_repo": "HNS_modern",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 45,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_BLASTOISE",
+          44,
+          0
+        ],
+        [
+          "SPECIES_RAICHU",
+          46,
+          0
+        ],
+        [
+          "SPECIES_TAUROS",
+          45,
+          0
+        ],
+        [
+          "SPECIES_RHYDON",
+          45,
+          0
+        ],
+        [
+          "SPECIES_JUMPLUFF",
+          45,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_WENDY": {
+      "new": true,
+      "party": "sParty_HoennWendy",
+      "name": "WENDY",
+      "source": "TRAINER_WENDY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_RS_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAWILE",
+          29,
+          0
+        ],
+        [
+          "SPECIES_ROSELIA",
+          29,
+          0
+        ],
+        [
+          "SPECIES_PELIPPER",
+          29,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BRAXTON": {
+      "new": true,
+      "party": "sParty_HoennBraxton",
+      "name": "BRAXTON",
+      "source": "TRAINER_BRAXTON",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_RS_COOLTRAINER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SWELLOW",
+          28,
+          0
+        ],
+        [
+          "SPECIES_TRAPINCH",
+          28,
+          0
+        ],
+        [
+          "SPECIES_WAILMER",
+          28,
+          0
+        ],
+        [
+          "SPECIES_MAGNETON",
+          28,
+          0
+        ],
+        [
+          "SPECIES_SHIFTRY",
+          28,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_VIOLET": {
+      "new": true,
+      "party": "sParty_HoennViolet",
+      "name": "VIOLET",
+      "source": "TRAINER_VIOLET",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_AROMA_LADY",
+      "trainer_pic": "TRAINER_PIC_AROMA_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ROSELIA",
+          26,
+          0
+        ],
+        [
+          "SPECIES_GLOOM",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MIU_AND_YUKI": {
+      "new": true,
+      "party": "sParty_HoennMiuAndYuki",
+      "name": "MIU & YUKI",
+      "source": "TRAINER_MIU_AND_YUKI",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_TWINS",
+      "trainer_pic": "TRAINER_PIC_RS_TWINS",
+      "music": "TRAINER_ENCOUNTER_MUSIC_TWINS",
+      "level_offset": 60,
+      "double": true,
+      "team": [
+        [
+          "SPECIES_BEAUTIFLY",
+          26,
+          0
+        ],
+        [
+          "SPECIES_DUSTOX",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CAMERON": {
+      "new": true,
+      "party": "sParty_HoennCameron",
+      "name": "CAMERON",
+      "source": "TRAINER_CAMERON_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PSYCHIC",
+      "trainer_pic": "TRAINER_PIC_PSYCHIC_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SOLROCK",
+          31,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JACKI": {
+      "new": true,
+      "party": "sParty_HoennJacki",
+      "name": "JACKI",
+      "source": "TRAINER_JACKI_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_PSYCHIC",
+      "trainer_pic": "TRAINER_PIC_PSYCHIC_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_KADABRA",
+          30,
+          0
+        ],
+        [
+          "SPECIES_LUNATONE",
+          30,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_KINDRA": {
+      "new": true,
+      "party": "sParty_HoennKindra",
+      "name": "KINDRA",
+      "source": "TRAINER_KINDRA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_HEX_MANIAC",
+      "trainer_pic": "TRAINER_PIC_HEX_MANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_DUSKULL",
+          30,
+          0
+        ],
+        [
+          "SPECIES_SHUPPET",
+          30,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JONAS": {
+      "new": true,
+      "party": "sParty_HoennJonas",
+      "name": "JONAS",
+      "source": "TRAINER_JONAS",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_NINJA_BOY",
+      "trainer_pic": "TRAINER_PIC_NINJA_BOY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_KOFFING",
+          31,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_KAYLEY": {
+      "new": true,
+      "party": "sParty_HoennKayley",
+      "name": "KAYLEY",
+      "source": "TRAINER_KAYLEY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_PARASOL_LADY",
+      "trainer_pic": "TRAINER_PIC_PARASOL_LADY",
+      "music": "TRAINER_ENCOUNTER_MUSIC_FEMALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_CASTFORM",
+          31,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ED": {
+      "new": true,
+      "party": "sParty_HoennEd",
+      "name": "ED",
+      "source": "TRAINER_ED",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_COLLECTOR",
+      "trainer_pic": "TRAINER_PIC_COLLECTOR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SUSPICIOUS",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ZANGOOSE",
+          30,
+          0
+        ],
+        [
+          "SPECIES_SEVIPER",
+          30,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_FERNANDO": {
+      "new": true,
+      "party": "sParty_HoennFernando",
+      "name": "FERNANDO",
+      "source": "TRAINER_FERNANDO_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_GUITARIST",
+      "trainer_pic": "TRAINER_PIC_GUITARIST",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ELECTRIKE",
+          30,
+          0
+        ],
+        [
+          "SPECIES_LOUDRED",
+          30,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ALBERTO": {
+      "new": true,
+      "party": "sParty_HoennAlberto",
+      "name": "ALBERTO",
+      "source": "TRAINER_ALBERTO",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_RS_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_PELIPPER",
+          30,
+          0
+        ],
+        [
+          "SPECIES_XATU",
+          30,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_FREDRICK": {
+      "new": true,
+      "party": "sParty_HoennFredrick",
+      "name": "FREDRICK",
+      "source": "TRAINER_FREDRICK",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_EXPERT",
+      "trainer_pic": "TRAINER_PIC_EXPERT_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_INTENSE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAKUHITA",
+          30,
+          0
+        ],
+        [
+          "SPECIES_MACHOKE",
+          30,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JAZMYN": {
+      "new": true,
+      "party": "sParty_HoennJazmyn",
+      "name": "JAZMYN",
+      "source": "TRAINER_JAZMYN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_RS_COOLTRAINER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_ABSOL",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DAVIS": {
+      "new": true,
+      "party": "sParty_HoennDavis",
+      "name": "DAVIS",
+      "source": "TRAINER_DAVIS",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BUG_CATCHER",
+      "trainer_pic": "TRAINER_PIC_RS_BUG_CATCHER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_PINSIR",
+          27,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_LUIS": {
+      "new": true,
+      "party": "sParty_HoennLuis",
+      "name": "LUIS",
+      "source": "TRAINER_LUIS",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_CARVANHA",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DOMINIK": {
+      "new": true,
+      "party": "sParty_HoennDominik",
+      "name": "DOMINIK",
+      "source": "TRAINER_DOMINIK",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACOOL",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BEVERLY": {
+      "new": true,
+      "party": "sParty_HoennBeverly",
+      "name": "BEVERLY",
+      "source": "TRAINER_BEVERLY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WINGULL",
+          25,
+          0
+        ],
+        [
+          "SPECIES_WAILMER",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_IMANI": {
+      "new": true,
+      "party": "sParty_HoennImani",
+      "name": "IMANI",
+      "source": "TRAINER_IMANI",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MARILL",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_FOSTER": {
+      "new": true,
+      "party": "sParty_HoennFoster",
+      "name": "FOSTER",
+      "source": "TRAINER_FOSTER",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RUIN_MANIAC",
+      "trainer_pic": "TRAINER_PIC_RUIN_MANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SANDSHREW",
+          25,
+          0
+        ],
+        [
+          "SPECIES_SANDSLASH",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JOSUE": {
+      "new": true,
+      "party": "sParty_HoennJosue",
+      "name": "JOSUE",
+      "source": "TRAINER_JOSUE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_BIRD_KEEPER",
+      "trainer_pic": "TRAINER_PIC_RS_BIRD_KEEPER",
+      "music": "TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TAILLOW",
+          25,
+          0
+        ],
+        [
+          "SPECIES_WINGULL",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ANDRES": {
+      "new": true,
+      "party": "sParty_HoennAndres",
+      "name": "ANDRES",
+      "source": "TRAINER_ANDRES_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RUIN_MANIAC",
+      "trainer_pic": "TRAINER_PIC_RUIN_MANIAC",
+      "music": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_SANDSHREW",
+          25,
+          0
+        ],
+        [
+          "SPECIES_SANDSHREW",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DOUGLAS": {
+      "new": true,
+      "party": "sParty_HoennDouglas",
+      "name": "DOUGLAS",
+      "source": "TRAINER_DOUGLAS",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACOOL",
+          24,
+          0
+        ],
+        [
+          "SPECIES_TENTACOOL",
+          24,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_KYLA": {
+      "new": true,
+      "party": "sParty_HoennKyla",
+      "name": "KYLA",
+      "source": "TRAINER_KYLA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WAILMER",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_ELLIOT": {
+      "new": true,
+      "party": "sParty_HoennElliot",
+      "name": "ELLIOT",
+      "source": "TRAINER_ELLIOT_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MAGIKARP",
+          10,
+          0
+        ],
+        [
+          "SPECIES_TENTACOOL",
+          7,
+          0
+        ],
+        [
+          "SPECIES_MAGIKARP",
+          10,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_NED": {
+      "new": true,
+      "party": "sParty_HoennNed",
+      "name": "NED",
+      "source": "TRAINER_NED",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_FISHERMAN",
+      "trainer_pic": "TRAINER_PIC_FISHERMAN",
+      "music": "TRAINER_ENCOUNTER_MUSIC_HIKER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACOOL",
+          11,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DARRIN": {
+      "new": true,
+      "party": "sParty_HoennDarrin",
+      "name": "DARRIN",
+      "source": "TRAINER_DARRIN",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACOOL",
+          24,
+          0
+        ],
+        [
+          "SPECIES_WINGULL",
+          24,
+          0
+        ],
+        [
+          "SPECIES_TENTACOOL",
+          24,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TONY": {
+      "new": true,
+      "party": "sParty_HoennTony",
+      "name": "TONY",
+      "source": "TRAINER_TONY_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_CARVANHA",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_DENISE": {
+      "new": true,
+      "party": "sParty_HoennDenise",
+      "name": "DENISE",
+      "source": "TRAINER_DENISE",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WINGULL",
+          25,
+          0
+        ],
+        [
+          "SPECIES_GOLDEEN",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_BETH": {
+      "new": true,
+      "party": "sParty_HoennBeth",
+      "name": "BETH",
+      "source": "TRAINER_BETH",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GOLDEEN",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_LISA_AND_RAY": {
+      "new": true,
+      "party": "sParty_HoennLisaAndRay",
+      "name": "LISA & RAY",
+      "source": "TRAINER_LISA_AND_RAY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_RS_SIS_AND_BRO",
+      "trainer_pic": "TRAINER_PIC_RS_SIS_AND_BRO",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": true,
+      "team": [
+        [
+          "SPECIES_GOLDEEN",
+          27,
+          0
+        ],
+        [
+          "SPECIES_TENTACOOL",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CAMRON": {
+      "new": true,
+      "party": "sParty_HoennCamron",
+      "name": "CAMRON",
+      "source": "TRAINER_CAMRON",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_TRIATHLETE",
+      "trainer_pic": "TRAINER_PIC_SWIMMING_TRIATHLETE_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_STARYU",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_JEROME": {
+      "new": true,
+      "party": "sParty_HoennJerome",
+      "name": "JEROME",
+      "source": "TRAINER_JEROME",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACRUEL",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TARA": {
+      "new": true,
+      "party": "sParty_HoennTara",
+      "name": "TARA",
+      "source": "TRAINER_TARA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_HORSEA",
+          25,
+          0
+        ],
+        [
+          "SPECIES_MARILL",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MATTHEW": {
+      "new": true,
+      "party": "sParty_HoennMatthew",
+      "name": "MATTHEW",
+      "source": "TRAINER_MATTHEW",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_CARVANHA",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MISSY": {
+      "new": true,
+      "party": "sParty_HoennMissy",
+      "name": "MISSY",
+      "source": "TRAINER_MISSY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GOLDEEN",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CAROLINA": {
+      "new": true,
+      "party": "sParty_HoennCarolina",
+      "name": "CAROLINA",
+      "source": "TRAINER_CAROLINA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_F",
+      "music": "F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MANECTRIC",
+          24,
+          50
+        ],
+        [
+          "SPECIES_SWELLOW",
+          24,
+          50
+        ],
+        [
+          "SPECIES_MANECTRIC",
+          24,
+          50
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CORY": {
+      "new": true,
+      "party": "sParty_HoennCory",
+      "name": "CORY",
+      "source": "TRAINER_CORY_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SAILOR",
+      "trainer_pic": "TRAINER_PIC_SAILOR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WINGULL",
+          24,
+          0
+        ],
+        [
+          "SPECIES_MACHOP",
+          24,
+          0
+        ],
+        [
+          "SPECIES_TENTACOOL",
+          24,
+          0
+        ]
+      ]
+    }
+  }
+}

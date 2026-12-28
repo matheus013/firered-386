@@ -1,5 +1,7 @@
 # Progressão e treinamento — estado em v0.4.0-dev
 
+**A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
+
 A curva dos treinadores foi elevada por etapa, preservando história, caminhos e primeira luta no laboratório. Os parâmetros reproduzíveis ficam em `games/super-fire-red/hack-data/progression_curve.json`; as equipes completas em TRAINER_REVIEW.md e games/super-fire-red/hack-data/trainer_balance.json.
 
 | Desafio | Maior nível |

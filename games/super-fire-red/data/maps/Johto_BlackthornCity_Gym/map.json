@@ -1,0 +1,138 @@
+{
+  "id": "MAP_JOHTO_BLACKTHORN_CITY_GYM",
+  "name": "Johto_BlackthornCity_Gym",
+  "layout": "LAYOUT_JOHTO_BLACKTHORN_CITY_GYM",
+  "music": "MUS_GYM",
+  "region_map_section": "MAPSEC_BLACKTHORN_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 20,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_BLACKTHORN_CITY",
+      "dest_warp_id": "6"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 55,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "BlackthornLift_Deploy1"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 55,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "BlackthornLift_Deploy1"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 55,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "BlackthornLift_Deploy1"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 41,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "BlackthornLift_Deploy2"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 41,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "BlackthornLift_Deploy2"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 41,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "BlackthornLift_Deploy2"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 26,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "2",
+      "script": "BlackthornLift_Deploy3"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 27,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "2",
+      "script": "BlackthornLift_Deploy3"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 28,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "2",
+      "script": "BlackthornLift_Deploy3"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 16,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "3",
+      "script": "BlackthornLift_Deploy4"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 16,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "3",
+      "script": "BlackthornLift_Deploy4"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 16,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "3",
+      "script": "BlackthornLift_Deploy4"
+    }
+  ],
+  "bg_events": []
+}

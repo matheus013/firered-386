@@ -2982,6 +2982,7 @@ static void (*const sUseSurfEffectFuncs[])(struct Task *) = {
 u8 FldEff_UseSurf(void)
 {
     u8 taskId = CreateTask(Task_FldEffUseSurf, 0xff);
+    SetSurfMount(gFieldEffectArguments[0]);
     gTasks[taskId].data[15] = gFieldEffectArguments[0];
     Overworld_ClearSavedMusic();
     if (Overworld_MusicCanOverrideMapMusic(MUS_SURF))

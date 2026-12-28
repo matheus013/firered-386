@@ -18,6 +18,7 @@
 
 #include "stdafx.h"
 #include "MainWnd.h"
+#include "GpuOutput.h"
 
 #include "Associate.h"
 #include "Directories.h"
@@ -303,6 +304,43 @@ BOOL MainWnd::OnOptionVideoSize(UINT nID)
 	return TRUE;
 }
 
+
+void MainWnd::OnGlOutput(UINT id)
+{
+  if (!theApp.display || theApp.display->getType() != OPENGL)
+    return;
+  if (id == ID_GL_OUTPUT_INTEGER) {
+    theApp.glFilter = 2;
+    theApp.display->setOption("glFilter", 2);
+    return;
+  }
+  GpuOutputSize mode = GpuPreset(id - ID_GL_OUTPUT_720P);
+  if (!GpuFits(mode, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN)))
+    return;
+  if (theApp.videoOption == VIDEO_OTHER && theApp.fsWidth == mode.w && theApp.fsHeight == mode.h)
+    return;
+  theApp.fsWidth = mode.w;
+  theApp.fsHeight = mode.h;
+  theApp.fsColorDepth = 32;
+  theApp.fsForceChange = true;
+  theApp.updateVideoSize(ID_OPTIONS_VIDEO_FULLSCREEN);
+  if (theApp.m_pMainWnd)
+    theApp.m_pMainWnd->PostMessage(VBA_CONFIRM_MODE);
+}
+
+void MainWnd::OnUpdateGlOutput(CCmdUI* ui)
+{
+  bool active = theApp.display && theApp.display->getType() == OPENGL;
+  if (ui->m_nID == ID_GL_OUTPUT_INTEGER) {
+    ui->Enable(active);
+    ui->SetCheck(active && theApp.glFilter == 2);
+    return;
+  }
+  GpuOutputSize mode = GpuPreset(ui->m_nID - ID_GL_OUTPUT_720P);
+  ui->Enable(active && GpuFits(mode, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN)));
+  ui->SetCheck(active && theApp.videoOption == VIDEO_OTHER &&
+               theApp.fsWidth == mode.w && theApp.fsHeight == mode.h);
+}
 
 void MainWnd::OnOptionsVideoFullscreen320x240() 
 {

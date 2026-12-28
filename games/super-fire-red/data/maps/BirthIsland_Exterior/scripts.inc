@@ -23,7 +23,11 @@ BirthIsland_Exterior_EventScript_HideDeoxysAndPuzzle::
 	return
 
 BirthIsland_Exterior_EventScript_TryShowDeoxysPuzzle::
-	goto_if_set FLAG_DEOXYS_FLEW_AWAY, EventScript_Return
+	goto_if_unset FLAG_DEOXYS_FLEW_AWAY, BirthIsland_ShowTriangle
+	specialvar VAR_RESULT, Nuzlocke_IsActive
+	goto_if_eq VAR_RESULT, TRUE, EventScript_Return
+	clearflag FLAG_DEOXYS_FLEW_AWAY
+BirthIsland_ShowTriangle:
 	clearflag FLAG_HIDE_BIRTH_ISLAND_METEORITE
 	clearflag FLAG_SYS_DEOXYS_AWAKENED
 	return

@@ -1,0 +1,8 @@
+{
+  "map": "SlateportCity",
+  "cells": 2400,
+  "pixels": 614400,
+  "status": "passed",
+  "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+  "target_layout_sha256": "fd6cbb260b58b032f21414e7473f01b7f0c4ad54211741ac31d1b7cfd24fba1a"
+}

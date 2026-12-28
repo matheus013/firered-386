@@ -1,0 +1,37 @@
+{
+  "id": "MAP_HOENN_ROUTE126",
+  "name": "Hoenn_Route126",
+  "layout": "LAYOUT_HOENN_ROUTE126",
+  "music": "MUS_ROUTE24",
+  "region_map_section": "MAPSEC_ROUTE_126",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_HOENN_ROUTE124",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_HOENN_ROUTE127",
+      "offset": 0,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_HOENN_UNDERWATER_ROUTE126",
+      "offset": 0,
+      "direction": "dive"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [],
+  "floor_number": 0
+}

@@ -1,0 +1,67 @@
+{
+  "basis": "Emerald with open E4 and champion doors, one comparison per map including shared short halls, static only",
+  "maps": {
+    "EverGrandeCity_ChampionsRoom": {
+      "cells": 169,
+      "mismatches": 0,
+      "pixels": 43264
+    },
+    "EverGrandeCity_DrakesRoom": {
+      "cells": 182,
+      "mismatches": 0,
+      "pixels": 46592
+    },
+    "EverGrandeCity_GlaciasRoom": {
+      "cells": 182,
+      "mismatches": 0,
+      "pixels": 46592
+    },
+    "EverGrandeCity_Hall1": {
+      "cells": 143,
+      "mismatches": 0,
+      "pixels": 36608
+    },
+    "EverGrandeCity_Hall2": {
+      "cells": 143,
+      "mismatches": 0,
+      "pixels": 36608
+    },
+    "EverGrandeCity_Hall3": {
+      "cells": 143,
+      "mismatches": 0,
+      "pixels": 36608
+    },
+    "EverGrandeCity_Hall4": {
+      "cells": 374,
+      "mismatches": 0,
+      "pixels": 95744
+    },
+    "EverGrandeCity_Hall5": {
+      "cells": 143,
+      "mismatches": 0,
+      "pixels": 36608
+    },
+    "EverGrandeCity_HallOfFame": {
+      "cells": 255,
+      "mismatches": 0,
+      "pixels": 65280
+    },
+    "EverGrandeCity_PhoebesRoom": {
+      "cells": 182,
+      "mismatches": 0,
+      "pixels": 46592
+    },
+    "EverGrandeCity_PokemonLeague_1F": {
+      "cells": 228,
+      "mismatches": 0,
+      "pixels": 58368
+    },
+    "EverGrandeCity_SidneysRoom": {
+      "cells": 182,
+      "mismatches": 0,
+      "pixels": 46592
+    }
+  },
+  "total_cells": 2326,
+  "total_pixels": 595456
+}

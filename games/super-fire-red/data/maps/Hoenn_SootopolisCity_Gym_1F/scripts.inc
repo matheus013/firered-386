@@ -1,0 +1,2 @@
+Hoenn_SootopolisCity_Gym_1F_MapScripts::
+	.byte 0

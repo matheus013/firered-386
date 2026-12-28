@@ -173,6 +173,8 @@ class MainWnd : public CWnd
   afx_msg void OnOptionsVideoFullscreen640x480();
   afx_msg void OnOptionsVideoFullscreen800x600();
   afx_msg void OnOptionsVideoFullscreen();
+  afx_msg void OnGlOutput(UINT id);
+  afx_msg void OnUpdateGlOutput(CCmdUI* ui);
   afx_msg void OnUpdateOptionsVideoFullscreen(CCmdUI* pCmdUI);
   afx_msg void OnMove(int x, int y);
   afx_msg void OnSize(UINT nType, int cx, int cy);

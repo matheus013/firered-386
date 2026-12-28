@@ -12,6 +12,7 @@
 #include "constants/items.h"
 #include "constants/maps.h"
 #include "constants/pokemon.h"
+#include "data/training_centers.h"
 
 EWRAM_DATA u32 gHardcoreTestResult = 0;
 #define CHECK(condition, error) if (!(condition)) {gHardcoreTestResult = error; return;}
@@ -29,7 +30,7 @@ static void TrainingTestBoot(void)
     u8 ivs[6] = {31, 0, 31, 0, 31, 31};
     u8 bad[6] = {252, 252, 252, 0, 0, 0};
     u16 buffer[5], hp = 1;
-    u8 i, ability;
+    u8 i, j, ability;
     struct Pokemon restored;
     SetMainCallback2(TrainingTestIdle);
     SetSaveBlocksPointers();
@@ -49,6 +50,11 @@ static void TrainingTestBoot(void)
         Center(MAP_PEWTER_CITY_POKEMON_CENTER_1F);
         CHECK(Training_GetCenterUses() == 1, 18);
         CHECK(ItemId_GetPrice(ITEM_RARE_CANDY) == 1, 19);
+        for (i = 19; i < ARRAY_COUNT(sTrainingCenters); i++)
+        {
+            Center(sTrainingCenters[i]);
+            CHECK(Training_GetCenterUses() == i % 4, 48);
+        }
         gHardcoreTestResult = 2;
         return;
     }
@@ -56,6 +62,14 @@ static void TrainingTestBoot(void)
     StringCopy(gSaveBlock1Ptr->rivalName, name);
     NewGameInitData();
     Nuzlocke_ChooseMode(GAME_MODE_NORMAL);
+    CHECK(ARRAY_COUNT(sTrainingCenters) == 46, 49);
+    for (i = 0; i < ARRAY_COUNT(sTrainingCenters); i++)
+    {
+        Center(sTrainingCenters[i]);
+        Training_CheckCenter();
+        Training_UseCenter();
+        CHECK(gSpecialVar_Result == 0 && !Training_GetCenterUses(), 50);
+    }
     CreateMon(&gPlayerParty[0], SPECIES_BULBASAUR, 5, 15, TRUE, 0, OT_ID_PRESET, 0);
     gPlayerPartyCount = 1;
     CHECK(Training_IsUnlocked() && !Training_AreAdvancedEditsUnlocked() && !Training_SetNature(&gPlayerParty[0], NATURE_MODEST), 20);
@@ -91,13 +105,35 @@ static void TrainingTestBoot(void)
     CHECK(Training_CopyShopStock(stock, buffer) == 3 && buffer[2] == ITEM_RARE_CANDY && buffer[3] == ITEM_NONE, 39);
     CHECK(Training_CopyShopStock(buffer, buffer) == 3, 40);
     CHECK(ItemId_GetPrice(ITEM_RARE_CANDY) == 1 && ItemId_GetPrice(ITEM_RARE_CANDY) / 2 == 0, 41);
-    Center(MAP_VIRIDIAN_CITY_POKEMON_CENTER_1F);
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < ARRAY_COUNT(sTrainingCenters); i++)
     {
+        Center(sTrainingCenters[i]);
+        for (j = 0; j < 3; j++)
+        {
+            Training_CheckCenter();
+            Training_CheckCenter(); // A cancelled visit must not spend a use.
+            CHECK(gSpecialVar_Result == 1 && Training_GetCenterUses() == j, 51);
+            Training_UseCenter();
+        }
         Training_CheckCenter();
-        CHECK(gSpecialVar_Result == 1 && Training_GetCenterUses() == i, 42);
         Training_UseCenter();
+        CHECK(gSpecialVar_Result == 2 && Training_GetCenterUses() == 3, 52);
     }
+    // Simulate a legacy save with the final original counter already spent.
+    memset(gSaveBlock2Ptr->challenge.centerHeals, 0, sizeof(gSaveBlock2Ptr->challenge.centerHeals));
+    gSaveBlock2Ptr->challenge.centerHeals[18] = 2;
+    for (i = 19; i < ARRAY_COUNT(sTrainingCenters); i++)
+    {
+        Center(sTrainingCenters[i]);
+        CHECK(!Training_GetCenterUses(), 53);
+        for (j = 0; j < i % 4; j++)
+            Training_UseCenter();
+    }
+    Center(MAP_VIRIDIAN_CITY_POKEMON_CENTER_1F);
+    CHECK(Training_GetCenterUses() == 2, 54);
+    Training_CheckCenter();
+    CHECK(gSpecialVar_Result == 1, 42);
+    Training_UseCenter();
     Training_CheckCenter();
     CHECK(gSpecialVar_Result == 2 && Training_GetCenterUses() == 3, 43);
     Training_UseCenter();

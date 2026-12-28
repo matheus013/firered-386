@@ -5,7 +5,12 @@ CeruleanCity_BikeShop_EventScript_Clerk::
 	lock
 	faceplayer
 	goto_if_set FLAG_GOT_BICYCLE, CeruleanCity_BikeShop_EventScript_AlreadyGotBicycle
+	checkitem ITEM_BICYCLE
+	goto_if_eq VAR_RESULT, TRUE, CeruleanCity_BikeShop_EventScript_AlreadyGotBicycle
+	checkitem ITEM_BIKE_VOUCHER
+	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_BikeShop_EventScript_ShowPrices
 	goto_if_set FLAG_GOT_BIKE_VOUCHER, CeruleanCity_BikeShop_EventScript_ExchangeBikeVoucher
+CeruleanCity_BikeShop_EventScript_ShowPrices:
 	showmoneybox 0, 0
 	message CeruleanCity_BikeShop_Text_WelcomeToBikeShop
 	waitmessage
@@ -29,11 +34,14 @@ CeruleanCity_BikeShop_EventScript_ClerkGoodbye::
 	end
 
 CeruleanCity_BikeShop_EventScript_ExchangeBikeVoucher::
+	checkitemspace ITEM_BICYCLE
+	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_BikeShop_EventScript_NoRoomForBicycle
 	msgbox CeruleanCity_BikeShop_Text_OhBikeVoucherHereYouGo
-	msgreceiveditem CeruleanCity_BikeShop_Text_ExchangedVoucherForBicycle, ITEM_BICYCLE, 1, MUS_OBTAIN_KEY_ITEM
-	setflag FLAG_GOT_BICYCLE
 	additem ITEM_BICYCLE
+	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_BikeShop_EventScript_NoRoomForBicycle
 	removeitem ITEM_BIKE_VOUCHER
+	setflag FLAG_GOT_BICYCLE
+	msgreceiveditem CeruleanCity_BikeShop_Text_ExchangedVoucherForBicycle, ITEM_BICYCLE, 1, MUS_OBTAIN_KEY_ITEM
 	msgbox CeruleanCity_BikeShop_Text_ThankYouComeAgain
 	release
 	end
@@ -43,7 +51,6 @@ CeruleanCity_BikeShop_EventScript_AlreadyGotBicycle::
 	release
 	end
 
-@ Unused
 CeruleanCity_BikeShop_EventScript_NoRoomForBicycle::
 	msgbox CeruleanCity_BikeShop_Text_MakeRoomForBicycle
 	release

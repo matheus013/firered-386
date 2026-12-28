@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## Integração de Johto e Hoenn na main
+
+**A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
+
+- A expansão registra 493 mapas e 1.397 saídas. A [Rota 114](map-audits/region-interiors.md) liga a casa do pesquisador ao túnel e ao Desert Underpass.
+- Elm e Birch indicam onde retomar a pesquisa na outra região. Ao concluir os dois arcos de pesquisa, os professores compartilham pistas de Jirachi e Mew. As pistas não alteram os requisitos dos [encontros](map-audits/legendary-access.md).
+- Pikachu, Chansey, Kangaskhan e Doduo ganharam [saltos nas curvas](FOLLOWER_CORNER.md).
+- A integração atualiza o código. A validação das duas campanhas em sequência e a publicação de uma nova versão permanecem pendentes.
+
 ## v0.5.0-preview.6 — 31/10/2026
 
 - Veneno fora de batalha não desmaia mais, como nas gerações modernas: a cada passo o Pokémon envenenado perde 1 HP até ficar com 1 HP; então o veneno é curado e aparece "{nome} sobreviveu ao veneno! O veneno passou!". Andar envenenado não leva mais ao desmaio nem ao retorno ao Centro Pokémon. Vale para Normal e Hardcore: no Hardcore, o veneno no mapa não causa mais morte permanente.

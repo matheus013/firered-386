@@ -1,0 +1,8 @@
+{
+  "map": "CaveOfOrigin_1F",
+  "cells": 529,
+  "pixels": 135424,
+  "status": "passed",
+  "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+  "target_layout_sha256": "43b068eed8321e200950afa086a524ff5a578c187e93620c9d285ce8056bde1e"
+}

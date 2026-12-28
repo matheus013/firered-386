@@ -1,0 +1,1300 @@
+// Cosmetic walking companion. No object-event slot, save field or collision.
+#include "global.h"
+#include "gflib.h"
+#include "event_object_movement.h"
+#include "fieldmap.h"
+#include "field_player_avatar.h"
+#include "metatile_behavior.h"
+#include "overworld.h"
+#include "pokemon.h"
+#include "pokemon_icon.h"
+#include "script.h"
+#include "constants/map_types.h"
+#include "constants/metatile_behaviors.h"
+#include "constants/event_objects.h"
+#include "constants/species.h"
+
+// FireRed field sheets contain south, north and west. East mirrors west.
+#define TAG_FOLLOWER 0xDA7D
+static const u8 sFieldGraphics[] = {
+    [SPECIES_CHANSEY] = OBJ_EVENT_GFX_CHANSEY,
+    [SPECIES_CLEFAIRY] = OBJ_EVENT_GFX_CLEFAIRY,
+    [SPECIES_CUBONE] = OBJ_EVENT_GFX_CUBONE,
+    [SPECIES_DODUO] = OBJ_EVENT_GFX_DODUO,
+    [SPECIES_FEAROW] = OBJ_EVENT_GFX_FEAROW,
+    [SPECIES_JIGGLYPUFF] = OBJ_EVENT_GFX_JIGGLYPUFF,
+    [SPECIES_KABUTO] = OBJ_EVENT_GFX_KABUTO,
+    [SPECIES_KANGASKHAN] = OBJ_EVENT_GFX_KANGASKHAN,
+    [SPECIES_LAPRAS] = OBJ_EVENT_GFX_LAPRAS,
+    [SPECIES_MACHOKE] = OBJ_EVENT_GFX_MACHOKE,
+    [SPECIES_MACHOP] = OBJ_EVENT_GFX_MACHOP,
+    [SPECIES_MEOWTH] = OBJ_EVENT_GFX_MEOWTH,
+    [SPECIES_NIDORAN_F] = OBJ_EVENT_GFX_NIDORAN_F,
+    [SPECIES_NIDORAN_M] = OBJ_EVENT_GFX_NIDORAN_M,
+    [SPECIES_NIDORINO] = OBJ_EVENT_GFX_NIDORINO,
+    [SPECIES_OMANYTE] = OBJ_EVENT_GFX_OMANYTE,
+    [SPECIES_PIDGEOT] = OBJ_EVENT_GFX_PIDGEOT,
+    [SPECIES_PIDGEY] = OBJ_EVENT_GFX_PIDGEY,
+    [SPECIES_PIKACHU] = OBJ_EVENT_GFX_PIKACHU,
+    [SPECIES_POLIWRATH] = OBJ_EVENT_GFX_POLIWRATH,
+    [SPECIES_PSYDUCK] = OBJ_EVENT_GFX_PSYDUCK,
+    [SPECIES_SEEL] = OBJ_EVENT_GFX_SEEL,
+    [SPECIES_SLOWBRO] = OBJ_EVENT_GFX_SLOWBRO,
+    [SPECIES_SLOWPOKE] = OBJ_EVENT_GFX_SLOWPOKE,
+    [SPECIES_SPEAROW] = OBJ_EVENT_GFX_SPEAROW,
+    [SPECIES_VOLTORB] = OBJ_EVENT_GFX_VOLTORB,
+    [SPECIES_WIGGLYTUFF] = OBJ_EVENT_GFX_WIGGLYTUFF,
+};
+
+static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
+{
+    if (icon >= ARRAY_COUNT(sFieldGraphics) || !sFieldGraphics[icon])
+        return NULL;
+    return GetObjectEventGraphicsInfo(sFieldGraphics[icon]);
+}
+
+#define ICON_BYTES (16 * TILE_SIZE_4BPP)
+static const struct OamData sFollowerOam = {
+    .shape = SPRITE_SHAPE(32x32),
+    .size = SPRITE_SIZE(32x32),
+};
+static const struct SpriteFrameImage sFollowerImage = {NULL, ICON_BYTES};
+static const struct SpriteTemplate sFollowerTemplate = {
+    .tileTag = TAG_NONE,
+    .paletteTag = TAG_NONE,
+    .oam = &sFollowerOam,
+    .anims = gDummySpriteAnimTable,
+    .images = &sFollowerImage,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+// Keep the trail on the sprite so resetting sprites also resets the trail.
+#define sIcon data[0]
+#define sLeaderX data[1]
+#define sLeaderY data[2]
+#define sTrailX data[3]
+#define sTrailY data[4]
+#define sFromX data[5]
+#define sFromY data[6]
+#define sPose data[7] // Idle tick (0-4,11-13), uploaded frame (5-6), greeting progress (7-10).
+#define FOLLOWER_EAVE (1 << 14)
+#define FOLLOWER_DOUBLE_HOP (1 << 15)
+
+static u8 IdleTick(const struct Sprite *sprite)
+{
+    return (sprite->sPose & 31) | ((sprite->sPose >> 6) & 0xE0);
+}
+
+static u16 GetWalkingIcon(bool8 gameplay)
+{
+    u16 species;
+    u8 type;
+    if (!gameplay || gPaletteFade.active || ArePlayerFieldControlsLocked()
+        || ScriptContext_IsEnabled() || gPlayerAvatar.preventStep
+        || !(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ON_FOOT)
+        || gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_SURFING | PLAYER_AVATAR_FLAG_FORCED)
+        || !gPlayerPartyCount || gPlayerAvatar.objectEventId >= OBJECT_EVENTS_COUNT
+        || gPlayerAvatar.spriteId >= MAX_SPRITES || !gObjectEvents[gPlayerAvatar.objectEventId].active
+        || !gSprites[gPlayerAvatar.spriteId].inUse || gSprites[gPlayerAvatar.spriteId].invisible)
+        return SPECIES_NONE;
+    type = GetCurrentMapType();
+    if (type != MAP_TYPE_TOWN && type != MAP_TYPE_CITY && type != MAP_TYPE_ROUTE)
+        return SPECIES_NONE;
+    species = GetMonData(&gPlayerParty[0], MON_DATA_SPECIES_OR_EGG);
+    if (!species || species >= SPECIES_EGG)
+        return SPECIES_NONE;
+    return GetIconSpecies(species, GetMonData(&gPlayerParty[0], MON_DATA_PERSONALITY));
+}
+
+static struct Sprite *NewFollower(u16 icon, s16 x, s16 y)
+{
+    u8 id, slot;
+    struct Sprite *sprite;
+    const struct ObjectEventGraphicsInfo *info = FieldGraphics(icon);
+    if (IndexOfSpritePaletteTag(TAG_FOLLOWER) != 0xFF)
+        return NULL;
+    slot = AllocSpritePalette(TAG_FOLLOWER);
+    if (slot == 0xFF)
+        return NULL;
+    if (info)
+        PatchObjectPalette(info->paletteTag, slot);
+    else
+        LoadPalette(gMonIconPaletteTable[gMonIconPaletteIndices[icon]].data, OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
+    id = CreateSpriteAtEnd(&sFollowerTemplate, 0, 0, 0);
+    if (id == MAX_SPRITES)
+    {
+        FreeSpritePaletteByTag(TAG_FOLLOWER);
+        return NULL;
+    }
+    sprite = &gSprites[id];
+    sprite->invisible = TRUE;
+    sprite->coordOffsetEnabled = TRUE;
+    sprite->animBeginning = FALSE;
+    sprite->animPaused = TRUE;
+    sprite->oam.paletteNum = slot;
+    if (info)
+    {
+        sprite->oam.size = SPRITE_SIZE(16x16);
+        CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, sprite->oam.affineMode);
+    }
+    sprite->sIcon = icon;
+    sprite->sLeaderX = sprite->sTrailX = x;
+    sprite->sLeaderY = sprite->sTrailY = y;
+    return sprite;
+}
+
+// Face the companion for one greeting. A repeats it after landing, with
+// a second hop at the friendship evolution threshold. Never consume input.
+static u8 UpdateGreeting(struct Sprite *sprite, s16 remaining)
+{
+    static const u8 sHeight[] = {0, 1, 2, 3, 4, 4, 4, 4, 3, 2, 1, 0};
+    static const u8 sDoubleHeight[] = {0, 1, 2, 3, 3, 2, 1, 0, 1, 2, 3, 4, 3, 2, 1, 0};
+    s16 x, y;
+    u8 step = (sprite->sPose >> 7) & 15;
+    bool8 doubleHop = (sprite->sPose & FOLLOWER_DOUBLE_HOP) != 0;
+    sprite->sPose &= ~FOLLOWER_DOUBLE_HOP;
+    if (remaining || sprite->invisible)
+        return 0;
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    if (x != sprite->sTrailX || y != sprite->sTrailY)
+        return 0;
+    if (!doubleHop && step == ARRAY_COUNT(sHeight) - 1)
+    {
+        if (!JOY_NEW(A_BUTTON))
+            return step;
+        doubleHop = GetMonData(&gPlayerParty[0], MON_DATA_FRIENDSHIP) >= 220;
+        step = 0;
+    }
+    step++;
+    if (doubleHop)
+    {
+        if (step == ARRAY_COUNT(sDoubleHeight) - 1)
+            return ARRAY_COUNT(sHeight) - 1;
+        sprite->sPose |= FOLLOWER_DOUBLE_HOP;
+    }
+    sprite->y -= doubleHop ? sDoubleHeight[step] : sHeight[step];
+    return step;
+}
+
+// Select by sprite, not type. Grounded birds and two-legged runners keep
+// their walking animation. No extra palette, sprite or per-frame type lookup.
+enum {
+    MOTION_NONE,
+    MOTION_TROT,
+    MOTION_STRETCH,
+    MOTION_LEAP,
+    MOTION_SLITHER,
+    MOTION_SPLASH,
+    MOTION_SIDESTEP,
+    MOTION_SWAY,
+    MOTION_JAB,
+    MOTION_SCURRY,
+    MOTION_STOMP,
+    MOTION_SHIVER,
+    MOTION_ROCK,
+    MOTION_PRANCE,
+    MOTION_FOCUS,
+    MOTION_DRIFT,
+    MOTION_PULSE,
+    MOTION_BRACE,
+    MOTION_PEEK,
+    MOTION_GREET,
+    MOTION_SKIP,
+    MOTION_PERCH,
+    MOTION_FEINT,
+    MOTION_BREEZE,
+    MOTION_SCAN,
+    MOTION_SOAR,
+    MOTION_HEAVE,
+    MOTION_SHUFFLE,
+    FLIGHT_HOVER,
+    FLIGHT_GLIDE,
+    FLIGHT_FLUTTER,
+};
+static const u8 sIconMotion[] = {
+    [SPECIES_RATTATA] = MOTION_SHUFFLE,
+    [SPECIES_UNOWN] = MOTION_SCAN,
+    [SPECIES_LUGIA] = MOTION_SOAR,
+    [SPECIES_HO_OH] = MOTION_SOAR,
+    [SPECIES_AERODACTYL] = MOTION_SOAR,
+    [SPECIES_ARTICUNO] = MOTION_SOAR,
+    [SPECIES_ZAPDOS] = MOTION_SOAR,
+    [SPECIES_MOLTRES] = MOTION_SOAR,
+    [SPECIES_DRAGONITE] = MOTION_SOAR,
+    [SPECIES_TROPIUS] = MOTION_SOAR,
+    [SPECIES_SALAMENCE] = MOTION_SOAR,
+    [SPECIES_GROUDON] = MOTION_HEAVE,
+    [SPECIES_REGIROCK] = MOTION_HEAVE,
+    [SPECIES_REGICE] = MOTION_HEAVE,
+    [SPECIES_REGISTEEL] = MOTION_HEAVE,
+    [SPECIES_SLAKING] = MOTION_HEAVE,
+    [SPECIES_LOUDRED] = MOTION_HEAVE,
+    [SPECIES_EXPLOUD] = MOTION_HEAVE,
+    [SPECIES_BAGON] = MOTION_SHUFFLE,
+    [SPECIES_GRUMPIG] = MOTION_SHUFFLE,
+    [SPECIES_SLAKOTH] = MOTION_SHUFFLE,
+    [SPECIES_ANORITH] = MOTION_SHUFFLE,
+    [SPECIES_EXEGGCUTE] = MOTION_SHUFFLE,
+    [SPECIES_RATICATE] = MOTION_SHUFFLE,
+    [SPECIES_HOPPIP] = MOTION_BREEZE,
+    [SPECIES_SKIPLOOM] = MOTION_BREEZE,
+    [SPECIES_JUMPLUFF] = MOTION_BREEZE,
+    [SPECIES_VIBRAVA] = MOTION_BREEZE,
+    [SPECIES_FLYGON] = MOTION_BREEZE,
+    [SPECIES_LATIAS] = MOTION_BREEZE,
+    [SPECIES_LATIOS] = MOTION_BREEZE,
+    [SPECIES_RAYQUAZA] = MOTION_BREEZE,
+    [SPECIES_SHEDINJA] = MOTION_BREEZE,
+    [SPECIES_PORYGON] = MOTION_SCAN,
+    [SPECIES_PORYGON2] = MOTION_SCAN,
+    [SPECIES_BELDUM] = MOTION_SCAN,
+    [SPECIES_METANG] = MOTION_SCAN,
+    [SPECIES_GLALIE] = MOTION_SCAN,
+    [SPECIES_ELECTRODE] = MOTION_SCAN,
+    [SPECIES_DEOXYS] = MOTION_SCAN,
+    [SPECIES_MEWTWO] = MOTION_SCAN,
+    [SPECIES_HOOTHOOT] = MOTION_PERCH,
+    [SPECIES_NATU] = MOTION_PERCH,
+    [SPECIES_PIDGEOTTO] = MOTION_PERCH,
+    [SPECIES_FARFETCHD] = MOTION_PERCH,
+    [SPECIES_DODRIO] = MOTION_PERCH,
+    [SPECIES_DELIBIRD] = MOTION_PERCH,
+    [SPECIES_TOGETIC] = MOTION_PERCH,
+    [SPECIES_PELIPPER] = MOTION_PERCH,
+    [SPECIES_ALTARIA] = MOTION_PERCH,
+    [SPECIES_SKARMORY] = MOTION_PERCH,
+    [SPECIES_SCIZOR] = MOTION_FEINT,
+    [SPECIES_SCYTHER] = MOTION_FEINT,
+    [SPECIES_ZANGOOSE] = MOTION_FEINT,
+    [SPECIES_MAWILE] = MOTION_FEINT,
+    [SPECIES_KABUTOPS] = MOTION_FEINT,
+    [SPECIES_VIGOROTH] = MOTION_FEINT,
+    [SPECIES_ELECTABUZZ] = MOTION_FEINT,
+    [SPECIES_MAGMAR] = MOTION_FEINT,
+    [SPECIES_ARMALDO] = MOTION_FEINT,
+    [SPECIES_BLISSEY] = MOTION_GREET,
+    [SPECIES_AMPHAROS] = MOTION_GREET,
+    [SPECIES_FLAAFFY] = MOTION_GREET,
+    [SPECIES_CLEFABLE] = MOTION_GREET,
+    [SPECIES_NIDORINA] = MOTION_GREET,
+    [SPECIES_LICKITUNG] = MOTION_GREET,
+    [SPECIES_EXEGGUTOR] = MOTION_GREET,
+    [SPECIES_SLOWKING] = MOTION_GREET,
+    [SPECIES_GOLDUCK] = MOTION_GREET,
+    [SPECIES_AIPOM] = MOTION_SKIP,
+    [SPECIES_SNUBBULL] = MOTION_SKIP,
+    [SPECIES_SNEASEL] = MOTION_SKIP,
+    [SPECIES_KECLEON] = MOTION_SKIP,
+    [SPECIES_SPINDA] = MOTION_SKIP,
+    [SPECIES_SMEARGLE] = MOTION_SKIP,
+    [SPECIES_LARVITAR] = MOTION_BRACE,
+    [SPECIES_ONIX] = MOTION_BRACE,
+    [SPECIES_GRAVELER] = MOTION_BRACE,
+    [SPECIES_SUDOWOODO] = MOTION_BRACE,
+    [SPECIES_NOSEPASS] = MOTION_BRACE,
+    [SPECIES_TORKOAL] = MOTION_BRACE,
+    [SPECIES_MAROWAK] = MOTION_BRACE,
+    [SPECIES_PINSIR] = MOTION_BRACE,
+    [SPECIES_GRANBULL] = MOTION_BRACE,
+    [SPECIES_DIGLETT] = MOTION_PEEK,
+    [SPECIES_DUGTRIO] = MOTION_PEEK,
+    [SPECIES_TRAPINCH] = MOTION_PEEK,
+    [SPECIES_NINCADA] = MOTION_PEEK,
+    [SPECIES_GEODUDE] = MOTION_PEEK,
+    [SPECIES_GLIGAR] = MOTION_PEEK,
+    [SPECIES_HORSEA] = MOTION_DRIFT,
+    [SPECIES_SEADRA] = MOTION_DRIFT,
+    [SPECIES_KINGDRA] = MOTION_DRIFT,
+    [SPECIES_TENTACOOL] = MOTION_DRIFT,
+    [SPECIES_TENTACRUEL] = MOTION_DRIFT,
+    [SPECIES_STARYU] = MOTION_DRIFT,
+    [SPECIES_STARMIE] = MOTION_DRIFT,
+    [SPECIES_GYARADOS] = MOTION_DRIFT,
+    [SPECIES_MANTINE] = MOTION_DRIFT,
+    [SPECIES_MILOTIC] = MOTION_DRIFT,
+    [SPECIES_HUNTAIL] = MOTION_DRIFT,
+    [SPECIES_GOREBYSS] = MOTION_DRIFT,
+    [SPECIES_KYOGRE] = MOTION_DRIFT,
+    [SPECIES_SURSKIT] = MOTION_DRIFT,
+    [SPECIES_DITTO] = MOTION_PULSE,
+    [SPECIES_GRIMER] = MOTION_PULSE,
+    [SPECIES_MUK] = MOTION_PULSE,
+    [SPECIES_GULPIN] = MOTION_PULSE,
+    [SPECIES_SWALOT] = MOTION_PULSE,
+    [SPECIES_WOBBUFFET] = MOTION_PULSE,
+    [SPECIES_SLUGMA] = MOTION_PULSE,
+    [SPECIES_MAGCARGO] = MOTION_PULSE,
+    [SPECIES_OCTILLERY] = MOTION_PULSE,
+    [SPECIES_LILEEP] = MOTION_PULSE,
+    [SPECIES_CRADILY] = MOTION_PULSE,
+    [SPECIES_CORSOLA] = MOTION_PULSE,
+    [SPECIES_OMASTAR] = MOTION_PULSE,
+    [SPECIES_PONYTA] = MOTION_PRANCE,
+    [SPECIES_RAPIDASH] = MOTION_PRANCE,
+    [SPECIES_TAUROS] = MOTION_PRANCE,
+    [SPECIES_STANTLER] = MOTION_PRANCE,
+    [SPECIES_GIRAFARIG] = MOTION_PRANCE,
+    [SPECIES_RAIKOU] = MOTION_PRANCE,
+    [SPECIES_ENTEI] = MOTION_PRANCE,
+    [SPECIES_SUICUNE] = MOTION_PRANCE,
+    [SPECIES_MAREEP] = MOTION_PRANCE,
+    [SPECIES_MILTANK] = MOTION_PRANCE,
+    [SPECIES_NUMEL] = MOTION_PRANCE,
+    [SPECIES_PERSIAN] = MOTION_PRANCE,
+    [SPECIES_ARON] = MOTION_PRANCE,
+    [SPECIES_ABRA] = MOTION_FOCUS,
+    [SPECIES_KADABRA] = MOTION_FOCUS,
+    [SPECIES_ALAKAZAM] = MOTION_FOCUS,
+    [SPECIES_DROWZEE] = MOTION_FOCUS,
+    [SPECIES_HYPNO] = MOTION_FOCUS,
+    [SPECIES_XATU] = MOTION_FOCUS,
+    [SPECIES_KIRLIA] = MOTION_FOCUS,
+    [SPECIES_GARDEVOIR] = MOTION_FOCUS,
+    [SPECIES_MR_MIME] = MOTION_FOCUS,
+    [SPECIES_JYNX] = MOTION_FOCUS,
+    [SPECIES_DUSCLOPS] = MOTION_FOCUS,
+    [SPECIES_SABLEYE] = MOTION_FOCUS,
+    [SPECIES_BANETTE] = MOTION_FOCUS,
+    [SPECIES_SHUPPET] = MOTION_FOCUS,
+    [SPECIES_GENGAR] = MOTION_FOCUS,
+    [SPECIES_SNORUNT] = MOTION_SHIVER,
+    [SPECIES_SMOOCHUM] = MOTION_SHIVER,
+    [SPECIES_ELEKID] = MOTION_SHIVER,
+    [SPECIES_CLEFFA] = MOTION_SHIVER,
+    [SPECIES_IGGLYBUFF] = MOTION_SHIVER,
+    [SPECIES_TOGEPI] = MOTION_SHIVER,
+    [SPECIES_MAGBY] = MOTION_SHIVER,
+    [SPECIES_VENONAT] = MOTION_SHIVER,
+    [SPECIES_SHROOMISH] = MOTION_SHIVER,
+    [SPECIES_WYNAUT] = MOTION_SHIVER,
+    [SPECIES_WHISMUR] = MOTION_SHIVER,
+    [SPECIES_RALTS] = MOTION_SHIVER,
+    [SPECIES_SPHEAL] = MOTION_ROCK,
+    [SPECIES_SEALEO] = MOTION_ROCK,
+    [SPECIES_WALREIN] = MOTION_ROCK,
+    [SPECIES_DEWGONG] = MOTION_ROCK,
+    [SPECIES_PILOSWINE] = MOTION_ROCK,
+    [SPECIES_WAILMER] = MOTION_ROCK,
+    [SPECIES_PINECO] = MOTION_ROCK,
+    [SPECIES_FORRETRESS] = MOTION_ROCK,
+    [SPECIES_PUPITAR] = MOTION_ROCK,
+    [SPECIES_SHELGON] = MOTION_ROCK,
+    [SPECIES_CASCOON] = MOTION_ROCK,
+    [SPECIES_SILCOON] = MOTION_ROCK,
+    [SPECIES_METAPOD] = MOTION_ROCK,
+    [SPECIES_KAKUNA] = MOTION_ROCK,
+    [SPECIES_CLAMPERL] = MOTION_ROCK,
+    [SPECIES_SHELLDER] = MOTION_ROCK,
+    [SPECIES_CLOYSTER] = MOTION_ROCK,
+    [SPECIES_PLUSLE] = MOTION_SCURRY,
+    [SPECIES_MINUN] = MOTION_SCURRY,
+    [SPECIES_PICHU] = MOTION_SCURRY,
+    [SPECIES_RAICHU] = MOTION_SCURRY,
+    [SPECIES_SENTRET] = MOTION_SCURRY,
+    [SPECIES_FURRET] = MOTION_SCURRY,
+    [SPECIES_SANDSHREW] = MOTION_SCURRY,
+    [SPECIES_SANDSLASH] = MOTION_SCURRY,
+    [SPECIES_TEDDIURSA] = MOTION_SCURRY,
+    [SPECIES_PHANPY] = MOTION_SCURRY,
+    [SPECIES_SWINUB] = MOTION_SCURRY,
+    [SPECIES_AGGRON] = MOTION_STOMP,
+    [SPECIES_LAIRON] = MOTION_STOMP,
+    [SPECIES_DONPHAN] = MOTION_STOMP,
+    [SPECIES_RHYDON] = MOTION_STOMP,
+    [SPECIES_RHYHORN] = MOTION_STOMP,
+    [SPECIES_SNORLAX] = MOTION_STOMP,
+    [SPECIES_TYRANITAR] = MOTION_STOMP,
+    [SPECIES_GOLEM] = MOTION_STOMP,
+    [SPECIES_STEELIX] = MOTION_STOMP,
+    [SPECIES_CAMERUPT] = MOTION_STOMP,
+    [SPECIES_WAILORD] = MOTION_STOMP,
+    [SPECIES_URSARING] = MOTION_STOMP,
+    [SPECIES_METAGROSS] = MOTION_STOMP,
+    [SPECIES_NIDOKING] = MOTION_STOMP,
+    [SPECIES_NIDOQUEEN] = MOTION_STOMP,
+    [SPECIES_BELLOSSOM] = MOTION_SWAY,
+    [SPECIES_ODDISH] = MOTION_SWAY,
+    [SPECIES_GLOOM] = MOTION_SWAY,
+    [SPECIES_VILEPLUME] = MOTION_SWAY,
+    [SPECIES_BELLSPROUT] = MOTION_SWAY,
+    [SPECIES_WEEPINBELL] = MOTION_SWAY,
+    [SPECIES_VICTREEBEL] = MOTION_SWAY,
+    [SPECIES_SUNKERN] = MOTION_SWAY,
+    [SPECIES_SUNFLORA] = MOTION_SWAY,
+    [SPECIES_ROSELIA] = MOTION_SWAY,
+    [SPECIES_CACNEA] = MOTION_SWAY,
+    [SPECIES_CACTURNE] = MOTION_SWAY,
+    [SPECIES_SEEDOT] = MOTION_SWAY,
+    [SPECIES_NUZLEAF] = MOTION_SWAY,
+    [SPECIES_SHIFTRY] = MOTION_SWAY,
+    [SPECIES_TANGELA] = MOTION_SWAY,
+    [SPECIES_HITMONCHAN] = MOTION_JAB,
+    [SPECIES_HITMONLEE] = MOTION_JAB,
+    [SPECIES_HITMONTOP] = MOTION_JAB,
+    [SPECIES_TYROGUE] = MOTION_JAB,
+    [SPECIES_MANKEY] = MOTION_JAB,
+    [SPECIES_PRIMEAPE] = MOTION_JAB,
+    [SPECIES_MACHAMP] = MOTION_JAB,
+    [SPECIES_MAKUHITA] = MOTION_JAB,
+    [SPECIES_HARIYAMA] = MOTION_JAB,
+    [SPECIES_BRELOOM] = MOTION_JAB,
+    [SPECIES_MEDITITE] = MOTION_JAB,
+    [SPECIES_MEDICHAM] = MOTION_JAB,
+    [SPECIES_HERACROSS] = MOTION_JAB,
+    [SPECIES_MAGIKARP] = MOTION_SPLASH,
+    [SPECIES_FEEBAS] = MOTION_SPLASH,
+    [SPECIES_GOLDEEN] = MOTION_SPLASH,
+    [SPECIES_SEAKING] = MOTION_SPLASH,
+    [SPECIES_REMORAID] = MOTION_SPLASH,
+    [SPECIES_CARVANHA] = MOTION_SPLASH,
+    [SPECIES_SHARPEDO] = MOTION_SPLASH,
+    [SPECIES_BARBOACH] = MOTION_SPLASH,
+    [SPECIES_WHISCASH] = MOTION_SPLASH,
+    [SPECIES_RELICANTH] = MOTION_SPLASH,
+    [SPECIES_LUVDISC] = MOTION_SPLASH,
+    [SPECIES_CHINCHOU] = MOTION_SPLASH,
+    [SPECIES_LANTURN] = MOTION_SPLASH,
+    [SPECIES_QWILFISH] = MOTION_SPLASH,
+    [SPECIES_KRABBY] = MOTION_SIDESTEP,
+    [SPECIES_KINGLER] = MOTION_SIDESTEP,
+    [SPECIES_CORPHISH] = MOTION_SIDESTEP,
+    [SPECIES_CRAWDAUNT] = MOTION_SIDESTEP,
+    [SPECIES_PARAS] = MOTION_SIDESTEP,
+    [SPECIES_PARASECT] = MOTION_SIDESTEP,
+    [SPECIES_SHUCKLE] = MOTION_SIDESTEP,
+    [SPECIES_SPINARAK] = MOTION_SIDESTEP,
+    [SPECIES_ARIADOS] = MOTION_SIDESTEP,
+    [SPECIES_SPOINK] = MOTION_LEAP,
+    [SPECIES_AZURILL] = MOTION_LEAP,
+    [SPECIES_MARILL] = MOTION_LEAP,
+    [SPECIES_AZUMARILL] = MOTION_LEAP,
+    [SPECIES_POLIWAG] = MOTION_LEAP,
+    [SPECIES_POLIWHIRL] = MOTION_LEAP,
+    [SPECIES_POLITOED] = MOTION_LEAP,
+    [SPECIES_WOOPER] = MOTION_LEAP,
+    [SPECIES_QUAGSIRE] = MOTION_LEAP,
+    [SPECIES_LOTAD] = MOTION_LEAP,
+    [SPECIES_LOMBRE] = MOTION_LEAP,
+    [SPECIES_LUDICOLO] = MOTION_LEAP,
+    [SPECIES_EKANS] = MOTION_SLITHER,
+    [SPECIES_ARBOK] = MOTION_SLITHER,
+    [SPECIES_SEVIPER] = MOTION_SLITHER,
+    [SPECIES_DRATINI] = MOTION_SLITHER,
+    [SPECIES_DRAGONAIR] = MOTION_SLITHER,
+    [SPECIES_DUNSPARCE] = MOTION_SLITHER,
+    [SPECIES_CATERPIE] = MOTION_SLITHER,
+    [SPECIES_WEEDLE] = MOTION_SLITHER,
+    [SPECIES_WURMPLE] = MOTION_SLITHER,
+    [SPECIES_GROWLITHE] = MOTION_TROT,
+    [SPECIES_ARCANINE] = MOTION_TROT,
+    [SPECIES_HOUNDOUR] = MOTION_TROT,
+    [SPECIES_HOUNDOOM] = MOTION_TROT,
+    [SPECIES_POOCHYENA] = MOTION_TROT,
+    [SPECIES_MIGHTYENA] = MOTION_TROT,
+    [SPECIES_ZIGZAGOON] = MOTION_TROT,
+    [SPECIES_LINOONE] = MOTION_TROT,
+    [SPECIES_ELECTRIKE] = MOTION_TROT,
+    [SPECIES_MANECTRIC] = MOTION_TROT,
+    [SPECIES_ABSOL] = MOTION_TROT,
+    [SPECIES_EEVEE] = MOTION_STRETCH,
+    [SPECIES_VAPOREON] = MOTION_STRETCH,
+    [SPECIES_JOLTEON] = MOTION_STRETCH,
+    [SPECIES_FLAREON] = MOTION_STRETCH,
+    [SPECIES_ESPEON] = MOTION_STRETCH,
+    [SPECIES_UMBREON] = MOTION_STRETCH,
+    [SPECIES_VULPIX] = MOTION_STRETCH,
+    [SPECIES_NINETALES] = MOTION_STRETCH,
+    [SPECIES_SKITTY] = MOTION_STRETCH,
+    [SPECIES_DELCATTY] = MOTION_STRETCH,
+    [SPECIES_MAGNEMITE] = FLIGHT_HOVER,
+    [SPECIES_MAGNETON] = FLIGHT_HOVER,
+    [SPECIES_GASTLY] = FLIGHT_HOVER,
+    [SPECIES_HAUNTER] = FLIGHT_HOVER,
+    [SPECIES_KOFFING] = FLIGHT_HOVER,
+    [SPECIES_WEEZING] = FLIGHT_HOVER,
+    [SPECIES_MISDREAVUS] = FLIGHT_HOVER,
+    [SPECIES_MEW] = FLIGHT_HOVER,
+    [SPECIES_CELEBI] = FLIGHT_HOVER,
+    [SPECIES_LUNATONE] = FLIGHT_HOVER,
+    [SPECIES_SOLROCK] = FLIGHT_HOVER,
+    [SPECIES_BALTOY] = FLIGHT_HOVER,
+    [SPECIES_CLAYDOL] = FLIGHT_HOVER,
+    [SPECIES_CASTFORM] = FLIGHT_HOVER,
+    [SPECIES_DUSKULL] = FLIGHT_HOVER,
+    [SPECIES_CHIMECHO] = FLIGHT_HOVER,
+    [SPECIES_JIRACHI] = FLIGHT_HOVER,
+    [SPECIES_ZUBAT] = FLIGHT_GLIDE,
+    [SPECIES_GOLBAT] = FLIGHT_GLIDE,
+    [SPECIES_CROBAT] = FLIGHT_GLIDE,
+    [SPECIES_MURKROW] = FLIGHT_GLIDE,
+    [SPECIES_NOCTOWL] = FLIGHT_GLIDE,
+    [SPECIES_TAILLOW] = FLIGHT_GLIDE,
+    [SPECIES_SWELLOW] = FLIGHT_GLIDE,
+    [SPECIES_WINGULL] = FLIGHT_GLIDE,
+    [SPECIES_SWABLU] = FLIGHT_GLIDE,
+    [SPECIES_BUTTERFREE] = FLIGHT_FLUTTER,
+    [SPECIES_BEEDRILL] = FLIGHT_FLUTTER,
+    [SPECIES_VENOMOTH] = FLIGHT_FLUTTER,
+    [SPECIES_LEDYBA] = FLIGHT_FLUTTER,
+    [SPECIES_LEDIAN] = FLIGHT_FLUTTER,
+    [SPECIES_YANMA] = FLIGHT_FLUTTER,
+    [SPECIES_BEAUTIFLY] = FLIGHT_FLUTTER,
+    [SPECIES_DUSTOX] = FLIGHT_FLUTTER,
+    [SPECIES_NINJASK] = FLIGHT_FLUTTER,
+    [SPECIES_MASQUERAIN] = FLIGHT_FLUTTER,
+    [SPECIES_VOLBEAT] = FLIGHT_FLUTTER,
+    [SPECIES_ILLUMISE] = FLIGHT_FLUTTER,
+};
+
+static u8 FlightHeight(u8 motion, u8 tick, s16 dy, u8 greeting)
+{
+    static const u8 sHover[] = {1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 3, 3, 2, 2, 1};
+    static const u8 sGlide[] = {1, 1, 2, 3, 4, 4, 4, 4, 3, 3, 3, 2, 2, 2, 1, 1};
+    static const u8 sFlutter[] = {1, 2, 3, 3, 3, 2, 2, 1};
+    u8 height;
+
+    if (motion == FLIGHT_HOVER)
+        return sHover[(tick >> 2) & 15];
+    if (greeting)
+        return 0;
+    height = motion == FLIGHT_FLUTTER ? sFlutter[(tick >> 1) & 7] : sGlide[(tick >> 1) & 15];
+    // Behind a northbound trainer the lift narrows the gap between sprites.
+    return dy < 0 ? height >> 1 : height;
+}
+
+// A short pair of hops during a quiet pause, before the existing glances.
+static bool8 IsFieldBird(u16 species)
+{
+    return species == SPECIES_PIDGEY || species == SPECIES_PIDGEOT
+        || species == SPECIES_SPEAROW || species == SPECIES_FEAROW;
+}
+
+// Use display offsets only. A greeting or a new stride cancels both hops.
+static void DrawBirdHop(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
+{
+    static const u8 sHeight[] = {1, 2, 3, 4, 5, 5, 5, 4, 3, 2, 1,
+                                 0, 0, 0, 0, 0, 1, 2, 3, 3, 3, 2, 1};
+    s16 forwardX = *dx;
+    if (tick < 24 || tick >= 24 + ARRAY_COUNT(sHeight) || !sHeight[tick - 24])
+        return;
+    if (IsFieldBird(sprite->sIcon))
+    {
+        // Face the opposite side on the second hop. Land facing the trainer.
+        sprite->y -= sHeight[tick - 24];
+        *dx = tick < 40 ? -*dy : *dy;
+        *dy = tick < 40 ? forwardX : -forwardX;
+    }
+}
+
+// A single twirl, using four existing views rather than rotating the bitmap.
+// Rotate the local facing only. The trail remains anchored to the same tile.
+static void DrawIdleTwirl(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
+{
+    static const u8 sHeight[] = {1, 2, 3, 3, 4, 4, 4, 4, 3, 3, 2, 1};
+    s16 oldX = *dx;
+    if (tick < 32 || tick >= 56)
+        return;
+    if (sprite->sIcon != SPECIES_CLEFAIRY && sprite->sIcon != SPECIES_JIGGLYPUFF
+        && sprite->sIcon != SPECIES_WIGGLYTUFF)
+        return;
+    sprite->y -= sHeight[(tick - 32) / 2];
+    if (tick >= 40 && tick < 48)
+    {
+        *dx = -oldX;
+        *dy = -*dy;
+    }
+    else
+    {
+        *dx = tick < 40 ? -*dy : *dy;
+        *dy = tick < 40 ? oldX : -oldX;
+    }
+}
+
+// A curious companion peeks to one side, pauses, then springs back.
+// Keep the excursion inside the current tile regardless of initial facing.
+static void DrawIdlePeek(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
+{
+    static const u8 sDistance[] = {1, 1, 2, 3, 4, 4, 4, 4};
+    static const u8 sLift[] = {1, 2, 2, 2, 2, 1, 1, 0};
+    s16 sideX, sideY;
+    u8 phase;
+    if (tick < 32 || tick >= 64)
+        return;
+    if (sprite->sIcon != SPECIES_MEOWTH && sprite->sIcon != SPECIES_NIDORAN_F
+        && sprite->sIcon != SPECIES_NIDORAN_M && sprite->sIcon != SPECIES_NIDORINO)
+        return;
+    sideX = -*dy;
+    sideY = *dx;
+    phase = tick < 48 ? tick - 32 : 63 - tick;
+    if (phase >= ARRAY_COUNT(sDistance))
+        phase = ARRAY_COUNT(sDistance) - 1;
+    sprite->x += sideX * sDistance[phase];
+    sprite->y += sideY * sDistance[phase] - sLift[phase];
+    *dx = tick < 52 ? sideX : -sideX;
+    *dy = tick < 52 ? sideY : -sideY;
+}
+
+// Two short practice hops with alternating turns. Only change the drawn pose.
+static void DrawIdleSpar(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
+{
+    static const u8 sHeight[] = {1, 2, 3, 3, 3, 3, 2, 1};
+    s16 forwardX;
+    u8 phase;
+
+    if (tick < 32 || tick >= 64)
+        return;
+    if (sprite->sIcon != SPECIES_MACHOP && sprite->sIcon != SPECIES_MACHOKE
+        && sprite->sIcon != SPECIES_POLIWRATH && sprite->sIcon != SPECIES_CUBONE)
+        return;
+    phase = (tick - 32) % 16;
+    if (phase >= 12)
+        return;
+    if (phase < ARRAY_COUNT(sHeight))
+        sprite->y -= sHeight[phase];
+    forwardX = *dx;
+    *dx = tick < 48 ? -*dy : *dy;
+    *dy = tick < 48 ? forwardX : -forwardX;
+}
+
+// Two slow weight shifts with a pause on each foot. Never move the trail.
+static void DrawIdleWaddle(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
+{
+    static const u8 sShift[] = {1, 2, 2, 3, 3, 3, 3, 2, 2, 1};
+    s16 sideX, sideY;
+    u8 phase;
+
+    if (tick < 32 || tick >= 72)
+        return;
+    if (sprite->sIcon != SPECIES_PSYDUCK && sprite->sIcon != SPECIES_SLOWPOKE
+        && sprite->sIcon != SPECIES_SLOWBRO && sprite->sIcon != SPECIES_SEEL)
+        return;
+    phase = ((tick - 32) % 20) / 2;
+    sideX = tick < 52 ? -*dy : *dy;
+    sideY = tick < 52 ? *dx : -*dx;
+    sprite->x += sideX * sShift[phase];
+    sprite->y += sideY * sShift[phase];
+    if (phase == 1 || phase == 2 || phase == 7 || phase == 8)
+        sprite->y--;
+    if (phase < 7)
+    {
+        *dx = sideX;
+        *dy = sideY;
+    }
+}
+
+// Glide to each side of the trail, turning back before the return stroke.
+static void DrawIdleGlide(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
+{
+    static const u8 sDistance[] = {0, 1, 1, 2, 2, 2, 1, 1, 0};
+    s16 sideX, sideY;
+    u8 phase;
+
+    if (tick < 32 || tick >= 70 || tick == 50 || tick == 51)
+        return;
+    if (sprite->sIcon != SPECIES_LAPRAS && sprite->sIcon != SPECIES_KABUTO
+        && sprite->sIcon != SPECIES_OMANYTE && sprite->sIcon != SPECIES_VOLTORB)
+        return;
+    phase = (tick < 50 ? tick - 32 : tick - 52) / 2;
+    sideX = tick < 50 ? -*dy : *dy;
+    sideY = tick < 50 ? *dx : -*dx;
+    sprite->x += sideX * sDistance[phase];
+    sprite->y += sideY * sDistance[phase] - (phase >= 2 && phase <= 6);
+    *dx = phase < 5 ? sideX : -sideX;
+    *dy = phase < 5 ? sideY : -sideY;
+}
+
+static bool8 IsFieldHopper(u16 species)
+{
+    return species == SPECIES_PIKACHU || species == SPECIES_CHANSEY
+        || species == SPECIES_KANGASKHAN || species == SPECIES_DODUO;
+}
+
+// Look to the right, bound sideways and spring back with a smaller hop.
+// The lift is screen-relative but the step follows the direction of the trail.
+static void DrawIdleBound(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
+{
+    static const u8 sLift[] = {1, 2, 2, 3, 3, 3, 3, 2, 2, 1};
+    s16 sideX, sideY;
+    u8 phase, distance;
+
+    if (tick < 32 || tick >= 68)
+        return;
+    if (!IsFieldHopper(sprite->sIcon))
+        return;
+    sideX = -*dy;
+    sideY = *dx;
+    phase = tick < 50 ? tick - 32 : 67 - tick;
+    distance = (phase >= 6) + (phase >= 10);
+    sprite->x += sideX * distance;
+    sprite->y += sideY * distance;
+    if (phase >= 3 && phase < 3 + ARRAY_COUNT(sLift))
+        sprite->y -= sLift[phase - 3] - (tick >= 50);
+    if (tick < 46 || tick >= 54)
+    {
+        *dx = tick < 46 ? sideX : -sideX;
+        *dy = tick < 46 ? sideY : -sideY;
+    }
+}
+
+// Keep the two original icon poses. Move along the last horizontal facing,
+// not toward a hard-coded edge of the screen, and never move the trail.
+static void DrawStarterIdle(struct Sprite *sprite, u8 tick, u8 *frame)
+{
+    static const s8 sSway[] = {0, 1, 2, 2, 2, 2, 2, 1, 1, 0};
+    static const s8 sBounce[] = {0, 1, 2, 3, 4, 4, 3, 2, 1, 0};
+    static const s8 sRipple[] = {0, 0, 0, 1, 1, 2, 2, 2, 1, 0};
+    u16 species = sprite->sIcon;
+    s16 facing = sprite->oam.matrixNum ? 1 : -1;
+    u8 phase;
+
+    if (tick < 28 || tick >= 68)
+        return;
+    // Each region stores the Grass, Fire and Water families consecutively.
+    if (species >= SPECIES_BULBASAUR && species <= SPECIES_BLASTOISE)
+        species -= SPECIES_BULBASAUR;
+    else if (species >= SPECIES_CHIKORITA && species <= SPECIES_FERALIGATR)
+        species -= SPECIES_CHIKORITA;
+    else if (species >= SPECIES_TREECKO && species <= SPECIES_SWAMPERT)
+        species -= SPECIES_TREECKO;
+    else
+        return;
+
+    phase = ((tick - 28) % 20) / 2;
+    if (species < 3)
+    {
+        // Sway in the breeze, first forward and then back.
+        sprite->x += (tick < 48 ? facing : -facing) * sSway[phase];
+        if (phase >= 3 && phase <= 6)
+            sprite->y--;
+        *frame = tick >= 48;
+    }
+    else if (species < 6)
+    {
+        // A quick leap followed by a lower rebound.
+        sprite->y -= tick < 48 ? sBounce[phase] : sBounce[phase] / 2;
+        *frame = phase >= 2 && phase <= 7;
+    }
+    else
+    {
+        // Follow a small wave, with the crest offset from the lateral sway.
+        sprite->x += (tick < 48 ? facing : -facing) * sSway[phase];
+        sprite->y -= sRipple[phase];
+        *frame = phase >= 5;
+    }
+}
+
+// Step away from the last horizontal facing to leave room around the player.
+// Use the two original icon poses. Do not flip the icon while backing up.
+static void DrawPawIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
+{
+    static const u8 sTrotLift[] = {0, 1, 2, 2, 1, 0, 0, 0, 0, 0,
+                                   0, 1, 2, 3, 3, 2, 1, 0, 0, 0};
+    static const u8 sStretchLift[] = {0, 0, 0, 1, 1, 2, 2, 2, 2, 1,
+                                      1, 0, 0, 0, 1, 1, 1, 0, 0, 0};
+    static const u8 sRetreat[] = {0, 0, 1, 2, 2, 3, 3, 3, 3, 3,
+                                  3, 3, 3, 2, 2, 1, 1, 0, 0, 0};
+    u8 phase;
+
+    if (tick < 28 || tick >= 68)
+        return;
+    phase = (tick - 28) >> 1;
+    sprite->x += sprite->oam.matrixNum ? -sRetreat[phase] : sRetreat[phase];
+    if (motion == MOTION_TROT)
+    {
+        sprite->y -= sTrotLift[phase];
+        *frame = sTrotLift[phase] != 0;
+    }
+    else
+    {
+        sprite->y -= sStretchLift[phase];
+        *frame = phase >= 3 && phase <= 10;
+    }
+}
+
+// A larger leap away from the trainer followed by a smaller return.
+// Crawlers instead alternate two low arcs. Never move into the trainer's tile.
+static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
+{
+    static const u8 sLeapHeight[] = {0, 0, 1, 2, 3, 4, 4, 3, 2, 1,
+                                      0, 0, 1, 2, 3, 3, 2, 1, 0, 0};
+    static const u8 sLeapDistance[] = {0, 0, 0, 1, 1, 2, 2, 3, 3, 3,
+                                       3, 3, 3, 2, 2, 1, 1, 0, 0, 0};
+    static const u8 sSplash[] = {0, 0, 1, 2, 2, 3, 3, 2, 2, 1,
+                                 0, 0, 0, 1, 2, 2, 2, 1, 0, 0};
+    static const u8 sSway[] = {0, 0, 1, 1, 2, 2, 2, 1, 1, 0};
+    static const u8 sJab[] = {0, 0, 0, 1, 3, 3, 2, 1, 0, 0};
+    static const u8 sShiver[] = {0, 1, 2, 1, 0, 2, 1, 0, 2, 1,
+                                 0, 0, 0, 1, 2, 1, 0, 1, 1, 0};
+    static const u8 sCoil[] = {0, 1, 2, 3, 3, 3, 3, 2, 1, 0};
+    u8 phase;
+    s16 direction = sprite->oam.matrixNum ? -1 : 1;
+
+    if (tick < 28 || tick >= 68)
+        return;
+    phase = (tick - 28) >> 1;
+    if (motion == MOTION_LEAP)
+    {
+        sprite->x += direction * sLeapDistance[phase];
+        sprite->y -= sLeapHeight[phase];
+        *frame = sLeapHeight[phase] != 0;
+        return;
+    }
+    // Fish flick their tails at the peak of each splash.
+    if (motion == MOTION_SPLASH)
+    {
+        sprite->y -= sSplash[phase];
+        if (sSplash[phase] >= 2)
+            sprite->x += direction * (sSplash[phase] - 1);
+        *frame = sSplash[phase] != 0;
+        return;
+    }
+    if (motion == MOTION_PRANCE)
+    {
+        // Lift the front feet, settle, then take a shorter second step.
+        static const u8 sPranceLift[] = {0, 0, 0, 1, 2, 2, 2, 1, 0, 0,
+                                         0, 1, 2, 2, 1, 0, 0, 0, 0, 0};
+        static const u8 sPranceShift[] = {0, 0, 1, 1, 2, 3, 3, 2, 2, 2,
+                                          2, 2, 3, 3, 2, 1, 1, 0, 0, 0};
+        sprite->x += direction * sPranceShift[phase];
+        sprite->y -= sPranceLift[phase];
+        *frame = sPranceLift[phase] != 0;
+        return;
+    }
+    if (motion == MOTION_FOCUS)
+    {
+        // Rise into a held pose, drifting gently away from the trainer.
+        static const u8 sFocusLift[] = {0, 0, 1, 1, 1, 2, 2, 2, 2, 2,
+                                        2, 2, 2, 2, 1, 1, 1, 0, 0, 0};
+        if (phase >= 3 && phase <= 15)
+            sprite->x += direction * (phase >= 5 && phase <= 12 ? 2 : 1);
+        sprite->y -= sFocusLift[phase];
+        *frame = sFocusLift[phase] != 0;
+        return;
+    }
+    if (motion == MOTION_SHIVER)
+    {
+        // A quick tremor followed by a quieter echo after a short rest.
+        sprite->x += direction * sShiver[phase];
+        sprite->y -= sShiver[phase] == 2;
+        *frame = phase > 0 && sShiver[phase] && (phase >= 17 || sShiver[phase] == 2
+                                    || sShiver[phase - 1] == 2);
+        return;
+    }
+    if (motion == MOTION_STOMP)
+    {
+        // Shift the weight between two deliberate steps with a long planted pause.
+        sprite->x += direction * (phase >= 4 && phase <= 13 ? 2 : phase >= 2 && phase <= 15);
+        sprite->y -= (phase >= 3 && phase <= 5) || (phase >= 13 && phase <= 15);
+        *frame = phase >= 5 && phase < 15;
+        return;
+    }
+    if (motion == MOTION_JAB)
+    {
+        // Step back twice, keeping both strikes away from the player.
+        if (phase >= ARRAY_COUNT(sJab))
+            phase -= ARRAY_COUNT(sJab);
+        sprite->x += direction * sJab[phase];
+        sprite->y -= sJab[phase] >= 2;
+        *frame = phase >= 4 && phase <= 6;
+        return;
+    }
+    if (phase >= ARRAY_COUNT(sCoil))
+    {
+        phase -= ARRAY_COUNT(sCoil);
+        if (sprite->sLeaderX == sprite->sTrailX)
+            direction = -direction;
+    }
+    if (motion == MOTION_SOAR)
+    {
+        // One slow downstroke, a short glide, then a gentle landing.
+        static const u8 sHeight[] = {0, 0, 2, 4, 5, 5, 4, 3, 1, 0};
+        sprite->x += direction * ((phase >= 2 && phase <= 8) + (phase >= 4 && phase <= 6));
+        sprite->y -= sHeight[phase];
+        *frame = phase >= 1 && phase <= 4;
+        return;
+    }
+    if (motion == MOTION_HEAVE)
+    {
+        // Heavy companions hold their weight over one foot before settling.
+        sprite->x += direction * (phase >= 3 && phase <= 6);
+        sprite->y -= phase >= 2 && phase <= 4;
+        *frame = phase >= 2 && phase <= 7;
+        return;
+    }
+    if (motion == MOTION_SHUFFLE)
+    {
+        // Two quick footfalls, with a pause between them.
+        static const u8 sShuffle[] = {0, 1, 2, 2, 2, 2, 1, 0, 0, 0};
+        sprite->x += direction * sShuffle[phase];
+        sprite->y -= phase == 1 || phase == 6;
+        *frame = phase == 1 || phase == 2 || phase == 6 || phase == 7;
+        return;
+    }
+    if (motion == MOTION_BREEZE)
+    {
+        // Rise into the breeze and drift sideways on the descent.
+        static const u8 sRise[] = {0, 1, 2, 3, 4, 4, 3, 2, 1, 0};
+        static const u8 sDrift[] = {0, 0, 0, 1, 1, 2, 2, 2, 1, 0};
+        sprite->x += direction * sDrift[phase];
+        sprite->y -= sRise[phase];
+        *frame = phase >= 2 && phase <= 6;
+        return;
+    }
+    if (motion == MOTION_SCAN)
+    {
+        // Pause at the edge of the sweep, then return on a lower path.
+        static const u8 sSweep[] = {0, 0, 1, 2, 3, 3, 3, 2, 1, 0};
+        sprite->x += direction * sSweep[phase];
+        sprite->y -= (phase >= 1 && phase <= 7) + (phase >= 2 && phase <= 4);
+        *frame = phase >= 4 && phase <= 7;
+        return;
+    }
+    if (motion == MOTION_PERCH)
+    {
+        // Tuck in, hop sideways, then fold the wings on landing.
+        static const u8 sHop[] = {0, 0, 2, 4, 4, 3, 1, 0, 0, 0};
+        sprite->x += direction * (phase >= 3 && phase <= 7);
+        sprite->y -= sHop[phase];
+        *frame = phase == 1 || (phase >= 4 && phase <= 7);
+        return;
+    }
+    if (motion == MOTION_FEINT)
+    {
+        // Draw back before a quick step toward the leader.
+        static const s8 sFeint[] = {0, -1, -1, -1, 1, 3, 2, 1, 0, 0};
+        sprite->x += direction * sFeint[phase];
+        sprite->y -= phase == 4 || phase == 5;
+        *frame = phase >= 4 && phase <= 6;
+        return;
+    }
+    if (motion == MOTION_GREET)
+    {
+        // Lean toward the trainer, pause, then rise back onto both feet.
+        static const u8 sLean[] = {0, 1, 1, 2, 2, 2, 1, 1, 0, 0};
+        sprite->x += direction * sLean[phase];
+        sprite->y -= phase == 6 || phase == 7;
+        *frame = phase >= 1 && phase <= 5;
+        return;
+    }
+    if (motion == MOTION_SKIP)
+    {
+        // A high outward hop and a smaller hop back, landing between them.
+        static const u8 sBounce[] = {0, 2, 3, 2, 0, 0, 1, 2, 1, 0};
+        static const u8 sStep[] = {0, 0, 1, 2, 2, 2, 2, 1, 0, 0};
+        sprite->x += direction * sStep[phase];
+        sprite->y -= sBounce[phase];
+        *frame = sBounce[phase] != 0;
+        return;
+    }
+    if (motion == MOTION_BRACE)
+    {
+        // Shift weight over the planted foot before stepping back.
+        static const u8 sWeight[] = {0, 0, 1, 1, 2, 2, 2, 1, 1, 0};
+        sprite->x += direction * sWeight[phase];
+        sprite->y -= phase == 3 || phase == 4;
+        *frame = phase >= 2 && phase <= 7;
+        return;
+    }
+    if (motion == MOTION_PEEK)
+    {
+        // Rise first, look sideways at the crest and settle in place.
+        static const u8 sRise[] = {0, 1, 2, 3, 3, 3, 2, 1, 0, 0};
+        sprite->x += direction * (phase >= 3 && phase <= 6);
+        sprite->y -= sRise[phase];
+        *frame = phase >= 3 && phase <= 6;
+        return;
+    }
+    if (motion == MOTION_DRIFT)
+    {
+        // Fin stroke leads the rise, then the body settles as it drifts back.
+        static const u8 sDrift[] = {0, 1, 1, 2, 2, 2, 2, 2, 1, 0};
+        static const u8 sFloat[] = {0, 0, 0, 1, 1, 2, 2, 2, 1, 0};
+        sprite->x += direction * sDrift[phase];
+        sprite->y -= sFloat[phase];
+        *frame = phase >= 1 && phase <= 5;
+        return;
+    }
+    if (motion == MOTION_PULSE)
+    {
+        // Expand while planted, then relax with a small delayed rebound.
+        sprite->x += direction * sSway[phase];
+        sprite->y -= phase >= 6 && phase <= 8;
+        *frame = phase >= 2 && phase <= 6;
+        return;
+    }
+    if (motion == MOTION_ROCK)
+    {
+        // Round bodies rise as their weight rolls away from the contact point.
+        u8 shift = sSway[phase];
+        if (tick < 48 && shift)
+            shift += phase >= 3 && phase <= 7;
+        sprite->x += direction * shift;
+        sprite->y -= shift >= 2;
+        *frame = shift >= 2;
+        return;
+    }
+    if (motion == MOTION_SCURRY)
+    {
+        // Two quick steps and a shorter return without crossing into the trainer.
+        sprite->x += direction * (tick < 48 ? sCoil[phase] : sSway[phase]);
+        *frame = (phase >= 2 && phase <= 3) || (phase >= 6 && phase <= 7);
+        sprite->y -= *frame;
+        return;
+    }
+    if (motion == MOTION_SWAY)
+    {
+        // Alternate the leaves at each end of a gentle rocking cycle.
+        sprite->x += direction * sSway[phase];
+        sprite->y -= phase == 4 || phase == 5;
+        *frame = tick < 48;
+        return;
+    }
+    sprite->x += direction * sCoil[phase];
+    if (motion == MOTION_SIDESTEP)
+    {
+        // Alternate feet while the body stays close to the sand.
+        *frame = (phase >= 1 && phase <= 2) || (phase >= 5 && phase <= 6);
+        return;
+    }
+    sprite->y -= phase >= 2 && phase <= 4;
+    *frame = phase >= 2 && phase <= 6;
+}
+
+static void DrawFollower(struct Sprite *sprite, s16 remaining)
+{
+    const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
+    s16 dx = sprite->sLeaderX - sprite->sTrailX;
+    s16 dy = sprite->sLeaderY - sprite->sTrailY;
+    u8 frame, tick = IdleTick(sprite);
+    u8 greeting = UpdateGreeting(sprite, remaining);
+    // All letters share the motion, but keep the original icon for drawing.
+    u16 motionIcon = (sprite->sIcon >= SPECIES_UNOWN_B && sprite->sIcon <= SPECIES_UNOWN_QMARK)
+        ? SPECIES_UNOWN : sprite->sIcon;
+    u8 motion = !info && motionIcon < ARRAY_COUNT(sIconMotion)
+        ? sIconMotion[motionIcon] : MOTION_NONE;
+    u8 flight = motion >= FLIGHT_HOVER ? motion : MOTION_NONE;
+    const void *tiles;
+    u16 size;
+
+    // Only lift on a right-angle turn. Keep straight steps and reversals level.
+    s16 dot = sprite->sFromX * dx + sprite->sFromY * dy;
+    u8 turnAt = 4;
+    if (remaining && remaining <= 16 && info && (sprite->sFromX || sprite->sFromY) && !dot)
+    {
+        if (IsFieldBird(sprite->sIcon))
+        {
+            u8 lift = (remaining < 8 ? remaining : 16 - remaining) / 2;
+            sprite->y -= lift > 3 ? 3 : lift;
+            turnAt = 8;
+        }
+        else if (IsFieldHopper(sprite->sIcon))
+        {
+            // A short spring into the new heading, landing before the tile edge.
+            turnAt = 6;
+            sprite->y -= (remaining >= 3 && remaining <= 9) + (remaining >= 5 && remaining <= 7);
+        }
+    }
+
+    // Keep moving along the tile path, without cutting across an obstacle.
+    if (remaining && (sprite->sFromX || sprite->sFromY)
+        && (remaining > turnAt || dot != 0))
+    {
+        dx = -sprite->sFromX;
+        dy = -sprite->sFromY;
+    }
+    // Two-frame icons have no back view. Keep their last horizontal
+    // orientation during vertical travel instead of snapping west.
+    if (!info && dx)
+        sprite->oam.matrixNum = dx > 0 ? 8 : 0;
+    if (info)
+    {
+        // Glance to either side after a pause. Rotate the facing vector
+        // without moving the trail or interrupting eye contact.
+        if (remaining || greeting || sprite->invisible)
+            tick = 0;
+        // Turn on each friendship hop, facing the trainer again on landing.
+        if (sprite->sPose & FOLLOWER_DOUBLE_HOP)
+        {
+            s16 forwardX = dx;
+            if (greeting != 7)
+            {
+                dx = greeting < 7 ? -dy : dy;
+                dy = greeting < 7 ? forwardX : -forwardX;
+            }
+        }
+        else if ((tick >= 96 && tick < 116) || (tick >= 128 && tick < 148))
+        {
+            // Take a small step into each glance and settle before turning back.
+            u8 phase = tick < 128 ? tick - 96 : tick - 128;
+            s16 oldX = dx;
+            if (phase >= 10)
+                phase = 19 - phase;
+            dx = tick < 128 ? -dy : dy;
+            dy = tick < 128 ? oldX : -oldX;
+            if (phase >= 2)
+            {
+                s16 distance = phase >= 4 ? 2 : 1;
+                sprite->x += dx * distance;
+                sprite->y += dy * distance - (phase <= 4);
+            }
+        }
+        DrawBirdHop(sprite, tick, &dx, &dy);
+        DrawIdleTwirl(sprite, tick, &dx, &dy);
+        DrawIdlePeek(sprite, tick, &dx, &dy);
+        DrawIdleSpar(sprite, tick, &dx, &dy);
+        DrawIdleWaddle(sprite, tick, &dx, &dy);
+        DrawIdleGlide(sprite, tick, &dx, &dy);
+        DrawIdleBound(sprite, tick, &dx, &dy);
+        sprite->oam.matrixNum = dx > 0 ? 8 : 0;
+        frame = dx ? 2 : (dy < 0);
+        tiles = info->images[frame].data;
+        size = info->images[frame].size;
+        // The field sheets repeat the standing pose for both feet. Lift
+        // gradually by two pixels, using distance so running stays in sync.
+        sprite->y += 2;
+        if (remaining >= 2 && remaining <= 14)
+            sprite->y--;
+        if (remaining >= 6 && remaining <= 10)
+            sprite->y--;
+    }
+    else
+    {
+        // Do not resume a half-finished idle motion after greeting the player.
+        if (greeting && !flight)
+            tick = 0;
+        frame = (tick >> 4) & 1;
+        if (flight)
+        {
+            // Follow the trainer's heading even during a turn, when the icon
+            // still faces down the previous leg and is closest to the trainer.
+            sprite->y -= FlightHeight(flight, tick, sprite->sLeaderY - sprite->sTrailY, greeting);
+            if (flight == FLIGHT_FLUTTER)
+                frame = (tick >> 3) & 1;
+        }
+        else if (remaining)
+        {
+            // Give the push-off a small lift before the second pose lands.
+            if (remaining >= 9 && remaining <= 14)
+                sprite->y--;
+            frame = remaining <= 8;
+        }
+        else if (!greeting && !sprite->invisible)
+        {
+            if (motion == MOTION_TROT || motion == MOTION_STRETCH)
+                DrawPawIdle(sprite, motion, tick, &frame);
+            else if (motion != MOTION_NONE)
+                DrawGroundIdle(sprite, motion, tick, &frame);
+            else
+                DrawStarterIdle(sprite, tick, &frame);
+        }
+        tiles = GetMonIconTiles(sprite->sIcon, TRUE) + frame * ICON_BYTES;
+        size = ICON_BYTES;
+    }
+    if (sprite->invisible || ((sprite->sPose >> 5) & 3) != frame)
+        RequestSpriteCopy(tiles, (u8 *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), size);
+    tick = remaining && !flight ? 0 : tick + 1;
+    sprite->sPose = (sprite->sPose & (FOLLOWER_EAVE | FOLLOWER_DOUBLE_HOP)) | (greeting << 7) | (frame << 5)
+                  | ((tick & 0xE0) << 6) | (tick & 31);
+    sprite->invisible = FALSE;
+}
+
+// A walkable foreground tile can be the upper lip of a building below it.
+// Give the companion a little headroom within its own tile, but keep the
+// normal layer priority so the roof still hides the part behind it.
+static bool8 HasEaveClearance(s16 x, s16 y)
+{
+    u8 terrain = MapGridGetMetatileBehaviorAt(x, y);
+
+    return (terrain == MB_NORMAL || terrain == MB_SAND)
+        && MapGridGetMetatileLayerTypeAt(x, y) == METATILE_LAYER_TYPE_NORMAL
+        && MapGridGetCollisionAt(x, y + 1)
+        && !MapGridGetCollisionAt(x, y - 1)
+        && MapGridGetMetatileLayerTypeAt(x, y - 1) == METATILE_LAYER_TYPE_COVERED
+        && !MetatileBehavior_IsSurfable(MapGridGetMetatileBehaviorAt(x, y - 1))
+        && GetObjectEventIdByXY(x, y - 1) == OBJECT_EVENTS_COUNT;
+}
+
+static void EaseEaveOffset(struct Sprite *sprite, s16 remaining)
+{
+    s16 target = sprite->sPose & FOLLOWER_EAVE ? -4 : 0;
+
+    if (sprite->invisible)
+        sprite->y2 = 0;
+    if (!(remaining & 1))
+    {
+        if (sprite->y2 < target)
+            sprite->y2++;
+        else if (sprite->y2 > target)
+            sprite->y2--;
+    }
+}
+
+void UpdatePartyFollower(bool8 gameplay)
+{
+    u16 icon = GetWalkingIcon(gameplay);
+    struct ObjectEvent *player;
+    struct Sprite *sprite, *leader;
+    s16 x, y, dx, dy, remaining;
+    u8 i;
+    for (i = 0; i < MAX_SPRITES; i++)
+        if (gSprites[i].inUse && gSprites[i].template == &sFollowerTemplate)
+            break;
+    if (i < MAX_SPRITES && gSprites[i].sIcon != icon)
+    {
+        FreeSpritePaletteByTag(TAG_FOLLOWER);
+        DestroySprite(&gSprites[i]);
+        i = MAX_SPRITES;
+    }
+    if (!icon)
+        return;
+    player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    leader = &gSprites[gPlayerAvatar.spriteId];
+    x = player->currentCoords.x;
+    y = player->currentCoords.y;
+    if (i == MAX_SPRITES)
+    {
+        NewFollower(icon, x, y);
+        return;
+    }
+    sprite = &gSprites[i];
+    dx = x - sprite->sLeaderX;
+    dy = y - sprite->sLeaderY;
+    if (dx || dy)
+    {
+        // Discard stale positions after a map connection or a ledge jump.
+        if (abs(dx) + abs(dy) != 1)
+        {
+            sprite->sLeaderX = sprite->sTrailX = x;
+            sprite->sLeaderY = sprite->sTrailY = y;
+            sprite->invisible = TRUE;
+            return;
+        }
+        sprite->sFromX = sprite->sTrailX - sprite->sLeaderX;
+        sprite->sFromY = sprite->sTrailY - sprite->sLeaderY;
+        sprite->sTrailX = sprite->sLeaderX;
+        sprite->sTrailY = sprite->sLeaderY;
+        sprite->sLeaderX = x;
+        sprite->sLeaderY = y;
+        sprite->sPose &= ~FOLLOWER_EAVE;
+        if (!dy && HasEaveClearance(sprite->sTrailX, sprite->sTrailY))
+            sprite->sPose |= FOLLOWER_EAVE;
+    }
+    if ((x == sprite->sTrailX && y == sprite->sTrailY)
+        || GetObjectEventIdByXY(sprite->sTrailX, sprite->sTrailY) != OBJECT_EVENTS_COUNT
+        || MetatileBehavior_IsSurfable(MapGridGetMetatileBehaviorAt(sprite->sTrailX, sprite->sTrailY)))
+    {
+        sprite->invisible = TRUE;
+        return;
+    }
+    SetSpritePosToOffsetMapCoords(&x, &y, 8, 16);
+    remaining = abs(x - leader->x) + abs(y + leader->centerToCornerVecY - leader->y);
+    if (remaining > 16)
+        remaining = 16;
+    sprite->x = x + 16 * (sprite->sTrailX - sprite->sLeaderX) + remaining * sprite->sFromX;
+    sprite->y = y - 10 + 16 * (sprite->sTrailY - sprite->sLeaderY) + remaining * sprite->sFromY;
+    sprite->oam.priority = leader->oam.priority;
+    sprite->subpriority = leader->subpriority + 1;
+    EaseEaveOffset(sprite, remaining);
+    DrawFollower(sprite, remaining);
+}

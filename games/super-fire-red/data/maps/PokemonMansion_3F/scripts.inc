@@ -17,6 +17,10 @@ PokemonMansion_3F_EventScript_Statue::
 	end
 
 PokemonMansion_3F_EventScript_DiaryFeb6th::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Mansion_ReadDiary
+	goto_if_ne VAR_0x406D, 0, Mansion_ReadDiary
+	goto Faraway_Diary
+Mansion_ReadDiary:
 	msgbox PokemonMansion_1F_Text_MewGaveBirthToMewtwo, MSGBOX_SIGN
 	end
 

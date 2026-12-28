@@ -1,0 +1,8 @@
+{
+  "map": "PacifidlogTown",
+  "cells": 800,
+  "pixels": 204800,
+  "status": "passed",
+  "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+  "target_layout_sha256": "c206ccde452c789c6859023e5c5229e5296356ac6473b2accb1cc3cbf2ef8983"
+}

@@ -1,0 +1,2 @@
+Johto_UnionCave_B1F_MapScripts::
+	.byte 0

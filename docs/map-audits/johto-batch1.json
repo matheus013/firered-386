@@ -1,0 +1,294 @@
+{
+  "maps": {
+    "Johto_CherrygroveCity_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "npc": "OBJ_EVENT_GFX_NURSE",
+      "heal_location": "HEAL_LOCATION_CHERRYGROVE_CITY"
+    },
+    "Johto_CherrygroveCity_Mart": {
+      "layout": "LAYOUT_MART",
+      "npc": "OBJ_EVENT_GFX_CLERK",
+      "items": [
+        "ITEM_POKE_BALL",
+        "ITEM_POTION",
+        "ITEM_ANTIDOTE",
+        "ITEM_PARALYZE_HEAL",
+        "ITEM_AWAKENING"
+      ]
+    },
+    "Johto_VioletCity_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "npc": "OBJ_EVENT_GFX_NURSE",
+      "heal_location": "HEAL_LOCATION_VIOLET_CITY"
+    },
+    "Johto_VioletCity_Mart": {
+      "layout": "LAYOUT_MART",
+      "npc": "OBJ_EVENT_GFX_CLERK",
+      "items": [
+        "ITEM_POKE_BALL",
+        "ITEM_POTION",
+        "ITEM_ESCAPE_ROPE",
+        "ITEM_ANTIDOTE",
+        "ITEM_PARALYZE_HEAL",
+        "ITEM_AWAKENING",
+        "ITEM_X_DEFEND",
+        "ITEM_X_ATTACK",
+        "ITEM_X_SPEED"
+      ]
+    },
+    "Johto_Route32_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "npc": "OBJ_EVENT_GFX_NURSE",
+      "heal_location": "HEAL_LOCATION_ROUTE32"
+    },
+    "Johto_AzaleaTown_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "npc": "OBJ_EVENT_GFX_NURSE",
+      "heal_location": "HEAL_LOCATION_AZALEA_TOWN"
+    },
+    "Johto_AzaleaTown_Mart": {
+      "layout": "LAYOUT_MART",
+      "npc": "OBJ_EVENT_GFX_CLERK",
+      "items": [
+        "ITEM_POKE_BALL",
+        "ITEM_POTION",
+        "ITEM_SUPER_POTION",
+        "ITEM_ESCAPE_ROPE",
+        "ITEM_REPEL",
+        "ITEM_ANTIDOTE",
+        "ITEM_PARALYZE_HEAL"
+      ]
+    },
+    "Johto_GoldenrodCity_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "npc": "OBJ_EVENT_GFX_NURSE",
+      "heal_location": "HEAL_LOCATION_GOLDENROD_CITY"
+    },
+    "Johto_GoldenrodCity_Mart": {
+      "layout": "LAYOUT_JOHTO_GOLDENROD_CITY_MART",
+      "npc": "OBJ_EVENT_GFX_CLERK",
+      "items": [
+        "ITEM_POKE_BALL",
+        "ITEM_GREAT_BALL",
+        "ITEM_ULTRA_BALL",
+        "ITEM_POTION",
+        "ITEM_SUPER_POTION",
+        "ITEM_HYPER_POTION",
+        "ITEM_REVIVE",
+        "ITEM_ANTIDOTE",
+        "ITEM_PARALYZE_HEAL",
+        "ITEM_AWAKENING",
+        "ITEM_BURN_HEAL",
+        "ITEM_ICE_HEAL",
+        "ITEM_ESCAPE_ROPE",
+        "ITEM_REPEL",
+        "ITEM_SUPER_REPEL"
+      ]
+    },
+    "Johto_EcruteakCity_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "npc": "OBJ_EVENT_GFX_NURSE",
+      "heal_location": "HEAL_LOCATION_ECRUTEAK_CITY"
+    },
+    "Johto_EcruteakCity_Mart": {
+      "layout": "LAYOUT_MART",
+      "npc": "OBJ_EVENT_GFX_CLERK",
+      "items": [
+        "ITEM_POKE_BALL",
+        "ITEM_GREAT_BALL",
+        "ITEM_POTION",
+        "ITEM_SUPER_POTION",
+        "ITEM_ANTIDOTE",
+        "ITEM_PARALYZE_HEAL",
+        "ITEM_AWAKENING",
+        "ITEM_BURN_HEAL",
+        "ITEM_ICE_HEAL",
+        "ITEM_REVIVE"
+      ]
+    },
+    "Johto_OlivineCity_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "npc": "OBJ_EVENT_GFX_NURSE",
+      "heal_location": "HEAL_LOCATION_OLIVINE_CITY"
+    },
+    "Johto_OlivineCity_Mart": {
+      "layout": "LAYOUT_MART",
+      "npc": "OBJ_EVENT_GFX_CLERK",
+      "items": [
+        "ITEM_GREAT_BALL",
+        "ITEM_SUPER_POTION",
+        "ITEM_HYPER_POTION",
+        "ITEM_ANTIDOTE",
+        "ITEM_PARALYZE_HEAL",
+        "ITEM_AWAKENING",
+        "ITEM_ICE_HEAL",
+        "ITEM_SUPER_REPEL"
+      ]
+    },
+    "Johto_MahoganyTown_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "npc": "OBJ_EVENT_GFX_NURSE",
+      "heal_location": "HEAL_LOCATION_MAHOGANY_TOWN"
+    },
+    "Johto_MahoganyTown_Mart": {
+      "layout": "LAYOUT_MART",
+      "npc": "OBJ_EVENT_GFX_CLERK",
+      "items": [
+        "ITEM_GREAT_BALL",
+        "ITEM_SUPER_POTION",
+        "ITEM_HYPER_POTION",
+        "ITEM_ANTIDOTE",
+        "ITEM_PARALYZE_HEAL",
+        "ITEM_SUPER_REPEL",
+        "ITEM_REVIVE"
+      ]
+    },
+    "Johto_BlackthornCity_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "npc": "OBJ_EVENT_GFX_NURSE",
+      "heal_location": "HEAL_LOCATION_BLACKTHORN_CITY"
+    },
+    "Johto_BlackthornCity_Mart": {
+      "layout": "LAYOUT_MART",
+      "npc": "OBJ_EVENT_GFX_CLERK",
+      "items": [
+        "ITEM_GREAT_BALL",
+        "ITEM_ULTRA_BALL",
+        "ITEM_HYPER_POTION",
+        "ITEM_MAX_POTION",
+        "ITEM_FULL_HEAL",
+        "ITEM_REVIVE",
+        "ITEM_MAX_REPEL",
+        "ITEM_X_DEFEND",
+        "ITEM_X_ATTACK"
+      ]
+    },
+    "Johto_CianwoodCity_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "npc": "OBJ_EVENT_GFX_NURSE",
+      "heal_location": "HEAL_LOCATION_CIANWOOD_CITY"
+    },
+    "Johto_CianwoodCity_Mart": {
+      "layout": "LAYOUT_MART",
+      "npc": "OBJ_EVENT_GFX_CLERK",
+      "items": [
+        "ITEM_POTION",
+        "ITEM_SUPER_POTION",
+        "ITEM_HYPER_POTION",
+        "ITEM_FULL_HEAL",
+        "ITEM_REVIVE"
+      ]
+    }
+  },
+  "towns": {
+    "CherrygroveCity": {
+      "heal_location": {
+        "id": "HEAL_LOCATION_CHERRYGROVE_CITY",
+        "x": 47,
+        "y": 8
+      },
+      "world_map_flag": "FLAG_WORLD_MAP_CHERRYGROVE_CITY",
+      "closed_doors": []
+    },
+    "VioletCity": {
+      "heal_location": {
+        "id": "HEAL_LOCATION_VIOLET_CITY",
+        "x": 39,
+        "y": 46
+      },
+      "world_map_flag": "FLAG_WORLD_MAP_VIOLET_CITY",
+      "closed_doors": []
+    },
+    "Route32": {
+      "heal_location": {
+        "id": "HEAL_LOCATION_ROUTE32",
+        "x": 25,
+        "y": 85
+      },
+      "world_map_flag": null,
+      "closed_doors": []
+    },
+    "AzaleaTown": {
+      "heal_location": {
+        "id": "HEAL_LOCATION_AZALEA_TOWN",
+        "x": 31,
+        "y": 16
+      },
+      "world_map_flag": "FLAG_WORLD_MAP_AZALEA_TOWN",
+      "closed_doors": [
+        "UnionCave_1F"
+      ]
+    },
+    "GoldenrodCity": {
+      "heal_location": {
+        "id": "HEAL_LOCATION_GOLDENROD_CITY",
+        "x": 28,
+        "y": 37
+      },
+      "world_map_flag": "FLAG_WORLD_MAP_GOLDENROD_CITY",
+      "closed_doors": []
+    },
+    "EcruteakCity": {
+      "heal_location": {
+        "id": "HEAL_LOCATION_ECRUTEAK_CITY",
+        "x": 39,
+        "y": 48
+      },
+      "world_map_flag": "FLAG_WORLD_MAP_ECRUTEAK_CITY",
+      "closed_doors": [
+        "EcruteakCity_SageOffice2",
+        "TinTower_1F",
+        "BattleFrontier_BattleTowerLobby"
+      ]
+    },
+    "OlivineCity": {
+      "heal_location": {
+        "id": "HEAL_LOCATION_OLIVINE_CITY",
+        "x": 15,
+        "y": 44
+      },
+      "world_map_flag": "FLAG_WORLD_MAP_OLIVINE_CITY",
+      "closed_doors": [
+        "Route39_FarmHouse",
+        "Route39_Barn",
+        "Route40",
+        "OlivineCity_PortOutside"
+      ]
+    },
+    "MahoganyTown": {
+      "heal_location": {
+        "id": "HEAL_LOCATION_MAHOGANY_TOWN",
+        "x": 21,
+        "y": 20
+      },
+      "world_map_flag": "FLAG_WORLD_MAP_MAHOGANY_TOWN",
+      "closed_doors": [
+        "Route43",
+        "Route44",
+        "MtMortar_1F_South"
+      ]
+    },
+    "BlackthornCity": {
+      "heal_location": {
+        "id": "HEAL_LOCATION_BLACKTHORN_CITY",
+        "x": 27,
+        "y": 49
+      },
+      "world_map_flag": "FLAG_WORLD_MAP_BLACKTHORN_CITY",
+      "closed_doors": []
+    },
+    "CianwoodCity": {
+      "heal_location": {
+        "id": "HEAL_LOCATION_CIANWOOD_CITY",
+        "x": 31,
+        "y": 46
+      },
+      "world_map_flag": "FLAG_WORLD_MAP_CIANWOOD_CITY",
+      "closed_doors": [
+        "WhirlIslands_1F",
+        "Gate_Route40_TrainerHillCourtyard",
+        "TrainerHillCourtyard"
+      ]
+    }
+  }
+}

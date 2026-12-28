@@ -1,0 +1,192 @@
+{
+  "sprites": {
+    "OBJ_EVENT_GFX_TWIN": {
+      "source": "pokeemerald 731ad5b graphics/object_events/pics/people/twin.png",
+      "source_png": "pokeemerald/graphics/object_events/pics/people/twin.png",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_NPC_WHITE",
+      "frames_in_source": 9,
+      "mean_squared_rgb_error_per_pixel": 1868.94,
+      "worst_colour_distance": 92.4,
+      "alternatives": {
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 2823789,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 5120850,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 3482178,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 2752949
+      }
+    },
+    "OBJ_EVENT_GFX_SCIENTIST_F": {
+      "source": "HNS_modern bf25b6e graphics/object_events/pics/people/scientist_f.png",
+      "source_png": "HNS_modern/graphics/object_events/pics/people/scientist_f.png",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_NPC_PINK",
+      "frames_in_source": 10,
+      "mean_squared_rgb_error_per_pixel": 327.45,
+      "worst_colour_distance": 47.8,
+      "alternatives": {
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 1897117,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 613310,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 3746322,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 1339114
+      }
+    },
+    "OBJ_EVENT_GFX_EM_MOM": {
+      "source": "pokeemerald 731ad5b graphics/object_events/pics/people/mom.png",
+      "source_png": "pokeemerald/graphics/object_events/pics/people/mom.png",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_NPC_PINK",
+      "frames_in_source": 9,
+      "mean_squared_rgb_error_per_pixel": 243.98,
+      "worst_colour_distance": 42.0,
+      "alternatives": {
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 782925,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 496248,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 1288836,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 819762
+      }
+    },
+    "OBJ_EVENT_GFX_WOMAN_4": {
+      "source": "pokeemerald 731ad5b graphics/object_events/pics/people/woman_4.png",
+      "source_png": "pokeemerald/graphics/object_events/pics/people/woman_4.png",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_NPC_WHITE",
+      "frames_in_source": 9,
+      "mean_squared_rgb_error_per_pixel": 543.13,
+      "worst_colour_distance": 63.9,
+      "alternatives": {
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 2995773,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 3313360,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 3684412,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 1158498
+      }
+    },
+    "OBJ_EVENT_GFX_NINJA_BOY": {
+      "source": "pokeemerald 731ad5b graphics/object_events/pics/people/ninja_boy.png",
+      "source_png": "pokeemerald/graphics/object_events/pics/people/ninja_boy.png",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_NPC_PINK",
+      "frames_in_source": 9,
+      "mean_squared_rgb_error_per_pixel": 592.31,
+      "worst_colour_distance": 50.0,
+      "alternatives": {
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 1159863,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 713730,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 1279623,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 718304
+      }
+    },
+    "OBJ_EVENT_GFX_PROF_BIRCH": {
+      "source": "pokeemerald 731ad5b graphics/object_events/pics/people/prof_birch.png",
+      "source_png": "pokeemerald/graphics/object_events/pics/people/prof_birch.png",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_NPC_WHITE",
+      "frames_in_source": 9,
+      "mean_squared_rgb_error_per_pixel": 273.05,
+      "worst_colour_distance": 98.8,
+      "alternatives": {
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 4219257,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 6777685,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 5541349,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 618720
+      }
+    },
+    "OBJ_EVENT_GFX_VIGOROTH_CARRYING_BOX": {
+      "source": "pokeemerald 731ad5b graphics/object_events/pics/pokemon/vigoroth.png (frames 0-2)",
+      "source_png": "pokeemerald/graphics/object_events/pics/pokemon/vigoroth.png",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_NPC_WHITE",
+      "frames_in_source": 5,
+      "mean_squared_rgb_error_per_pixel": 1012.11,
+      "worst_colour_distance": 54.9,
+      "alternatives": {
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 6205727,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 3188172,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 6417366,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 2813654
+      }
+    },
+    "OBJ_EVENT_GFX_VIGOROTH_FACING_AWAY": {
+      "source": "pokeemerald 731ad5b graphics/object_events/pics/pokemon/vigoroth.png (frames 3-4)",
+      "source_png": "pokeemerald/graphics/object_events/pics/pokemon/vigoroth.png",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_NPC_WHITE",
+      "frames_in_source": 5,
+      "mean_squared_rgb_error_per_pixel": 1012.11,
+      "worst_colour_distance": 54.9,
+      "alternatives": {
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 6205727,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 3188172,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 6417366,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 2813654
+      }
+    },
+    "OBJ_EVENT_GFX_JOHTO_MOM": {
+      "source": "HNS_modern bf25b6e graphics/object_events/pics/people/mom.png",
+      "source_png": "HNS_modern/graphics/object_events/pics/people/mom.png",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_JOHTO_MOM",
+      "frames_in_source": 9,
+      "mean_squared_rgb_error_per_pixel": 0.0,
+      "worst_colour_distance": 0,
+      "alternatives": {
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 0,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 1902139,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 2617945,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 1630104
+      },
+      "source_palette": "npc_blue.pal",
+      "palette_slot": "PALSLOT_NPC_SPECIAL"
+    },
+    "OBJ_EVENT_GFX_PROF_ELM": {
+      "source": "HNS_modern bf25b6e graphics/object_events/pics/people/special/elm.png",
+      "source_png": "HNS_modern/graphics/object_events/pics/people/special/elm.png",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_JOHTO_ELM",
+      "frames_in_source": 9,
+      "mean_squared_rgb_error_per_pixel": 0.0,
+      "worst_colour_distance": 0,
+      "alternatives": {
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 3103563,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 2051341,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 2792061,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 1595561
+      },
+      "source_palette": "elm.pal",
+      "palette_slot": "PALSLOT_NPC_SPECIAL"
+    },
+    "OBJ_EVENT_GFX_SILVER": {
+      "source": "HNS_modern bf25b6e graphics/object_events/pics/people/special/silver.png",
+      "source_png": "HNS_modern/graphics/object_events/pics/people/special/silver.png",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_JOHTO_SILVER",
+      "frames_in_source": 9,
+      "mean_squared_rgb_error_per_pixel": 0.0,
+      "worst_colour_distance": 0,
+      "alternatives": {
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 2450247,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 5187474,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 4830690,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 2595745
+      },
+      "source_palette": "silver.pal",
+      "palette_slot": "PALSLOT_NPC_SPECIAL"
+    },
+    "OBJ_EVENT_GFX_ZIGZAGOON": {
+      "source": "pokeemerald 731ad5b graphics/object_events/pics/pokemon/zigzagoon.png",
+      "source_png": "pokeemerald/graphics/object_events/pics/pokemon/zigzagoon.png",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_NPC_WHITE",
+      "frames_in_source": 3,
+      "mean_squared_rgb_error_per_pixel": 192.24,
+      "worst_colour_distance": 26.2,
+      "alternatives": {
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 688155,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 948417,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 649680,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 77857
+      }
+    },
+    "OBJ_EVENT_GFX_BIRCHS_BAG": {
+      "source": "pokeemerald 731ad5b graphics/object_events/pics/misc/birchs_bag.png",
+      "source_png": "pokeemerald/graphics/object_events/pics/misc/birchs_bag.png",
+      "palette_tag": "OBJ_EVENT_PAL_TAG_NPC_PINK",
+      "frames_in_source": 1,
+      "mean_squared_rgb_error_per_pixel": 181.95,
+      "worst_colour_distance": 38.0,
+      "alternatives": {
+        "OBJ_EVENT_PAL_TAG_NPC_BLUE": 32022,
+        "OBJ_EVENT_PAL_TAG_NPC_PINK": 28566,
+        "OBJ_EVENT_PAL_TAG_NPC_GREEN": 43272,
+        "OBJ_EVENT_PAL_TAG_NPC_WHITE": 28872
+      }
+    }
+  }
+}

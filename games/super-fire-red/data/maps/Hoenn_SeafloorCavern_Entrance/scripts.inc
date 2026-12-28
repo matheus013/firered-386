@@ -1,0 +1,2 @@
+Hoenn_SeafloorCavern_Entrance_MapScripts::
+	.byte 0

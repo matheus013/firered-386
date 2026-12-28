@@ -1,0 +1,164 @@
+Hoenn_SlateportCity_SternsShipyard_2F_MapScripts::
+	.byte 0
+
+Hoenn_SlateportCity_SternsShipyard_2F_Navigator::
+	goto_if_eq VAR_HOENN_STORY, 16, SkyRelay_Confirm
+	goto_if_ge VAR_HOENN_STORY, 17, SkyRelay_Harbor
+	goto_if_eq VAR_HOENN_STORY, 6, Hoenn_Beacon_Check
+	goto_if_eq VAR_HOENN_STORY, 7, Hoenn_Scouts_Sailor
+	goto_if_eq VAR_HOENN_STORY, 8, Hoenn_Scouts_Hiker
+	msgbox Hoenn_SlateportCity_SternsShipyard_2F_Text_Navigator, MSGBOX_NPC
+	end
+
+Hoenn_SlateportCity_SternsShipyard_2F_Pilot::
+	msgbox Hoenn_SlateportCity_SternsShipyard_2F_Text_Pilot, MSGBOX_NPC
+	end
+
+Hoenn_SlateportCity_SternsShipyard_2F_Text_Navigator::
+	.string "SEAFLOOR CAVERN is below\nROUTE 128. Dive to find it.$"
+
+Hoenn_SlateportCity_SternsShipyard_2F_Text_Pilot::
+	.string "Heading for SOOTOPOLIS?\nDive at the ring on ROUTE 126.$"
+
+Hoenn_Beacon_Check::
+	lock
+	faceplayer
+	msgbox Hoenn_Beacon_Text_Check, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Hoenn_Beacon_Retry
+	additem ITEM_DIVE_BALL, 3
+	goto_if_eq VAR_RESULT, FALSE, Hoenn_Beacon_Full
+	setvar VAR_HOENN_STORY, 7
+	msgbox Hoenn_Beacon_Text_Clear, MSGBOX_DEFAULT
+	msgbox Hoenn_Scouts_Text_Sailor, MSGBOX_DEFAULT
+	release
+	end
+
+Hoenn_Beacon_Retry::
+	msgbox Hoenn_Beacon_Text_Retry, MSGBOX_DEFAULT
+	release
+	end
+
+Hoenn_Beacon_Full::
+	msgbox Hoenn_Beacon_Text_Full, MSGBOX_DEFAULT
+	release
+	end
+
+Hoenn_Beacon_Text_Check::
+	.string "I see three flashes. Should I\nguide the ships that way?$"
+
+Hoenn_Beacon_Text_Clear::
+	.string "We followed the double flash!\nAll ships are safe.\pTake these 3 DIVE BALLS for\nsaving our crews!$"
+
+Hoenn_Beacon_Text_Retry::
+	.string "But that leads to the rocks!\nCheck with our engineer on 1F.$"
+
+Hoenn_Beacon_Text_Full::
+	.string "Make room for 3 DIVE BALLS.\nThen confirm the signal again.$"
+
+Hoenn_Scouts_Aqua::
+	goto_if_lt VAR_HOENN_STORY, 7, Hoenn_Scouts_Busy
+	goto_if_ge VAR_HOENN_STORY, 9, Hoenn_Scouts_Safe
+	goto_if_eq VAR_HOENN_STORY, 8, Hoenn_Scouts_Hiker
+	trainerbattle_double TRAINER_HOENN_AQUA_SCOUT, Hoenn_Scouts_Text_AquaStart, Hoenn_Scouts_Text_AquaLoss, Hoenn_Scouts_Text_Pair, Hoenn_Scouts_AquaWon
+	end
+
+Hoenn_Scouts_AquaWon::
+	setvar VAR_HOENN_STORY, 8
+	msgbox Hoenn_Scouts_Text_Hiker, MSGBOX_DEFAULT
+	release
+	end
+
+Hoenn_Scouts_Magma::
+	goto_if_lt VAR_HOENN_STORY, 7, Hoenn_Scouts_Busy
+	goto_if_eq VAR_HOENN_STORY, 7, Hoenn_Scouts_Sailor
+	goto_if_ge VAR_HOENN_STORY, 9, Hoenn_Scouts_Safe
+	trainerbattle_double TRAINER_HOENN_MAGMA_SCOUT, Hoenn_Scouts_Text_MagmaStart, Hoenn_Scouts_Text_MagmaLoss, Hoenn_Scouts_Text_Pair, Hoenn_Scouts_MagmaWon
+	end
+
+Hoenn_Scouts_MagmaWon::
+	setvar VAR_HOENN_STORY, 9
+	msgbox Hoenn_Scouts_Text_Safe, MSGBOX_DEFAULT
+	release
+	end
+
+Hoenn_Scouts_Sailor::
+	msgbox Hoenn_Scouts_Text_Sailor, MSGBOX_NPC
+	end
+
+Hoenn_Scouts_Hiker::
+	msgbox Hoenn_Scouts_Text_Hiker, MSGBOX_NPC
+	end
+
+Hoenn_Scouts_Busy::
+	msgbox Hoenn_Scouts_Text_Busy, MSGBOX_NPC
+	end
+
+Hoenn_Scouts_Safe::
+	msgbox Hoenn_Scouts_Text_Safe, MSGBOX_NPC
+	end
+
+Hoenn_Scouts_Text_Sailor::
+	.string "That sailor on the left had\nthe decoy beacon!$"
+
+Hoenn_Scouts_Text_Hiker::
+	.string "The hiker beside me stole\nthe survey charts!$"
+
+Hoenn_Scouts_Text_Busy::
+	.string "Just checking the cargo.$"
+
+Hoenn_Scouts_Text_Pair::
+	.string "Bring two healthy POKéMON!$"
+
+Hoenn_Scouts_Text_AquaStart::
+	.string "I planted the beacon for AQUA!\nYou ruined my diversion!$"
+
+Hoenn_Scouts_Text_AquaLoss::
+	.string "So much for my disguise!$"
+
+Hoenn_Scouts_Text_MagmaStart::
+	.string "MAGMA needs those charts to\nreach SEAFLOOR CAVERN!$"
+
+Hoenn_Scouts_Text_MagmaLoss::
+	.string "Fine! Take the charts back!$"
+
+Hoenn_Scouts_Text_Safe::
+	.string "The crew has the charts again.\nOur plan is sunk.$"
+
+SkyRelay_Confirm::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	msgbox SkyRelay_Text_Confirm, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, SkyRelay_Wrong
+	additem ITEM_PP_UP, 1
+	goto_if_eq VAR_RESULT, FALSE, SkyRelay_Full
+	setvar VAR_HOENN_STORY, 17
+	msgbox SkyRelay_Text_Reward, MSGBOX_DEFAULT
+	release
+	end
+
+SkyRelay_Wrong::
+	msgbox SkyRelay_Text_Wrong, MSGBOX_DEFAULT
+	release
+	end
+
+SkyRelay_Full::
+	msgbox SkyRelay_Text_Full, MSGBOX_DEFAULT
+	release
+	end
+
+SkyRelay_Text_Confirm::
+	.string "The convoy is waiting. Should\nI send three flashes?$"
+
+SkyRelay_Text_Wrong::
+	.string "That sends them to the reef!\nCheck the SPACE CENTER report.$"
+
+SkyRelay_Text_Full::
+	.string "Make room for a PP UP,\nthen confirm the signal.$"
+
+SkyRelay_Text_Reward::
+	.string "Two flashes! The last ship\nmade it past the reef.\pThe crew sent you a PP UP.\nThanks for bringing them home!$"
+
+SkyRelay_Harbor::
+	msgbox SkyRelay_Text_Safe, MSGBOX_NPC
+	end

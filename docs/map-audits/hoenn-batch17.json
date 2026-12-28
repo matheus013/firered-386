@@ -1,0 +1,31 @@
+{
+  "maps": {
+    "Hoenn_MossdeepCity": {
+      "layout": "LAYOUT_HOENN_MOSSDEEP_CITY",
+      "secondary": "gTileset_HoennPilotMossdeepCity",
+      "music": "MUS_VERMILLION",
+      "warps": 10
+    },
+    "Hoenn_MossdeepCity_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "heal_location": "HEAL_LOCATION_MOSSDEEP_CITY"
+    },
+    "Hoenn_MossdeepCity_Mart": {
+      "layout": "LAYOUT_MART",
+      "items": [
+        "ITEM_ULTRA_BALL",
+        "ITEM_NET_BALL",
+        "ITEM_DIVE_BALL",
+        "ITEM_HYPER_POTION",
+        "ITEM_FULL_HEAL",
+        "ITEM_REVIVE",
+        "ITEM_MAX_REPEL",
+        "ITEM_X_ATTACK",
+        "ITEM_X_DEFEND"
+      ]
+    }
+  },
+  "closed_doors": {
+    "MossdeepCity": []
+  }
+}

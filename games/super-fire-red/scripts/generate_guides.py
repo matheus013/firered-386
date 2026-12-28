@@ -217,7 +217,7 @@ def encounters_guide():
                 out.append('')
     for row in routes + others:
         render(row)
-    out.extend(['## Encontros fixos e eventos', '', 'A espécie é fixa (100% ao acionar o evento disponível); isso não garante captura. As flags de história, itens e derrotas anteriores continuam necessárias. Eventos fixos derrotados não foram resetados; os novos encontros aleatórios oferecem outra forma de capturar todos os lendários, repetível no Normal e sujeita à cota de área no Hardcore.', '', '| Local | Pokémon | Nível | Condição / disponibilidade |', '|---|---|---:|---|'])
+    out.extend(['## Encontros fixos e eventos', '', 'A espécie é fixa (100% ao acionar o evento disponível); isso não garante captura. As flags de história, itens e derrotas anteriores continuam necessárias. Veja os [requisitos dos 21 lendários e míticos](map-audits/legendary-access.md). As chances aleatórias de pós-jogo continuam disponíveis e respeitam a cota de área no Hardcore.', '', '| Local | Pokémon | Nível | Condição / disponibilidade |', '|---|---|---:|---|'])
     static_count = 0
     for path in sorted((GAME/'data/maps').glob('*/scripts.inc')):
         for match in re.finditer(r'\b(setwildbattle|seteventmon)\s+SPECIES_(\w+),\s*(\d+)', read(path)):
@@ -227,7 +227,16 @@ def encounters_guide():
             if species == 'ELECTRODE': note = 'Poké Ball falsa; duas ocorrências na Power Plant, listadas separadamente.'
             if species == 'MAROWAK': note = '**Não capturável**: fantasma de história, exige Silph Scope.'
             if species == 'MEWTWO': note = 'Pós-jogo; concluir a rede de Celio libera Cerulean Cave.'
-            if species in {'DEOXYS','LUGIA','HO_OH'}: note = '**Área de evento**: requer acesso por ticket/flags correspondentes; esta hack ainda não fornece novo acesso normal a esses eventos.'
+            if path.parent.name.startswith(('Johto_', 'Hoenn_')):
+                note = 'Consulte o [roteiro dos lendários](map-audits/legendary-access.md).'
+            if path.parent.name.startswith('NavelRock_'):
+                note = 'Exige evento de acesso. Também pode ser encontrado em Johto.'
+            if species == 'DEOXYS':
+                note = 'Após o resgate de Slateport e o Rainbow Pass, obtenha o Aurora Ticket em Mossdeep e embarque em Vermilion.'
+            if species == 'MEW':
+                note = 'Após a Liga, leia o diário de 6 de fevereiro no 3F da Pokémon Mansion e embarque em Slateport.'
+            if species == 'JIRACHI':
+                note = 'Interaja com o cristal no 2F do Centro Espacial de Mossdeep após resolver o encontro com Rayquaza.'
             out.append(f'| {area_name(path.parent.name)} | {pretty(species)} | {level} | {note} |')
             static_count += 1
     out.extend(['', '## Lendário errante', '',

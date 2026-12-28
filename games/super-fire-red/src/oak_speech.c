@@ -812,7 +812,7 @@ static const u8 sText_ModePrompt[] = _("A: REVIEW");
 static const u8 sText_ModeNormal[] = _("NORMAL");
 static const u8 sText_ModeHardcore[] = _("HARDCORE NUZLOCKE");
 static const u8 sText_ModeDescription[] = _("Choose this save's game mode.\n\nThis choice cannot be changed.\nNORMAL includes all hack\nimprovements.");
-static const u8 sText_ReviewHardcore[] = _("HARDCORE NUZLOCKE\nFainting: permanent loss.\nFirst encounter in each area.\nDuplicates skipped; gifts free.\nShinies follow the area limit.\nNo items; POKE BALLS allowed.\nLevel caps and SET mode.\nStarts when given POKE BALLS.\nA full loss ends the challenge.\nA: confirm  B: back");
+static const u8 sText_ReviewHardcore[] = _("HARDCORE NUZLOCKE\nFainting: permanent loss.\nFirst encounter in each area.\nDuplicates skipped; gifts free.\nShinies follow the area limit.\nNo items; POKE BALLS allowed.\nSET, caps, 3 heals per Center.\nStarts when given POKE BALLS.\nA full loss ends the challenge.\nA: confirm  B: back");
 static const u8 sText_ReviewNormal[] = _("NORMAL\n\nNo Nuzlocke restrictions.\nAll hack improvements\nremain available.\n\nA: confirm  B: back");
 
 static void ShowGameModeChoices(u8 taskId)

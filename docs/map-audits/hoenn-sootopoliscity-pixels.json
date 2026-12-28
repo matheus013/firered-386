@@ -1,0 +1,8 @@
+{
+  "map": "SootopolisCity",
+  "cells": 3600,
+  "pixels": 921600,
+  "status": "passed",
+  "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+  "target_layout_sha256": "3e7f6b4b01f95ec54c18925fdb77992e1e0f6cd1ac1290f79e36ab6a3de66878"
+}

@@ -2,6 +2,10 @@
 #include "gflib.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
+#include "pokemon.h"
+#include "pokemon_icon.h"
+#include "party_menu.h"
+#include "constants/moves.h"
 #include "field_effect.h"
 #include "field_effect_helpers.h"
 #include "field_weather.h"
@@ -941,6 +945,65 @@ static void UpdateAshFieldEffect_Step2(struct Sprite *sprite)
 #define sBobDirection   data[3]
 #define sTimer          data[4]
 
+// Keep the selected surfer across battle returns without changing save data.
+#define TAG_SURF_MOUNT 0xDA7C
+static EWRAM_DATA u8 sSurfSlot = PARTY_SIZE;
+static EWRAM_DATA struct SpriteFrameImage sSurfFrames[6] = {0};
+
+void SetSurfMount(u8 slot)
+{
+    sSurfSlot = slot;
+}
+
+void ClearSurfMount(void)
+{
+    FreeSpritePaletteByTag(TAG_SURF_MOUNT);
+    sSurfSlot = PARTY_SIZE;
+}
+
+static bool8 CanRideSurfMon(u8 slot)
+{
+    return slot < gPlayerPartyCount
+        && !GetMonData(&gPlayerParty[slot], MON_DATA_IS_EGG)
+        && MonKnowsMove(&gPlayerParty[slot], MOVE_SURF);
+}
+
+static void ApplySurfMount(struct Sprite *sprite)
+{
+    struct SpritePalette palette;
+    struct Pokemon *mon;
+    const u8 *tiles;
+    u16 species;
+    u8 i, pal;
+    if (!CanRideSurfMon(sSurfSlot))
+    {
+        for (i = 0; i < gPlayerPartyCount; i++)
+            if (CanRideSurfMon(i))
+                break;
+        if (i == gPlayerPartyCount)
+            return;
+        sSurfSlot = i;
+    }
+    mon = &gPlayerParty[sSurfSlot];
+    species = GetMonData(mon, MON_DATA_SPECIES);
+    if (!species || species >= NUM_SPECIES)
+        return;
+    palette.data = GetValidMonIconPalettePtr(species);
+    palette.tag = TAG_SURF_MOUNT;
+    FreeSpritePaletteByTag(TAG_SURF_MOUNT);
+    pal = LoadSpritePalette(&palette);
+    if (pal == 0xFF)
+        return;
+    tiles = GetMonIconPtr(species, GetMonData(mon, MON_DATA_PERSONALITY), FALSE);
+    for (i = 0; i < ARRAY_COUNT(sSurfFrames); i++)
+    {
+        sSurfFrames[i].data = tiles + (i & 1) * 512;
+        sSurfFrames[i].size = 512;
+    }
+    sprite->images = sSurfFrames;
+    sprite->oam.paletteNum = pal;
+}
+
 u32 FldEff_SurfBlob(void)
 {
     u8 spriteId;
@@ -953,6 +1016,7 @@ u32 FldEff_SurfBlob(void)
         sprite = &gSprites[spriteId];
         sprite->coordOffsetEnabled = TRUE;
         sprite->oam.paletteNum = 0;
+        ApplySurfMount(sprite);
         sprite->sPlayerObjectId = gFieldEffectArguments[2];
         sprite->sBobDirection = 0;
         sprite->data[6] = -1;

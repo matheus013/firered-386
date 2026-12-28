@@ -1,0 +1,61 @@
+{
+  "basis": "Emerald with the Sky Pillar door open and the clean floor layouts, static only",
+  "maps": {
+    "Route131": {
+      "cells": 2400,
+      "mismatches": 0,
+      "pixels": 614400,
+      "reference_layout": "LAYOUT_ROUTE131_SKY_PILLAR"
+    },
+    "SkyPillar_1F": {
+      "cells": 196,
+      "mismatches": 0,
+      "pixels": 50176,
+      "reference_layout": "LAYOUT_SKY_PILLAR_1F_CLEAN"
+    },
+    "SkyPillar_2F": {
+      "cells": 196,
+      "mismatches": 0,
+      "pixels": 50176,
+      "reference_layout": "LAYOUT_SKY_PILLAR_2F_CLEAN"
+    },
+    "SkyPillar_3F": {
+      "cells": 196,
+      "mismatches": 0,
+      "pixels": 50176,
+      "reference_layout": "LAYOUT_SKY_PILLAR_3F_CLEAN"
+    },
+    "SkyPillar_4F": {
+      "cells": 196,
+      "mismatches": 0,
+      "pixels": 50176,
+      "reference_layout": "LAYOUT_SKY_PILLAR_4F_CLEAN"
+    },
+    "SkyPillar_5F": {
+      "cells": 196,
+      "mismatches": 0,
+      "pixels": 50176,
+      "reference_layout": "LAYOUT_SKY_PILLAR_5F_CLEAN"
+    },
+    "SkyPillar_Entrance": {
+      "cells": 324,
+      "mismatches": 0,
+      "pixels": 82944,
+      "reference_layout": "LAYOUT_SKY_PILLAR_ENTRANCE"
+    },
+    "SkyPillar_Outside": {
+      "cells": 644,
+      "mismatches": 0,
+      "pixels": 164864,
+      "reference_layout": "LAYOUT_SKY_PILLAR_OUTSIDE"
+    },
+    "SkyPillar_Top": {
+      "cells": 648,
+      "mismatches": 0,
+      "pixels": 165888,
+      "reference_layout": "LAYOUT_SKY_PILLAR_TOP_CLEAN"
+    }
+  },
+  "total_cells": 4996,
+  "total_pixels": 1278976
+}

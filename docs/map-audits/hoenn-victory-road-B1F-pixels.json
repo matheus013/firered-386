@@ -1,0 +1,8 @@
+{
+  "map": "VictoryRoad_B1F",
+  "cells": 1426,
+  "pixels": 365056,
+  "status": "passed",
+  "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+  "target_layout_sha256": "d7125574b029d7db11a98e3df7cde603e7966df01549f9c5174f760b2f201043"
+}

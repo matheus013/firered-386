@@ -47,6 +47,159 @@
 #define FLAG_0x021               0x021
 #define FLAG_EXP_SHARE_UNLOCKED  FLAG_0x020
 #define FLAG_EXP_SHARE_DISABLED  FLAG_0x021
+#define FLAG_HIDE_HOENN_ROUTE102_POTION FLAG_0x0AF // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE103_GUARD_SPEC FLAG_0x0B0 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE103_PP_UP FLAG_0x0B1 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_PETALBURG_MAX_REVIVE FLAG_0x0B2 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_PETALBURG_ETHER FLAG_0x0B3 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE31_POKE_BALL FLAG_0x0B4 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE31_ANTIDOTE FLAG_0x0B5 // Region item (scripts/install_pilot_events.py)
+#define FLAG_GOT_JOHTO_MYSTIC_WATER FLAG_0x0B6 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_VIOLET_PECHA_BERRY FLAG_0x0B7 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_VIOLET_HYPER_POTION FLAG_0x0B8 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_VIOLET_RARE_CANDY FLAG_0x0B9 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE32_SUPER_POTION FLAG_0x0BA // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE32_GREAT_BALL FLAG_0x0BB // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE32_POTION FLAG_0x0BC // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE32_GREAT_BALL_2 FLAG_0x0BD // Region item (scripts/install_pilot_events.py)
+#define FLAG_GOT_JOHTO_MIRACLE_SEED FLAG_0x0BE // Region item (scripts/install_pilot_events.py)
+#define FLAG_GOT_JOHTO_TM_ROAR FLAG_0x0BF // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_UNION_CAVE_POTION FLAG_0x0C0 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_UNION_CAVE_AWAKENING FLAG_0x0C1 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_UNION_CAVE_GREAT_BALL FLAG_0x0C2 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_UNION_CAVE_X_ATTACK FLAG_0x0C3 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ILEX_FOREST_TM_SUNNY_DAY FLAG_0x0C4 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ILEX_FOREST_FULL_HEAL FLAG_0x0C5 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ILEX_FOREST_ETHER FLAG_0x0C6 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ILEX_FOREST_SUPER_POTION FLAG_0x0C7 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE34_SOFT_SAND FLAG_0x0C8 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE34_RARE_CANDY FLAG_0x0C9 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE34_SUPER_POTION FLAG_0x0CA // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE35_TM_ROCK_TOMB FLAG_0x0CB // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE35_NUGGET FLAG_0x0CC // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE35_PARALYZE_HEAL FLAG_0x0CD // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE104_PP_UP FLAG_0x0CE // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE104_POKE_BALL FLAG_0x0CF // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE104_X_ACCURACY FLAG_0x0D0 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE104_POTION FLAG_0x0D1 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_PETALBURG_WOODS_GREAT_BALL FLAG_0x0D2 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_PETALBURG_WOODS_X_ATTACK FLAG_0x0D3 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_PETALBURG_WOODS_ETHER FLAG_0x0D4 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_PETALBURG_WOODS_PARALYZE_HEAL FLAG_0x0D5 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_RUSTBORO_X_DEFEND FLAG_0x0D6 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ECRUTEAK_RARE_CANDY FLAG_0x0D7 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE116_ETHER FLAG_0x0D8 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE116_REPEL FLAG_0x0D9 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE116_HP_UP FLAG_0x0DA // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE116_X_SPECIAL FLAG_0x0DB // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE116_POTION FLAG_0x0DC // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_RUSTURF_POKE_BALL FLAG_0x0DD // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_RUSTURF_MAX_ETHER FLAG_0x0DE // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE38_LAX_INCENSE FLAG_0x0DF // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE39_TM_BRICK_BREAK FLAG_0x0E0 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE39_NUGGET FLAG_0x0E1 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE117_GREAT_BALL FLAG_0x0E2 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE117_REVIVE FLAG_0x0E3 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_MAUVILLE_X_SPEED FLAG_0x0E4 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE42_SUPER_POTION FLAG_0x0E5 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE42_ULTRA_BALL FLAG_0x0E6 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE110_DIRE_HIT FLAG_0x0E7 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE110_RARE_CANDY FLAG_0x0E8 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE110_ELIXIR FLAG_0x0E9 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE43_MAX_ETHER FLAG_0x0EB // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_LAKE_OF_RAGE_FULL_RESTORE FLAG_0x0EC // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_LAKE_OF_RAGE_MAX_REVIVE FLAG_0x0ED // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_LAKE_OF_RAGE_RED_FLUTE FLAG_0x0EE // Region item (scripts/install_pilot_events.py)
+#define FLAG_GOT_JOHTO_TM_SLUDGE_BOMB FLAG_0x0EA // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE118_HYPER_POTION FLAG_0x0EF // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE111_TM_SANDSTORM FLAG_0x0F0 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE111_STARDUST FLAG_0x0F1 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE111_HP_UP FLAG_0x0F2 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE111_ELIXIR FLAG_0x0F3 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE44_ELIXIR FLAG_0x0F4 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE44_MAX_REPEL FLAG_0x0F5 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE44_ULTRA_BALL FLAG_0x0F6 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE46_REVIVE FLAG_0x0F7 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE109_PP_UP FLAG_0x0F8 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE109_POTION FLAG_0x0F9 // Region item (scripts/install_pilot_events.py)
+#define FLAG_GOT_HOENN_SOFT_SAND FLAG_0x0FA // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE45_FULL_HEAL FLAG_0x0FB // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE45_NUGGET FLAG_0x0FC // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE45_ELIXIR FLAG_0x0FD // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE45_MAX_POTION FLAG_0x0FE // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE112_NUGGET FLAG_0x0FF // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE113_MAX_ETHER FLAG_0x100 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE113_SUPER_REPEL FLAG_0x101 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE113_HYPER_POTION FLAG_0x102 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE27_RARE_CANDY FLAG_0x103 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE27_MOON_STONE FLAG_0x104 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE27_TM_SOLAR_BEAM FLAG_0x105 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE27_REVIVE FLAG_0x106 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE114_RARE_CANDY FLAG_0x107 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE114_PROTEIN FLAG_0x108 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE114_ENERGY_POWDER FLAG_0x109 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE115_SUPER_POTION FLAG_0x10A // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE115_TM_FOCUS_PUNCH FLAG_0x10B // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE115_IRON FLAG_0x10C // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE115_GREAT_BALL FLAG_0x10D // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE115_PP_UP FLAG_0x10E // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE115_HEAL_POWDER FLAG_0x10F // Region item (scripts/install_pilot_events.py)
+#define FLAG_GOT_HOENN_TM_ROAR FLAG_0x110 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_DARK_CAVE_POTION FLAG_0x111 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_DARK_CAVE_REVIVE FLAG_0x112 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_DARK_CAVE_MAX_REVIVE FLAG_0x113 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_DARK_CAVE_ELIXIR FLAG_0x114 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_DARK_CAVE_BLACK_FLUTE FLAG_0x115 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_DARK_CAVE_STAR_PIECE FLAG_0x116 // Region item (scripts/install_pilot_events.py)
+#define FLAG_GOT_JOHTO_BLACK_GLASSES FLAG_0x117 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE119_SUPER_REPEL FLAG_0x118 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE119_ZINC FLAG_0x119 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE119_ELIXIR_1 FLAG_0x11A // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE119_LEAF_STONE FLAG_0x11B // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE119_RARE_CANDY FLAG_0x11C // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE119_HYPER_POTION_1 FLAG_0x11D // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE119_HYPER_POTION_2 FLAG_0x11E // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE119_NUGGET FLAG_0x11F // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE119_ELIXIR_2 FLAG_0x120 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ICE_PATH_PP_UP FLAG_0x121 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ICE_PATH_HM_WATERFALL FLAG_0x122 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ICE_PATH_PROTEIN FLAG_0x123 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_MT_MORTAR_ELIXIR FLAG_0x124 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_MT_MORTAR_REVIVE FLAG_0x125 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_MT_MORTAR_MAX_REPEL FLAG_0x126 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_MT_MORTAR_ESCAPE_ROPE FLAG_0x127 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_MT_MORTAR_ULTRA_BALL FLAG_0x128 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_MT_MORTAR_NUGGET FLAG_0x129 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_MT_MORTAR_MAX_POTION FLAG_0x12A // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_MT_MORTAR_REVIVE_2 FLAG_0x12B // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_MT_MORTAR_KINGS_ROCK FLAG_0x12C // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE120_NUGGET FLAG_0x12D // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE120_FULL_HEAL FLAG_0x12E // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE120_NEST_BALL FLAG_0x12F // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE120_HYPER_POTION FLAG_0x130 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE120_REVIVE FLAG_0x131 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE121_CARBOS FLAG_0x132 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE121_REVIVE FLAG_0x133 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE121_ZINC FLAG_0x134 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_LILYCOVE_MAX_REPEL FLAG_0x135 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_TOHJO_FALLS_HEART_SCALE FLAG_0x136 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE123_CALCIUM FLAG_0x137 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE123_ULTRA_BALL FLAG_0x138 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE123_ELIXIR FLAG_0x139 // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE123_PP_UP FLAG_0x13A // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE123_REVIVAL_HERB FLAG_0x13B // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE105_IRON FLAG_0x13C // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE106_PROTEIN FLAG_0x13D // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE108_STAR_PIECE FLAG_0x13E // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_JOHTO_ROUTE29_POTION FLAG_0x077 // Region pilot item (scripts/install_pilot_events.py)
+#define FLAG_GOT_JOHTO_AIDE_POTION FLAG_0x027 // Region pilot story (scripts/pilot_story.py)
+#define FLAG_GOT_JOHTO_AIDE_BALLS FLAG_0x07F // Region pilot story (scripts/pilot_story.py)
+#define FLAG_HIDE_JOHTO_CHIKORITA_BALL FLAG_0x024 // Region pilot story (scripts/pilot_story.py)
+#define FLAG_HIDE_JOHTO_CYNDAQUIL_BALL FLAG_0x025 // Region pilot story (scripts/pilot_story.py)
+#define FLAG_HIDE_JOHTO_TOTODILE_BALL FLAG_0x026 // Region pilot story (scripts/pilot_story.py)
+#define FLAG_HIDE_HOENN_ROUTE101_RESCUE FLAG_0x022 // Region pilot story (scripts/pilot_story.py)
+#define FLAG_HIDE_HOENN_BIRCH_LAB_BIRCH FLAG_0x023 // Region pilot story (scripts/pilot_story.py)
+#define FLAG_HIDE_VERMILION_CITY_REGION_SAILOR FLAG_0x078 // Set on entry until the first Hall of Fame
 #define FLAG_0x022               0x022
 #define FLAG_0x023               0x023
 #define FLAG_0x024               0x024
@@ -336,7 +489,7 @@
 #define FLAG_0x13C               0x13C
 #define FLAG_0x13D               0x13D
 #define FLAG_0x13E               0x13E
-#define FLAG_0x13F               0x13F
+#define FLAG_HIDE_HOENN_UNDERPASS_FOSSIL 0x13F
 #define FLAG_0x140               0x140
 #define FLAG_0x141               0x141
 #define FLAG_0x142               0x142
@@ -1224,13 +1377,13 @@
 #define FLAG_HIDDEN_ITEM_SSANNE_EXTERIOR_LAVA_COOKIE                       (FLAG_HIDDEN_ITEMS_START + 190)
 
 // Unused hidden item flags
-#define FLAG_UNUSED_0x4A7               0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8               0x4A8 // Unused Flag
-#define FLAG_UNUSED_0x4A9               0x4A9 // Unused Flag
-#define FLAG_UNUSED_0x4AA               0x4AA // Unused Flag
-#define FLAG_UNUSED_0x4AB               0x4AB // Unused Flag
-#define FLAG_UNUSED_0x4AC               0x4AC // Unused Flag
-#define FLAG_UNUSED_0x4AD               0x4AD // Unused Flag
+#define FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY (FLAG_HIDDEN_ITEMS_START + 191)
+#define FLAG_HIDDEN_ITEM_HOENN_ROUTE109_REVIVE (FLAG_HIDDEN_ITEMS_START + 192)
+#define FLAG_HIDDEN_ITEM_HOENN_ROUTE109_HEART_SCALE_1 (FLAG_HIDDEN_ITEMS_START + 193)
+#define FLAG_HIDDEN_ITEM_HOENN_ROUTE109_GREAT_BALL (FLAG_HIDDEN_ITEMS_START + 194)
+#define FLAG_HIDDEN_ITEM_HOENN_ROUTE109_ETHER (FLAG_HIDDEN_ITEMS_START + 195)
+#define FLAG_HIDDEN_ITEM_HOENN_ROUTE109_HEART_SCALE_2 (FLAG_HIDDEN_ITEMS_START + 196)
+#define FLAG_HIDDEN_ITEM_HOENN_ROUTE109_HEART_SCALE_3 (FLAG_HIDDEN_ITEMS_START + 197)
 #define FLAG_UNUSED_0x4AE               0x4AE // Unused Flag
 #define FLAG_UNUSED_0x4AF               0x4AF // Unused Flag
 
@@ -1320,6 +1473,14 @@
 
 #define TRAINER_FLAGS_START      (FLAG_0x4FF + 1)
 #define TRAINER_FLAGS_END        (TRAINER_FLAGS_START + MAX_TRAINERS_COUNT - 1) // 0x7FF
+// Region expansion: trainer ids from MAX_TRAINERS_COUNT up use the unused event flags 0x300-0x3D7, so the
+// trainer and system flag layout of existing saves does not move (see GetTrainerFlagId in battle_setup.c).
+#define EXTRA_TRAINER_FLAGS_START 0x300
+#define EXTRA_TRAINER_FLAGS_COUNT 216
+// A second block for the ids that do not fit in the first: the unnamed flags 0x4BD-0x4FF, right before
+// TRAINER_FLAGS_START (nothing in data/ or src/ uses them).
+#define EXTRA_TRAINER_FLAGS_2_START 0x4BD
+#define EXTRA_TRAINER_FLAGS_2_COUNT 67
 
 // SYSTEM FLAGS
 
@@ -1462,6 +1623,33 @@
 #define FLAG_WORLD_MAP_THREE_ISLAND_DUNSPARCE_TUNNEL                (SYS_FLAGS + 0xC0)
 #define FLAG_WORLD_MAP_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY       (SYS_FLAGS + 0xC1)
 #define FLAG_WORLD_MAP_BIRTH_ISLAND_EXTERIOR                        (SYS_FLAGS + 0xC2)
+// Region pilot towns, set on entry; Fly destinations (scripts/install_pilot_events.py).
+#define FLAG_WORLD_MAP_LITTLEROOT_TOWN                              FLAG_0x8C3
+#define FLAG_WORLD_MAP_NEW_BARK_TOWN                               FLAG_0x8C4
+#define FLAG_WORLD_MAP_OLDALE_TOWN                                 FLAG_0x8C5
+#define FLAG_WORLD_MAP_PETALBURG_CITY                              FLAG_0x8C6
+#define FLAG_WORLD_MAP_CHERRYGROVE_CITY                            FLAG_0x8C7
+#define FLAG_WORLD_MAP_VIOLET_CITY                                 FLAG_0x8C8
+#define FLAG_WORLD_MAP_AZALEA_TOWN                                 FLAG_0x8C9
+#define FLAG_WORLD_MAP_GOLDENROD_CITY                              FLAG_0x8CA
+#define FLAG_WORLD_MAP_RUSTBORO_CITY                               FLAG_0x8CB
+#define FLAG_WORLD_MAP_ECRUTEAK_CITY                               FLAG_0x8CC
+#define FLAG_WORLD_MAP_VERDANTURF_TOWN                             FLAG_0x8CD
+#define FLAG_WORLD_MAP_OLIVINE_CITY                                FLAG_0x8CE
+#define FLAG_WORLD_MAP_MAUVILLE_CITY                               FLAG_0x8CF
+#define FLAG_WORLD_MAP_EVER_GRANDE_CITY                            FLAG_0x8DB
+#define FLAG_WORLD_MAP_SOOTOPOLIS_CITY                             FLAG_0x8DA
+#define FLAG_WORLD_MAP_MOSSDEEP_CITY                               FLAG_0x8D9
+#define FLAG_WORLD_MAP_PACIFIDLOG_TOWN                             FLAG_0x8DC
+#define FLAG_WORLD_MAP_DEWFORD_TOWN                                FLAG_0x8D8
+#define FLAG_WORLD_MAP_LILYCOVE_CITY                               FLAG_0x8D7
+#define FLAG_WORLD_MAP_FORTREE_CITY                                FLAG_0x8D6
+#define FLAG_WORLD_MAP_FALLARBOR_TOWN                              FLAG_0x8D5
+#define FLAG_WORLD_MAP_CIANWOOD_CITY                               FLAG_0x8D4
+#define FLAG_WORLD_MAP_LAVARIDGE_TOWN                              FLAG_0x8D3
+#define FLAG_WORLD_MAP_BLACKTHORN_CITY                             FLAG_0x8D2
+#define FLAG_WORLD_MAP_SLATEPORT_CITY                              FLAG_0x8D1
+#define FLAG_WORLD_MAP_MAHOGANY_TOWN                               FLAG_0x8D0
 
 #define FLAG_0x8C3                                                  (SYS_FLAGS + 0xC3)
 #define FLAG_0x8C4                                                  (SYS_FLAGS + 0xC4)

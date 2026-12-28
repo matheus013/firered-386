@@ -195,6 +195,24 @@ void *Alloc(u32 size)
     return AllocInternal(sHeapStart, size);
 }
 
+// Optional overlays can be declined if no contiguous block is available.
+// AllocInternal intentionally asserts on failure in this build.
+void *TryAlloc(u32 size)
+{
+    struct MemBlock *first = (struct MemBlock *)sHeapStart;
+    struct MemBlock *block = first;
+    if (!first || !size || size > sHeapSize)
+        return NULL;
+    size = (size + 3) & ~3;
+    do
+    {
+        if (!block->flag && block->size >= size)
+            return Alloc(size);
+        block = block->next;
+    } while (block != first);
+    return NULL;
+}
+
 void *AllocZeroed(u32 size)
 {
     return AllocZeroedInternal(sHeapStart, size);

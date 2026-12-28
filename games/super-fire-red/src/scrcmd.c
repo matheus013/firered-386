@@ -23,6 +23,7 @@
 #include "data.h"
 #include "field_specials.h"
 #include "constants/items.h"
+#include "constants/moves.h"
 #include "script_pokemon_util.h"
 #include "pokemon_storage_system.h"
 #include "party_menu.h"
@@ -1778,6 +1779,8 @@ bool8 ScrCmd_checkpartymove(struct ScriptContext * ctx)
 {
     u8 i;
     u16 moveId = ScriptReadHalfword(ctx);
+    bool8 useWaterfallHM = moveId == MOVE_WATERFALL && FlagGet(FLAG_BADGE07_GET)
+        && CheckBagHasItem(ITEM_HM07_WATERFALL, 1);
 
     gSpecialVar_Result = PARTY_SIZE;
     for (i = 0; i < PARTY_SIZE; i++)
@@ -1785,7 +1788,9 @@ bool8 ScrCmd_checkpartymove(struct ScriptContext * ctx)
         u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL);
         if (!species)
             break;
-        if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG) && MonKnowsMove(&gPlayerParty[i], moveId) == TRUE)
+        if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG)
+            && (MonKnowsMove(&gPlayerParty[i], moveId)
+                || (useWaterfallHM && CanMonLearnTMHM(&gPlayerParty[i], ITEM_HM07_WATERFALL - ITEM_TM01))))
         {
             gSpecialVar_Result = i;
             gSpecialVar_0x8004 = species;

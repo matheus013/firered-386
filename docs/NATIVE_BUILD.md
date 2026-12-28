@@ -75,3 +75,42 @@ Link cable, RFU, multiboot e conectividade com GameCube não estão implementado
 ## Origem
 
 A camada de plataforma deriva de [pokefirered-dualscreen](https://github.com/venom13/pokefirered-dualscreen/tree/cd551d2c6ae5536a2599114fed5ed823a9c9678c), revisão `cd551d2c6ae5536a2599114fed5ed823a9c9678c`, adaptada para desktop com janela única. A IA desta hack foi preservada. Licença e atribuições estão em `games/super-fire-red/native/licenses/`; a licença SDL2 acompanha o build Windows.
+
+## Tela cheia em monitor Full HD
+
+Com o jogo fechado e a área de trabalho em 1920 × 1080, execute na raiz
+`python games/super-fire-red/scripts/desktop_fullhd.py`. Para recuperar o
+perfil anterior, repita com `--restore`. A restauração recupera o arquivo
+inteiro salvo na primeira aplicação, inclusive volume e demais opções.
+
+O perfil usa tela cheia na resolução da área de trabalho, escala inteira
+e proporção clássica. Em 1080p, 240 × 160 vira 1440 × 960 em 6× com margens.
+O perfil não muda o monitor, a ROM, os sprites nem o arquivo de progresso.
+O teste automático verificou o arquivo de configuração em pasta temporária.
+A apresentação do port experimental no Windows ainda requer validação visual.
+
+## Suavização opcional do port 2D
+
+Para ativar na sessão atual do PowerShell, execute antes de abrir o port
+compilado com o filtro.
+
+```powershell
+$env:FIRERED_HD = '1'
+& '.\games\super-fire-red\output\pc\windows\firered-386.exe'
+```
+
+No Linux, use `FIRERED_HD=1 games/super-fire-red/output/pc/linux/firered-386`.
+Com a variável ausente ou em 0, o port usa a apresentação clássica.
+
+O filtro trata a imagem após a composição dos sprites, fundos e textos. A CPU
+gera quatro amostras por pixel, mantendo as linhas retas e misturando a cor
+das diagonais com a do centro. O SDL2 usa interpolação linear na escala final.
+O uso da GPU depende do backend SDL ativo. Na resolução clássica a textura
+intermediária é 480 × 320. A saída segue a janela ou o monitor. A arte original
+permanece intacta. A suavização também pode deixar letras pequenas menos nítidas.
+
+Para testar a implementação sem abrir a campanha, na pasta games/super-fire-red
+execute `cc scripts/test_pixel_hd.c -o /tmp/test_hd && /tmp/test_hd`.
+Para comparar uma captura de 240 × 160 nas duas escalas, compile
+`cc -I native/runtime/src/platform scripts/preview_desktop_hd.c -lSDL2 -lpng -o /tmp/preview_hd`
+e execute `/tmp/preview_hd entrada.png original.png suave.png`.

@@ -1,154 +1,404 @@
 {
   "map_sections": [
     {
-      "id": "MAPSEC_LITTLEROOT_TOWN"
+      "id": "MAPSEC_LITTLEROOT_TOWN",
+      "hoenn_name": "LITTLEROOT TOWN",
+      "hoenn_x": 4,
+      "hoenn_y": 11,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
-      "id": "MAPSEC_OLDALE_TOWN"
+      "id": "MAPSEC_OLDALE_TOWN",
+      "hoenn_x": 4,
+      "hoenn_y": 9,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "OLDALE TOWN"
     },
     {
-      "id": "MAPSEC_DEWFORD_TOWN"
+      "id": "MAPSEC_DEWFORD_TOWN",
+      "hoenn_x": 2,
+      "hoenn_y": 14,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "DEWFORD TOWN"
     },
     {
-      "id": "MAPSEC_LAVARIDGE_TOWN"
+      "id": "MAPSEC_LAVARIDGE_TOWN",
+      "hoenn_x": 5,
+      "hoenn_y": 3,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "LAVARIDGE TOWN"
     },
     {
-      "id": "MAPSEC_FALLARBOR_TOWN"
+      "id": "MAPSEC_FALLARBOR_TOWN",
+      "hoenn_x": 3,
+      "hoenn_y": 0,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "FALLARBOR TOWN"
     },
     {
-      "id": "MAPSEC_VERDANTURF_TOWN"
+      "id": "MAPSEC_VERDANTURF_TOWN",
+      "hoenn_x": 4,
+      "hoenn_y": 6,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "VERDANTURF TOWN"
     },
     {
-      "id": "MAPSEC_PACIFIDLOG_TOWN"
+      "id": "MAPSEC_PACIFIDLOG_TOWN",
+      "hoenn_x": 17,
+      "hoenn_y": 10,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "PACIFIDLOG TOWN"
     },
     {
-      "id": "MAPSEC_PETALBURG_CITY"
+      "id": "MAPSEC_PETALBURG_CITY",
+      "hoenn_x": 1,
+      "hoenn_y": 9,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "PETALBURG CITY"
     },
     {
-      "id": "MAPSEC_SLATEPORT_CITY"
+      "id": "MAPSEC_SLATEPORT_CITY",
+      "hoenn_x": 8,
+      "hoenn_y": 10,
+      "hoenn_width": 1,
+      "hoenn_height": 2,
+      "hoenn_name": "SLATEPORT CITY"
     },
     {
-      "id": "MAPSEC_MAUVILLE_CITY"
+      "id": "MAPSEC_MAUVILLE_CITY",
+      "hoenn_x": 8,
+      "hoenn_y": 6,
+      "hoenn_width": 2,
+      "hoenn_height": 1,
+      "hoenn_name": "MAUVILLE CITY"
     },
     {
-      "id": "MAPSEC_RUSTBORO_CITY"
+      "id": "MAPSEC_RUSTBORO_CITY",
+      "hoenn_x": 0,
+      "hoenn_y": 5,
+      "hoenn_width": 1,
+      "hoenn_height": 2,
+      "hoenn_name": "RUSTBORO CITY"
     },
     {
-      "id": "MAPSEC_FORTREE_CITY"
+      "id": "MAPSEC_FORTREE_CITY",
+      "hoenn_x": 12,
+      "hoenn_y": 0,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "FORTREE CITY"
     },
     {
-      "id": "MAPSEC_LILYCOVE_CITY"
+      "id": "MAPSEC_LILYCOVE_CITY",
+      "hoenn_x": 18,
+      "hoenn_y": 3,
+      "hoenn_width": 2,
+      "hoenn_height": 1,
+      "hoenn_name": "LILYCOVE CITY"
     },
     {
-      "id": "MAPSEC_MOSSDEEP_CITY"
+      "id": "MAPSEC_MOSSDEEP_CITY",
+      "hoenn_x": 24,
+      "hoenn_y": 5,
+      "hoenn_width": 2,
+      "hoenn_height": 1,
+      "hoenn_name": "MOSSDEEP CITY"
     },
     {
-      "id": "MAPSEC_SOOTOPOLIS_CITY"
+      "id": "MAPSEC_SOOTOPOLIS_CITY",
+      "hoenn_x": 21,
+      "hoenn_y": 7,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "SOOTOPOLIS CITY"
     },
     {
-      "id": "MAPSEC_EVER_GRANDE_CITY"
+      "id": "MAPSEC_EVER_GRANDE_CITY",
+      "hoenn_x": 27,
+      "hoenn_y": 8,
+      "hoenn_width": 1,
+      "hoenn_height": 2,
+      "hoenn_name": "EVER GRANDE CITY"
     },
     {
-      "id": "MAPSEC_ROUTE_101"
+      "id": "MAPSEC_ROUTE_101",
+      "hoenn_name": "ROUTE 101",
+      "hoenn_x": 4,
+      "hoenn_y": 10,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
-      "id": "MAPSEC_ROUTE_102"
+      "id": "MAPSEC_ROUTE_102",
+      "hoenn_x": 2,
+      "hoenn_y": 9,
+      "hoenn_width": 2,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 102"
     },
     {
-      "id": "MAPSEC_ROUTE_103"
+      "id": "MAPSEC_ROUTE_103",
+      "hoenn_x": 4,
+      "hoenn_y": 8,
+      "hoenn_width": 4,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 103"
     },
     {
-      "id": "MAPSEC_ROUTE_104"
+      "id": "MAPSEC_ROUTE_104",
+      "hoenn_x": 0,
+      "hoenn_y": 7,
+      "hoenn_width": 1,
+      "hoenn_height": 3,
+      "hoenn_name": "ROUTE 104"
     },
     {
-      "id": "MAPSEC_ROUTE_105"
+      "id": "MAPSEC_ROUTE_105",
+      "hoenn_x": 0,
+      "hoenn_y": 10,
+      "hoenn_width": 1,
+      "hoenn_height": 3,
+      "hoenn_name": "ROUTE 105"
     },
     {
-      "id": "MAPSEC_ROUTE_106"
+      "id": "MAPSEC_ROUTE_106",
+      "hoenn_x": 0,
+      "hoenn_y": 13,
+      "hoenn_width": 3,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 106"
     },
     {
-      "id": "MAPSEC_ROUTE_107"
+      "id": "MAPSEC_ROUTE_107",
+      "hoenn_x": 3,
+      "hoenn_y": 14,
+      "hoenn_width": 3,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 107"
     },
     {
-      "id": "MAPSEC_ROUTE_108"
+      "id": "MAPSEC_ROUTE_108",
+      "hoenn_x": 6,
+      "hoenn_y": 14,
+      "hoenn_width": 2,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 108"
     },
     {
-      "id": "MAPSEC_ROUTE_109"
+      "id": "MAPSEC_ROUTE_109",
+      "hoenn_x": 8,
+      "hoenn_y": 12,
+      "hoenn_width": 1,
+      "hoenn_height": 3,
+      "hoenn_name": "ROUTE 109"
     },
     {
-      "id": "MAPSEC_ROUTE_110"
+      "id": "MAPSEC_ROUTE_110",
+      "hoenn_x": 8,
+      "hoenn_y": 7,
+      "hoenn_width": 1,
+      "hoenn_height": 3,
+      "hoenn_name": "ROUTE 110"
     },
     {
-      "id": "MAPSEC_ROUTE_111"
+      "id": "MAPSEC_ROUTE_111",
+      "hoenn_x": 8,
+      "hoenn_y": 0,
+      "hoenn_width": 1,
+      "hoenn_height": 6,
+      "hoenn_name": "ROUTE 111"
     },
     {
-      "id": "MAPSEC_ROUTE_112"
+      "id": "MAPSEC_ROUTE_112",
+      "hoenn_x": 6,
+      "hoenn_y": 3,
+      "hoenn_width": 2,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 112"
     },
     {
-      "id": "MAPSEC_ROUTE_113"
+      "id": "MAPSEC_ROUTE_113",
+      "hoenn_x": 4,
+      "hoenn_y": 0,
+      "hoenn_width": 4,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 113"
     },
     {
-      "id": "MAPSEC_ROUTE_114"
+      "id": "MAPSEC_ROUTE_114",
+      "hoenn_x": 1,
+      "hoenn_y": 0,
+      "hoenn_width": 2,
+      "hoenn_height": 3,
+      "hoenn_name": "ROUTE 114"
     },
     {
-      "id": "MAPSEC_ROUTE_115"
+      "id": "MAPSEC_ROUTE_115",
+      "hoenn_x": 0,
+      "hoenn_y": 2,
+      "hoenn_width": 1,
+      "hoenn_height": 3,
+      "hoenn_name": "ROUTE 115"
     },
     {
-      "id": "MAPSEC_ROUTE_116"
+      "id": "MAPSEC_ROUTE_116",
+      "hoenn_x": 1,
+      "hoenn_y": 5,
+      "hoenn_width": 4,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 116"
     },
     {
-      "id": "MAPSEC_ROUTE_117"
+      "id": "MAPSEC_ROUTE_117",
+      "hoenn_x": 5,
+      "hoenn_y": 6,
+      "hoenn_width": 3,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 117"
     },
     {
-      "id": "MAPSEC_ROUTE_118"
+      "id": "MAPSEC_ROUTE_118",
+      "hoenn_x": 10,
+      "hoenn_y": 6,
+      "hoenn_width": 2,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 118"
     },
     {
-      "id": "MAPSEC_ROUTE_119"
+      "id": "MAPSEC_ROUTE_119",
+      "hoenn_x": 11,
+      "hoenn_y": 0,
+      "hoenn_width": 1,
+      "hoenn_height": 6,
+      "hoenn_name": "ROUTE 119"
     },
     {
-      "id": "MAPSEC_ROUTE_120"
+      "id": "MAPSEC_ROUTE_120",
+      "hoenn_x": 13,
+      "hoenn_y": 0,
+      "hoenn_width": 1,
+      "hoenn_height": 4,
+      "hoenn_name": "ROUTE 120"
     },
     {
-      "id": "MAPSEC_ROUTE_121"
+      "id": "MAPSEC_ROUTE_121",
+      "hoenn_x": 14,
+      "hoenn_y": 3,
+      "hoenn_width": 4,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 121"
     },
     {
-      "id": "MAPSEC_ROUTE_122"
+      "id": "MAPSEC_ROUTE_122",
+      "hoenn_x": 16,
+      "hoenn_y": 4,
+      "hoenn_width": 1,
+      "hoenn_height": 2,
+      "hoenn_name": "ROUTE 122"
     },
     {
-      "id": "MAPSEC_ROUTE_123"
+      "id": "MAPSEC_ROUTE_123",
+      "hoenn_x": 12,
+      "hoenn_y": 6,
+      "hoenn_width": 5,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 123"
     },
     {
-      "id": "MAPSEC_ROUTE_124"
+      "id": "MAPSEC_ROUTE_124",
+      "hoenn_x": 20,
+      "hoenn_y": 3,
+      "hoenn_width": 4,
+      "hoenn_height": 3,
+      "hoenn_name": "ROUTE 124"
     },
     {
-      "id": "MAPSEC_ROUTE_125"
+      "id": "MAPSEC_ROUTE_125",
+      "hoenn_x": 24,
+      "hoenn_y": 3,
+      "hoenn_width": 2,
+      "hoenn_height": 2,
+      "hoenn_name": "ROUTE 125"
     },
     {
-      "id": "MAPSEC_ROUTE_126"
+      "id": "MAPSEC_ROUTE_126",
+      "hoenn_x": 20,
+      "hoenn_y": 6,
+      "hoenn_width": 3,
+      "hoenn_height": 3,
+      "hoenn_name": "ROUTE 126"
     },
     {
-      "id": "MAPSEC_ROUTE_127"
+      "id": "MAPSEC_ROUTE_127",
+      "hoenn_x": 23,
+      "hoenn_y": 6,
+      "hoenn_width": 3,
+      "hoenn_height": 3,
+      "hoenn_name": "ROUTE 127"
     },
     {
-      "id": "MAPSEC_ROUTE_128"
+      "id": "MAPSEC_ROUTE_128",
+      "hoenn_x": 23,
+      "hoenn_y": 9,
+      "hoenn_width": 4,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 128"
     },
     {
-      "id": "MAPSEC_ROUTE_129"
+      "id": "MAPSEC_ROUTE_129",
+      "hoenn_x": 24,
+      "hoenn_y": 10,
+      "hoenn_width": 2,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 129"
     },
     {
-      "id": "MAPSEC_ROUTE_130"
+      "id": "MAPSEC_ROUTE_130",
+      "hoenn_x": 21,
+      "hoenn_y": 10,
+      "hoenn_width": 3,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 130"
     },
     {
-      "id": "MAPSEC_ROUTE_131"
+      "id": "MAPSEC_ROUTE_131",
+      "hoenn_x": 18,
+      "hoenn_y": 10,
+      "hoenn_width": 3,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 131"
     },
     {
-      "id": "MAPSEC_ROUTE_132"
+      "id": "MAPSEC_ROUTE_132",
+      "hoenn_x": 15,
+      "hoenn_y": 10,
+      "hoenn_width": 2,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 132"
     },
     {
-      "id": "MAPSEC_ROUTE_133"
+      "id": "MAPSEC_ROUTE_133",
+      "hoenn_x": 12,
+      "hoenn_y": 10,
+      "hoenn_width": 3,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 133"
     },
     {
-      "id": "MAPSEC_ROUTE_134"
+      "id": "MAPSEC_ROUTE_134",
+      "hoenn_x": 9,
+      "hoenn_y": 10,
+      "hoenn_width": 3,
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 134"
     },
     {
       "id": "MAPSEC_UNDERWATER_124"
@@ -166,22 +416,50 @@
       "id": "MAPSEC_UNDERWATER_SOOTOPOLIS"
     },
     {
-      "id": "MAPSEC_GRANITE_CAVE"
+      "id": "MAPSEC_GRANITE_CAVE",
+      "hoenn_x": 1,
+      "hoenn_y": 13,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "GRANITE CAVE"
     },
     {
-      "id": "MAPSEC_MT_CHIMNEY"
+      "id": "MAPSEC_MT_CHIMNEY",
+      "hoenn_name": "MT. CHIMNEY",
+      "hoenn_x": 6,
+      "hoenn_y": 1,
+      "hoenn_width": 2,
+      "hoenn_height": 2
     },
     {
-      "id": "MAPSEC_SAFARI_ZONE"
+      "id": "MAPSEC_SAFARI_ZONE",
+      "hoenn_x": 16,
+      "hoenn_y": 2,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
-      "id": "MAPSEC_BATTLE_FRONTIER"
+      "id": "MAPSEC_BATTLE_FRONTIER",
+      "hoenn_x": 22,
+      "hoenn_y": 12,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
-      "id": "MAPSEC_PETALBURG_WOODS"
+      "id": "MAPSEC_PETALBURG_WOODS",
+      "hoenn_x": 0,
+      "hoenn_y": 8,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "PETALBURG WOODS"
     },
     {
-      "id": "MAPSEC_RUSTURF_TUNNEL"
+      "id": "MAPSEC_RUSTURF_TUNNEL",
+      "hoenn_x": 2,
+      "hoenn_y": 5,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "RUSTURF TUNNEL"
     },
     {
       "id": "MAPSEC_ABANDONED_SHIP"
@@ -193,34 +471,64 @@
       "id": "MAPSEC_METEOR_FALLS"
     },
     {
-      "id": "MAPSEC_METEOR_FALLS2"
+      "id": "MAPSEC_METEOR_FALLS2",
+      "hoenn_name": "ALTERING CAVE",
+      "hoenn_x": 6,
+      "hoenn_y": 8,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
       "id": "MAPSEC_MT_PYRE"
     },
     {
-      "id": "MAPSEC_AQUA_HIDEOUT_OLD"
+      "id": "MAPSEC_AQUA_HIDEOUT_OLD",
+      "hoenn_name": "AQUA HIDEOUT",
+      "hoenn_x": 19,
+      "hoenn_y": 3,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
       "id": "MAPSEC_SHOAL_CAVE"
     },
     {
-      "id": "MAPSEC_SEAFLOOR_CAVERN"
+      "id": "MAPSEC_SEAFLOOR_CAVERN",
+      "hoenn_x": 24,
+      "hoenn_y": 9,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "SEAFLOOR CAVERN"
     },
     {
       "id": "MAPSEC_UNDERWATER_128"
     },
     {
-      "id": "MAPSEC_VICTORY_ROAD"
+      "id": "MAPSEC_VICTORY_ROAD",
+      "hoenn_x": 27,
+      "hoenn_y": 9,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "VICTORY ROAD"
     },
     {
       "id": "MAPSEC_MIRAGE_ISLAND"
     },
     {
-      "id": "MAPSEC_CAVE_OF_ORIGIN"
+      "id": "MAPSEC_CAVE_OF_ORIGIN",
+      "hoenn_x": 21,
+      "hoenn_y": 7,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "CAVE OF ORIGIN"
     },
     {
-      "id": "MAPSEC_SOUTHERN_ISLAND"
+      "id": "MAPSEC_SOUTHERN_ISLAND",
+      "hoenn_name": "FARAWAY ISLAND",
+      "hoenn_x": 12,
+      "hoenn_y": 14,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
       "id": "MAPSEC_FIERY_PATH"
@@ -229,10 +537,20 @@
       "id": "MAPSEC_FIERY_PATH2"
     },
     {
-      "id": "MAPSEC_JAGGED_PASS"
+      "id": "MAPSEC_JAGGED_PASS",
+      "hoenn_name": "JAGGED PASS",
+      "hoenn_x": 6,
+      "hoenn_y": 2,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
-      "id": "MAPSEC_JAGGED_PASS2"
+      "id": "MAPSEC_JAGGED_PASS2",
+      "hoenn_name": "MAGMA HIDEOUT",
+      "hoenn_x": 6,
+      "hoenn_y": 2,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
       "id": "MAPSEC_SEALED_CHAMBER"
@@ -241,22 +559,47 @@
       "id": "MAPSEC_UNDERWATER_SEALED_CHAMBER"
     },
     {
-      "id": "MAPSEC_SCORCHED_SLAB"
+      "id": "MAPSEC_SCORCHED_SLAB",
+      "hoenn_name": "SCORCHED SLAB",
+      "hoenn_x": 13,
+      "hoenn_y": 0,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
-      "id": "MAPSEC_ISLAND_CAVE"
+      "id": "MAPSEC_ISLAND_CAVE",
+      "hoenn_name": "ISLAND CAVE",
+      "hoenn_x": 0,
+      "hoenn_y": 10,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
-      "id": "MAPSEC_DESERT_RUINS"
+      "id": "MAPSEC_DESERT_RUINS",
+      "hoenn_name": "DESERT RUINS",
+      "hoenn_x": 8,
+      "hoenn_y": 3,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
-      "id": "MAPSEC_ANCIENT_TOMB"
+      "id": "MAPSEC_ANCIENT_TOMB",
+      "hoenn_name": "ANCIENT TOMB",
+      "hoenn_x": 13,
+      "hoenn_y": 2,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
       "id": "MAPSEC_INSIDE_OF_TRUCK"
     },
     {
-      "id": "MAPSEC_SKY_PILLAR"
+      "id": "MAPSEC_SKY_PILLAR",
+      "hoenn_x": 19,
+      "hoenn_y": 10,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "SKY PILLAR"
     },
     {
       "id": "MAPSEC_SECRET_BASE"
@@ -1139,6 +1482,326 @@
       "y": 0,
       "width": 0,
       "height": 0
+    },
+    {
+      "id": "MAPSEC_NEW_BARK_TOWN",
+      "name": "NEW BARK TOWN",
+      "x": 19,
+      "y": 10,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_29",
+      "name": "ROUTE 29",
+      "x": 15,
+      "y": 10,
+      "width": 4,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_CHERRYGROVE_CITY",
+      "name": "CHERRYGROVE CITY",
+      "x": 14,
+      "y": 10,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_30",
+      "name": "ROUTE 30",
+      "x": 14,
+      "y": 5,
+      "width": 1,
+      "height": 5
+    },
+    {
+      "id": "MAPSEC_ROUTE_31",
+      "name": "ROUTE 31",
+      "x": 13,
+      "y": 4,
+      "width": 2,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_VIOLET_CITY",
+      "name": "VIOLET CITY",
+      "x": 12,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_32",
+      "name": "ROUTE 32",
+      "x": 12,
+      "y": 5,
+      "width": 1,
+      "height": 6
+    },
+    {
+      "id": "MAPSEC_ROUTE_33",
+      "name": "ROUTE 33",
+      "x": 11,
+      "y": 13,
+      "width": 2,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_AZALEA_TOWN",
+      "name": "AZALEA TOWN",
+      "x": 10,
+      "y": 13,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_UNION_CAVE",
+      "name": "UNION CAVE",
+      "x": 12,
+      "y": 11,
+      "width": 1,
+      "height": 2
+    },
+    {
+      "id": "MAPSEC_ILEX_FOREST",
+      "name": "ILEX FOREST",
+      "x": 8,
+      "y": 12,
+      "width": 2,
+      "height": 2
+    },
+    {
+      "id": "MAPSEC_ROUTE_34",
+      "name": "ROUTE 34",
+      "x": 8,
+      "y": 10,
+      "width": 1,
+      "height": 2
+    },
+    {
+      "id": "MAPSEC_GOLDENROD_CITY",
+      "name": "GOLDENROD CITY",
+      "x": 8,
+      "y": 8,
+      "width": 1,
+      "height": 2
+    },
+    {
+      "id": "MAPSEC_ROUTE_35",
+      "name": "ROUTE 35",
+      "x": 8,
+      "y": 5,
+      "width": 1,
+      "height": 3
+    },
+    {
+      "id": "MAPSEC_ROUTE_36",
+      "name": "ROUTE 36",
+      "x": 9,
+      "y": 4,
+      "width": 3,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_37",
+      "name": "ROUTE 37",
+      "x": 10,
+      "y": 3,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ECRUTEAK_CITY",
+      "name": "ECRUTEAK CITY",
+      "x": 10,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_38",
+      "name": "ROUTE 38",
+      "x": 7,
+      "y": 2,
+      "width": 3,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_39",
+      "name": "ROUTE 39",
+      "x": 6,
+      "y": 2,
+      "width": 1,
+      "height": 2
+    },
+    {
+      "id": "MAPSEC_OLIVINE_CITY",
+      "name": "OLIVINE CITY",
+      "x": 6,
+      "y": 4,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_42",
+      "name": "ROUTE 42",
+      "x": 11,
+      "y": 2,
+      "width": 4,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_MAHOGANY_TOWN",
+      "name": "MAHOGANY TOWN",
+      "x": 15,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_43",
+      "name": "ROUTE 43",
+      "x": 15,
+      "y": 1,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LAKE_OF_RAGE",
+      "name": "LAKE OF RAGE",
+      "x": 15,
+      "y": 0,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_44",
+      "name": "ROUTE 44",
+      "x": 16,
+      "y": 2,
+      "width": 2,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_46",
+      "name": "ROUTE 46",
+      "x": 17,
+      "y": 6,
+      "width": 1,
+      "height": 4
+    },
+    {
+      "id": "MAPSEC_ROUTE_45",
+      "name": "ROUTE 45",
+      "x": 18,
+      "y": 3,
+      "width": 1,
+      "height": 4
+    },
+    {
+      "id": "MAPSEC_BLACKTHORN_CITY",
+      "name": "BLACKTHORN CITY",
+      "x": 18,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_40",
+      "name": "ROUTE 40",
+      "x": 5,
+      "y": 4,
+      "width": 1,
+      "height": 5
+    },
+    {
+      "id": "MAPSEC_ROUTE_41",
+      "name": "ROUTE 41",
+      "x": 5,
+      "y": 9,
+      "width": 1,
+      "height": 3
+    },
+    {
+      "id": "MAPSEC_CIANWOOD_CITY",
+      "name": "CIANWOOD CITY",
+      "x": 4,
+      "y": 11,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_27",
+      "name": "ROUTE 27",
+      "x": 20,
+      "y": 10,
+      "width": 4,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_26",
+      "name": "ROUTE 26",
+      "x": 24,
+      "y": 6,
+      "width": 1,
+      "height": 5
+    },
+    {
+      "id": "MAPSEC_DARK_CAVE",
+      "name": "DARK CAVE",
+      "x": 15,
+      "y": 4,
+      "width": 3,
+      "height": 2
+    },
+    {
+      "id": "MAPSEC_ICE_PATH",
+      "name": "ICE PATH",
+      "x": 17,
+      "y": 1,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_MT_MORTAR",
+      "name": "MT. MORTAR",
+      "x": 12,
+      "y": 1,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_TOHJO_FALLS",
+      "name": "TOHJO FALLS",
+      "x": 20,
+      "y": 9,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_28",
+      "name": "ROUTE 28",
+      "x": 21,
+      "y": 5,
+      "width": 3,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_47",
+      "name": "ROUTE 47",
+      "x": 2,
+      "y": 11,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ROUTE_48",
+      "name": "ROUTE 48",
+      "x": 2,
+      "y": 10,
+      "width": 1,
+      "height": 1
     }
   ]
 }
