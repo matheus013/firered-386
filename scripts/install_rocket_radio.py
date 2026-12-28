@@ -89,8 +89,13 @@ def install(game, hns):
                     object_events=[],bg_events=[],coord_events=[],connections=None,
                     allow_running=True,allow_escaping=False,floor_number=int(source[-2])*(-1 if hideout else 1))
         folder = data/'maps'/name
+        if (folder/'map.json').exists():
+            current = read(folder/'map.json')
+            for field in ('object_events', 'coord_events', 'bg_events'):
+                area[field] = current[field]
         write(folder/'map.json',area)
-        (folder/'scripts.inc').write_bytes((name+'_MapScripts::\n\t.byte 0\n').encode())
+        if not (folder/'scripts.inc').exists():
+            (folder/'scripts.inc').write_bytes((name+'_MapScripts::\n\t.byte 0\n').encode())
         register_map(groups,JOHTO_ROOMS,name)
         include = f'\t.include "data/maps/{name}/scripts.inc"\n'
         if include not in scripts:
