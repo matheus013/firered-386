@@ -28,7 +28,8 @@ def write(path, data):
     path.write_bytes((json.dumps(data, indent=2, ensure_ascii=False) + '\n').encode())
 
 
-def install_tiles(game, source, used, *, secondary='generic_building', target_name='house', behaviors=BEHAVIORS):
+def install_tiles(game, source, used, *, secondary='generic_building', target_name='house', behaviors=BEHAVIORS,
+                  general=False):
     root = source / 'data/tilesets'
     folder = root / 'secondary' / secondary
     target = game / 'data/tilesets/secondary' / ('hoenn_pilot_' + target_name)
@@ -36,13 +37,15 @@ def install_tiles(game, source, used, *, secondary='generic_building', target_na
     attrs = words((folder / 'metatile_attributes.bin').read_bytes())
     names = behavior_names(source / 'include/constants/metatile_behaviors.h')
     src = Image.open(folder / 'tiles.png')
-    primary = Image.open(root / 'primary/building/tiles.png')
-    dst_primary = Image.open(game / 'data/tilesets/primary/hoenn_pilot_building/tiles.png')
-    dst_meta = (game / 'data/tilesets/primary/hoenn_pilot_building/metatiles.bin').read_bytes()
-    src_meta = (root / 'primary/building/metatiles.bin').read_bytes()
+    src_base = root / ('primary/general' if general else 'primary/building')
+    dst_base = game / 'data/tilesets/primary' / ('hoenn_pilot' if general else 'hoenn_pilot_building')
+    primary = Image.open(src_base / 'tiles.png')
+    dst_primary = Image.open(dst_base / 'tiles.png')
+    dst_meta = (dst_base / 'metatiles.bin').read_bytes()
+    src_meta = (src_base / 'metatiles.bin').read_bytes()
     pal = palettes(folder)
-    old_pal = {**palettes(root / 'primary/building'), **{i: pal[i] for i in range(6, 12)}}
-    new_pal = {**palettes(game / 'data/tilesets/primary/hoenn_pilot_building'),
+    old_pal = {**palettes(src_base), **{i: pal[i] for i in range(6, 12)}}
+    new_pal = {**palettes(dst_base),
                **{i+1: pal[i] for i in range(6, 12)}}
     ids = sorted(i-512 for i in used if i >= 512)
     parts = [old[i*16:i*16+16] for i in ids]

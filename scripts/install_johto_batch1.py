@@ -29,7 +29,7 @@ TOWNS = [
      'mart': ['ITEM_POKE_BALL', 'ITEM_POTION', 'ITEM_ESCAPE_ROPE', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL',
               'ITEM_AWAKENING', 'ITEM_X_DEFEND', 'ITEM_X_ATTACK', 'ITEM_X_SPEED'],
      'heal': (39, 46), 'flag': 'FLAG_0x8C8',
-     'closed': ['SproutTower_1F', 'VioletCity_TrainerSchool', 'VioletCity_Gym']},
+     'closed': ['SproutTower_1F', 'VioletCity_Gym']},
     # Batch 3: the Pokemon Center at the south end of Route 32 (no Mart, no Fly, like FireRed's route centers).
     {'town': 'Route32', 'doors': [((25, 84), 'PokemonCenter_1F')], 'mart': None, 'heal': (25, 85), 'flag': None, 'section': 'MAPSEC_ROUTE_32',
      'closed': ['Gate_RuinsOfAlph_Route32', 'UnionCave_1F']},
@@ -38,7 +38,7 @@ TOWNS = [
      'mart': ['ITEM_POKE_BALL', 'ITEM_POTION', 'ITEM_SUPER_POTION', 'ITEM_ESCAPE_ROPE', 'ITEM_REPEL', 'ITEM_ANTIDOTE',
               'ITEM_PARALYZE_HEAL'],
      'heal': (31, 16), 'flag': 'FLAG_0x8C9',
-     'closed': ['SlowpokeWell_B1F', 'Gate_AzaleaTown_IlexForest', 'AzaleaTown_KurtsHouse', 'AzaleaTown_Gym', 'UnionCave_1F']},
+     'closed': ['SlowpokeWell_B1F', 'Gate_AzaleaTown_IlexForest', 'AzaleaTown_Gym', 'UnionCave_1F']},
     # Batch 6: Goldenrod City. The Dept. Store door leads to FireRed's Mart layout with the HGSS 2F list
     # (a one-floor stand-in for the five-floor store).
     {'town': 'GoldenrodCity', 'doors': [((28, 36), 'PokemonCenter_1F'), ((39, 36), 'Mart')],
@@ -47,7 +47,7 @@ TOWNS = [
               'ITEM_ESCAPE_ROPE', 'ITEM_REPEL', 'ITEM_SUPER_REPEL'],
      'heal': (28, 37), 'flag': 'FLAG_0x8CA',
      'closed': ['Gate_GoldenrodCity_Route35', 'GoldenrodCity_UndergroundEntrance', 'GoldenrodCity_Gym',
-                'GoldenrodCity_FlowerShop', 'GoldenrodCity_RadioTower_1F', 'GoldenrodCity_TrainStation',
+                'GoldenrodCity_RadioTower_1F', 'GoldenrodCity_TrainStation',
                 'GoldenrodCity_GameCorner', 'GoldenrodCity_BillsHouse', 'GoldenrodCity_BikeShop']},
     # Batch 8: Ecruteak City (Johto NorthWest primary tileset).
     {'town': 'EcruteakCity', 'doors': [((39, 47), 'PokemonCenter_1F'), ((48, 40), 'Mart')],

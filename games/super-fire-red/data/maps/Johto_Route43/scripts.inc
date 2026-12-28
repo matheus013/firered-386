@@ -105,10 +105,7 @@ Johto_Route43_Text_FisherMarvinBeaten::
 
 @ HNS_modern data/maps/Route43/scripts.inc: Route43_Text_FisherMarvinAfter
 Johto_Route43_Text_FisherMarvinAfter::
-	.string "Kurt's Lure Ball is the best for\n"
-	.string "catching hooked Pokémon.\p"
-	.string "It's much more effective than a\n"
-	.string "Ultra Ball.$"
+	.string "I buy NET BALLS from Kurt.\nThey work well on Water types.$"
 
 @ HNS_modern data/maps/Route43/scripts.inc: Route43_Text_PokemaniacRonSeen
 Johto_Route43_Text_PokemaniacRonSeen::

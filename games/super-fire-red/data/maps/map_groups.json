@@ -941,7 +941,10 @@
     "Johto_BlackthornCity_House3",
     "Johto_CianwoodCity_House1",
     "Johto_CianwoodCity_House2",
-    "Johto_CianwoodCity_House3"
+    "Johto_CianwoodCity_House3",
+    "Johto_VioletCity_TrainerSchool",
+    "Johto_AzaleaTown_KurtsHouse",
+    "Johto_GoldenrodCity_FlowerShop"
   ],
   "gMapGroup_HoennInteriors": [
     "Hoenn_PacifidlogTown_House1",
@@ -1026,6 +1029,10 @@
     "Hoenn_RustboroCity_Flat2_1F",
     "Hoenn_RustboroCity_Flat2_2F",
     "Hoenn_RustboroCity_Flat2_3F",
-    "Hoenn_RustboroCity_PokemonSchool"
+    "Hoenn_RustboroCity_PokemonSchool",
+    "Hoenn_LavaridgeTown_HerbShop",
+    "Hoenn_SlateportCity_PokemonFanClub",
+    "Hoenn_SlateportCity_SternsShipyard_1F",
+    "Hoenn_SlateportCity_SternsShipyard_2F"
   ]
 }

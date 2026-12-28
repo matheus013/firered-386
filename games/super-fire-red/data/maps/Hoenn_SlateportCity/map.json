@@ -269,6 +269,20 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_SLATEPORT_CITY_OCEANIC_MUSEUM_1F",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 4,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_SLATEPORT_CITY_POKEMON_FAN_CLUB",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 26,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_SLATEPORT_CITY_STERNS_SHIPYARD_1F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

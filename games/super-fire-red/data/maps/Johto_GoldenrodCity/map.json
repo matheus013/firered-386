@@ -202,6 +202,13 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_GOLDENROD_CITY_HOUSE3",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 44,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_GOLDENROD_CITY_FLOWER_SHOP",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

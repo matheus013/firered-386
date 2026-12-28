@@ -90,12 +90,7 @@ Johto_Route35_Text_BirdKeeperBryanBeaten::
 
 @ HNS_modern data/maps/Route35/scripts.inc: Route35_Text_BirdKeeperBryanAfter
 Johto_Route35_Text_BirdKeeperBryanAfter::
-	.string "Some Pokémon flee right away.\p"
-	.string "Try catching them with Kurt's\n"
-	.string "Fast Ball.\p"
-	.string "Whenever I find a Aspear Berry, I\n"
-	.string "take it to Kurt.\p"
-	.string "He turns it into a custom Ball.$"
+	.string "Kurt stocks TIMER BALLS.\nThey help in long battles.$"
 
 @ HNS_modern data/maps/Route35/scripts.inc: Route35_Text_PicnickerBrookeSeen
 Johto_Route35_Text_PicnickerBrookeSeen::

@@ -60,9 +60,7 @@ Johto_AzaleaTown_Text_Youngster::
 
 @ HNS_modern data/maps/AzaleaTown/scripts.inc: AzaleaTown_Text_Teacher
 Johto_AzaleaTown_Text_Teacher::
-	.string "Did you come to get Kurt to make\n"
-	.string "some Balls?\p"
-	.string "A lot of people do just that.$"
+	.string "Looking for special BALLS?\nKurt sells them at his house.$"
 
 @ HNS_modern data/maps/AzaleaTown/scripts.inc: AzaleaTown_Text_GymSign
 Johto_AzaleaTown_Text_GymSign::

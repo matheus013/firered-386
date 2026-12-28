@@ -1199,6 +1199,12 @@ def main():
                 lines, where = source_text(repo, label)
                 if label == 'Route30_Text_Mailbox':
                     lines = [r"Mr. Pokémon's House\nFriendship checks inside.$"]
+                elif label == 'Route35_Text_BirdKeeperBryanAfter':
+                    lines = [r"Kurt stocks TIMER BALLS.\nThey help in long battles.$"]
+                elif label == 'Route43_Text_FisherMarvinAfter':
+                    lines = [r"I buy NET BALLS from Kurt.\nThey work well on Water types.$"]
+                elif label == 'AzaleaTown_Text_Teacher':
+                    lines = [r"Looking for special BALLS?\nKurt sells them at his house.$"]
                 check_charmap(''.join(lines), charmap, label)
                 texts[local] = (lines, where, label)
             return local

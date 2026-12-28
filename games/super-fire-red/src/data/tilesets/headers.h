@@ -1516,3 +1516,36 @@ const struct Tileset gTileset_HoennPilotSchool =
     .metatileAttributes = gMetatileAttributes_HoennPilotSchool,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotHerbalist =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotHerbalist,
+    .palettes = gTilesetPalettes_HoennPilotHerbalist,
+    .metatiles = gMetatiles_HoennPilotHerbalist,
+    .metatileAttributes = gMetatileAttributes_HoennPilotHerbalist,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotFanclub =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotFanclub,
+    .palettes = gTilesetPalettes_HoennPilotFanclub,
+    .metatiles = gMetatiles_HoennPilotFanclub,
+    .metatileAttributes = gMetatileAttributes_HoennPilotFanclub,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotShipyard =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotShipyard,
+    .palettes = gTilesetPalettes_HoennPilotShipyard,
+    .metatiles = gMetatiles_HoennPilotShipyard,
+    .metatileAttributes = gMetatileAttributes_HoennPilotShipyard,
+    .callback = NULL,
+};

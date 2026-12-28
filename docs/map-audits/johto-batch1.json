@@ -199,7 +199,6 @@
       "world_map_flag": "FLAG_WORLD_MAP_VIOLET_CITY",
       "closed_doors": [
         "SproutTower_1F",
-        "VioletCity_TrainerSchool",
         "VioletCity_Gym"
       ]
     },
@@ -225,7 +224,6 @@
       "closed_doors": [
         "SlowpokeWell_B1F",
         "Gate_AzaleaTown_IlexForest",
-        "AzaleaTown_KurtsHouse",
         "AzaleaTown_Gym",
         "UnionCave_1F"
       ]
@@ -241,7 +239,6 @@
         "Gate_GoldenrodCity_Route35",
         "GoldenrodCity_UndergroundEntrance",
         "GoldenrodCity_Gym",
-        "GoldenrodCity_FlowerShop",
         "GoldenrodCity_RadioTower_1F",
         "GoldenrodCity_TrainStation",
         "GoldenrodCity_GameCorner",

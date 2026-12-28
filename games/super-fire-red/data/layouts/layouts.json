@@ -6930,6 +6930,54 @@
       "secondary_tileset": "gTileset_HoennPilotSchool",
       "blockdata_filepath": "data/layouts/Hoenn_RustboroCity_PokemonSchool/map.bin",
       "border_filepath": "data/layouts/Hoenn_RustboroCity_PokemonSchool/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_LAVARIDGE_TOWN_HERB_SHOP",
+      "name": "Hoenn_LavaridgeTown_HerbShop_Layout",
+      "width": 11,
+      "height": 8,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotHerbalist",
+      "blockdata_filepath": "data/layouts/Hoenn_LavaridgeTown_HerbShop/map.bin",
+      "border_filepath": "data/layouts/Hoenn_LavaridgeTown_HerbShop/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_SLATEPORT_CITY_POKEMON_FAN_CLUB",
+      "name": "Hoenn_SlateportCity_PokemonFanClub_Layout",
+      "width": 14,
+      "height": 11,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotFanclub",
+      "blockdata_filepath": "data/layouts/Hoenn_SlateportCity_PokemonFanClub/map.bin",
+      "border_filepath": "data/layouts/Hoenn_SlateportCity_PokemonFanClub/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_SLATEPORT_CITY_STERNS_SHIPYARD_1F",
+      "name": "Hoenn_SlateportCity_SternsShipyard_1F_Layout",
+      "width": 21,
+      "height": 15,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotShipyard",
+      "blockdata_filepath": "data/layouts/Hoenn_SlateportCity_SternsShipyard_1F/map.bin",
+      "border_filepath": "data/layouts/Hoenn_SlateportCity_SternsShipyard_1F/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_SLATEPORT_CITY_STERNS_SHIPYARD_2F",
+      "name": "Hoenn_SlateportCity_SternsShipyard_2F_Layout",
+      "width": 17,
+      "height": 15,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotShipyard",
+      "blockdata_filepath": "data/layouts/Hoenn_SlateportCity_SternsShipyard_2F/map.bin",
+      "border_filepath": "data/layouts/Hoenn_SlateportCity_SternsShipyard_2F/border.bin"
     }
   ]
 }

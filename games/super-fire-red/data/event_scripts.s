@@ -705,6 +705,9 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_CianwoodCity_House1/scripts.inc"
 	.include "data/maps/Johto_CianwoodCity_House2/scripts.inc"
 	.include "data/maps/Johto_CianwoodCity_House3/scripts.inc"
+	.include "data/maps/Johto_VioletCity_TrainerSchool/scripts.inc"
+	.include "data/maps/Johto_AzaleaTown_KurtsHouse/scripts.inc"
+	.include "data/maps/Johto_GoldenrodCity_FlowerShop/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"
@@ -1673,3 +1676,7 @@ Text_TestMsg::
 	.include "data/maps/Hoenn_RustboroCity_Flat2_2F/scripts.inc"
 	.include "data/maps/Hoenn_RustboroCity_Flat2_3F/scripts.inc"
 	.include "data/maps/Hoenn_RustboroCity_PokemonSchool/scripts.inc"
+	.include "data/maps/Hoenn_LavaridgeTown_HerbShop/scripts.inc"
+	.include "data/maps/Hoenn_SlateportCity_PokemonFanClub/scripts.inc"
+	.include "data/maps/Hoenn_SlateportCity_SternsShipyard_1F/scripts.inc"
+	.include "data/maps/Hoenn_SlateportCity_SternsShipyard_2F/scripts.inc"

@@ -179,6 +179,13 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_VIOLET_CITY_HOUSE2",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 39,
+      "y": 36,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_VIOLET_CITY_TRAINER_SCHOOL",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

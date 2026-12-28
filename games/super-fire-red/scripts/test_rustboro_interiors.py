@@ -10,8 +10,8 @@ F1, F2, SCHOOL = (CITY+'_'+tag for tag in ('FLAT1_', 'FLAT2_', 'POKEMON_SCHOOL')
 
 
 class Walk:
-    def __init__(self, x, y, room, mat):
-        self.start = CITY,x,y
+    def __init__(self, x, y, room, mat, city=CITY):
+        self.start = city,x,y
         self.path = [self.start, ('UP',room,*mat)]
         self.actions = []
 

@@ -109,6 +109,29 @@ def devon_staff(header, floor):
     return '\n'.join(scripts).rstrip()+'\n'
 
 
+# FireRed has no secret-base store. Use its twelve stationery designs as gifts.
+STATIONERY = {
+    'FarLeft': ('ORANGE','WOOD','TROPIC'),
+    'MidLeft': ('GLITTER','BEAD','FAB'),
+    'MidRight': ('HARBOR','WAVE','DREAM'),
+    'FarRight': ('RETRO','MECH','SHADOW'),
+}
+
+
+def reception(header, template):
+    content = ''
+    for x,role,lines in (
+        (8,'Directory', r'2F: Supplies   3F: Training\n4F: TMs   5F: MAIL'),
+        (10,'Rooftop', r'The lift stops at 5F. Take the\nstairs up to the drink machines.'),
+    ):
+        label = header['name']+'_'+role
+        header['object_events'].append(dict(template,x=x,y=2,graphics_id='OBJ_EVENT_GFX_BEAUTY',
+            movement_type='MOVEMENT_TYPE_FACE_DOWN',script=label))
+        content += (f'\n{label}::\n\tmsgbox {label}_Text_Tip, MSGBOX_NPC\n\tend\n'
+                    f'\n{label}_Text_Tip::\n\t.string "{lines}$"\n')
+    return content
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
@@ -218,20 +241,27 @@ def main():
                         content += (f'\nLilycoveLift_To{dest_floor}F::\n'
                                     f'\twarp MAP_HOENN_LILYCOVE_CITY_DEPARTMENT_STORE_{dest_floor}F, 2, 2\n'
                                     '\twaitstate\n\treleaseall\n\tend\n')
-            if secondary=='shop' and 2<=floor<=4:
+            if secondary == 'shop' and floor == 1:
+                content += reception(header, read(data/'maps/Hoenn_MossdeepCity_Mart/map.json')['object_events'][0])
+            if secondary == 'shop' and 2 <= floor <= 5:
                 template = read(data/'maps/Hoenn_MossdeepCity_Mart/map.json')['object_events'][0]
                 source = (src/f"data/maps/{h['name']}/scripts.inc").read_text(encoding='utf8')
                 items = (game/'include/constants/items.h').read_text()
-                for side in ('Left','Right'):
+                for side in (STATIONERY if floor == 5 else ('Left','Right')):
                     obj = next(o for o in h['object_events'] if o['script'].endswith('Clerk'+side))
                     label = name+'_Clerk'+side
                     header['object_events'].append(dict(template,x=obj['x'],y=obj['y'],script=label,
-                        movement_type='MOVEMENT_TYPE_FACE_DOWN' if floor==3 else 'MOVEMENT_TYPE_FACE_UP'))
-                    block = source.split(obj['script']+'::')[1].split('pokemartlistend')[0]
+                        movement_type='MOVEMENT_TYPE_FACE_DOWN' if obj['y']==2 else 'MOVEMENT_TYPE_FACE_UP'))
+                    if floor == 5:
+                        stock = ['ITEM_'+design+'_MAIL' for design in STATIONERY[side]]
+                    else:
+                        block = source.split(obj['script']+'::')[1].split('pokemartlistend')[0]
+                        stock = re.findall(r'\.2byte (ITEM_\w+)',block)
+                    assert stock, label
                     content += (f'\n{label}::\n\tgoto_if_questlog EventScript_ReleaseEnd\n\tlock\n\tfaceplayer\n'
                                 f'\tmessage Text_MayIHelpYou\n\twaitmessage\n\tpokemart {label}_Items\n'
                                 f'\tmsgbox Text_PleaseComeAgain\n\trelease\n\tend\n\n\t.align 2\n{label}_Items::\n')
-                    for item in re.findall(r'\.2byte (ITEM_\w+)',block):
+                    for item in stock:
                         if item.startswith('ITEM_TM_'):
                             item = re.search(r'\bITEM_TM\d+_'+item[8:]+r'\b',items)[0]
                         content += f'\t.2byte {item}\n'

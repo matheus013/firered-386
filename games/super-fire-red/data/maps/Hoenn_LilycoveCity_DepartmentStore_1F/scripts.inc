@@ -42,3 +42,17 @@ LilycoveLift_To5F::
 	waitstate
 	releaseall
 	end
+
+Hoenn_LilycoveCity_DepartmentStore_1F_Directory::
+	msgbox Hoenn_LilycoveCity_DepartmentStore_1F_Directory_Text_Tip, MSGBOX_NPC
+	end
+
+Hoenn_LilycoveCity_DepartmentStore_1F_Directory_Text_Tip::
+	.string "2F: Supplies   3F: Training\n4F: TMs   5F: MAIL$"
+
+Hoenn_LilycoveCity_DepartmentStore_1F_Rooftop::
+	msgbox Hoenn_LilycoveCity_DepartmentStore_1F_Rooftop_Text_Tip, MSGBOX_NPC
+	end
+
+Hoenn_LilycoveCity_DepartmentStore_1F_Rooftop_Text_Tip::
+	.string "The lift stops at 5F. Take the\nstairs up to the drink machines.$"

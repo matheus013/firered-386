@@ -11,6 +11,8 @@ COUNTERS = [
     (2, 7, 'POKE_BALL'), (2, 10, 'POTION'),
     (3, 8, 'PROTEIN'), (3, 10, 'X_SPEED'),
     (4, 7, 'TM38_FIRE_BLAST'), (4, 9, 'TM17_PROTECT'),
+    (5, 7, 'ORANGE_MAIL'), (5, 9, 'GLITTER_MAIL'),
+    (5, 15, 'HARBOR_MAIL'), (5, 17, 'RETRO_MAIL'),
 ]
 
 
@@ -29,11 +31,16 @@ def trip(floor, x):
     walk('LLL')
     if floor >= 3:
         route.append(('UP',SHOP+'3F',13,2))
-    if floor == 4:
+    if floor >= 4:
         walk('RRR')
         route.append(('UP',SHOP+'4F',16,2))
         walk('LLL')
-    walk('LDD'+'L'*(12-x))
+    if floor == 5:
+        route.append(('UP',SHOP+'5F',13,2))
+    if x <= 12:
+        walk('LDD'+'L'*(12-x))
+    else:
+        walk('DD'+'R'*(x-13))
     back = []
     for previous, current in zip(route,route[1:]):
         room, a, b = previous[-3:]
@@ -48,6 +55,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
     parser.add_argument('--en', action='store_true')
+    parser.add_argument('--stationery', action='store_true')
     args = parser.parse_args()
     build = args.build.resolve()
     if build == driver.GAME or not (build/'pokefirered.elf').exists() or driver.ACTIVE:
@@ -56,9 +64,11 @@ def main():
     out.mkdir(exist_ok=True)
     paths, cases = [], []
     for floor,x,item in COUNTERS:
+        if args.stationery and floor != 5:
+            continue
         path, stop = trip(floor,x)
         paths.append(path)
-        cases.append('{%d, ITEM_%s, DPAD_%s}' % (stop,item,'UP' if floor==3 else 'DOWN'))
+        cases.append('{%d, ITEM_%s, DPAD_%s}' % (stop,item,'UP' if floor==3 or (floor==5 and x<12) else 'DOWN'))
     probe = '''
     static const struct {u16 stop, item, face;} counters[] = {
         %s
@@ -75,15 +85,16 @@ def main():
     setup = '#include "game_settings.h"\n#include "money.h"\n#include "nuzlocke.h"\nextern volatile u32 gPilotCase;\n'
     setup += driver.replace_once(driver.SETUP,'    WarpIntoMap();','''
     WarpIntoMap();
-    Nuzlocke_ChooseMode(gPilotCase > 6 ? GAME_MODE_HARDCORE : GAME_MODE_NORMAL);
+    Nuzlocke_ChooseMode(gPilotCase > NUM_COUNTERS ? GAME_MODE_HARDCORE : GAME_MODE_NORMAL);
     SetMoney(&gSaveBlock1Ptr->money, 10000);
     GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;''')
+    setup = setup.replace('NUM_COUNTERS',str(len(cases)))
     if args.en:
         setup = setup.replace('GAME_LANGUAGE_PTBR','GAME_LANGUAGE_EN')
     with patch.object(driver,'HOOK',hook), patch.object(driver,'SETUP',setup):
         run_paths(build,out,paths*2)
-    for i in range(1,13):
+    for i in range(1,2*len(cases)+1):
         assert (out/f'sea-case{i}-step82.png').is_file(), i
 
 
