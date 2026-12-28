@@ -960,7 +960,10 @@
     "Johto_GoldenrodCity_DepartmentStore_2F",
     "Johto_GoldenrodCity_DepartmentStore_3F",
     "Johto_GoldenrodCity_DepartmentStore_4F",
-    "Johto_GoldenrodCity_DepartmentStore_5F"
+    "Johto_GoldenrodCity_DepartmentStore_5F",
+    "Johto_GoldenrodCity_Underground",
+    "Johto_GoldenrodCity_UndergroundNorth",
+    "Johto_GoldenrodCity_UndergroundSouth"
   ],
   "gMapGroup_HoennInteriors": [
     "Hoenn_PacifidlogTown_House1",

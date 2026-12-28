@@ -13,6 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Johto_GoldenrodCity_UndergroundNorth_Text_Direction': 'O túnel leva ao sul.\nPergunte sobre amizade lá embaixo.',
+    'Johto_GoldenrodCity_UndergroundSouth_Text_Direction': 'O túnel leva ao norte.\nA loja de ervas fica lá embaixo.',
+    'Johto_GoldenrodCity_Underground_Text_Herbs': 'Ervas amargas podem reduzir\na amizade. O que deseja?',
+    'Johto_GoldenrodCity_Underground_Text_Bond0': 'Seu primeiro POKéMON está triste.\nTente passear com ele.',
+    'Johto_GoldenrodCity_Underground_Text_Bond1': 'Seu primeiro POKéMON desconfia\nde você. Proteja-o nas lutas.',
+    'Johto_GoldenrodCity_Underground_Text_Bond2': 'Seu primeiro POKéMON começa\na se sentir em casa com você.',
+    'Johto_GoldenrodCity_Underground_Text_Bond3': 'Seu primeiro POKéMON gosta de\nvocê. Continuem viajando juntos!',
+    'Johto_GoldenrodCity_Underground_Text_Bond4': 'Seu primeiro POKéMON confia em\nvocê. Que bela dupla!',
+    'Johto_GoldenrodCity_Underground_Text_Bond5': 'Seu primeiro POKéMON adora você.\nVocês são grandes amigos!',
+    'Johto_GoldenrodCity_Underground_Text_Bond6': 'Seu primeiro POKéMON não poderia\namar mais você. Amigos para sempre!',
     'GoldenrodLift_Text_Directory': '2F Batalha   3F Vitaminas\n4F Pedras   5F Bebidas',
     'Johto_GoldenrodCity_DepartmentStore_2F_Text_Welcome': '2F: Itens de batalha\nO que deseja?',
     'Johto_GoldenrodCity_DepartmentStore_3F_Text_Welcome': '3F: Vitaminas\nO que deseja?',

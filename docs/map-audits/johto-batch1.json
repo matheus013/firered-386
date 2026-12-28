@@ -236,7 +236,6 @@
       "world_map_flag": "FLAG_WORLD_MAP_GOLDENROD_CITY",
       "closed_doors": [
         "Gate_GoldenrodCity_Route35",
-        "GoldenrodCity_UndergroundEntrance",
         "GoldenrodCity_Gym",
         "GoldenrodCity_TrainStation",
         "GoldenrodCity_GameCorner"

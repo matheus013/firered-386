@@ -45,7 +45,7 @@ TOWNS = [
               'ITEM_REVIVE', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL', 'ITEM_AWAKENING', 'ITEM_BURN_HEAL', 'ITEM_ICE_HEAL',
               'ITEM_ESCAPE_ROPE', 'ITEM_REPEL', 'ITEM_SUPER_REPEL'],
      'heal': (28, 37), 'flag': 'FLAG_0x8CA',
-     'closed': ['Gate_GoldenrodCity_Route35', 'GoldenrodCity_UndergroundEntrance', 'GoldenrodCity_Gym',
+     'closed': ['Gate_GoldenrodCity_Route35', 'GoldenrodCity_Gym',
                 'GoldenrodCity_TrainStation',
                 'GoldenrodCity_GameCorner']},
     # Batch 8: Ecruteak City (Johto NorthWest primary tileset).

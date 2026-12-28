@@ -724,6 +724,9 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_GoldenrodCity_DepartmentStore_3F/scripts.inc"
 	.include "data/maps/Johto_GoldenrodCity_DepartmentStore_4F/scripts.inc"
 	.include "data/maps/Johto_GoldenrodCity_DepartmentStore_5F/scripts.inc"
+	.include "data/maps/Johto_GoldenrodCity_Underground/scripts.inc"
+	.include "data/maps/Johto_GoldenrodCity_UndergroundNorth/scripts.inc"
+	.include "data/maps/Johto_GoldenrodCity_UndergroundSouth/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"

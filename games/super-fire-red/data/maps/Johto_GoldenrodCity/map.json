@@ -230,6 +230,20 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_GOLDENROD_CITY_RADIO_TOWER_1F",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_GOLDENROD_CITY_UNDERGROUND_NORTH",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 21,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_GOLDENROD_CITY_UNDERGROUND_SOUTH",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

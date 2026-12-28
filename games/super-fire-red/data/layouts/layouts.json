@@ -7338,6 +7338,18 @@
       "secondary_tileset": "gTileset_DepartmentStore",
       "border_filepath": "data/layouts/Johto_GoldenrodCity_DepartmentStore_5F/border.bin",
       "blockdata_filepath": "data/layouts/Johto_GoldenrodCity_DepartmentStore_5F/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_GOLDENROD_CITY_UNDERGROUND",
+      "name": "Johto_GoldenrodCity_Underground_Layout",
+      "width": 8,
+      "height": 31,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_UndergroundPath",
+      "border_filepath": "data/layouts/Johto_GoldenrodCity_Underground/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_GoldenrodCity_Underground/map.bin"
     }
   ]
 }
