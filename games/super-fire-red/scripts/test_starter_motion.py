@@ -22,6 +22,7 @@ GROUND = {
     'slither': 'ekans arbok seviper dratini dragonair dunsparce caterpie weedle wurmple',
     'control': 'rattata',
 }
+CAVES = {'brace': 'larvitar onix graveler sudowoodo nosepass torkoal marowak pinsir granbull', 'peek': 'diglett dugtrio trapinch nincada geodude gligar', 'control': 'rattata'}
 REEF = {
     'drift': 'horsea seadra kingdra tentacool tentacruel staryu starmie gyarados mantine milotic huntail gorebyss kyogre surskit',
     'pulse': 'ditto grimer muk gulpin swalot wobbuffet slugma magcargo octillery lileep cradily corsola omastar',
@@ -128,9 +129,14 @@ def expected(family, tick, horizontal=False):
     frame = (tick // 16) % 2
     if not 28 <= tick < 68 or family == 'control':
         return 0, 0, frame, 1
-    if family in ('drift', 'pulse'):
+    if family in ('drift', 'pulse', 'brace', 'peek'):
         i = (tick - 28) // 2 % 10
         direction = -1 if tick < 48 or horizontal else 1
+        if family == 'brace':
+            return direction * min(i // 2, 2, (10-i) // 2), int(i in (3, 4)), int(2 <= i <= 7), 1
+        if family == 'peek':
+            look = int(3 <= i <= 6)
+            return direction * look, min(i, 3, max(0, 8-i)), look, 1
         if family == 'drift':
             dx = int(1 <= i <= 8) + int(3 <= i <= 7)
             lift = int(3 <= i <= 8) + int(5 <= i <= 7)
@@ -216,6 +222,7 @@ def main():
         'shore': (SHORE, [('feebas','splash'), ('paras','sidestep')]),
         'grove': (GROVE, [('roselia','sway'), ('mankey','jab')]),
         'hills': (HILLS, [('minun','scurry'), ('rhydon','stomp')]),
+        'caves': (CAVES, [('onix','brace'), ('trapinch','peek')]),
         'reef': (REEF, [('mantine','drift'), ('swalot','pulse')]),
         'meadow': (MEADOW, [('raikou','prance'), ('gardevoir','focus')]),
         'frost': (FROST, [('togepi','shiver'), ('cloyster','rock')]),

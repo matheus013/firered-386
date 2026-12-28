@@ -197,11 +197,28 @@ enum {
     MOTION_FOCUS,
     MOTION_DRIFT,
     MOTION_PULSE,
+    MOTION_BRACE,
+    MOTION_PEEK,
     FLIGHT_HOVER,
     FLIGHT_GLIDE,
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
+    [SPECIES_LARVITAR] = MOTION_BRACE,
+    [SPECIES_ONIX] = MOTION_BRACE,
+    [SPECIES_GRAVELER] = MOTION_BRACE,
+    [SPECIES_SUDOWOODO] = MOTION_BRACE,
+    [SPECIES_NOSEPASS] = MOTION_BRACE,
+    [SPECIES_TORKOAL] = MOTION_BRACE,
+    [SPECIES_MAROWAK] = MOTION_BRACE,
+    [SPECIES_PINSIR] = MOTION_BRACE,
+    [SPECIES_GRANBULL] = MOTION_BRACE,
+    [SPECIES_DIGLETT] = MOTION_PEEK,
+    [SPECIES_DUGTRIO] = MOTION_PEEK,
+    [SPECIES_TRAPINCH] = MOTION_PEEK,
+    [SPECIES_NINCADA] = MOTION_PEEK,
+    [SPECIES_GEODUDE] = MOTION_PEEK,
+    [SPECIES_GLIGAR] = MOTION_PEEK,
     [SPECIES_HORSEA] = MOTION_DRIFT,
     [SPECIES_SEADRA] = MOTION_DRIFT,
     [SPECIES_KINGDRA] = MOTION_DRIFT,
@@ -772,6 +789,24 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
         phase -= ARRAY_COUNT(sCoil);
         if (sprite->sLeaderX == sprite->sTrailX)
             direction = -direction;
+    }
+    if (motion == MOTION_BRACE)
+    {
+        // Shift weight over the planted foot before stepping back.
+        static const u8 sWeight[] = {0, 0, 1, 1, 2, 2, 2, 1, 1, 0};
+        sprite->x += direction * sWeight[phase];
+        sprite->y -= phase == 3 || phase == 4;
+        *frame = phase >= 2 && phase <= 7;
+        return;
+    }
+    if (motion == MOTION_PEEK)
+    {
+        // Rise first, look sideways at the crest and settle in place.
+        static const u8 sRise[] = {0, 1, 2, 3, 3, 3, 2, 1, 0, 0};
+        sprite->x += direction * (phase >= 3 && phase <= 6);
+        sprite->y -= sRise[phase];
+        *frame = phase >= 3 && phase <= 6;
+        return;
     }
     if (motion == MOTION_DRIFT)
     {
