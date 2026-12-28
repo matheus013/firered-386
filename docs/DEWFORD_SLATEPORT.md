@@ -93,3 +93,32 @@ pode variar com a sequência aleatória.
 Em `games/super-fire-red/output/tests/dewford-active/`, consulte `results.json`,
 `emulator.log`, `coast-case1-battle0.png` (selvagem), `coast-case1-battle1.png`
 (treinador), `coast-case1-step7.png` (Centro) e `coast-case1-step15.png` (volta).
+
+## Acompanhante e montaria
+
+O primeiro Pokémon da equipe aparece depois de um passo válido a pé em
+cidades e rotas. O sprite acompanha a posição anterior do jogador e não
+ocupa a lista de NPCs. Ele desaparece durante o Surf, em interiores, em
+cavernas e durante transições. Ovos não aparecem.
+
+Surf usa o Pokémon escolhido para a ação e reaproveita os dois quadros
+do ícone da equipe. A montaria usa uma paleta própria. Se faltar espaço
+para a paleta, o sprite padrão permanece disponível. O índice da equipe
+não é gravado no save. Ao reconstruir a montaria sem seleção válida, o
+jogo procura o primeiro Pokémon que conheça Surf. A arte ainda não possui
+animações distintas para cada direção.
+
+Execute na raiz, com o mesmo ambiente Linux da travessia.
+
+```sh
+python3 games/super-fire-red/scripts/test_party_follower.py
+DEWFORD_ACTIVE=1 python3 games/super-fire-red/scripts/test_party_follower.py
+python3 games/super-fire-red/scripts/test_surf_mount.py
+DEWFORD_ACTIVE=1 python3 games/super-fire-red/scripts/test_surf_mount.py
+```
+
+O teste de montaria usou Lapras no segundo slot, com Pikachu em primeiro
+na viagem de controle e Mewtwo em primeiro na viagem ativa. O mGBA
+completou 506 e 514 movimentos, respectivamente. O teste verificou os
+quadros da montaria após cada movimento concluído na água. A viagem ativa
+terminou com 22 vitórias. Não foi testada uma recarga de save em alto-mar.

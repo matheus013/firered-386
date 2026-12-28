@@ -435,12 +435,35 @@ O navio permanece fechado. A batalha de Beth em Johto segue fora da suíte.
 Resultados locais em `games/super-fire-red/output/tests/region-batch15.log`
 e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 
+## Mapas e geografia em prioridade
+
+| Região | Mapas registrados | Evidência atual | Próxima verificação |
+|---|---:|---|---|
+| Johto | 74 | 66 conexões externas direcionadas com inversa. Caminho estático entre New Bark, Cherrygrove e Violet via portão da Rota 31. | Percorrer os dois trechos no mGBA em uma sessão. |
+| Hoenn | 62 | 36 fronteiras com células compatíveis e 111 saídas com retorno. Ida e volta Dewford–Slateport com encontros ativos no mGBA. | Validar Rota 104–105–106–Dewford no mGBA. |
+
+Os 136 mapas incluem interiores. O número não mede o percentual de campanha.
+A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
+entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
+a movimentação dos treinadores. Não abrir passagens diretas pelas montanhas
+entre 112 e 113 ou entre 114 e 115 apenas porque os mapas são vizinhos.
+A conexão entre a Rota 116 e Verdanturf passa pelo Rusturf Tunnel.
+
+O levantamento das referências em `docs/map-audits` indica como frentes
+seguintes as Rotas 124 a 134 e as cidades de Mossdeep, Sootopolis, Pacifidlog
+e Ever Grande em Hoenn. Em Johto, conferir a ligação de Cianwood com as
+Rotas 47 e 48 pelo Cliff Edge Gate e o acesso à Rota 28. Cada área precisa
+de conexão de volta, verificação das elevações e travessia em jogo antes
+de ser considerada navegável.
+
+```sh
+python -B -m unittest scripts.test_johto_connectivity scripts.test_hoenn_connectivity scripts.test_hoenn_west_coast scripts.test_region_coast scripts.test_coast_encounters
+```
+
 ## Travessia contínua aprovada no mGBA
 
-[De Dewford a Slateport](DEWFORD_SLATEPORT.md) em 234 passos e oito capturas.
-A primeira tentativa parou no passo 180 diante da cadeira de elevação 4 em
-(20,13) na Route 109. O planejador passou a usar piso de elevação 0 ou 3
-após desembarcar. A segunda tentativa chegou a (19,20) em Slateport.
-A posição inicial é preparada em Dewford. A viagem usa Repel e treinadores
-já derrotados. Passaram também 42 testes Python. A suíte de 1.552 cenários
-é de uma execução anterior. Veja a [revisão visual](QUALIDADE_VISUAL.md).
+[Ida e volta entre Dewford e Slateport](DEWFORD_SLATEPORT.md) a partir
+de uma posição inicial preparada. A corrida de controle passou com 506
+movimentos e Repel. A corrida com encontros ativos passou com 514 movimentos,
+9 batalhas de treinador e 13 selvagens. O teste usa uma equipe de nível 100
+e não mede o equilíbrio da campanha. Veja a [revisão visual](QUALIDADE_VISUAL.md).
