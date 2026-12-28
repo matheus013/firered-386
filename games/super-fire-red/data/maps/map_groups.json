@@ -1100,7 +1100,8 @@
     "Hoenn_GraniteCave_StevensRoom",
     "Hoenn_MtChimney",
     "Hoenn_Route112_CableCarStation",
-    "Hoenn_MtChimney_CableCarStation"
+    "Hoenn_MtChimney_CableCarStation",
+    "Hoenn_Route117_DayCare"
   ],
   "gMapGroup_JohtoInteriors": [
     "Johto_EcruteakCity_SageOffice2",
@@ -1187,6 +1188,7 @@
     "Johto_Route27_House",
     "Johto_Route28_House",
     "Johto_LakeOfRage_House1",
-    "Johto_LakeOfRage_House2"
+    "Johto_LakeOfRage_House2",
+    "Johto_Route34_DayCare"
   ]
 }
