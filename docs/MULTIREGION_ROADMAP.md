@@ -439,10 +439,10 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
-| Johto | 118 | 70 conexões direcionadas e 299 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
-| Hoenn | 226 | 114 conexões de borda, 12 de mergulho e 626 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
+| Johto | 127 | 70 conexões direcionadas e 327 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
+| Hoenn | 235 | 114 conexões de borda, 12 de mergulho e 662 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 344 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+Os 362 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
 (26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
@@ -494,7 +494,7 @@ em 298 comandos. Os testes usam início preparado e Repel. O [relatório de
 pixels](map-audits/hoenn-sky-pillar-pixels.json) inclui a nova praia.
 Faltam os encontros de história e a mecânica da bicicleta Mach.
 
-O grupo 43 permanece com 125 mapas e o grupo 45 tem 101 interiores.
+O grupo 43 permanece com 125 mapas e o grupo 45 tem 110 interiores.
 Os índices anteriores foram preservados. Não houve carregamento de save
 antigo. O script scripts/install_hoenn_houses.py converte 22 layouts com
 324 tiles secundários da referência local. A reinstalação dos lotes em

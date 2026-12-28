@@ -3,8 +3,8 @@
 Cada percurso usa uma cópia descartável da compilação de GBA no mGBA.
 Os testes preparam a posição inicial, o idioma, a equipe e o inventário.
 Quando o ponto de partida é a rua, o teste atravessa portas e escadas
-pelos controles do jogo. A campanha completa e a migração de saves antigos
-continuam sem validação.
+pelos controles do jogo. A validação de saves antigos cobre um caso em Goldenrod. A campanha
+completa continua sem validação.
 
 ## Pontos de interesse
 
@@ -12,7 +12,7 @@ continuam sem validação.
 |---|---|---|
 | Devon em Rustboro | Cinco funcionários nos três andares. Quatro percursos desde a rua com 509 e 510 EVs nos dois idiomas. A segunda conversa não entrega a fita novamente. | Sem recarregar o save. A missão de entregas ainda falta. |
 | Casa do Sr. Pokémon | Oito visitas desde a Rota 30. Placa, diário e quatro faixas de amizade nos dois idiomas. | Sem missão do ovo. |
-| Loja de Lilycove | Dez balcões, diretório, elevador e duas máquinas de bebidas. Compra do primeiro item de cada balcão em ambos os modos e idiomas, com retorno à rua. | O quinto andar vende doze tipos de papel de carta. As bases secretas e decorações estão pendentes. |
+| Loja de Lilycove | Dez balcões, diretório, elevador e duas máquinas de bebidas. 236 compras com retorno à rua. Cada idioma cobriu as 54 posições da lista nos dois modos e dez ofertas adicionais de Rare Candy no Hardcore. | O quinto andar vende doze tipos de papel de carta. As bases secretas e decorações estão pendentes. |
 | Lavaridge | Passagem da rua pelo Centro até as águas termais e volta. Loja de ervas com Rare Candy no Hardcore. | O banho não restaura HP. |
 | Slateport e Lilycove | Sete cenários em cada idioma com balsa gratuita após a Liga, cancelamento, bloqueio e visita ao motel. Cinco regressões da balsa de Vermilion. | O motel não cura a equipe. As ilhas Sevii não foram verificadas individualmente. |
 | Rota 119 | Casa e dois andares do Instituto do Clima. Consulta com e sem Surf. Compras das TMs 18, 11, 07 e 37. | Sem evento de Castform. |
@@ -20,6 +20,37 @@ continuam sem validação.
 | Goldenrod e Olivine | Troca de vale por bicicleta, café e PC de Bill. 28 percursos com recusa, bloqueio, conversa e terminal. | O teste do PC verifica abertura e fechamento. Falta mover Pokémon entre caixas. |
 | Violet, Goldenrod e Olivine | Torre Bellsprout, Torre de Rádio e Farol com três pisos cada. Doze subidas e descidas com duas respostas possíveis no topo. | Versões compactas, sem batalhas nem recompensas. |
 | Azalea, Violet e Goldenrod | 48 casos na escola, na casa de Kurt e na floricultura. | Kurt vende cinco bolas. Não fabrica bolas de Apricorn. |
+
+## Compras, deslocamento e persistência
+
+- Lilycove passou por mais 20 casos com saldo insuficiente, mochila cheia,
+  cancelamento e duas compras seguidas no mesmo atendimento. A correção de
+  quantidade usa 32 bits até aplicar o teto de 99. Com $65.536 no Hardcore,
+  a seta para baixo agora seleciona 99 Rare Candies por $99. Seis casos
+  específicos verificaram o cálculo, inclusive uma compra de TM no Normal.
+- A loja de Goldenrod manteve a entrada original e ganhou quatro pisos e
+  elevador. O mGBA passou por 83 cenários em inglês e 14 em português.
+  A cobertura de todos os 37 itens se restringe à bateria em inglês.
+- As duas entradas do subterrâneo de Goldenrod passaram por 30 travessias,
+  com sete faixas de amizade e quatro ervas em cada modo. O Teatro de
+  Ecruteak e a Casa dos Sábios tiveram dez visitas nos dois idiomas.
+- A ciclovia da Rota 110 passou por 700 passos divididos em quatro viagens,
+  duas a pé e duas de bicicleta, sem reposicionamento durante o percurso.
+  Os encontros estavam desativados. Em Cerulean e Mauville, 28 casos
+  verificaram o vale. A correção evita perdê-lo com a mochila cheia,
+  mas não restitui vales de saves já afetados.
+- O salão de concursos de Lilycove permite visita e avaliação de amizade.
+  A competição e a missão da Equipe Rocket em Goldenrod seguem pendentes.
+- O teste de persistência fez seis gravações e seis retomadas após reset.
+  Chamou a rotina de save diretamente após gravar o estado do mapa, sem
+  usar o menu. Validou modo, idioma, posição, saída, fita na Devon e
+  saldo e papel de carta no quinto piso de Lilycove. O terceiro local
+  foi a casa do Sr. Pokémon. Não usou saves pessoais.
+- O teste de compatibilidade gerou um save de 128 KiB na loja antiga de
+  Goldenrod. O novo jogo o carregou com a planta anterior. Ao sair e
+  entrar, apareceram a escada e a atendente. O teste alcançou o segundo
+  piso e retornou à rua. Comparados a `d0dae22f`, os índices dos mapas,
+  as saídas anteriores e os 587 layouts originais foram preservados.
 
 ## Serviços e residências
 
@@ -48,7 +79,10 @@ separada por execução. Os scripts instrumentam os fontes da cópia.
 
 ```sh
 python3 -B test_devon_services.py "$BUILD_DEVON" --tour --ptbr
-python3 -B test_lilycove_shops.py "$BUILD_LOJA"
+python3 -B test_lilycove_shops.py "$BUILD_LOJA" --all-items
+python3 -B test_lilycove_exits.py "$BUILD_SAIDA"
+python3 -B test_interior_save.py "$BUILD_SAVE"
+python3 -B test_goldenrod_resume.py "$BUILD_ANTIGO" "$BUILD_NOVO"
 python3 -B test_lavaridge_spring.py "$BUILD_TERMAS"
 python3 -B test_hoenn_ports.py "$BUILD_BALSAS"
 python3 -B test_johto_towers.py "$BUILD_TORRES"

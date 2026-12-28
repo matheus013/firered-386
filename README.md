@@ -1,24 +1,25 @@
 # FireRed 386
 
-## Prioridade: Kanto + Johto + Hoenn — 17/11/2026
+## Expansão de Super FireRed para Johto e Hoenn
 
-O único jogo ativo deste repositório é **Super FireRed**. A prioridade inicial é
-integrar os mapas completos de **Johto e Hoenn**, preservando Kanto e as melhorias
-existentes. **136 mapas estão registrados na expansão (62 de Hoenn e 74 de
-Johto), incluindo a Route 108 entre as Routes 107 e 109. As regiões completas e suas
-campanhas ainda não estão prontas.**
+A branch `codex/firered-johto-hoenn` tem **362 mapas registrados**, incluindo
+127 em Johto e 235 em Hoenn. A contagem inclui interiores e as 57 rotas
+numeradas das duas regiões. As campanhas regionais continuam em desenvolvimento.
+Os testes usam cópias locais e a versão publicada permanece em separado.
 
-**Branch de expansão:** `codex/firered-johto-hoenn`. ROMs instrumentadas de teste
-são compiladas em cópias isoladas; a ROM distribuída e as releases não são
-atualizadas nesta fase. Integração em `main` somente após validação final.
+| Área | O que já funciona | Evidência e limites |
+|---|---|---|
+| [Serviços e interiores](docs/map-audits/region-interiors.md) | Devon, casa do Sr. Pokémon, lojas de Lilycove e Goldenrod, subterrâneo e teatro de Ecruteak | Compras, retornos e saves em locais específicos no mGBA. Faltam eventos de história. |
+| [Acompanhantes](docs/FOLLOWER_CORNER.md) | Movimentos por família, curvas, telhados e reação à amizade com A | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
+| [Geografia](docs/MULTIREGION_ROADMAP.md) | 989 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
 
 | Marco | Estado | Critério de conclusão |
 |---|---|---|
 | Fontes de mapas | Pesquisadas; arquivos reais conferidos | Selecionar origem, registrar créditos e dependências |
 | Inventário técnico | 518/957 mapas auditados; 13/100 IDs coincidentes | Classificar regiões e resolver dependências antes da importação |
 | Importação piloto | Pilotos e percurso contínuo inicial validados | Ampliar os testes à geografia e campanha completas |
-| Johto completa | 18 lotes; cidades até Blackthorn/Cianwood, cavernas parciais e Tohjo Falls | Completar interiores, andares restantes, eventos e percurso |
-| Hoenn completa | 15 lotes, incluindo Lilycove/Routes 122–123 e Dewford/Routes 105–108 | Completar áreas restantes, interiores, eventos e travessias aquáticas |
+| Johto completa | 127 mapas, três torres compactas, subterrâneo de Goldenrod e interiores de cidades | Completar interiores, andares restantes, eventos e percurso |
+| Hoenn completa | 235 mapas, oito ginásios, Liga, portos e áreas subaquáticas | Completar áreas restantes, interiores, eventos e travessias aquáticas |
 | Integração multirregional | Balsa, mapas regionais, Fly, cura e save/Continue implementados | Ampliar cobertura das cidades, quest log e saves antigos |
 | Eventos e progressão | Histórias iniciais de Hoenn e Johto implementadas; May e Silver em duplas | Desafios completos e percurso de campanha sem bloqueios |
 
@@ -29,8 +30,7 @@ conexões marítimas; as interações locais dos nadadores estão cobertas. A ba
 da Beth de Johto ainda tem uma lacuna de cobertura. Isso **não equivale a concluir as campanhas**.
 
 A [travessia de Dewford a Slateport](docs/DEWFORD_SLATEPORT.md) passou no mGBA
-em 254 passos contínuos, incluindo entrada e saída do Centro de Slateport, com Repel e treinadores já vencidos. A suíte Python
-agora tem 42 testes aprovados. Veja o [guia de qualidade visual](docs/QUALIDADE_VISUAL.md).
+em 254 passos contínuos, incluindo entrada e saída do Centro de Slateport, com Repel e treinadores já vencidos. A validação dessa etapa incluiu 42 testes Python. Veja o [guia de qualidade visual](docs/QUALIDADE_VISUAL.md).
 
 [Pesquisa de fontes e roadmap de mapas](docs/MULTIREGION_ROADMAP.md).
 [Diário de implementação e testes](docs/MULTIREGION_WORKLOG.md) ·
