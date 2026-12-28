@@ -24,7 +24,7 @@ Hoenn_MauvilleCity_GameCorner_Text_Case::
     .string "Bring a COIN CASE from the\nrestaurant in CELADON CITY.$"
 
 Hoenn_MauvilleCity_GameCorner_Text_Coins::
-    .string "Welcome to MAUVILLE!\nWould you like some coins?$"
+    .string "Welcome to the GAME CORNER!\nWould you like some coins?$"
 
 Hoenn_MauvilleCity_GameCorner_Text_Play::
     .string "Play this slot machine?$"

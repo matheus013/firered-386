@@ -234,8 +234,7 @@
       "world_map_flag": "FLAG_WORLD_MAP_GOLDENROD_CITY",
       "closed_doors": [
         "GoldenrodCity_Gym",
-        "GoldenrodCity_TrainStation",
-        "GoldenrodCity_GameCorner"
+        "GoldenrodCity_TrainStation"
       ]
     },
     "EcruteakCity": {

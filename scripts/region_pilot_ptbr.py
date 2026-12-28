@@ -14,7 +14,7 @@ GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
     'Hoenn_MauvilleCity_GameCorner_Text_Case': 'Traga um porta-fichas do\nrestaurante de CELADON.',
-    'Hoenn_MauvilleCity_GameCorner_Text_Coins': 'Boas-vindas a MAUVILLE!\nQuer comprar fichas?',
+    'Hoenn_MauvilleCity_GameCorner_Text_Coins': 'Boas-vindas ao salão de jogos!\nQuer comprar moedas?',
     'Hoenn_MauvilleCity_GameCorner_Text_Play': 'Quer jogar nesta máquina?',
     'Hoenn_FallarborTown_BattleTentLobby_Text_Question': 'EARTHQUAKE pode atingir o seu\naliado em uma batalha em dupla?',
     'Hoenn_FallarborTown_BattleTentLobby_Text_Lesson': 'Pode atingir um aliado no chão.\nUse PROTECT ou troque com cuidado.',

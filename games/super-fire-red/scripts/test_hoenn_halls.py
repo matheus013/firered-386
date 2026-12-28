@@ -22,9 +22,13 @@ def tent(city,x,y,answer):
     return w
 
 
-def arcade():
-    town = 'MAP_HOENN_MAUVILLE_CITY'
-    w = Walk(8,14,town+'_GAME_CORNER',(11,10),town)
+MAUVILLE = ('MAP_HOENN_MAUVILLE_CITY',8,14)
+GOLDENROD = ('MAP_JOHTO_GOLDENROD_CITY',28,30)
+
+
+def arcade(location=MAUVILLE):
+    town,x,y = location
+    w = Walk(x,y,town+'_GAME_CORNER',(11,10),town)
     w.go('U1 L2')
     w.inspect('LEFT')
     w.go('R4 U1')
@@ -34,9 +38,9 @@ def arcade():
     return w
 
 
-def coins(answer):
-    town = 'MAP_HOENN_MAUVILLE_CITY'
-    w = Walk(8,14,town+'_GAME_CORNER',(11,10),town)
+def coins(answer, location=MAUVILLE):
+    town,x,y = location
+    w = Walk(x,y,town+'_GAME_CORNER',(11,10),town)
     w.go('U6')
     w.inspect(answer=answer)
     w.go('D5 L2')
@@ -89,6 +93,7 @@ def main():
         run_paths(build,out,[[w.start] for w in walks],True)
         return
     walks.extend([tent(*row,2) for row in TENTS]+[games(2),mystery(2),coins(1),coins(2),coins(0)])
+    walks.extend([arcade(GOLDENROD), coins(1,GOLDENROD), coins(2,GOLDENROD), coins(0,GOLDENROD)])
     paths, visits = [], []
     for w in walks:
         paths.append(w.path)
@@ -101,9 +106,9 @@ def main():
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook = ('static const struct {u8 shot, answer;} sVisit[] = {' + ','.join(visits) + '};\n')
     verify = """
-    if (gPilotCase >= 12 && sCoastIndex == sStops[gPilotCase]-1)
+    if (gPilotCase >= 12 && gPilotCase != 15 && sCoastIndex == sStops[gPilotCase]-1)
     {
-        u16 expected = gPilotCase == 12 ? 50 : gPilotCase == 13 ? 500 : 0;
+        u16 expected = gPilotCase % 4 == 0 ? 50 : gPilotCase % 4 == 1 ? 500 : 0;
         if (GetCoins() != expected || GetMoney(&gSaveBlock1Ptr->money) != 10000 - 20 * expected)
             gPilotResult[7] = 6;
     }
@@ -112,7 +117,7 @@ def main():
     hook = includes + driver.replace_once(driver.HOOK, anchor, TALK+verify+anchor).replace('void CoastTick(void)\n{',hook+'void CoastTick(void)\n{')
     init = '    WarpIntoMap();\n    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;'
     init += """
-    if (gPilotCase >= 12)
+    if (gPilotCase >= 12 && gPilotCase != 15)
     {
         FlagSet(FLAG_GOT_COIN_CASE);
         SetCoins(0);

@@ -49,7 +49,7 @@ def activities(key, area):
                   '\tgoto CeladonCity_GameCorner_EventScript_ClerkEnd','',
                   name+'_Case::',f'\tmsgbox {name}_Text_Case, MSGBOX_DEFAULT','\trelease','\tend','',
                   name+'_Text_Case::',r'    .string "Bring a COIN CASE from the\nrestaurant in CELADON CITY.$"','',
-                  name+'_Text_Coins::',r'    .string "Welcome to MAUVILLE!\nWould you like some coins?$"','',
+                  name+'_Text_Coins::',r'    .string "Welcome to the GAME CORNER!\nWould you like some coins?$"','',
                   name+'_Text_Play::',r'    .string "Play this slot machine?$"','',
                   name+'_Tables::',f'\tmsgbox {name}_Text_Tables, MSGBOX_SIGN','\tend','',
                   name+'_Text_Tables::',r'    .string "Roulette is closed. Try the\nmachines on the left.$"','',
