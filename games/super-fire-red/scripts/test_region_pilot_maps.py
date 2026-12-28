@@ -10,7 +10,8 @@ from pathlib import Path
 import json,os,re,subprocess,tempfile
 from region_runner import run_cases
 root=Path(__file__).resolve().parents[3];game=root/'games/super-fire-red'
-out=game/'output/tests/region-pilot-maps';out.mkdir(parents=True,exist_ok=True)
+candy_only=os.environ.get('REGION_CANDY_ONLY')=='1'
+out=game/'output/tests'/('region-candy' if candy_only else 'region-pilot-maps');out.mkdir(parents=True,exist_ok=True)
 (out/'results.json').write_text(json.dumps({'status':'running','note':'No passing result for this run until every assertion finishes.'})+'\n')
 for old in out.glob('*.png'):old.unlink()
 cache=Path(os.environ.get('XDG_CACHE_HOME',Path.home()/'.cache'))/'firered-386'
@@ -722,6 +723,15 @@ static void PilotDataCase(void)
         gPilotStage = 3;
     }
 }
+// Match StartMenu_PrepareForSave. A bare TrySavingData skips the map snapshot.
+static u32 PilotMapViewHash(void)
+{
+    u32 i, hash = 0;
+    SaveMapView();
+    for (i = 0; i < MAP_OFFSET_W * MAP_OFFSET_H; i++)
+        hash = hash * 31 + gSaveBlock2Ptr->mapView[i];
+    return hash;
+}
 // Hold one D-pad key per step, then wait until the player is idle and record map and position.
 static void PilotWalkCase(void)
 {
@@ -783,8 +793,14 @@ static void PilotWalkCase(void)
         }
         else if (sPilotPhase == 7 && sPilotStepFrames > 60)
         {
+            if (gPilotCase == CANDY_AVAILABLE_CASE && sPilotStepFrames < 180)
+            {
+                // Retake the same shot once the full pickup message is drawn.
+                if (sPilotStepFrames == 170) gPilotShot = 1;
+                return;
+            }
             gPilotKeys = (sPilotStepFrames % 20) < 3 ? A_BUTTON : 0;
-            if (sPilotStepFrames >= ((gPilotSpawn[gPilotCase - 1][7] & 1) ? 900 : 420))  // heal cases: text, fanfare and fades first
+            if (sPilotStepFrames >= ((gPilotSpawn[gPilotCase - 1][7] & 1) || gPilotCase == CANDY_AVAILABLE_CASE ? 900 : 420))  // wait for text and fanfare
             {
                 gPilotKeys = 0;
                 t[5] = GetMonData(&gPlayerParty[0], MON_DATA_HP) == GetMonData(&gPlayerParty[0], MON_DATA_MAX_HP);
@@ -795,8 +811,54 @@ static void PilotWalkCase(void)
                     t[6] = CheckBagHasItem(ITEM_RARE_CANDY, 1) + CheckBagHasItem(ITEM_RARE_CANDY, 2);
                     t[7] = FlagGet(FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY);
                 }
+                if (gPilotCase == CANDY_AVAILABLE_CASE)
+                {
+                    u32 before = PilotMapViewHash();
+                    memcpy(t + 110, &before, sizeof(before));
+                    t[96] = TrySavingData(SAVE_NORMAL);
+                    t[97] = RemoveBagItem(ITEM_RARE_CANDY, 1);
+                    FlagClear(FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY);
+                    t[98] = FlagGet(FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY) | CheckBagHasItem(ITEM_RARE_CANDY, 1);
+                    gSaveBlock1Ptr->location.mapGroup = 0; gSaveBlock1Ptr->location.mapNum = 0;
+                    gSaveBlock1Ptr->pos.x = gSaveBlock1Ptr->pos.y = 0;
+                    t[99] = LoadGameSave(SAVE_NORMAL);
+                    SetMainCallback1(NULL);
+                    SetMainCallback2(CB2_ContinueSavedGame);
+                    sPilotPhase = 8; sPilotIdle = 0; sPilotStepFrames = 0;
+                    return;
+                }
                 gPilotStage = 3;
             }
+        }
+        else if (sPilotPhase == 8 && field && sPilotIdle >= 60)
+        {
+            u32 after = PilotMapViewHash();
+            memcpy(t + 114, &after, sizeof(after));
+            t[100] = gSaveBlock1Ptr->location.mapGroup; t[101] = gSaveBlock1Ptr->location.mapNum;
+            t[102] = x - MAP_OFFSET; t[103] = y - MAP_OFFSET;
+            t[104] = CheckBagHasItem(ITEM_RARE_CANDY, 1) + CheckBagHasItem(ITEM_RARE_CANDY, 2);
+            t[105] = FlagGet(FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY);
+            gPilotShot = 2; gPilotKeys = step->keys; sPilotPhase = 9; sPilotStepFrames = 0;
+        }
+        else if (sPilotPhase == 9 && sPilotStepFrames >= 4)
+        {
+            gPilotKeys = A_BUTTON; sPilotPhase = 10; sPilotStepFrames = 0;
+        }
+        else if (sPilotPhase == 10)
+        {
+            if (sPilotStepFrames >= 4) gPilotKeys = 0;
+            if (ArePlayerFieldControlsLocked()) t[106] = 1;
+            if (sPilotStepFrames >= 120)
+            {
+                t[107] = CheckBagHasItem(ITEM_RARE_CANDY, 1) + CheckBagHasItem(ITEM_RARE_CANDY, 2);
+                t[108] = FlagGet(FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY);
+                t[109] = field;
+                gPilotShot = 3; gPilotStage = 3;
+            }
+        }
+        else if (sPilotPhase == 8 && sPilotStepFrames >= 2000)
+        {
+            t[127] = 1; gPilotStage = 3;
         }
         return;
     }
@@ -1016,6 +1078,7 @@ static void PilotWalkCase(void)
         const struct MapLayout *layout = gMapHeader.mapLayout;
         if (sPilotPhase == 5)
         {
+            SaveMapView();
             r[8] = TrySavingData(SAVE_NORMAL);
             gSaveBlock1Ptr->location.mapGroup = 0; gSaveBlock1Ptr->location.mapNum = 0;
             gSaveBlock1Ptr->pos.x = gSaveBlock1Ptr->pos.y = 0;
@@ -1411,6 +1474,28 @@ symbols={p[2]:p[0] for line in subprocess.check_output(['arm-none-eabi-nm','poke
 constants=dict(re.findall(r'#define (MAP_\w+|LAYOUT_\w+) +\(?(\d+[^)\n]*)',(test/'include/constants/maps.h').read_text()+(test/'include/constants/layouts.h').read_text()))
 runner=test/'region-pilot-smoke'
 subprocess.run(['gcc','-O2','-Wall','-Wextra',str(game/'scripts/region_pilot_smoke.c'),'-o',str(runner),'-lmgba','-lpng'],check=True)
+def verify_candy(state,row):
+ available=int(state=='available')
+ assert (row[4],row[6],row[7])==(available,available,1),(state,'wrong script, quantity or flag',list(row[:8]))
+ if available:
+  assert not row[127] and list(row[96:100])==[1,1,0,1],('save, RAM wipe or load failed',list(row[96:100]))
+  assert row[100:104]==row[:4] and tuple(row[102:104])==(38,13),('Continue changed map or cell',list(row[100:104]))
+  assert list(row[104:110])==[1,1,0,1,1,1],('inventory, flag or repeat pickup failed',list(row[104:110]))
+  assert any(row[110:114]) and row[110:114]==row[114:118],('map view not restored',row[110:118].hex())
+
+if candy_only:
+ observations={}
+ for state,case in CANDY_CASES.items():
+  cmd=[str(runner),str(test/'pokefirered.gba'),str(out/'map'),str(case),
+       *['0x'+symbols[s] for s in ('gPilotCase','gPilotStage','gPilotResult','gPilotKeys','gPilotShot')],str(case),'1']
+  log=subprocess.check_output(cmd,text=True,timeout=180)
+  (out/f'{state}.log').write_text(log)
+  row=bytes.fromhex(re.search(rf'case={case} stage=3 text=([0-9a-f]+)',log)[1])
+  verify_candy(state,row)
+  observations[state]={'case':case,'result':row.hex()}
+ (out/'results.json').write_text(json.dumps({'status':'passed','scope':'Route 108 hidden Rare Candy only','observations':observations},indent=2)+'\n')
+ print('PASS: Route 108 Rare Candy saved and restored, repeat pickup blocked')
+ raise SystemExit(0)
 emulator_output=run_cases([str(runner),str(test/'pokefirered.gba'),str(out/'map'),str(len(CASES)),
                        *['0x'+symbols[s] for s in ('gPilotCase','gPilotStage','gPilotResult','gPilotKeys','gPilotShot')]],
                       int(os.environ.get('REGION_TEST_WORKERS', '4')), out)
@@ -1580,8 +1665,7 @@ for case,info in TALKS.items():
  row=rows[case];got=shown_text(row[8:128]).replace('’',"'")  # the apostrophe byte has two charmap names
  where=(info['map'],info['kind'],info['index'],info['setup'])
  if info['kind']=='hidden_item':
-  available=int(info['what']=='available')
-  assert (row[4],row[6],row[7])==(available,available,1),(where,'wrong script, quantity or flag',info['what'],list(row[:8]))
+  verify_candy(info['what'],row)
   talked['hidden_item']=talked.get('hidden_item',0)+1
   continue
  if info['what']=='silent':
