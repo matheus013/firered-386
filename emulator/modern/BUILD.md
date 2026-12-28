@@ -34,6 +34,21 @@ emulador duas vezes. Verifica imagens distintas dos dois filtros, conteúdo
 visível e barras laterais em 1920×1080. Se a ROM estiver em tela preta no
 quadro 120, use `--frames` para selecionar outro quadro.
 
-O teste foi executado com o driver dummy do SDL2 em Linux x86-64.
-A aceleração física, a conexão entre jogadores, a persistência de saves,
-o áudio real e a campanha completa ainda exigem validação separada.
+## Windows x64
+
+No launcher, o perfil de vídeo aceita `auto`, `software` e `d3d11`.
+O último exige Direct3D 11 com adaptador físico confirmado por DXGI.
+A GPU faz a ampliação e a apresentação. A emulação do GBA continua na CPU.
+Perfis antigos abrem em modo automático.
+
+Com Python e Pillow, execute a partir de emulator/modern.
+
+```powershell
+python test_emulator.py .\vba-modern.exe jogo.gba --gpu --frames 300
+python test_audio.py .\vba-modern.exe jogo.gba --driver wasapi
+```
+
+Em uma RTX 4070 Ti os dois filtros passaram em 1080p com VSync.
+O WASAPI consumiu 434176 bytes em 106 callbacks em 300 quadros.
+Os números dependem do jogo e do dispositivo. O teste mede entrega de PCM
+ao callback e não verifica os alto-falantes.

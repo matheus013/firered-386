@@ -11,7 +11,7 @@ import mods
 base = Path(__file__).resolve().parent
 root = tk.Tk()
 root.title('VBA Link Modern  •  Mods')
-root.minsize(720, 460)
+root.minsize(880, 460)
 panel = ttk.Frame(root, padding=20)
 panel.pack(fill='both', expand=True)
 panel.columnconfigure(1, weight=1)
@@ -19,6 +19,7 @@ panel.rowconfigure(5, weight=1)
 rom, profile = tk.StringVar(), tk.StringVar(value='principal')
 binary = 'vba-modern.exe' if os.name == 'nt' else 'vba-modern'
 exe = tk.StringVar(value=str(base / binary if (base / binary).exists() else base / 'build' / binary))
+video = tk.StringVar(value='auto')
 resolution, mode = tk.StringVar(value='1080'), tk.StringVar(value='smooth')
 status = tk.StringVar(value='Escolha a ROM e adicione os patches na ordem desejada.')
 patches = tk.Listbox(panel, height=7, exportselection=False, activestyle='none')
@@ -49,7 +50,7 @@ def add():
 
 def config():
     return dict(rom=rom.get(), profile=profile.get(), patches=patches.get(0,'end'),
-                resolution=resolution.get(), filter=mode.get())
+                resolution=resolution.get(), filter=mode.get(), video=video.get())
 
 
 def save():
@@ -70,6 +71,7 @@ def load():
         profile.set(obj['profile'])
         resolution.set(obj['resolution'])
         mode.set(obj['filter'])
+        video.set(obj.get('video','auto'))
         patches.delete(0,'end')
         for item in obj['patches']:
             patches.insert('end',item)
@@ -86,7 +88,7 @@ def play():
             raise ValueError('Selecione o executável do VBA Link Modern.')
         process = subprocess.Popen([sys.executable,str(base/'mods.py'),'--emulator',exe.get(),
                                     '--profile='+item['profile'],'--',item['rom'],*item['patches']],
-                                   env=dict(os.environ,VBA_FILTER=item['filter'],VBA_RESOLUTION=item['resolution']))
+                                   env=dict(os.environ,VBA_VIDEO=item['video'],VBA_FILTER=item['filter'],VBA_RESOLUTION=item['resolution']))
     except (ValueError,OSError) as error:
         messagebox.showerror('Não foi possível iniciar',str(error))
         return
@@ -115,7 +117,7 @@ for label,action in [('Adicionar',add),('Subir',lambda:move(-1)),('Descer',lambd
     ttk.Button(buttons,text=label,command=action).pack(fill='x',pady=2)
 bar=ttk.Frame(panel)
 bar.grid(row=6,column=0,columnspan=3,sticky='ew',pady=12)
-for label,var,values in [('Saída (p)',resolution,['720','1080','1440','2160']),('Filtro',mode,['nearest','smooth','integer'])]:
+for label,var,values in [('Vídeo',video,['auto','d3d11','software'] if os.name=='nt' else ['auto','software']),('Saída (p)',resolution,['720','1080','1440','2160']),('Filtro',mode,['nearest','smooth','integer'])]:
     ttk.Label(bar,text=label).pack(side='left')
     ttk.Combobox(bar,textvariable=var,values=values,width=9,state='readonly').pack(side='left',padx=6)
 launch=ttk.Button(bar,text='Jogar',command=play)

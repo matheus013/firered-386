@@ -1,8 +1,13 @@
 #include "video.h"
 #include "../vba-link/src/win32/GpuOutput.h"
 #include <cstdlib>
+#include <cstdio>
 #include <cstring>
 #include <string>
+#ifdef _WIN32
+#include <d3d11.h>
+#include <dxgi1_2.h>
+#endif
 
 namespace {
 SDL_Window *window;
@@ -14,6 +19,38 @@ int preset = 0;
 enum Filter { Nearest, Smooth, Integer };
 Filter filter = Nearest;
 unsigned frames, stopAt;
+
+bool hardwareVerified()
+{
+#ifdef _WIN32
+    auto *device = SDL_RenderGetD3D11Device(renderer);
+    if (!device) return false;
+    IDXGIDevice *dxgi = nullptr;
+    HRESULT hr = device->QueryInterface(IID_PPV_ARGS(&dxgi));
+    device->Release();
+    if (FAILED(hr)) return false;
+    IDXGIAdapter *adapter = nullptr;
+    hr = dxgi->GetAdapter(&adapter);
+    dxgi->Release();
+    if (FAILED(hr)) return false;
+    IDXGIAdapter1 *extended = nullptr;
+    hr = adapter->QueryInterface(IID_PPV_ARGS(&extended));
+    adapter->Release();
+    if (FAILED(hr)) return false;
+    DXGI_ADAPTER_DESC1 desc{};
+    hr = extended->GetDesc1(&desc);
+    extended->Release();
+    if (FAILED(hr)) return false;
+    char name[512]{};
+    WideCharToMultiByte(CP_UTF8,0,desc.Description,-1,name,sizeof(name),nullptr,nullptr);
+    bool hardware = !(desc.Flags & DXGI_ADAPTER_FLAG_SOFTWARE);
+    std::fprintf(stderr,"VBA_GPU hardware=%d vendor=%04x device=%04x name=%s\n",
+                 hardware,desc.VendorId,desc.DeviceId,name);
+    return hardware;
+#else
+    return false;
+#endif
+}
 
 void updateFilter()
 {
@@ -62,12 +99,26 @@ SDL_Surface *modernVideoMode(int width, int height, int, Uint32 flags)
         window = SDL_CreateWindow(caption.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
                                   size.w, size.h, SDL_WINDOW_RESIZABLE | fullscreen);
         if (!window) return nullptr;
-        renderer = SDL_CreateRenderer(window,-1,SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
-        if (!renderer) renderer = SDL_CreateRenderer(window,-1,SDL_RENDERER_ACCELERATED);
-        if (!renderer) renderer = SDL_CreateRenderer(window,-1,SDL_RENDERER_SOFTWARE);
-        if (!renderer) { modernVideoQuit(); return nullptr; }
+        const char *backend = SDL_getenv("VBA_VIDEO");
+        bool strict = backend && !std::strcmp(backend,"d3d11");
+        bool software = backend && !std::strcmp(backend,"software");
+        if (strict || software)
+            SDL_SetHintWithPriority(SDL_HINT_RENDER_DRIVER,strict ? "direct3d11" : "software",SDL_HINT_OVERRIDE);
+        if (!software) {
+            renderer = SDL_CreateRenderer(window,-1,SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+            if (!renderer) renderer = SDL_CreateRenderer(window,-1,SDL_RENDERER_ACCELERATED);
+        }
+        if (!renderer && !strict) renderer = SDL_CreateRenderer(window,-1,SDL_RENDERER_SOFTWARE);
         SDL_RendererInfo info{};
-        if (!SDL_GetRendererInfo(renderer,&info)) SDL_Log("VBA Link video backend: %s",info.name);
+        if (!renderer || SDL_GetRendererInfo(renderer,&info)) { modernVideoQuit(); return nullptr; }
+        bool verified = !std::strcmp(info.name,"direct3d11") && hardwareVerified();
+        if ((strict && !verified) || (software && !(info.flags & SDL_RENDERER_SOFTWARE))) {
+            modernVideoQuit();
+            SDL_SetError("Requested renderer unavailable");
+            return nullptr;
+        }
+        std::fprintf(stderr,"VBA_VIDEO backend=%s accelerated=%d vsync=%d\n",info.name,
+                     !!(info.flags & SDL_RENDERER_ACCELERATED),!!(info.flags & SDL_RENDERER_PRESENTVSYNC));
     } else if (SDL_SetWindowFullscreen(window,fullscreen)) {
         SDL_Log("Fullscreen failed: %s",SDL_GetError());
     }
