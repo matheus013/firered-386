@@ -933,7 +933,8 @@ static void Task_BuyHowManyDialogueInit(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     u16 quantityInBag = BagGetQuantityByItemId(tItemId);
-    u16 maxQuantity;
+    // A $1 item can exceed 65535 units before the 99-per-order cap.
+    u32 maxQuantity;
 
     BuyMenuQuantityBoxThinBorder(1, 0);
     ConvertIntToDecimalStringN(gStringVar1, quantityInBag, STR_CONV_MODE_RIGHT_ALIGN, 3);
