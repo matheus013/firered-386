@@ -65,6 +65,13 @@
       "elevation": 3,
       "dest_map": "MAP_HOENN_LAVARIDGE_TOWN",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_LAVARIDGE_TOWN",
+      "dest_warp_id": "5"
     }
   ],
   "coord_events": [],

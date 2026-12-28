@@ -140,6 +140,13 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_LAVARIDGE_TOWN_HERB_SHOP",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_LAVARIDGE_TOWN_POKEMON_CENTER_1F",
+      "dest_warp_id": "3"
     }
   ],
   "coord_events": [],

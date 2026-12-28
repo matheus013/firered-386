@@ -249,6 +249,11 @@ def main():
             preserve_interior_warps(old, groups, warps, report['closed_doors'][src])
             for k in ('object_events', 'bg_events', 'coord_events'):
                 header[k] = old.get(k, [])
+        if src == 'LavaridgeTown':
+            # Append after the public interiors to preserve existing return IDs.
+            spring_index = len(warps)
+            warps.append(dict(x=9, y=2, elevation=0, dest_map=mid(src) + '_POKEMON_CENTER_1F', dest_warp_id='3'))
+            report['closed_doors'][src].remove('MAP_LAVARIDGE_TOWN_POKEMON_CENTER_1F')
         write_json(mdir / 'map.json', header)
         if not (mdir / 'scripts.inc').exists():
             (mdir / 'scripts.inc').write_text(f'@ Hoenn batch {a.batch} (scripts/install_hoenn_batch2.py).\n{name}_MapScripts::\n\t.byte 0\n', encoding='utf-8', newline='\n')
@@ -278,7 +283,7 @@ def main():
         ext, ext_id = 'Hoenn_' + town, mid(town)
         door_index = {kind: next(i for i, w in enumerate(kept[town]) if (w['x'], w['y']) == cell) for cell, kind in doors.items()}
         items = []
-        if 'Mart' in doors.values():  # Lilycove has no Mart (its Department Store stays closed)
+        if 'Mart' in doors.values():  # Lilycove uses its Department Store instead.
             mart_block = (em / f'data/maps/{town}_Mart/scripts.inc').read_text(encoding='utf-8')
             label = f'{town}_Mart_Pokemart_Expanded:' if f'{town}_Mart_Pokemart_Expanded:' in mart_block else f'{town}_Mart_Pokemart:'
             items = re.findall(r'\.2byte (ITEM_\w+)', mart_block.split(label)[1].split('pokemartlistend')[0])
@@ -298,6 +303,9 @@ def main():
                       'coord_events': [], 'bg_events': []}
             mdir = g / 'data/maps' / name
             mdir.mkdir(parents=True, exist_ok=True)
+            spring = center and town == 'LavaridgeTown'
+            if spring:
+                header['warp_events'].append(dict(x=1, y=1, elevation=0, dest_map=ext_id, dest_warp_id=str(spring_index)))
             write_json(mdir / 'map.json', header)
             if center:
                 script = (f'@ Hoenn batch 2: FireRed Pokemon Center layout (scripts/install_hoenn_batch2.py).\n{name}_MapScripts::\n'
@@ -309,6 +317,10 @@ def main():
                 script = (f'@ Hoenn batch 2: FireRed Mart layout; pokeemerald {town}_Mart list.\n{name}_MapScripts::\n\t.byte 0\n\n'
                           f'{name}_EventScript_Clerk::\n\tgoto_if_questlog EventScript_ReleaseEnd\n\tlock\n\tfaceplayer\n\tmessage Text_MayIHelpYou\n\twaitmessage\n'
                           f'\tpokemart {name}_Items\n\tmsgbox Text_PleaseComeAgain\n\trelease\n\tend\n\n\t.align 2\n{name}_Items::\n{rows}\t.2byte ITEM_NONE\n\trelease\n\tend\n')
+            if spring:
+                script = script.replace('\tmap_script MAP_SCRIPT_ON_TRANSITION',
+                                        f'\tmap_script MAP_SCRIPT_ON_LOAD, {name}_OnLoad\n\tmap_script MAP_SCRIPT_ON_TRANSITION')
+                script += f'\n{name}_OnLoad::\n\tsetmetatile 1, 1, 0x2DE, FALSE\n\tend\n'
             (mdir / 'scripts.inc').write_text(script, encoding='utf-8', newline='\n')
             if name not in groups[GROUP]:
                 groups[GROUP].append(name)
