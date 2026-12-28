@@ -2855,3 +2855,37 @@ confirmaram coleta de uma unidade e nenhuma duplicação com a flag ativa.
 A persistência após recarregar o save ainda precisa de teste. Passaram
 48 testes regionais. O port Linux passou em cinco cenários em cada modo
 de imagem, incluindo carregamento da mesma cópia de um save de campanha.
+
+## Inventário da expansão após a travessia com batalhas
+
+| Região | Mapas registrados | Conexões direcionais | Warps | Mapas com tabela de encontros | Objetos de treinador |
+|---|---:|---:|---:|---:|---:|
+| Johto | 74 | 66 | 196 | 35 | 111 |
+| Hoenn | 62 | 78 | 111 | 29 | 212 |
+
+Contagem em `games/super-fire-red` pelos nomes com prefixos `Johto_` e
+`Hoenn_` nos grupos de `data/maps/map_groups.json`. Para cada `map.json`,
+somam-se `connections`, `warp_events` e objetos com `trainer_type` diferente
+de `TRAINER_TYPE_NONE`. Há dois treinadores enterrados em Hoenn. Objetos
+podem compartilhar equipes. Os encontros contam valores distintos de
+`row.map` em `hack-data/region_pilot_encounters.json`.
+
+Seguindo conexões e destinos de warp dentro de cada região a partir de
+New Bark e Littleroot, o grafo alcança os 136 mapas registrados. Essa
+verificação ignora colisões, bloqueios de história, requisitos de HMs e
+a posição de chegada. Não há percentual confiável de campanha concluída.
+
+- **Johto** inclui as rotas numeradas de 26 a 27 e de 29 a 46. Faltam a
+  Rota 28, o interior do Parque Nacional além do portão, as Ilhas Redemoinho
+  e a continuação de cavernas como Ice Path e Union Cave além do 1F.
+- **Hoenn** inclui as rotas 101 a 123. Falta o arco marítimo das rotas
+  124 a 134, incluindo acessos a Mossdeep, Sootopolis, Pacifidlog e Ever
+  Grande. Granite Cave também está ausente.
+- Ambas as regiões ainda carecem de interiores de ginásios e de uma
+  campanha completa validada desde Kanto.
+
+O [teste de ida e volta](DEWFORD_SLATEPORT.md) passou no mGBA em 506
+movimentos com Repel e em 514 com 22 vitórias (9 treinadores e 13 selvagens).
+A equipe e o acesso a Surf foram preparados. A [persistência do Rare
+Candy](ROUTE108_HIDDEN_ITEM.md) passou após salvar e continuar na Rota 108.
+Na Rota 109 há evidência de coleta de seis itens, sem recarga individual.
