@@ -30,6 +30,8 @@ PROBE = """
             u8 i = gPilotResult[8]++;
             if (i < 100)
                 gPilotResult[16+i] = 22 + (info ? 2 : 0) - (sprite->y - player->y);
+            if (info && i >= 22 && i < 37)
+                gPilotResult[100+i-22] = frame | sprite->oam.matrixNum;
             if (i == 25) gPilotShot = 21;
             if (i == 33) gPilotShot = 22;
         }
@@ -43,6 +45,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
     parser.add_argument('out', type=Path)
+    parser.add_argument('--before-turn', action='store_true')
     parser.add_argument('--baseline', type=Path)
     args = parser.parse_args()
     build, out = args.build.resolve(), args.out.resolve()
@@ -87,6 +90,9 @@ def main():
         response = [] if args.baseline else (double if friendship >= 220 else single)
         expected = single + [0]*11 + response + [0]*36
         assert list(row[16:16+length]) == expected[:length], (num,list(row[16:16+length]))
+        if species == 'pikachu' and not args.baseline:
+            expected_faces = [1]*15 if args.before_turn else [10]*6 + [1] + [2]*7 + [1]
+            assert list(row[100:115]) == expected_faces, list(row[100:115])
         print('PASS', species, friendship, length, 'frames')
 
 

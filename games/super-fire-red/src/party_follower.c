@@ -1089,6 +1089,16 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         // without moving the trail or interrupting eye contact.
         if (remaining || greeting || sprite->invisible)
             tick = 0;
+        // Turn on each friendship hop, facing the trainer again on landing.
+        if (sprite->sPose & FOLLOWER_DOUBLE_HOP)
+        {
+            s16 forwardX = dx;
+            if (greeting != 7)
+            {
+                dx = greeting < 7 ? -dy : dy;
+                dy = greeting < 7 ? forwardX : -forwardX;
+            }
+        }
         else if ((tick >= 96 && tick < 116) || (tick >= 128 && tick < 148))
         {
             // Take a small step into each glance and settle before turning back.
