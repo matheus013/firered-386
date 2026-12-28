@@ -2,8 +2,8 @@
 
 ## Expansão de Super FireRed para Johto e Hoenn
 
-A branch `codex/firered-johto-hoenn` tem **478 mapas registrados**, incluindo
-216 em Johto e 262 em Hoenn. A contagem inclui interiores e as 57 rotas
+A branch `codex/firered-johto-hoenn` tem **487 mapas registrados**, incluindo
+222 em Johto e 265 em Hoenn. A contagem inclui interiores e as 57 rotas
 numeradas das duas regiões. As campanhas regionais continuam em desenvolvimento.
 [Veja os encontros, a descida e os testes de save](docs/map-audits/region-interiors.md#lendários-e-esconderijos).
 Os testes usam cópias locais e a versão publicada permanece em separado.
@@ -12,16 +12,16 @@ Os testes usam cópias locais e a versão publicada permanece em separado.
 |---|---|---|
 | [Memória e mapas](docs/MULTIREGION_ROADMAP.md#capacidade-para-os-próximos-interiores) | 12.492 bytes de EWRAM estática livres. Os novos interiores de Johto usam o grupo 46. | A Ajuda requer um bloco temporário de 16 KiB no heap. Quatro casos de restauração no mGBA. |
 | [Serviços e interiores](docs/map-audits/region-interiors.md) | Sete ginásios com puzzles e corredor livre em Olivine, Devon e lojas de departamentos | Compras, retornos e saves em locais específicos no mGBA. Faltam eventos de história. |
-| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 27 com sprites de campo e 359 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
-| [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.360 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
+| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 27 com sprites de campo e passos laterais e 359 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
+| [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.384 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
 
 | Marco | Estado | Critério de conclusão |
 |---|---|---|
 | Fontes de mapas | Pesquisadas; arquivos reais conferidos | Selecionar origem, registrar créditos e dependências |
 | Inventário técnico | 518/957 mapas auditados; 13/100 IDs coincidentes | Classificar regiões e resolver dependências antes da importação |
 | Importação piloto | Pilotos e percurso contínuo inicial validados | Ampliar os testes à geografia e campanha completas |
-| Johto | 216 mapas, evento de Celebi e cinco encontros lendários fixos, Gyarados vermelho, creche da Rota 34, casas nas Rotas 26 a 28 e no Lake of Rage, fazenda e celeiro da Rota 39, capturas na Safari Zone, Centros no portão da Safari e no Mt. Silver, esconderijo de Mahogany, Radio Tower até o 5º andar, Slowpoke Well, Mt. Mortar, Whirl Islands, Ruínas de Alph ligadas a Union Cave, Burned Tower, Bell Tower, oito ginásios com percurso até o pedestal e volta, trem Goldenrod–Saffron, subterrâneo de Goldenrod e interiores de cidades | Completar interiores, andares restantes, eventos e percurso |
-| Hoenn | 262 mapas, Jagged Pass, 11 mapas dos esconderijos Aqua e Magma, Groudon e Kyogre, teleférico da Rota 112, Mt. Chimney, creche da Rota 117, Granite Cave, oito ginásios, Liga, portos e áreas subaquáticas | Completar áreas restantes, interiores, eventos e travessias aquáticas |
+| Johto | 222 mapas, Trainer Hill pela Rota 40, evento de Celebi e cinco encontros lendários fixos, Gyarados vermelho, creche da Rota 34, casas nas Rotas 26 a 28 e no Lake of Rage, fazenda e celeiro da Rota 39, capturas na Safari Zone, Centros no portão da Safari e no Mt. Silver, esconderijo de Mahogany, Radio Tower até o 5º andar, Slowpoke Well, Mt. Mortar, Whirl Islands, Ruínas de Alph ligadas a Union Cave, Burned Tower, Bell Tower, oito ginásios com percurso até o pedestal e volta, trem Goldenrod–Saffron, subterrâneo de Goldenrod e interiores de cidades | Completar interiores, andares restantes, eventos e percurso |
+| Hoenn | 265 mapas, Rayquaza, Latios, Latias, as três ruínas dos Regis, Jagged Pass, 11 mapas dos esconderijos Aqua e Magma, Groudon e Kyogre, teleférico da Rota 112, Mt. Chimney, creche da Rota 117, Granite Cave, oito ginásios, Liga, portos e áreas subaquáticas | Completar áreas restantes, interiores, eventos e travessias aquáticas |
 | Integração multirregional | Balsa, mapas regionais, Fly, cura e save/Continue implementados | Ampliar cobertura das cidades, quest log e saves antigos |
 | Eventos e progressão | May e Silver em duplas, interferência em Mahogany, invasão da Radio Tower, boia falsa e confrontos Aqua e Magma em Slateport | Desafios completos e percurso de campanha sem bloqueios |
 
