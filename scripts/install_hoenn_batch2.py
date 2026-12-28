@@ -15,12 +15,12 @@ import json
 from pathlib import Path
 import re
 import shutil
+import struct
 
 if __package__:
     from .hoenn_doors import preserve_interior_warps
 else:
     from hoenn_doors import preserve_interior_warps
-import struct
 
 GROUP = 'gMapGroup_Hoenn'
 BATCHES = {

@@ -440,9 +440,9 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
 | Johto | 80 | 70 conexões direcionadas e 214 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
-| Hoenn | 143 | 114 conexões de borda, 12 de mergulho e 296 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
+| Hoenn | 182 | 114 conexões de borda, 12 de mergulho e 423 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 223 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+Os 262 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
 (26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
@@ -463,12 +463,30 @@ a enfermeira, o ponto de retorno e a marcação de visita. O mGBA confirmou as
 [cura](map-audits/hoenn-nurses.md) nos quatro centros. Faltam os testes
 de derrota, Fly, limite de cura no Hardcore e saída pela opção SEE YA.
 
-Há 18 casas acessíveis em Pacifidlog (5), Mossdeep (5) e Sootopolis (8).
-Os interiores ainda não possuem moradores, diálogos ou itens. O script
-games/super-fire-red/scripts/test_hoenn_houses.py validou 36 idas e voltas
-no mGBA, com início preparado diante de cada porta e dois lados de saída.
-Para repetir, passe uma cópia compilada descartável como argumento.
-A opção --baseline captura apenas a posição de partida na versão anterior.
+### Centro Espacial, ginásios e outros interiores
+
+O Centro Espacial de Mossdeep tem dois andares. No mGBA, o teste
+test_hoenn_space_center.py entrou pela rua, visitou os dois andares e
+voltou por outra parte da porta em 49 comandos. As auditorias do
+[primeiro andar](map-audits/hoenn-space-center-1F-pixels.json) e do
+[segundo andar](map-audits/hoenn-space-center-2F-pixels.json) cobrem 320
+células. Faltam personagens e eventos da história.
+
+O teste test_eastern_gyms.py passou em nove cenários independentes.
+Em Mossdeep houve ida e volta da rua até o espaço dos líderes em 62
+comandos. Os testes também cobriram os seis pares de portais. Falta a
+rotação dos treinadores. Em Sootopolis, o percurso de 77 comandos passou
+pelos 64 blocos de gelo e abriu as três escadas. Repetir uma placa rachada
+provocou queda. O retorno do subsolo foi verificado em sessão separada.
+Os líderes, as batalhas e as insígnias desses ginásios estão pendentes.
+
+Os 52 interiores de um andar incluem residências, o salão de Dewford,
+a loja de decorações de Fortree e o fã-clube de Lilycove. Eles ainda
+não têm moradores, serviços ou itens. O teste test_hoenn_houses.py
+validou 104 idas e voltas no mGBA, com início preparado diante de cada
+porta e dois lados de saída. A opção --baseline captura apenas o exterior.
+Execute os scripts de games/super-fire-red/scripts em cópias compiladas
+descartáveis independentes. Os percursos começam em posições preparadas.
 
 No mGBA, test_cave_of_origin.py percorreu os três mapas desde Sootopolis até
 B1F e voltou em 118 comandos. O teste test_sky_pillar.py partiu de Surf na
@@ -477,13 +495,11 @@ em 298 comandos. Os testes usam início preparado e Repel. O [relatório de
 pixels](map-audits/hoenn-sky-pillar-pixels.json) inclui a nova praia.
 Faltam os encontros de história e a mecânica da bicicleta Mach.
 
-O grupo 43 permanece com 125 mapas. O novo grupo 45, gMapGroup_HoennInteriors,
-foi anexado depois de Johto com 18 casas. A comparação do registro anterior
-confirmou que os índices de todos os mapas existentes foram preservados.
-Não houve teste de carregamento de um save antigo. O instalador
-scripts/install_hoenn_houses.py usa a referência local de Emerald, dez
-layouts e um conjunto secundário de 207 tiles. O instalador dos lotes
-16–18 preserva os índices das portas novas.
+O grupo 43 permanece com 125 mapas e o grupo 45 tem 57 interiores.
+Os índices anteriores foram preservados. Não houve carregamento de save
+antigo. O script scripts/install_hoenn_houses.py converte 22 layouts com
+324 tiles secundários da referência local. A reinstalação dos lotes em
+cópia temporária preservou as portas e os índices de retorno.
 
 O [combate em tempo real](REALTIME_COMBAT.md), a revisão dos times e o
 balanceamento estão no backlog. O combate atual permanece em uso.
