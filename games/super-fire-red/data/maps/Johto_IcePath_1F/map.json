@@ -72,6 +72,20 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_BLACKTHORN_CITY",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 50,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ICE_PATH_B1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 50,
+      "y": 18,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ICE_PATH_B1F",
+      "dest_warp_id": "3"
     }
   ],
   "coord_events": [],

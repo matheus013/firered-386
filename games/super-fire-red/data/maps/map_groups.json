@@ -1105,6 +1105,10 @@
     "Johto_GoldenrodCity_TrainStation",
     "Johto_DragonsDen_Entrance",
     "Johto_DragonsDen_Cavern",
-    "Johto_DragonsDen_Shrine"
+    "Johto_DragonsDen_Shrine",
+    "Johto_IcePath_B1F",
+    "Johto_IcePath_B2F",
+    "Johto_IcePath_B3F",
+    "Johto_IcePath_B4F"
   ]
 }

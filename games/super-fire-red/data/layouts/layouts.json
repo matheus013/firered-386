@@ -7590,6 +7590,54 @@
       "blockdata_filepath": "data/layouts/Johto_DragonsDen_Shrine/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_ICE_PATH_B1F",
+      "name": "Johto_IcePath_B1F_Layout",
+      "width": 35,
+      "height": 50,
+      "primary_tileset": "gTileset_JohtoPilotGeneral",
+      "secondary_tileset": "gTileset_JohtoPilotCaveIce",
+      "border_filepath": "data/layouts/Johto_IcePath_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_IcePath_B1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_ICE_PATH_B2F",
+      "name": "Johto_IcePath_B2F_Layout",
+      "width": 34,
+      "height": 28,
+      "primary_tileset": "gTileset_JohtoPilotGeneral",
+      "secondary_tileset": "gTileset_JohtoPilotCaveIce",
+      "border_filepath": "data/layouts/Johto_IcePath_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_IcePath_B2F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_ICE_PATH_B3F",
+      "name": "Johto_IcePath_B3F_Layout",
+      "width": 26,
+      "height": 28,
+      "primary_tileset": "gTileset_JohtoPilotGeneral",
+      "secondary_tileset": "gTileset_JohtoPilotCaveIce",
+      "border_filepath": "data/layouts/Johto_IcePath_B3F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_IcePath_B3F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_ICE_PATH_B4F",
+      "name": "Johto_IcePath_B4F_Layout",
+      "width": 30,
+      "height": 28,
+      "primary_tileset": "gTileset_JohtoPilotGeneral",
+      "secondary_tileset": "gTileset_JohtoPilotCaveIce",
+      "border_filepath": "data/layouts/Johto_IcePath_B4F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_IcePath_B4F/map.bin",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }

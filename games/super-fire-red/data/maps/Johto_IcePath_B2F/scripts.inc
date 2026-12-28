@@ -1,0 +1,2 @@
+Johto_IcePath_B2F_MapScripts::
+	.byte 0
