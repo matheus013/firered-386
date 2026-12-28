@@ -27,6 +27,27 @@ Após o piloto de Johto, aplique `scripts/install_dragons_den.py`,
 a partir da raiz. A repetição dos três instaladores não alterou arquivos.
 Os novos andares cobrem a geografia. Ainda faltam eventos e encontros.
 
+## Invasão e confrontos
+
+Após receber a Nugget do DJ, volte ao terceiro andar da Radio Tower e use a escada sul. No estúdio leste do quinto andar, derrote o vigia Rocket antes de enfrentar a chefe. A pista do DJ também aparece em saves que já receberam a recompensa. Elm atualiza a orientação após a primeira vitória.
+
+Depois de resolver o caso da boia, procure o marinheiro à esquerda no segundo andar do estaleiro de Slateport. Vença o agente Aqua para desafiar o montanhista Magma à direita. Birch acompanha as etapas 7 e 8. A etapa 9 encerra este trecho.
+
+| Teste | O que foi verificado |
+| --- | --- |
+| test_rocket_invasion.py | Rua de Goldenrod, subida, duas batalhas em dupla e volta à rua |
+| test_rocket_pair.py | Recusa dos dois confrontos com um único Pokémon apto |
+| test_hoenn_scouts.py | Ordem dos dois confrontos em dupla no estaleiro e nova conversa sem revanche |
+| region_battle_save.py | Após as vitórias, gravação e leitura das duas marcas de cada região e da etapa da missão em outra inicialização |
+| test_story_hints.py | Seis situações por professor, em inglês e português |
+| test_johto_road_homes.py | Visita, conversa e saída em seis casas nos dois idiomas |
+
+O mGBA iniciou os testes com progresso preparado e equipe reforçada. Ainda faltam a avaliação de dificuldade, a recuperação após derrota e os percursos completos das campanhas. A invasão abrange o estúdio leste. Os encontros do estaleiro continuam a missão da boia.
+
+As seis casas ficam nas Rotas 26 (duas), 27, 28 e no Lake of Rage (duas). Os moradores dão orientações locais. O teste nativo de projeção verifica a posição de cada porta da Rota 26 no mapa regional.
+
+O perfil `--sky` de `test_starter_motion.py` cobre nove acompanhantes que flutuam ao vento e oito que se deslocam lateralmente. Passaram 74 casos com controle, mudança de direção, interrupção e Surf.
+
 ## Missões e fazenda
 
 Em Johto, examine o painel no primeiro subsolo da loja de Mahogany. Leve a frequência ao técnico no terceiro subsolo e decida se quer cortar a transmissão. O DJ no quinto andar da torre de Goldenrod entrega uma Nugget pela restauração. Depois de vencer Silver, Elm dá pistas conforme a etapa. A missão pode começar pelo painel sem falar com Elm.
@@ -42,7 +63,7 @@ Na Rota 39, a casa vende Moomoo Milk por 500. No celeiro, o jogador ouve o reban
 | test_story_hints.py | 8 | Três etapas por professor e diálogo após concluir |
 | test_johto_farm.py | 3 | Compra e retorno pelas duas portas do celeiro |
 
-Os 56 casos em inglês e PT-BR começam em posições preparadas. Faltam viagens contínuas entre cidades e batalhas das equipes Rocket e Aqua. Os testes não validam as campanhas completas.
+Os 56 casos em inglês e PT-BR começam em posições preparadas. Faltam viagens contínuas entre cidades. Os testes não validam as campanhas completas.
 
 O perfil `--woodland` de `test_starter_motion.py` acrescenta 10 pequenos saltos e 9 fintas. Passaram 82 casos com controle, interrupções, orientação horizontal e Surf.
 
@@ -58,7 +79,7 @@ O lote acrescenta 21 mapas, 36 saídas e 20 conexões direcionadas. Os testes de
 | test_rocket_radio.py | Goldenrod até o estúdio oeste do quinto andar | 86 |
 | test_rocket_radio.py | Goldenrod até o estúdio leste do quinto andar | 78 |
 
-O caminho do Mt. Silver dispensa Rock Climb. Red, as batalhas e o restante da história da Equipe Rocket continuam pendentes. O quiz da torre passou em seis casos em português.
+O caminho do Mt. Silver dispensa Rock Climb. Red e o restante da história da Equipe Rocket continuam pendentes. O quiz da torre passou em seis casos em português.
 
 ### Centros, salas laterais e captura
 

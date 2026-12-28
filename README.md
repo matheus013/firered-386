@@ -2,8 +2,8 @@
 
 ## Expansão de Super FireRed para Johto e Hoenn
 
-A branch `codex/firered-johto-hoenn` tem **452 mapas registrados**, incluindo
-206 em Johto e 246 em Hoenn. A contagem inclui interiores e as 57 rotas
+A branch `codex/firered-johto-hoenn` tem **458 mapas registrados**, incluindo
+212 em Johto e 246 em Hoenn. A contagem inclui interiores e as 57 rotas
 numeradas das duas regiões. As campanhas regionais continuam em desenvolvimento.
 Os testes usam cópias locais e a versão publicada permanece em separado.
 
@@ -12,17 +12,17 @@ Os testes usam cópias locais e a versão publicada permanece em separado.
 | [Memória e mapas](docs/MULTIREGION_ROADMAP.md#capacidade-para-os-próximos-interiores) | 12.492 bytes de EWRAM estática livres. Os novos interiores de Johto usam o grupo 46. | A Ajuda requer um bloco temporário de 16 KiB no heap. Quatro casos de restauração no mGBA. |
 | [Serviços e interiores](docs/map-audits/region-interiors.md) | Sete ginásios com puzzles e corredor livre em Olivine, Devon e lojas de departamentos | Compras, retornos e saves em locais específicos no mGBA. Faltam eventos de história. |
 | [Acompanhantes](docs/FOLLOWER_CORNER.md) | Passadas rápidas e pesadas, balanço de plantas, recuos de lutadores, curvas, telhados e reação à amizade com A | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
-| [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.262 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
+| [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.274 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
 
 | Marco | Estado | Critério de conclusão |
 |---|---|---|
 | Fontes de mapas | Pesquisadas; arquivos reais conferidos | Selecionar origem, registrar créditos e dependências |
 | Inventário técnico | 518/957 mapas auditados; 13/100 IDs coincidentes | Classificar regiões e resolver dependências antes da importação |
 | Importação piloto | Pilotos e percurso contínuo inicial validados | Ampliar os testes à geografia e campanha completas |
-| Johto completa | 206 mapas, fazenda e celeiro da Rota 39, capturas na Safari Zone, Centros no portão da Safari e no Mt. Silver, esconderijo de Mahogany, Radio Tower até o 5º andar, Slowpoke Well, Mt. Mortar, Whirl Islands, Ruínas de Alph ligadas a Union Cave, Burned Tower, Bell Tower, oito ginásios com percurso até o pedestal e volta, trem Goldenrod–Saffron, subterrâneo de Goldenrod e interiores de cidades | Completar interiores, andares restantes, eventos e percurso |
+| Johto completa | 212 mapas, casas nas Rotas 26 a 28 e no Lake of Rage, fazenda e celeiro da Rota 39, capturas na Safari Zone, Centros no portão da Safari e no Mt. Silver, esconderijo de Mahogany, Radio Tower até o 5º andar, Slowpoke Well, Mt. Mortar, Whirl Islands, Ruínas de Alph ligadas a Union Cave, Burned Tower, Bell Tower, oito ginásios com percurso até o pedestal e volta, trem Goldenrod–Saffron, subterrâneo de Goldenrod e interiores de cidades | Completar interiores, andares restantes, eventos e percurso |
 | Hoenn completa | 246 mapas, Granite Cave, oito ginásios, Liga, portos e áreas subaquáticas | Completar áreas restantes, interiores, eventos e travessias aquáticas |
 | Integração multirregional | Balsa, mapas regionais, Fly, cura e save/Continue implementados | Ampliar cobertura das cidades, quest log e saves antigos |
-| Eventos e progressão | May e Silver em duplas, interferência em Mahogany e boia falsa em Slateport com pistas de Elm e Birch | Desafios completos e percurso de campanha sem bloqueios |
+| Eventos e progressão | May e Silver em duplas, interferência em Mahogany, invasão da Radio Tower, boia falsa e confrontos Aqua e Magma em Slateport | Desafios completos e percurso de campanha sem bloqueios |
 
 Validação de 17/11: **1.552 casos instrumentados aprovados**, mais 39 testes Python e 2 testes nativos de portas. Há também um percurso contínuo dos
 pilotos entre Vermilion, Hoenn e Johto com 245 operações de entrada. Os demais casos
