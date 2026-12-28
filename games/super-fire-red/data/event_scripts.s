@@ -1857,3 +1857,4 @@ Text_TestMsg::
 	.include "data/maps/Hoenn_MtChimney_CableCarStation/scripts.inc"
 	.include "data/maps/Hoenn_Route110_TrickHouseEntrance/scripts.inc"
 	.include "data/maps/Hoenn_Route110_TrickHousePuzzle1/scripts.inc"
+	.include "data/maps/Hoenn_Route121_SafariZoneEntrance/scripts.inc"

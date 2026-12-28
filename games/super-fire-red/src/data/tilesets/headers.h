@@ -2121,3 +2121,14 @@ const struct Tileset gTileset_HoennPilotTrickmaze =
     .metatileAttributes = gMetatileAttributes_HoennPilotTrickmaze,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotSafarystation =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotSafarystation,
+    .palettes = gTilesetPalettes_HoennPilotSafarystation,
+    .metatiles = gMetatiles_HoennPilotSafarystation,
+    .metatileAttributes = gMetatileAttributes_HoennPilotSafarystation,
+    .callback = NULL,
+};
