@@ -1,6 +1,7 @@
 """Check installed Johto/Hoenn warp IDs across all map groups, including shared layouts."""
 import json
 import re
+import struct
 from pathlib import Path
 import unittest
 
@@ -30,6 +31,24 @@ def check_slot_count(label, entries):
 
 
 class RegionWarps(unittest.TestCase):
+    def test_ampharos_surf_corridor(self):
+        # Old water warps used invisible walls behind the arrow tiles.
+        # The new edge connection must stay reachable across all nine lanes.
+        layouts = json.loads((DATA / 'layouts/layouts.json').read_bytes())['layouts']
+        for name, direction, target, offset, start, depth in (
+            ('Johto_Route40', 'down', 'MAP_JOHTO_ROUTE41', -25, 12, 10),
+            ('Johto_Route41', 'up', 'MAP_JOHTO_ROUTE40', 25, 37, 12),
+        ):
+            header = json.loads((DATA / 'maps' / name / 'map.json').read_bytes())
+            self.assertIn(dict(direction=direction, map=target, offset=offset), header['connections'])
+            layout = next(row for row in layouts if row.get('id') == header['layout'])
+            tiles = (DATA.parent / layout['blockdata_filepath']).read_bytes()
+            for step in range(depth):
+                y = step if direction == 'up' else layout['height'] - 1 - step
+                pos = 2 * (layout['width'] * y + start)
+                with self.subTest(route=name, row=y):
+                    self.assertEqual(struct.unpack_from('<9H', tiles, pos), (0x112B,) * 9)
+
     def test_regional_round_trips(self):
         """Check topology only. Terrain, flags and obstacles still need gameplay tests."""
         for prefix, start in [('MAP_JOHTO_', 'MAP_JOHTO_NEW_BARK_TOWN'),
