@@ -81,6 +81,26 @@ bool8 Training_SetIVs(struct Pokemon *mon, const u8 *values)
     return TRUE;
 }
 
+// Legacy saves initialized all 32 bytes but only used the first 19. Keep
+// those offsets and pack four new counters (0..3) into each remaining byte.
+#define LEGACY_CENTER_COUNT 19
+#define CENTER_STORAGE_SIZE sizeof(gSaveBlock2Ptr->challenge.centerHeals)
+STATIC_ASSERT(ARRAY_COUNT(sTrainingCenters) <= LEGACY_CENTER_COUNT + 4 * (CENTER_STORAGE_SIZE - LEGACY_CENTER_COUNT), CenterStorageCapacity);
+
+static u8 CenterByte(u8 index)
+{
+    if (index < LEGACY_CENTER_COUNT)
+        return index;
+    return LEGACY_CENTER_COUNT + (index - LEGACY_CENTER_COUNT) / 4;
+}
+
+static u8 CenterShift(u8 index)
+{
+    if (index < LEGACY_CENTER_COUNT)
+        return 0;
+    return ((index - LEGACY_CENTER_COUNT) % 4) * 2;
+}
+
 static s8 CenterIndex(void)
 {
     u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
@@ -91,13 +111,14 @@ static s8 CenterIndex(void)
     return -1;
 }
 
-static void InitCenterUses(void)
+static u8 ReadCenterUses(u8 index)
 {
     if (gSaveBlock2Ptr->challenge.careMagic != 0x31455243)
     {
         memset(gSaveBlock2Ptr->challenge.centerHeals, 0, sizeof(gSaveBlock2Ptr->challenge.centerHeals));
         gSaveBlock2Ptr->challenge.careMagic = 0x31455243;
     }
+    return (gSaveBlock2Ptr->challenge.centerHeals[CenterByte(index)] >> CenterShift(index)) & 3;
 }
 
 u8 Training_GetCenterUses(void)
@@ -105,8 +126,7 @@ u8 Training_GetCenterUses(void)
     s8 index = CenterIndex();
     if (!Nuzlocke_IsHardcore() || index < 0)
         return 0;
-    InitCenterUses();
-    return gSaveBlock2Ptr->challenge.centerHeals[index];
+    return ReadCenterUses(index);
 }
 
 void Training_CheckCenter(void)
@@ -130,9 +150,8 @@ void Training_UseCenter(void)
     s8 index = CenterIndex();
     if (Nuzlocke_IsHardcore() && index >= 0)
     {
-        InitCenterUses();
-        if (gSaveBlock2Ptr->challenge.centerHeals[index] < 3)
-            gSaveBlock2Ptr->challenge.centerHeals[index]++;
+        if (ReadCenterUses(index) < 3)
+            gSaveBlock2Ptr->challenge.centerHeals[CenterByte(index)] += 1 << CenterShift(index);
     }
 }
 
