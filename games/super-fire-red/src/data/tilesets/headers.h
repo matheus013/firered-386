@@ -1582,3 +1582,69 @@ const struct Tileset gTileset_HoennPilotWeather =
     .metatileAttributes = gMetatileAttributes_HoennPilotWeather,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotBriney =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotBriney,
+    .palettes = gTilesetPalettes_HoennPilotBriney,
+    .metatiles = gMetatiles_HoennPilotBriney,
+    .metatileAttributes = gMetatileAttributes_HoennPilotBriney,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotFossil =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotFossil,
+    .palettes = gTilesetPalettes_HoennPilotFossil,
+    .metatiles = gMetatiles_HoennPilotFossil,
+    .metatileAttributes = gMetatileAttributes_HoennPilotFossil,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotLanette =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotLanette,
+    .palettes = gTilesetPalettes_HoennPilotLanette,
+    .metatiles = gMetatiles_HoennPilotLanette,
+    .metatileAttributes = gMetatileAttributes_HoennPilotLanette,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotTunnelers =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotTunnelers,
+    .palettes = gTilesetPalettes_HoennPilotTunnelers,
+    .metatiles = gMetatiles_HoennPilotTunnelers,
+    .metatileAttributes = gMetatileAttributes_HoennPilotTunnelers,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotDiver =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotDiver,
+    .palettes = gTilesetPalettes_HoennPilotDiver,
+    .metatiles = gMetatiles_HoennPilotDiver,
+    .metatileAttributes = gMetatileAttributes_HoennPilotDiver,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotPetal =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotPetal,
+    .palettes = gTilesetPalettes_HoennPilotPetal,
+    .metatiles = gMetatiles_HoennPilotPetal,
+    .metatileAttributes = gMetatileAttributes_HoennPilotPetal,
+    .callback = NULL,
+};

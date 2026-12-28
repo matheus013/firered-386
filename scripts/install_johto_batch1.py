@@ -29,7 +29,7 @@ TOWNS = [
      'mart': ['ITEM_POKE_BALL', 'ITEM_POTION', 'ITEM_ESCAPE_ROPE', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL',
               'ITEM_AWAKENING', 'ITEM_X_DEFEND', 'ITEM_X_ATTACK', 'ITEM_X_SPEED'],
      'heal': (39, 46), 'flag': 'FLAG_0x8C8',
-     'closed': ['SproutTower_1F', 'VioletCity_Gym']},
+     'closed': ['VioletCity_Gym']},
     # Batch 3: the Pokemon Center at the south end of Route 32 (no Mart, no Fly, like FireRed's route centers).
     {'town': 'Route32', 'doors': [((25, 84), 'PokemonCenter_1F')], 'mart': None, 'heal': (25, 85), 'flag': None, 'section': 'MAPSEC_ROUTE_32',
      'closed': ['Gate_RuinsOfAlph_Route32', 'UnionCave_1F']},
@@ -47,7 +47,7 @@ TOWNS = [
               'ITEM_ESCAPE_ROPE', 'ITEM_REPEL', 'ITEM_SUPER_REPEL'],
      'heal': (28, 37), 'flag': 'FLAG_0x8CA',
      'closed': ['Gate_GoldenrodCity_Route35', 'GoldenrodCity_UndergroundEntrance', 'GoldenrodCity_Gym',
-                'GoldenrodCity_RadioTower_1F', 'GoldenrodCity_TrainStation',
+                'GoldenrodCity_TrainStation',
                 'GoldenrodCity_GameCorner']},
     # Batch 8: Ecruteak City (Johto NorthWest primary tileset).
     {'town': 'EcruteakCity', 'doors': [((39, 47), 'PokemonCenter_1F'), ((48, 40), 'Mart')],
@@ -61,7 +61,7 @@ TOWNS = [
      'mart': ['ITEM_GREAT_BALL', 'ITEM_SUPER_POTION', 'ITEM_HYPER_POTION', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL',
               'ITEM_AWAKENING', 'ITEM_ICE_HEAL', 'ITEM_SUPER_REPEL'],
      'heal': (15, 44), 'flag': 'FLAG_0x8CE',
-     'closed': ['OlivineCity_Lighthouse', 'OlivineCity_Gym', 'Route39_FarmHouse', 'Route39_Barn', 'Route40', 'OlivineCity_PortOutside']},
+     'closed': ['OlivineCity_Gym', 'Route39_FarmHouse', 'Route39_Barn', 'Route40', 'OlivineCity_PortOutside']},
     # Batch 10: Mahogany Town. The souvenir shop door leads to the FireRed Mart.
     {'town': 'MahoganyTown', 'doors': [((21, 19), 'PokemonCenter_1F'), ((15, 10), 'Mart')],
      'mart': ['ITEM_GREAT_BALL', 'ITEM_SUPER_POTION', 'ITEM_HYPER_POTION', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL',

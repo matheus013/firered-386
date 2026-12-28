@@ -1,6 +1,7 @@
 """Shared installer for Hoenn public buildings with independent secondary tilesets."""
 from pathlib import Path
 import struct
+import re
 
 from install_hoenn_houses import BEHAVIORS, GROUP, install_tiles, read, words, write
 
@@ -17,7 +18,7 @@ def register(game, target):
     for file in ('graphics.h','metatiles.h','headers.h'):
         p = game/'src/data/tilesets'/file
         source = p.read_text(encoding='utf8')
-        if symbol in source:
+        if re.search(re.escape(symbol)+r'\b', source):
             continue
         start = source.rindex('const ',0,source.index('HoennPilotLab'))
         template = source[start:source.index('\n\n',start)]
@@ -99,3 +100,40 @@ def install_buildings(game, source, city, buildings, activities):
     write(data/'maps/map_groups.json',groups)
     write(data/'layouts/layouts.json',layouts)
     (data/'event_scripts.s').write_bytes(scripts.encode())
+
+
+def connect_shared_house(game,source,city,key,activities):
+    data = game/'data'
+    house = read(source/f'data/maps/{city}_{key}/map.json')
+    town = read(data/f'maps/Hoenn_{city}/map.json')
+    ref = read(source/f'data/maps/{city}/map.json')
+    layout = house['layout'].replace('LAYOUT_', 'LAYOUT_HOENN_',1)
+    assert any(l.get('id')==layout for l in read(data/'layouts/layouts.json')['layouts'])
+    door, = [w for w in ref['warp_events'] if w['dest_map']==house['id']]
+    name = 'Hoenn_'+house['name']
+    mid = house['id'].replace('MAP_','MAP_HOENN_',1)
+    entry = dict(door,dest_map=mid)
+    if entry not in town['warp_events']:
+        if any((w['x'],w['y'])==(entry['x'],entry['y']) for w in town['warp_events']):
+            raise ValueError(f'{city} house entrance occupied')
+        town['warp_events'].append(entry)
+    assert all(w['dest_map']==town['id'].replace('MAP_HOENN_', 'MAP_',1) for w in house['warp_events'])
+    slot = str(town['warp_events'].index(entry))
+    area = dict(house,name=name,id=mid,layout=layout,music='MUS_PALLET',weather='WEATHER_NONE',
+                battle_scene='MAP_BATTLE_SCENE_NORMAL',floor_number=0,coord_events=[],bg_events=[],
+                warp_events=[dict(w,dest_map=town['id'],dest_warp_id=slot) for w in house['warp_events']])
+    folder = data/'maps'/name
+    content = activities(key,area)
+    write(folder/'map.json',area)
+    (folder/'scripts.inc').write_bytes(content.encode())
+    write(data/f'maps/Hoenn_{city}/map.json',town)
+    groups = read(data/'maps/map_groups.json')
+    if name not in groups[GROUP]:
+        groups[GROUP].append(name)
+        write(data/'maps/map_groups.json',groups)
+    p = data/'event_scripts.s'
+    scripts = p.read_text(encoding='utf8')
+    include = f'\t.include "data/maps/{name}/scripts.inc"\n'
+    if include not in scripts:
+        anchor = [line for line in scripts.splitlines(True) if 'data/maps/Hoenn_' in line][-1]
+        p.write_bytes(scripts.replace(anchor,anchor+include,1).encode())

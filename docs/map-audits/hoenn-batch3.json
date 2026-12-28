@@ -4,7 +4,7 @@
       "layout": "LAYOUT_HOENN_ROUTE116",
       "secondary": "gTileset_HoennPilotRustboro",
       "music": "MUS_ROUTE24",
-      "warps": 2
+      "warps": 3
     },
     "Hoenn_RusturfTunnel": {
       "layout": "LAYOUT_HOENN_RUSTURF_TUNNEL",
@@ -41,7 +41,6 @@
   },
   "closed_doors": {
     "Route116": [
-      "MAP_ROUTE116_TUNNELERS_REST_HOUSE",
       "MAP_TERRA_CAVE_ENTRANCE",
       "MAP_TERRA_CAVE_ENTRANCE"
     ],

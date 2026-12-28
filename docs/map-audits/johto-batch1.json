@@ -198,7 +198,6 @@
       },
       "world_map_flag": "FLAG_WORLD_MAP_VIOLET_CITY",
       "closed_doors": [
-        "SproutTower_1F",
         "VioletCity_Gym"
       ]
     },
@@ -239,7 +238,6 @@
         "Gate_GoldenrodCity_Route35",
         "GoldenrodCity_UndergroundEntrance",
         "GoldenrodCity_Gym",
-        "GoldenrodCity_RadioTower_1F",
         "GoldenrodCity_TrainStation",
         "GoldenrodCity_GameCorner"
       ]
@@ -271,7 +269,6 @@
       },
       "world_map_flag": "FLAG_WORLD_MAP_OLIVINE_CITY",
       "closed_doors": [
-        "OlivineCity_Lighthouse",
         "OlivineCity_Gym",
         "Route39_FarmHouse",
         "Route39_Barn",

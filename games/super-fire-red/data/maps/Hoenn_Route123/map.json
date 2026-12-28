@@ -362,7 +362,15 @@
       "flag": "FLAG_HIDE_HOENN_ROUTE123_REVIVAL_HERB"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 22,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_ROUTE123_BERRY_MASTERS_HOUSE",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {

@@ -4,7 +4,7 @@
       "layout": "LAYOUT_HOENN_ROUTE114",
       "secondary": "gTileset_HoennPilotFallarbor",
       "music": "MUS_ROUTE11",
-      "warps": 0
+      "warps": 2
     },
     "Hoenn_Route115": {
       "layout": "LAYOUT_HOENN_ROUTE115",
@@ -16,8 +16,6 @@
   "closed_doors": {
     "Route114": [
       "MAP_METEOR_FALLS_1F_1R",
-      "MAP_ROUTE114_FOSSIL_MANIACS_HOUSE",
-      "MAP_ROUTE114_LANETTES_HOUSE",
       "MAP_TERRA_CAVE_ENTRANCE",
       "MAP_TERRA_CAVE_ENTRANCE"
     ],

@@ -4,7 +4,7 @@
       "layout": "LAYOUT_HOENN_ROUTE104",
       "secondary": "gTileset_HoennPilotRustboro",
       "music": "MUS_ROUTE24",
-      "warps": 6
+      "warps": 8
     },
     "Hoenn_PetalburgWoods": {
       "layout": "LAYOUT_HOENN_PETALBURG_WOODS",
@@ -41,10 +41,7 @@
     }
   },
   "closed_doors": {
-    "Route104": [
-      "MAP_ROUTE104_MR_BRINEYS_HOUSE",
-      "MAP_ROUTE104_PRETTY_PETAL_FLOWER_SHOP"
-    ],
+    "Route104": [],
     "PetalburgWoods": [],
     "RustboroCity": []
   }
