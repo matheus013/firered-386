@@ -187,11 +187,42 @@ enum {
     MOTION_SLITHER,
     MOTION_SPLASH,
     MOTION_SIDESTEP,
+    MOTION_SWAY,
+    MOTION_JAB,
     FLIGHT_HOVER,
     FLIGHT_GLIDE,
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
+    [SPECIES_BELLOSSOM] = MOTION_SWAY,
+    [SPECIES_ODDISH] = MOTION_SWAY,
+    [SPECIES_GLOOM] = MOTION_SWAY,
+    [SPECIES_VILEPLUME] = MOTION_SWAY,
+    [SPECIES_BELLSPROUT] = MOTION_SWAY,
+    [SPECIES_WEEPINBELL] = MOTION_SWAY,
+    [SPECIES_VICTREEBEL] = MOTION_SWAY,
+    [SPECIES_SUNKERN] = MOTION_SWAY,
+    [SPECIES_SUNFLORA] = MOTION_SWAY,
+    [SPECIES_ROSELIA] = MOTION_SWAY,
+    [SPECIES_CACNEA] = MOTION_SWAY,
+    [SPECIES_CACTURNE] = MOTION_SWAY,
+    [SPECIES_SEEDOT] = MOTION_SWAY,
+    [SPECIES_NUZLEAF] = MOTION_SWAY,
+    [SPECIES_SHIFTRY] = MOTION_SWAY,
+    [SPECIES_TANGELA] = MOTION_SWAY,
+    [SPECIES_HITMONCHAN] = MOTION_JAB,
+    [SPECIES_HITMONLEE] = MOTION_JAB,
+    [SPECIES_HITMONTOP] = MOTION_JAB,
+    [SPECIES_TYROGUE] = MOTION_JAB,
+    [SPECIES_MANKEY] = MOTION_JAB,
+    [SPECIES_PRIMEAPE] = MOTION_JAB,
+    [SPECIES_MACHAMP] = MOTION_JAB,
+    [SPECIES_MAKUHITA] = MOTION_JAB,
+    [SPECIES_HARIYAMA] = MOTION_JAB,
+    [SPECIES_BRELOOM] = MOTION_JAB,
+    [SPECIES_MEDITITE] = MOTION_JAB,
+    [SPECIES_MEDICHAM] = MOTION_JAB,
+    [SPECIES_HERACROSS] = MOTION_JAB,
     [SPECIES_MAGIKARP] = MOTION_SPLASH,
     [SPECIES_FEEBAS] = MOTION_SPLASH,
     [SPECIES_GOLDEEN] = MOTION_SPLASH,
@@ -541,6 +572,8 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
                                        3, 3, 3, 2, 2, 1, 1, 0, 0, 0};
     static const u8 sSplash[] = {0, 0, 1, 2, 2, 3, 3, 2, 2, 1,
                                  0, 0, 0, 1, 2, 2, 2, 1, 0, 0};
+    static const u8 sSway[] = {0, 0, 1, 1, 2, 2, 2, 1, 1, 0};
+    static const u8 sJab[] = {0, 0, 0, 1, 3, 3, 2, 1, 0, 0};
     static const u8 sCoil[] = {0, 1, 2, 3, 3, 3, 3, 2, 1, 0};
     u8 phase;
     s16 direction = sprite->oam.matrixNum ? -1 : 1;
@@ -564,11 +597,29 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
         *frame = sSplash[phase] != 0;
         return;
     }
+    if (motion == MOTION_JAB)
+    {
+        // Step back twice, keeping both strikes away from the player.
+        if (phase >= ARRAY_COUNT(sJab))
+            phase -= ARRAY_COUNT(sJab);
+        sprite->x += direction * sJab[phase];
+        sprite->y -= sJab[phase] >= 2;
+        *frame = phase >= 4 && phase <= 6;
+        return;
+    }
     if (phase >= ARRAY_COUNT(sCoil))
     {
         phase -= ARRAY_COUNT(sCoil);
         if (sprite->sLeaderX == sprite->sTrailX)
             direction = -direction;
+    }
+    if (motion == MOTION_SWAY)
+    {
+        // Alternate the leaves at each end of a gentle rocking cycle.
+        sprite->x += direction * sSway[phase];
+        sprite->y -= phase == 4 || phase == 5;
+        *frame = tick < 48;
+        return;
     }
     sprite->x += direction * sCoil[phase];
     if (motion == MOTION_SIDESTEP)
@@ -660,8 +711,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         {
             if (motion == MOTION_TROT || motion == MOTION_STRETCH)
                 DrawPawIdle(sprite, motion, tick, &frame);
-            else if (motion == MOTION_LEAP || motion == MOTION_SLITHER
-                     || motion == MOTION_SPLASH || motion == MOTION_SIDESTEP)
+            else if (motion != MOTION_NONE)
                 DrawGroundIdle(sprite, motion, tick, &frame);
             else
                 DrawStarterIdle(sprite, tick, &frame);

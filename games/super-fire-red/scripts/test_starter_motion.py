@@ -22,6 +22,11 @@ GROUND = {
     'slither': 'ekans arbok seviper dratini dragonair dunsparce caterpie weedle wurmple',
     'control': 'rattata',
 }
+GROVE = {
+    'sway': 'bellossom oddish gloom vileplume bellsprout weepinbell victreebel sunkern sunflora roselia cacnea cacturne seedot nuzleaf shiftry tangela',
+    'jab': 'hitmonchan hitmonlee hitmontop tyrogue mankey primeape machamp makuhita hariyama breloom meditite medicham heracross',
+    'control': 'rattata',
+}
 SHORE = {
     'splash': 'magikarp feebas goldeen seaking remoraid carvanha sharpedo barboach whiscash relicanth luvdisc chinchou lanturn qwilfish',
     'sidestep': 'krabby kingler corphish crawdaunt paras parasect shuckle spinarak ariados',
@@ -103,6 +108,13 @@ def expected(family, tick, horizontal=False):
     frame = (tick // 16) % 2
     if not 28 <= tick < 68 or family == 'control':
         return 0, 0, frame, 1
+    if family in ('sway', 'jab'):
+        phase = (tick - 28) // 2 % 10
+        if family == 'sway':
+            distance = min(phase // 2, 2, (10-phase) // 2)
+            return distance * (-1 if tick < 48 or horizontal else 1), int(phase in (4,5)), int(tick < 48), 1
+        distance = [0,0,0,1,3,3,2,1,0,0][phase]
+        return -distance, int(distance >= 2), int(4 <= phase <= 6), 1
     if family == 'splash':
         phase = (tick - 28) // 2
         height = [0,0,1,2,2,3,3,2,2,1,0,0,0,1,2,2,2,1,0,0][phase]
@@ -145,21 +157,22 @@ def main():
     parser.add_argument('--quick', action='store_true')
     motion = parser.add_mutually_exclusive_group()
     motion.add_argument('--paws', action='store_true', help='Use the trot and stretch groups')
+    motion.add_argument('--grove', action='store_true', help='Use the sway and jab groups')
     motion.add_argument('--shore', action='store_true', help='Use the splash and sidestep groups')
     motion.add_argument('--ground', action='store_true', help='Use the leap and slither groups')
     parser.add_argument('--portraits', action='store_true', help='Capture icons in the open plaza instead of the beach')
     parser.add_argument('--turn', action='store_true', help='Approach from the east and interrupt the idle by walking')
     parser.add_argument('--horizontal', action='store_true', help='Check the second arc with the trainer directly east')
     args = parser.parse_args()
-    if args.turn and not (args.portraits and (args.paws or args.ground or args.shore)):
-        parser.error('--turn requires --portraits and --paws, --shore or --ground')
-    if args.horizontal and (not (args.ground or args.shore) or not args.portraits or args.turn):
-        parser.error('--horizontal requires --ground or --shore with --portraits without --turn')
+    if args.turn and not (args.portraits and (args.paws or args.ground or args.shore or args.grove)):
+        parser.error('--turn requires --portraits and --paws, --shore, --grove or --ground')
+    if args.horizontal and (not (args.ground or args.shore or args.grove) or not args.portraits or args.turn):
+        parser.error('--horizontal requires --ground, --grove or --shore with --portraits without --turn')
     build, out = args.build.resolve(), args.out.resolve()
     if build == journey.GAME or not (build/'pokefirered.elf').exists() or journey.ACTIVE:
         parser.error('Use a disposable build with DEWFORD_ACTIVE unset')
     out.mkdir(parents=True, exist_ok=True)
-    families = SHORE if args.shore else GROUND if args.ground else PAWS if args.paws else FAMILIES
+    families = GROVE if args.grove else SHORE if args.shore else GROUND if args.ground else PAWS if args.paws else FAMILIES
     cases = [(species, group) for group, names in families.items()
              for species in names.split()[:1 if args.quick else None]]
     count = len(cases)
@@ -179,6 +192,8 @@ def main():
             route.append(('RIGHT','POS',TOWN,6,6,0))
             count = 0
             probe += TURN
+    elif args.grove:
+        cases += [('roselia','sway'), ('mankey','jab')]
     elif args.shore:
         cases += [('feebas','splash'), ('paras','sidestep')]
     elif args.ground:
