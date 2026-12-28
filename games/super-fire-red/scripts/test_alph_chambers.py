@@ -16,11 +16,14 @@ ROUTES = [
 
 
 def cases():
-    trials = []
+    trials, returns = [], []
     for street,(x,y),n,landing,to_hole,basement,to_exit in ROUTES:
         steps = [(ALPH,*street),('UP',CHAMBER,x,y)]
         walk(steps,'U3 L2 U4 R3')
         steps.append(('UP',CHAMBER,x,y+34))
+        back = steps + [('DOWN',CHAMBER,x+1,y-7)]
+        walk(back,'L3 D4 R2 D3')
+        returns.append(back+[('DOWN',ALPH,*street)])
         walk(steps,'U7')
         steps[-1] = ('UP','MAP_JOHTO_RUINS_OF_ALPH_WORDS_ROOM'+str(n),*landing)
         walk(steps,to_hole)
@@ -28,7 +31,7 @@ def cases():
         walk(steps,to_exit)
         steps[-1] = (steps[-1][0],ALPH,21,22)
         trials.append(steps)
-    return trials
+    return trials + returns
 
 
 if __name__ == '__main__':

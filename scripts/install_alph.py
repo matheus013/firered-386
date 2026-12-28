@@ -124,6 +124,14 @@ def install(game,hns):
                     rules=rules,prefix='johto_',label=label)
         else:
             label = TILESETS[secondary][0]
+        if base == 'RuinsOfAlph_B1F':
+            # Draw the upper edge of each inscription below passing sprites.
+            attrs = data/'tilesets/secondary/johto_ruins_of_alph_b1_f/metatile_attributes.bin'
+            raw = bytearray(attrs.read_bytes())
+            for block in (0x2a1,0x2a5,0x2a6,0x305):
+                index = 4*(block-640)+3
+                raw[index] = (raw[index] & ~0x60) | 0x20
+            attrs.write_bytes(raw)
         spec['secondary_tileset'] = 'gTileset_'+label
         if not any(l.get('id')==lid for l in layouts['layouts']):
             layouts['layouts'].append(spec)
