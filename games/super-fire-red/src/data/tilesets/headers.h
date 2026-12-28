@@ -1285,3 +1285,36 @@ const struct Tileset gTileset_HoennPilotSeafloor =
     .metatileAttributes = gMetatileAttributes_HoennPilotSeafloor,
     .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
 };
+
+const struct Tileset gTileset_HoennPilotEliteFour =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotEliteFour,
+    .palettes = gTilesetPalettes_HoennPilotEliteFour,
+    .metatiles = gMetatiles_HoennPilotEliteFour,
+    .metatileAttributes = gMetatileAttributes_HoennPilotEliteFour,
+    .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
+};
+
+const struct Tileset gTileset_HoennPilotPokemonCenter =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotPokemonCenter,
+    .palettes = gTilesetPalettes_HoennPilotPokemonCenter,
+    .metatiles = gMetatiles_HoennPilotPokemonCenter,
+    .metatileAttributes = gMetatileAttributes_HoennPilotPokemonCenter,
+    .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
+};
+
+const struct Tileset gTileset_HoennPilotCableClub =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotCableClub,
+    .palettes = gTilesetPalettes_HoennPilotCableClub,
+    .metatiles = gMetatiles_HoennPilotCableClub,
+    .metatileAttributes = gMetatileAttributes_HoennPilotCableClub,
+    .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
+};

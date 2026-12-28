@@ -6042,6 +6042,114 @@
       "blockdata_filepath": "data/layouts/Hoenn_SeafloorCavern_Room9/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_EVER_GRANDE_CITY_CHAMPIONS_ROOM",
+      "name": "Hoenn_EverGrandeCity_ChampionsRoom_Layout",
+      "width": 13,
+      "height": 13,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotEliteFour",
+      "border_filepath": "data/layouts/Hoenn_EverGrandeCity_ChampionsRoom/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_EverGrandeCity_ChampionsRoom/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_EVER_GRANDE_CITY_DRAKES_ROOM",
+      "name": "Hoenn_EverGrandeCity_DrakesRoom_Layout",
+      "width": 13,
+      "height": 14,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotEliteFour",
+      "border_filepath": "data/layouts/Hoenn_EverGrandeCity_DrakesRoom/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_EverGrandeCity_DrakesRoom/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_EVER_GRANDE_CITY_GLACIAS_ROOM",
+      "name": "Hoenn_EverGrandeCity_GlaciasRoom_Layout",
+      "width": 13,
+      "height": 14,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotEliteFour",
+      "border_filepath": "data/layouts/Hoenn_EverGrandeCity_GlaciasRoom/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_EverGrandeCity_GlaciasRoom/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_EVER_GRANDE_CITY_SHORT_HALL",
+      "name": "Hoenn_EverGrandeCity_Hall1_Layout",
+      "width": 11,
+      "height": 13,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotEliteFour",
+      "border_filepath": "data/layouts/Hoenn_EverGrandeCity_Hall1/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_EverGrandeCity_Hall1/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_EVER_GRANDE_CITY_HALL4",
+      "name": "Hoenn_EverGrandeCity_Hall4_Layout",
+      "width": 11,
+      "height": 34,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotEliteFour",
+      "border_filepath": "data/layouts/Hoenn_EverGrandeCity_Hall4/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_EverGrandeCity_Hall4/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_EVER_GRANDE_CITY_HALL_OF_FAME",
+      "name": "Hoenn_EverGrandeCity_HallOfFame_Layout",
+      "width": 15,
+      "height": 17,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotCableClub",
+      "border_filepath": "data/layouts/Hoenn_EverGrandeCity_HallOfFame/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_EverGrandeCity_HallOfFame/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_EVER_GRANDE_CITY_PHOEBES_ROOM",
+      "name": "Hoenn_EverGrandeCity_PhoebesRoom_Layout",
+      "width": 13,
+      "height": 14,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotEliteFour",
+      "border_filepath": "data/layouts/Hoenn_EverGrandeCity_PhoebesRoom/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_EverGrandeCity_PhoebesRoom/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F",
+      "name": "Hoenn_EverGrandeCity_PokemonLeague_1F_Layout",
+      "width": 19,
+      "height": 12,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotPokemonCenter",
+      "border_filepath": "data/layouts/Hoenn_EverGrandeCity_PokemonLeague_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_EverGrandeCity_PokemonLeague_1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_EVER_GRANDE_CITY_SIDNEYS_ROOM",
+      "name": "Hoenn_EverGrandeCity_SidneysRoom_Layout",
+      "width": 13,
+      "height": 14,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotEliteFour",
+      "border_filepath": "data/layouts/Hoenn_EverGrandeCity_SidneysRoom/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_EverGrandeCity_SidneysRoom/map.bin",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }

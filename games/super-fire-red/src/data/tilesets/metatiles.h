@@ -333,3 +333,12 @@ const u32 gMetatileAttributes_HoennPilotCave[] = INCBIN_U32("data/tilesets/secon
 
 const u16 gMetatiles_HoennPilotSeafloor[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_seafloor/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotSeafloor[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_seafloor/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotEliteFour[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_elite_four/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotEliteFour[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_elite_four/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotPokemonCenter[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_pokemon_center/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotPokemonCenter[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_pokemon_center/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotCableClub[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_cable_club/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotCableClub[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_cable_club/metatile_attributes.bin");

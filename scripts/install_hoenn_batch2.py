@@ -163,13 +163,19 @@ def main():
     # The two exterior doors retain the original 1F warp indices.
     if (g / 'data/maps/Hoenn_VictoryRoad_1F/map.json').is_file():
         em_ids['MAP_VICTORY_ROAD_1F'] = 'VictoryRoad_1F'
+    if (g / 'data/maps/Hoenn_EverGrandeCity_PokemonLeague_1F/map.json').is_file():
+        em_ids['MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F'] = 'EverGrandeCity_PokemonLeague_1F'
 
     # Warps kept per new exterior: to another installed exterior, or a town door to a FireRed interior.
     kept, renumber = {}, {}
     for src in EXTERIORS:
         doors = TOWNS.get(src, ({},))[0]
         kept[src], renumber[src], closed = [], {}, []
-        for i, w in enumerate(headers[src]['warp_events']):
+        source_warps = list(enumerate(headers[src]['warp_events']))
+        if src == 'EverGrandeCity':
+            # Victory Road already uses slots 0 and 1. The League returns to slot 2.
+            source_warps.sort(key=lambda pair: pair[1]['dest_map'] != 'MAP_VICTORY_ROAD_1F')
+        for i, w in source_warps:
             if w['dest_map'] in em_ids or (w['x'], w['y']) in doors:
                 renumber[src][i] = len(kept[src])
                 kept[src].append(w)

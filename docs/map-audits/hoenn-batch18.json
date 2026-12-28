@@ -10,7 +10,7 @@
       "layout": "LAYOUT_HOENN_EVER_GRANDE_CITY",
       "secondary": "gTileset_HoennPilotEverGrande",
       "music": "MUS_VERMILLION",
-      "warps": 2
+      "warps": 3
     }
   },
   "closed_doors": {
@@ -30,7 +30,6 @@
       "MAP_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_1F"
     ],
     "EverGrandeCity": [
-      "MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F",
       "MAP_EVER_GRANDE_CITY_POKEMON_CENTER_1F"
     ]
   }

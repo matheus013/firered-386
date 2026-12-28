@@ -805,7 +805,19 @@
     "Hoenn_SeafloorCavern_Room6",
     "Hoenn_SeafloorCavern_Room7",
     "Hoenn_SeafloorCavern_Room8",
-    "Hoenn_SeafloorCavern_Room9"
+    "Hoenn_SeafloorCavern_Room9",
+    "Hoenn_EverGrandeCity_ChampionsRoom",
+    "Hoenn_EverGrandeCity_DrakesRoom",
+    "Hoenn_EverGrandeCity_GlaciasRoom",
+    "Hoenn_EverGrandeCity_Hall1",
+    "Hoenn_EverGrandeCity_Hall2",
+    "Hoenn_EverGrandeCity_Hall3",
+    "Hoenn_EverGrandeCity_Hall4",
+    "Hoenn_EverGrandeCity_Hall5",
+    "Hoenn_EverGrandeCity_HallOfFame",
+    "Hoenn_EverGrandeCity_PhoebesRoom",
+    "Hoenn_EverGrandeCity_PokemonLeague_1F",
+    "Hoenn_EverGrandeCity_SidneysRoom"
   ],
   "gMapGroup_Johto": [
     "Johto_NewBarkTown",

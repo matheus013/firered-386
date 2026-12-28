@@ -16,6 +16,10 @@ bool8 EliteFour_IsChallenge(u16 trainer)
         return TRUE;
     switch (trainer)
     {
+    case TRAINER_ELITE_FOUR_SIDNEY: case TRAINER_ELITE_FOUR_PHOEBE:
+    case TRAINER_ELITE_FOUR_GLACIA: case TRAINER_ELITE_FOUR_DRAKE:
+    case TRAINER_LEADER_WALLACE:
+        return TRUE;
     case TRAINER_BLACK_BELT_KOICHI:
     case TRAINER_BIKER_GOON: case TRAINER_BIKER_GOON_2: case TRAINER_BIKER_GOON_3:
     case TRAINER_CUE_BALL_PAXTON:

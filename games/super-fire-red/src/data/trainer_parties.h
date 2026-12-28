@@ -231,8 +231,34 @@ static const struct TrainerMonNoItemDefaultMoves sParty_RSGentleman[] = {
     .species = SPECIES_SPEAROW,
     }
 };
-static const struct TrainerMonNoItemDefaultMoves sParty_EliteFourSidney[] = {DUMMY_TRAINER_MON};
-static const struct TrainerMonNoItemDefaultMoves sParty_EliteFourPhoebe[] = {DUMMY_TRAINER_MON};
+static const struct TrainerMonItemCustomMoves sParty_EliteFourSidney[] = {
+    { .iv = 255, .lvl = 94, .species = SPECIES_MIGHTYENA, .heldItem = ITEM_SITRUS_BERRY,
+      .moves = {MOVE_CRUNCH, MOVE_TAUNT, MOVE_HELPING_HAND, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 94, .species = SPECIES_SHIFTRY, .heldItem = ITEM_LUM_BERRY,
+      .moves = {MOVE_FAKE_OUT, MOVE_LEAF_BLADE, MOVE_SUCKER_PUNCH, MOVE_BRICK_BREAK} },
+    { .iv = 255, .lvl = 94, .species = SPECIES_HOUNDOOM, .heldItem = ITEM_CHARCOAL,
+      .moves = {MOVE_HEAT_WAVE, MOVE_DARK_PULSE, MOVE_WILL_O_WISP, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 94, .species = SPECIES_CRAWDAUNT, .heldItem = ITEM_MYSTIC_WATER,
+      .moves = {MOVE_AQUA_JET, MOVE_CRUNCH, MOVE_WATERFALL, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 95, .species = SPECIES_CACTURNE, .heldItem = ITEM_BLACK_GLASSES,
+      .moves = {MOVE_SUCKER_PUNCH, MOVE_NEEDLE_ARM, MOVE_LEECH_SEED, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 95, .species = SPECIES_ABSOL, .heldItem = ITEM_SCOPE_LENS,
+      .moves = {MOVE_NIGHT_SLASH, MOVE_ROCK_SLIDE, MOVE_SWORDS_DANCE, MOVE_SUCKER_PUNCH} },
+};
+static const struct TrainerMonItemCustomMoves sParty_EliteFourPhoebe[] = {
+    { .iv = 255, .lvl = 95, .species = SPECIES_DUSCLOPS, .heldItem = ITEM_LEFTOVERS,
+      .moves = {MOVE_WILL_O_WISP, MOVE_NIGHT_SHADE, MOVE_HELPING_HAND, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 95, .species = SPECIES_GENGAR, .heldItem = ITEM_SPELL_TAG,
+      .moves = {MOVE_SHADOW_BALL, MOVE_SLUDGE_BOMB, MOVE_THUNDERBOLT, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 95, .species = SPECIES_SABLEYE, .heldItem = ITEM_SITRUS_BERRY,
+      .moves = {MOVE_FAKE_OUT, MOVE_TAUNT, MOVE_SHADOW_CLAW, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 95, .species = SPECIES_MISDREAVUS, .heldItem = ITEM_LUM_BERRY,
+      .moves = {MOVE_SHADOW_BALL, MOVE_THUNDERBOLT, MOVE_ICY_WIND, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 96, .species = SPECIES_SHEDINJA, .heldItem = ITEM_FOCUS_BAND,
+      .moves = {MOVE_SHADOW_BALL, MOVE_X_SCISSOR, MOVE_SWORDS_DANCE, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 96, .species = SPECIES_BANETTE, .heldItem = ITEM_SCOPE_LENS,
+      .moves = {MOVE_SHADOW_CLAW, MOVE_WILL_O_WISP, MOVE_SUCKER_PUNCH, MOVE_PROTECT} },
+};
 static const struct TrainerMonNoItemDefaultMoves sParty_LeaderRoxanne[] = {DUMMY_TRAINER_MON};
 static const struct TrainerMonNoItemDefaultMoves sParty_LeaderBrawly[] = {DUMMY_TRAINER_MON};
 static const struct TrainerMonNoItemDefaultMoves sParty_LeaderTateLiza[] = {DUMMY_TRAINER_MON};
@@ -842,9 +868,48 @@ static const struct TrainerMonNoItemDefaultMoves sParty_LeaderWattson[] = {DUMMY
 static const struct TrainerMonNoItemDefaultMoves sParty_LeaderFlannery[] = {DUMMY_TRAINER_MON};
 static const struct TrainerMonNoItemDefaultMoves sParty_LeaderNorman[] = {DUMMY_TRAINER_MON};
 static const struct TrainerMonNoItemDefaultMoves sParty_LeaderWinona[] = {DUMMY_TRAINER_MON};
-static const struct TrainerMonNoItemDefaultMoves sParty_LeaderWallace[] = {DUMMY_TRAINER_MON};
-static const struct TrainerMonNoItemDefaultMoves sParty_EliteFourGlacia[] = {DUMMY_TRAINER_MON};
-static const struct TrainerMonNoItemDefaultMoves sParty_EliteFourDrake[] = {DUMMY_TRAINER_MON};
+static const struct TrainerMonItemCustomMoves sParty_LeaderWallace[] = {
+    { .iv = 255, .lvl = 99, .species = SPECIES_LUDICOLO, .heldItem = ITEM_SITRUS_BERRY,
+      .moves = {MOVE_FAKE_OUT, MOVE_RAIN_DANCE, MOVE_GIGA_DRAIN, MOVE_HYDRO_PUMP} },
+    { .iv = 255, .lvl = 99, .species = SPECIES_KINGDRA, .heldItem = ITEM_DRAGON_FANG,
+      .moves = {MOVE_HYDRO_PUMP, MOVE_DRAGON_BREATH, MOVE_ICE_BEAM, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 99, .species = SPECIES_TENTACRUEL, .heldItem = ITEM_POISON_BARB,
+      .moves = {MOVE_SLUDGE_BOMB, MOVE_GIGA_DRAIN, MOVE_HYDRO_PUMP, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 99, .species = SPECIES_GYARADOS, .heldItem = ITEM_LUM_BERRY,
+      .moves = {MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_DRAGON_DANCE, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 100, .species = SPECIES_WHISCASH, .heldItem = ITEM_SOFT_SAND,
+      .moves = {MOVE_EARTHQUAKE, MOVE_WATERFALL, MOVE_ROCK_SLIDE, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 100, .species = SPECIES_MILOTIC, .heldItem = ITEM_LEFTOVERS,
+      .moves = {MOVE_HYDRO_PUMP, MOVE_ICE_BEAM, MOVE_RECOVER, MOVE_PROTECT} },
+};
+static const struct TrainerMonItemCustomMoves sParty_EliteFourGlacia[] = {
+    { .iv = 255, .lvl = 96, .species = SPECIES_GLALIE, .heldItem = ITEM_NEVER_MELT_ICE,
+      .moves = {MOVE_ICY_WIND, MOVE_CRUNCH, MOVE_ICE_SHARD, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 96, .species = SPECIES_JYNX, .heldItem = ITEM_LUM_BERRY,
+      .moves = {MOVE_FAKE_OUT, MOVE_PSYCHIC, MOVE_ICE_BEAM, MOVE_LOVELY_KISS} },
+    { .iv = 255, .lvl = 96, .species = SPECIES_PILOSWINE, .heldItem = ITEM_SOFT_SAND,
+      .moves = {MOVE_EARTHQUAKE, MOVE_ICE_SHARD, MOVE_ROCK_SLIDE, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 96, .species = SPECIES_DEWGONG, .heldItem = ITEM_SITRUS_BERRY,
+      .moves = {MOVE_FAKE_OUT, MOVE_ICE_BEAM, MOVE_WATER_PULSE, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 97, .species = SPECIES_LAPRAS, .heldItem = ITEM_LEFTOVERS,
+      .moves = {MOVE_ICE_BEAM, MOVE_THUNDERBOLT, MOVE_HYDRO_PUMP, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 97, .species = SPECIES_WALREIN, .heldItem = ITEM_MYSTIC_WATER,
+      .moves = {MOVE_BLIZZARD, MOVE_WATER_PULSE, MOVE_BODY_SLAM, MOVE_PROTECT} },
+};
+static const struct TrainerMonItemCustomMoves sParty_EliteFourDrake[] = {
+    { .iv = 255, .lvl = 97, .species = SPECIES_FLYGON, .heldItem = ITEM_SOFT_SAND,
+      .moves = {MOVE_EARTHQUAKE, MOVE_DRAGON_CLAW, MOVE_ROCK_SLIDE, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 97, .species = SPECIES_ALTARIA, .heldItem = ITEM_SITRUS_BERRY,
+      .moves = {MOVE_DRAGON_BREATH, MOVE_FLAMETHROWER, MOVE_SING, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 97, .species = SPECIES_KINGDRA, .heldItem = ITEM_MYSTIC_WATER,
+      .moves = {MOVE_HYDRO_PUMP, MOVE_ICE_BEAM, MOVE_DRAGON_BREATH, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 97, .species = SPECIES_SCEPTILE, .heldItem = ITEM_MIRACLE_SEED,
+      .moves = {MOVE_LEAF_BLADE, MOVE_DRAGON_CLAW, MOVE_BRICK_BREAK, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 98, .species = SPECIES_DRAGONITE, .heldItem = ITEM_LUM_BERRY,
+      .moves = {MOVE_DRAGON_CLAW, MOVE_EXTREME_SPEED, MOVE_FIRE_PUNCH, MOVE_PROTECT} },
+    { .iv = 255, .lvl = 98, .species = SPECIES_SALAMENCE, .heldItem = ITEM_LEFTOVERS,
+      .moves = {MOVE_DRAGON_CLAW, MOVE_ROCK_SLIDE, MOVE_EARTHQUAKE, MOVE_PROTECT} },
+};
 
 // Start of actual trainer data
 // ROCK_TOMB: suporte de abertura + pressão e cobertura do parceiro
