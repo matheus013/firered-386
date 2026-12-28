@@ -21,20 +21,26 @@ int main(int argc, char **argv)
     Key(1u<<6); // face the coach immediately north of the player
     for (int i=0;i<40 && Page()==255;i++) Key(1);
     Frames(60); Shot(argv[2],"party",pixels); assert(Page()==0);
+    Key(128); Key(1); assert(Page()==0); Shot(argv[2],"egg",pixels);
+    Key(64); Shot(argv[2],"eligible",pixels);
     Key(1); Shot(argv[2],"selected",pixels); assert(Page()==1);
 #ifdef NORMAL_EDITOR
-    Key(1);assert(Page()==1);Shot(argv[2],"nature-locked",pixels);
+    Key(1);assert(Page()==3);Key(2);assert(Page()==1);
+    Key(64);Key(1);assert(Page()==1);Shot(argv[2],"nature-locked",pixels);
     Key(128);Key(128);Key(1);assert(Page()==1);Shot(argv[2],"ivs-locked",pixels);
     Key(64);Key(1);assert(Page()==3);Key(256);Shot(argv[2],"evs",pixels);
     Key(2);assert(Page()==1);
     uint32_t result=strtoul(argv[5],0,0);
     ui->busWrite32(ui,result,1);Frames(2);assert(ui->busRead32(ui,result)==101);
-    Key(128);Key(1);assert(Page()==3);Key(256);Key(1);assert(Page()==5);
+    Key(1);assert(Page()==3);Key(256);Key(1);assert(Page()==5);
+    Key(3);assert(Page()==3);
+    ui->busWrite32(ui,result,1);Frames(2);assert(ui->busRead32(ui,result)==101);
+    Key(1);assert(Page()==5);
     Shot(argv[2],"confirm",pixels);Key(1);assert(Page()==1);
     ui->busWrite32(ui,result,2);Frames(2);assert(ui->busRead32(ui,result)==102);
     Key(2);Key(2);Frames(180);assert(Page()==255);
     for(int i=0;i<40&&Page()==255;i++)Key(1);
-    assert(Page()==0);Key(1);Key(1);assert(Page()==1);
+    Frames(60);assert(Page()==0);Key(1);assert(Page()==1);Key(1);assert(Page()==3);
     puts("PASS: Normal EV cancel/apply, Nature/IV blocked, exit/reopen.");
     ui->deinit(ui);free(pixels);return 0;
 #else
@@ -43,7 +49,7 @@ int main(int argc, char **argv)
     for (int nature=0;nature<25;nature++) { char name[16]; snprintf(name,sizeof name,"nature-%02d",nature); Shot(argv[2],name,pixels); Key(1u<<7); }
     Key(1u<<7); Shot(argv[2],"nature",pixels);
     Key(1); assert(Page()==5); Key(1); Shot(argv[2],"applied",pixels); assert(Page()==1);
-    Key(1u<<7); Key(1); assert(Page()==3);
+    Key(1u<<7); Shot(argv[2],"after-move",pixels); Key(1); assert(Page()==3);
     Key(1u<<8); Shot(argv[2],"evs",pixels);
     Key(2); assert(Page()==1); // staging must not alter the mon on cancel
     uint32_t result=strtoul(argv[5],0,0);
