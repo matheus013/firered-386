@@ -28,6 +28,7 @@ Johto_IlexForest_EventScript_Object11::
 	end
 
 Johto_IlexForest_EventScript_Sign0::
+	goto_if_set FLAG_0x8F7, Celebi_Shrine
 	msgbox Johto_IlexForest_Text_Shrine, MSGBOX_SIGN
 	end
 
@@ -69,3 +70,49 @@ Johto_IlexForest_Text_Signpost::
 	.string "trees that you can't see the sky.\p"
 	.string "Please watch out for items that may\n"
 	.string "have been dropped.$"
+
+Celebi_Shrine::
+	goto_if_questlog EventScript_ReleaseEnd
+	lockall
+	goto_if_set FLAG_0x8F8, Celebi_Calm
+	msgbox Celebi_Text_Challenge, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Celebi_End
+	specialvar VAR_RESULT, IsPlayerPartyAndPokemonStorageFull
+	goto_if_eq VAR_RESULT, TRUE, Celebi_Full
+	closemessage
+	special QuestLog_CutRecording
+	playmoncry SPECIES_CELEBI, CRY_MODE_ENCOUNTER
+	waitmoncry
+	setwildbattle SPECIES_CELEBI, 70
+	special StartLegendaryBattle
+	waitstate
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Celebi_Retry
+	setflag FLAG_0x8F8
+
+Celebi_Calm::
+	msgbox Celebi_Text_Calm, MSGBOX_DEFAULT
+	goto Celebi_End
+
+Celebi_Retry::
+	msgbox Celebi_Text_Retry, MSGBOX_DEFAULT
+	goto Celebi_End
+
+Celebi_Full::
+	msgbox Celebi_Text_Full, MSGBOX_DEFAULT
+
+Celebi_End::
+	releaseall
+	end
+
+Celebi_Text_Challenge::
+	.string "Time stops at the shrine!\nCall out to CELEBI?$"
+
+Celebi_Text_Calm::
+	.string "The leaves are falling again.\nTime flows on in ILEX FOREST.$"
+
+Celebi_Text_Retry::
+	.string "A cry echoes from the shrine.\nCELEBI is still nearby.$"
+
+Celebi_Text_Full::
+	.string "Make room for CELEBI in your\nparty or PC first.$"

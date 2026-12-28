@@ -1388,7 +1388,19 @@ def main():
         for local, (lines, where, label) in texts.items():
             origin = where if where.startswith('new text') else f'{repo_name} {where}: {label}'
             body.append(f'@ {origin}\n{local}::\n' + ''.join(f'\t.string "{l}"\n' for l in lines))
-        (map_path.parent / 'scripts.inc').write_text('\n'.join(body), encoding='utf-8', newline='\n')
+        target = map_path.parent / 'scripts.inc'
+        generated = '\n'.join(body)
+        if name == 'Johto_IlexForest' and target.exists():
+            # Keep the local encounter separate from the imported ambient sign.
+            shrine = f'{name}_EventScript_Sign0::\n'
+            event = 'Celebi_Shrine::\n'
+            original = target.read_text(encoding='utf-8')
+            if event in original:
+                if generated.count(shrine) != 1:
+                    raise ValueError('Expected one shrine in Ilex Forest')
+                generated = generated.replace(shrine, shrine + '\tgoto_if_set FLAG_0x8F7, Celebi_Shrine\n')
+                generated += '\n' + original[original.index(event):]
+        target.write_text(generated, encoding='utf-8', newline='\n')
         report['maps'][name] = {'source': f'{repo_name}/{source_map}', 'events': rows}
     a.report.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print({k: len(v['events']) for k, v in report['maps'].items()})
