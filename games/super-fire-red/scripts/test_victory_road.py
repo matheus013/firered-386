@@ -35,13 +35,20 @@ def main():
     run_paths(build, out, DOORS + LADDERS)
 
 
-def run_paths(build, out, paths, baseline=False):
+def run_paths(build, out, paths, baseline=False, *, checkpoints=False):
     starts, steps, ends, final_surf = [], [], [], []
     for path in paths:
         name, x, y = path[0][:3]
         starts.append(f'case {len(starts)+1}: SetWarpDestination(MAP_GROUP({name}), MAP_NUM({name}), -1, {x}, {y}); break;')
         for i, (key, name, x, y, *flags) in enumerate([('', *path[0]), *path[1:]], 1):
             surfing, = flags or [0]
+            # Long paths still validate every tile. Limit screenshots to room changes and endpoints.
+            if checkpoints:
+                if i == 1:
+                    shot = 0
+                capture = i in (1, len(path)) or (i > 2 and name != path[i-2][1])
+                shot += int(capture)
+                i = shot if capture else 0
             if surfing not in (0, 1) or i > 255:
                 raise ValueError('Invalid Surf state or screenshot ID')
             button = 'DPAD_' + key if key else '0'
