@@ -40,6 +40,7 @@ Hoenn_LittlerootTown_MaysHouse_2F_EventScript_Object0_Beaten::
 	end
 
 Hoenn_LittlerootTown_MaysHouse_2F_EventScript_Object0_After::
+	goto_if_eq VAR_HOENN_STORY, 4, Hoenn_Beacon_May
 	msgbox Hoenn_LittlerootTown_MaysHouse_2F_Text_MayTimeToHeadBack, MSGBOX_DEFAULT
 	release
 	end
@@ -97,3 +98,11 @@ Hoenn_LittlerootTown_MaysHouse_2F_Text_Notebook::
 	.string "ADVENTURE RULE NO. 2\n"
 	.string "Record your progress with SAVE.\p"
 	.string "The remaining pages are blank…$"
+
+Hoenn_Beacon_May::
+	msgbox Hoenn_Beacon_Text_May, MSGBOX_DEFAULT
+	release
+	end
+
+Hoenn_Beacon_Text_May::
+	.string "MAY: A beacon went dark! Ask at\nDEVON in RUSTBORO CITY.$"

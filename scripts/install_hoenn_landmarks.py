@@ -92,8 +92,20 @@ def devon_staff(header, floor):
             scripts.extend([f'{name}_Text_{key}::', f'\t.string "{caption}$"', ''])
 
     if floor == 1:
-        staff('Reception', 'WOMAN_1', 2, 6, ['Lobby'])
+        staff('Reception', 'WOMAN_1', 2, 6, ['Lobby'], [
+            'goto_if_eq VAR_HOENN_STORY, 4, Hoenn_Beacon_Open',
+            'goto_if_eq VAR_HOENN_STORY, 5, Hoenn_Beacon_Dispatch'])
         staff('CoachGuide', 'MAN', 15, 5, ['Training'])
+        scripts.append(r"""Hoenn_Beacon_Open::
+	setvar VAR_HOENN_STORY, 5
+Hoenn_Beacon_Dispatch::
+	msgbox Hoenn_Beacon_Text_Dispatch, MSGBOX_DEFAULT
+	release
+	end
+
+Hoenn_Beacon_Text_Dispatch::
+	.string "Our beacon flashes twice. Tell\nthe engineer on the right at\pSTERN's shipyard in SLATEPORT.\nThe harbor needs that signal!$"
+""")
     elif floor == 2:
         staff('Friendship', 'SCIENTIST', 6, 5, ['BondLow','BondGrowing','BondHigh','BondMax'], [
             'specialvar VAR_RESULT, GetLeadMonFriendship',

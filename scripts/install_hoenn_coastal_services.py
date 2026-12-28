@@ -56,10 +56,61 @@ def activities(key, area):
         area['object_events'].append(person(sprite,x,y,script))
         if tip:
             texts[role] = tip
-            lines.extend([script+'::',f'\tmsgbox {name}_Text_{role}, MSGBOX_NPC','\tend',''])
+            lines.append(script+'::')
+            if key == 'SternsShipyard_1F' and role == 'Engineer':
+                lines.extend(['\tgoto_if_eq VAR_HOENN_STORY, 5, Hoenn_Beacon_Trace',
+                              '\tgoto_if_eq VAR_HOENN_STORY, 6, Hoenn_Beacon_Clue'])
+            if key == 'SternsShipyard_2F' and role == 'Navigator':
+                lines.append('\tgoto_if_eq VAR_HOENN_STORY, 6, Hoenn_Beacon_Check')
+            lines.extend([f'\tmsgbox {name}_Text_{role}, MSGBOX_NPC','\tend',''])
     for suffix,text in texts.items():
         caption = text.replace('\n','\\n')
         lines.extend([f'{name}_Text_{suffix}::',f'\t.string "{caption}$"',''])
+    if key == 'SternsShipyard_1F':
+        lines.append(r"""Hoenn_Beacon_Trace::
+	setvar VAR_HOENN_STORY, 6
+Hoenn_Beacon_Clue::
+	msgbox Hoenn_Beacon_Text_Trace, MSGBOX_NPC
+	end
+
+Hoenn_Beacon_Text_Trace::
+	.string "Two flashes? TEAM AQUA set up\na decoy that flashes three!\pWarn our navigator upstairs.\nHe is by the east wall.$"
+""")
+    if key == 'SternsShipyard_2F':
+        lines.append(r"""Hoenn_Beacon_Check::
+	lock
+	faceplayer
+	msgbox Hoenn_Beacon_Text_Check, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Hoenn_Beacon_Retry
+	additem ITEM_DIVE_BALL, 3
+	goto_if_eq VAR_RESULT, FALSE, Hoenn_Beacon_Full
+	setvar VAR_HOENN_STORY, 7
+	msgbox Hoenn_Beacon_Text_Clear, MSGBOX_DEFAULT
+	release
+	end
+
+Hoenn_Beacon_Retry::
+	msgbox Hoenn_Beacon_Text_Retry, MSGBOX_DEFAULT
+	release
+	end
+
+Hoenn_Beacon_Full::
+	msgbox Hoenn_Beacon_Text_Full, MSGBOX_DEFAULT
+	release
+	end
+
+Hoenn_Beacon_Text_Check::
+	.string "I see three flashes. Should I\nguide the ships that way?$"
+
+Hoenn_Beacon_Text_Clear::
+	.string "We followed the double flash!\nAll ships are safe.\pTake these 3 DIVE BALLS for\nsaving our crews!$"
+
+Hoenn_Beacon_Text_Retry::
+	.string "But that leads to the rocks!\nCheck with our engineer on 1F.$"
+
+Hoenn_Beacon_Text_Full::
+	.string "Make room for 3 DIVE BALLS.\nThen confirm the signal again.$"
+""")
     return '\n'.join(lines)
 
 
