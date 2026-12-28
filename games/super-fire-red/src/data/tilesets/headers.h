@@ -1912,3 +1912,14 @@ const struct Tileset gTileset_JohtoAlphWriting =
     .metatileAttributes = gMetatileAttributes_JohtoAlphWriting,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_JohtoWhirlIslands =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoWhirlIslands,
+    .palettes = gTilesetPalettes_JohtoWhirlIslands,
+    .metatiles = gMetatiles_JohtoWhirlIslands,
+    .metatileAttributes = gMetatileAttributes_JohtoWhirlIslands,
+    .callback = NULL,
+};

@@ -7986,6 +7986,90 @@
       "blockdata_filepath": "data/layouts/Johto_MtMortar_B1F/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_WHIRL_ISLANDS_1F",
+      "name": "Johto_WhirlIslands_1F_Layout",
+      "width": 60,
+      "height": 60,
+      "primary_tileset": "gTileset_JohtoPilotNorthEast",
+      "secondary_tileset": "gTileset_JohtoWhirlIslands",
+      "border_filepath": "data/layouts/Johto_WhirlIslands_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_WhirlIslands_1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_WHIRL_ISLANDS_B1F",
+      "name": "Johto_WhirlIslands_B1F_Layout",
+      "width": 86,
+      "height": 80,
+      "primary_tileset": "gTileset_JohtoPilotNorthEast",
+      "secondary_tileset": "gTileset_JohtoWhirlIslands",
+      "border_filepath": "data/layouts/Johto_WhirlIslands_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_WhirlIslands_B1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_WHIRL_ISLANDS_B1F_INNER",
+      "name": "Johto_WhirlIslands_B1F_Inner_Layout",
+      "width": 30,
+      "height": 30,
+      "primary_tileset": "gTileset_JohtoPilotNorthEast",
+      "secondary_tileset": "gTileset_JohtoWhirlIslands",
+      "border_filepath": "data/layouts/Johto_WhirlIslands_B1F_Inner/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_WhirlIslands_B1F_Inner/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_WHIRL_ISLANDS_B2F",
+      "name": "Johto_WhirlIslands_B2F_Layout",
+      "width": 70,
+      "height": 27,
+      "primary_tileset": "gTileset_JohtoPilotNorthEast",
+      "secondary_tileset": "gTileset_JohtoWhirlIslands",
+      "border_filepath": "data/layouts/Johto_WhirlIslands_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_WhirlIslands_B2F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_WHIRL_ISLANDS_B3F",
+      "name": "Johto_WhirlIslands_B3F_Layout",
+      "width": 70,
+      "height": 27,
+      "primary_tileset": "gTileset_JohtoPilotNorthEast",
+      "secondary_tileset": "gTileset_JohtoWhirlIslands",
+      "border_filepath": "data/layouts/Johto_WhirlIslands_B3F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_WhirlIslands_B3F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_WHIRL_ISLANDS_DESCENT",
+      "name": "Johto_WhirlIslands_Descent_Layout",
+      "width": 70,
+      "height": 101,
+      "primary_tileset": "gTileset_JohtoPilotNorthEast",
+      "secondary_tileset": "gTileset_JohtoWhirlIslands",
+      "border_filepath": "data/layouts/Johto_WhirlIslands_Descent/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_WhirlIslands_Descent/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_WHIRL_ISLANDS_LUGIA_CHAMBER",
+      "name": "Johto_WhirlIslands_LugiaChamber_Layout",
+      "width": 59,
+      "height": 40,
+      "primary_tileset": "gTileset_JohtoPilotNorthEast",
+      "secondary_tileset": "gTileset_JohtoWhirlIslands",
+      "border_filepath": "data/layouts/Johto_WhirlIslands_LugiaChamber/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_WhirlIslands_LugiaChamber/map.bin",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }

@@ -3448,3 +3448,20 @@ const u16 gTilesetPalettes_JohtoAlphWriting[][16] = {
     INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_writing/palettes/11.gbapal"),
     INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_writing/palettes/12.gbapal"),
 };
+
+const u32 gTilesetTiles_JohtoWhirlIslands[] = INCBIN_U32("data/tilesets/secondary/johto_whirl_islands/tiles.4bpp.lz");
+const u16 gTilesetPalettes_JohtoWhirlIslands[][16] = {
+    INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/12.gbapal"),
+};

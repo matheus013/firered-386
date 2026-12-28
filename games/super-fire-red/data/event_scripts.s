@@ -776,6 +776,13 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_SlowpokeWell_B2F/scripts.inc"
 	.include "data/maps/Johto_MtMortar_2F/scripts.inc"
 	.include "data/maps/Johto_MtMortar_B1F/scripts.inc"
+	.include "data/maps/Johto_WhirlIslands_1F/scripts.inc"
+	.include "data/maps/Johto_WhirlIslands_B1F/scripts.inc"
+	.include "data/maps/Johto_WhirlIslands_B1F_Inner/scripts.inc"
+	.include "data/maps/Johto_WhirlIslands_B2F/scripts.inc"
+	.include "data/maps/Johto_WhirlIslands_B3F/scripts.inc"
+	.include "data/maps/Johto_WhirlIslands_Descent/scripts.inc"
+	.include "data/maps/Johto_WhirlIslands_LugiaChamber/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"

@@ -504,3 +504,6 @@ const u32 gMetatileAttributes_JohtoTinTower[] = INCBIN_U32("data/tilesets/second
 
 const u16 gMetatiles_JohtoAlphWriting[] = INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_writing/metatiles.bin");
 const u32 gMetatileAttributes_JohtoAlphWriting[] = INCBIN_U32("data/tilesets/secondary/johto_ruins_of_alph_writing/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoWhirlIslands[] = INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/metatiles.bin");
+const u32 gMetatileAttributes_JohtoWhirlIslands[] = INCBIN_U32("data/tilesets/secondary/johto_whirl_islands/metatile_attributes.bin");

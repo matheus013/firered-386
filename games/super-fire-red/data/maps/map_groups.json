@@ -1138,6 +1138,13 @@
     "Johto_SlowpokeWell_B1F",
     "Johto_SlowpokeWell_B2F",
     "Johto_MtMortar_2F",
-    "Johto_MtMortar_B1F"
+    "Johto_MtMortar_B1F",
+    "Johto_WhirlIslands_1F",
+    "Johto_WhirlIslands_B1F",
+    "Johto_WhirlIslands_B1F_Inner",
+    "Johto_WhirlIslands_B2F",
+    "Johto_WhirlIslands_B3F",
+    "Johto_WhirlIslands_Descent",
+    "Johto_WhirlIslands_LugiaChamber"
   ]
 }
