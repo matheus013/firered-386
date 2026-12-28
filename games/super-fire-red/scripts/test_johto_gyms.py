@@ -22,6 +22,12 @@ def paths(baseline):
     for city, x, y, ix, iy in DOORS:
         start = ('MAP_JOHTO_' + city, x, y)
         gym = start[0] + '_GYM'
+        # Olivine has an open centre aisle. Other gyms have dedicated puzzle tests.
+        if city == 'OLIVINE_CITY' and not baseline:
+            cases.append([start, *(('UP', gym, ix, y) for y in range(iy, 4, -1)),
+                          *(('DOWN', gym, ix, y) for y in range(6, iy+1)),
+                          ('DOWN', *start)])
+            continue
         cases.append([start] if baseline else [
             start, ('UP', gym, ix, iy), ('UP', gym, ix, iy - 1),
             ('DOWN', gym, ix, iy), ('DOWN', *start)])
