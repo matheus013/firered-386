@@ -22,6 +22,11 @@ GROUND = {
     'slither': 'ekans arbok seviper dratini dragonair dunsparce caterpie weedle wurmple',
     'control': 'rattata',
 }
+MEADOW = {
+    'prance': 'ponyta rapidash tauros stantler girafarig raikou entei suicune mareep miltank numel persian aron',
+    'focus': 'abra kadabra alakazam drowzee hypno xatu kirlia gardevoir mr_mime jynx dusclops sableye banette shuppet gengar',
+    'control': 'rattata',
+}
 FROST = {
     'shiver': 'snorunt smoochum elekid cleffa igglybuff togepi magby venonat shroomish wynaut whismur ralts',
     'rock': 'spheal sealeo walrein dewgong piloswine wailmer pineco forretress pupitar shelgon cascoon silcoon metapod kakuna clamperl shellder cloyster',
@@ -118,6 +123,15 @@ def expected(family, tick, horizontal=False):
     frame = (tick // 16) % 2
     if not 28 <= tick < 68 or family == 'control':
         return 0, 0, frame, 1
+    if family == 'prance':
+        i = (tick - 28) // 2
+        dx = [0,0,1,1,2,3,3,2,2,2,2,2,3,3,2,1,1,0,0,0][i]
+        lift = [0,0,0,1,2,2,2,1,0,0,0,1,2,2,1,0,0,0,0,0][i]
+        return -dx, lift, int(i in (3,4,5,6,7,11,12,13,14)), 1
+    if family == 'focus':
+        i = (tick - 28) // 2
+        lift = int(2 <= i < 17) + int(5 <= i < 14)
+        return -int(3 <= i <= 15) - int(5 <= i <= 12), lift, int(2 <= i < 17), 1
     if family == 'shiver':
         i = (tick - 28) // 2
         dx = [0,1,2,1,0,2,1,0,2,1,0,0,0,1,2,1,0,1,1,0][i]
@@ -189,6 +203,7 @@ def main():
         'shore': (SHORE, [('feebas','splash'), ('paras','sidestep')]),
         'grove': (GROVE, [('roselia','sway'), ('mankey','jab')]),
         'hills': (HILLS, [('minun','scurry'), ('rhydon','stomp')]),
+        'meadow': (MEADOW, [('raikou','prance'), ('gardevoir','focus')]),
         'frost': (FROST, [('togepi','shiver'), ('cloyster','rock')]),
     }
     for name, (groups, _) in profiles.items():

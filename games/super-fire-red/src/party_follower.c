@@ -193,11 +193,41 @@ enum {
     MOTION_STOMP,
     MOTION_SHIVER,
     MOTION_ROCK,
+    MOTION_PRANCE,
+    MOTION_FOCUS,
     FLIGHT_HOVER,
     FLIGHT_GLIDE,
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
+    [SPECIES_PONYTA] = MOTION_PRANCE,
+    [SPECIES_RAPIDASH] = MOTION_PRANCE,
+    [SPECIES_TAUROS] = MOTION_PRANCE,
+    [SPECIES_STANTLER] = MOTION_PRANCE,
+    [SPECIES_GIRAFARIG] = MOTION_PRANCE,
+    [SPECIES_RAIKOU] = MOTION_PRANCE,
+    [SPECIES_ENTEI] = MOTION_PRANCE,
+    [SPECIES_SUICUNE] = MOTION_PRANCE,
+    [SPECIES_MAREEP] = MOTION_PRANCE,
+    [SPECIES_MILTANK] = MOTION_PRANCE,
+    [SPECIES_NUMEL] = MOTION_PRANCE,
+    [SPECIES_PERSIAN] = MOTION_PRANCE,
+    [SPECIES_ARON] = MOTION_PRANCE,
+    [SPECIES_ABRA] = MOTION_FOCUS,
+    [SPECIES_KADABRA] = MOTION_FOCUS,
+    [SPECIES_ALAKAZAM] = MOTION_FOCUS,
+    [SPECIES_DROWZEE] = MOTION_FOCUS,
+    [SPECIES_HYPNO] = MOTION_FOCUS,
+    [SPECIES_XATU] = MOTION_FOCUS,
+    [SPECIES_KIRLIA] = MOTION_FOCUS,
+    [SPECIES_GARDEVOIR] = MOTION_FOCUS,
+    [SPECIES_MR_MIME] = MOTION_FOCUS,
+    [SPECIES_JYNX] = MOTION_FOCUS,
+    [SPECIES_DUSCLOPS] = MOTION_FOCUS,
+    [SPECIES_SABLEYE] = MOTION_FOCUS,
+    [SPECIES_BANETTE] = MOTION_FOCUS,
+    [SPECIES_SHUPPET] = MOTION_FOCUS,
+    [SPECIES_GENGAR] = MOTION_FOCUS,
     [SPECIES_SNORUNT] = MOTION_SHIVER,
     [SPECIES_SMOOCHUM] = MOTION_SHIVER,
     [SPECIES_ELEKID] = MOTION_SHIVER,
@@ -656,6 +686,29 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
         if (sSplash[phase] >= 2)
             sprite->x += direction * (sSplash[phase] - 1);
         *frame = sSplash[phase] != 0;
+        return;
+    }
+    if (motion == MOTION_PRANCE)
+    {
+        // Lift the front feet, settle, then take a shorter second step.
+        static const u8 sPranceLift[] = {0, 0, 0, 1, 2, 2, 2, 1, 0, 0,
+                                         0, 1, 2, 2, 1, 0, 0, 0, 0, 0};
+        static const u8 sPranceShift[] = {0, 0, 1, 1, 2, 3, 3, 2, 2, 2,
+                                          2, 2, 3, 3, 2, 1, 1, 0, 0, 0};
+        sprite->x += direction * sPranceShift[phase];
+        sprite->y -= sPranceLift[phase];
+        *frame = sPranceLift[phase] != 0;
+        return;
+    }
+    if (motion == MOTION_FOCUS)
+    {
+        // Rise into a held pose, drifting gently away from the trainer.
+        static const u8 sFocusLift[] = {0, 0, 1, 1, 1, 2, 2, 2, 2, 2,
+                                        2, 2, 2, 2, 1, 1, 1, 0, 0, 0};
+        if (phase >= 3 && phase <= 15)
+            sprite->x += direction * (phase >= 5 && phase <= 12 ? 2 : 1);
+        sprite->y -= sFocusLift[phase];
+        *frame = sFocusLift[phase] != 0;
         return;
     }
     if (motion == MOTION_SHIVER)
