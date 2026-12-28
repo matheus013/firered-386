@@ -13,6 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Hoenn_Route119_WeatherInstitute_2F_Text_Welcome': 'Estas TMs mudam o clima\nem batalha. Quer ver?',
+    'Hoenn_Route119_WeatherInstitute_1F_Text_Rain': 'A chuva fortalece o SURF.\nCompre a TM18 no andar de cima!',
+    'Hoenn_Route119_WeatherInstitute_1F_Text_Guide': 'Procura TMs de clima?\nSuba ao laboratório.',
+    'Hoenn_Route119_House_Text_Trail': 'Siga ao norte pelo Instituto\ndo Clima e a leste até FORTREE.',
     'Johto_GoldenrodCity_BikeShop_Text_Exchange': 'Trocar o VALE por uma BICICLETA\naqui em GOLDENROD?',
     'Johto_GoldenrodCity_BikeShop_Text_Bike': '{PLAYER} trocou o VALE por\numa BICICLETA!',
     'Johto_GoldenrodCity_BikeShop_Text_Register': 'Registre a BICICLETA na MOCHILA.\nUse SELECT onde puder pedalar.',

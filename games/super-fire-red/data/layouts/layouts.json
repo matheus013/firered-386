@@ -7014,6 +7014,30 @@
       "secondary_tileset": "gTileset_HoennPilotMotel",
       "blockdata_filepath": "data/layouts/Hoenn_LilycoveCity_CoveLilyMotel_2F/map.bin",
       "border_filepath": "data/layouts/Hoenn_LilycoveCity_CoveLilyMotel_2F/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_ROUTE119_WEATHER_INSTITUTE_1F",
+      "name": "Hoenn_Route119_WeatherInstitute_1F_Layout",
+      "width": 20,
+      "height": 13,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotWeather",
+      "blockdata_filepath": "data/layouts/Hoenn_Route119_WeatherInstitute_1F/map.bin",
+      "border_filepath": "data/layouts/Hoenn_Route119_WeatherInstitute_1F/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_ROUTE119_WEATHER_INSTITUTE_2F",
+      "name": "Hoenn_Route119_WeatherInstitute_2F_Layout",
+      "width": 20,
+      "height": 11,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotWeather",
+      "blockdata_filepath": "data/layouts/Hoenn_Route119_WeatherInstitute_2F/map.bin",
+      "border_filepath": "data/layouts/Hoenn_Route119_WeatherInstitute_2F/border.bin"
     }
   ]
 }

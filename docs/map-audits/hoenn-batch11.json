@@ -4,7 +4,7 @@
       "layout": "LAYOUT_HOENN_ROUTE119",
       "secondary": "gTileset_HoennPilotFortree",
       "music": "MUS_ROUTE11",
-      "warps": 0
+      "warps": 2
     },
     "Hoenn_FortreeCity": {
       "layout": "LAYOUT_HOENN_FORTREE_CITY",
@@ -33,10 +33,7 @@
     }
   },
   "closed_doors": {
-    "Route119": [
-      "MAP_ROUTE119_WEATHER_INSTITUTE_1F",
-      "MAP_ROUTE119_HOUSE"
-    ],
+    "Route119": [],
     "FortreeCity": []
   }
 }

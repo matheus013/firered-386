@@ -17,20 +17,20 @@ def path(outside, suffix, mat, commands):
     x,y = mat
     steps = [outside, ('UP',room,x,y)]
     for key in commands:
-        x += key == 'RIGHT'
+        x += (key == 'RIGHT') - (key == 'LEFT')
         y -= key == 'UP'
         steps.append((key,room,x,y))
     for key in reversed(commands):
-        x -= key == 'RIGHT'
+        x -= (key == 'RIGHT') - (key == 'LEFT')
         y += key == 'UP'
-        steps.append(('LEFT' if key=='RIGHT' else 'DOWN',room,x,y))
+        steps.append(({'RIGHT':'LEFT','LEFT':'RIGHT','UP':'DOWN'}[key],room,x,y))
     steps.append(('DOWN',*outside))
     return steps
 
 
 VISIT = """
-    if ((gPilotCase <= 2 || (gPilotCase >= 4 && gPilotCase <= 7))
-        && sCoastIndex == sStops[gPilotCase-1] + ((gPilotCase == 2 || gPilotCase == 7) ? 5 : 4)
+    if ((gPilotCase <= 2 || (gPilotCase >= 4 && gPilotCase <= 7) || gPilotCase >= 13)
+        && sCoastIndex == sStops[gPilotCase-1] + (gPilotCase >= 13 ? 8 : (gPilotCase == 2 || gPilotCase == 7) ? 5 : 4)
         && sCoastFrames < 700)
     {
         if (sCoastFrames == 1) gPilotKeys = DPAD_UP;
@@ -40,10 +40,10 @@ VISIT = """
             if (field) gPilotResult[7] = 4;
             gPilotShot = 31;
         }
-        if (sCoastFrames == 180) gPilotKeys = gPilotCase == 6 ? B_BUTTON : A_BUTTON;
+        if (sCoastFrames == 180 && gPilotCase < 13) gPilotKeys = gPilotCase == 6 ? B_BUTTON : A_BUTTON;
         if (sCoastFrames == 275)
         {
-            if (JohtoPcActive() != (gPilotCase == 2)) gPilotResult[7] = 5;
+            if (JohtoPcActive() != (gPilotCase == 2 || gPilotCase == 13)) gPilotResult[7] = 5;
             gPilotShot = 32;
         }
         if (sCoastFrames >= 300 && sCoastFrames % 18 == 0) gPilotKeys = B_BUTTON;
@@ -76,16 +76,18 @@ def main():
         return
     paths = [path(DOORS[0], 'BIKE_SHOP', (5,8), ['UP']*2),
              path(DOORS[1], 'BILLS_HOUSE', (7,9), ['UP']*3),
-             path(DOORS[2], 'CAFE', (6,9), ['UP']*3 + ['RIGHT']*3)]
+             path(DOORS[2], 'CAFE', (6,9), ['UP']*3 + ['RIGHT']*3),
+             path(DOORS[1], 'BILLS_HOUSE', (7,9), ['LEFT']*3 + ['UP']*3)]
     includes = '#include "money.h"\n#include "item.h"\n#include "constants/items.h"\n#include "event_data.h"\n'
     hook = includes + 'extern bool32 CheckHeap(void);\nextern bool8 JohtoPcActive(void);\n'+driver.HOOK
     anchor = '    if (gMain.callback1 != CB1_Overworld) return;'
     # Exchange, online PC, water, missing voucher, owned, refusal, offline PC.
     cases = [(i,0,0) for i in (0,1,2,0,0,0,1)]
     cases.extend((2,row,hc) for hc in (0,1) for row in range(3) if row or hc)
+    cases.extend([(3,0,0), (3,0,1)])  # Walk to the terminal, online and offline.
     prices = dict(ITEM_FRESH_WATER=200, ITEM_SODA_POP=300, ITEM_LEMONADE=350)
     chosen = [list(prices)[row] if i == 2 else 'ITEM_NONE' for i,row,hc in cases]
-    shop = driver.replace_once(SHOP, 'gPilotCase != 1 && gPilotCase != 4', '(gPilotCase == 3 || gPilotCase >= 8)')
+    shop = driver.replace_once(SHOP, 'gPilotCase != 1 && gPilotCase != 4', '(gPilotCase == 3 || (gPilotCase >= 8 && gPilotCase <= 12))')
     shop = driver.replace_once(shop, 'sStops[gPilotCase-1] + 5','sStops[gPilotCase-1] + 8')
     shop = shop.replace('SELECTED_ITEMS', ','.join(chosen)).replace('SELECTED_ROWS', ','.join(str(row) for i,row,hc in cases))
     hook = driver.replace_once(hook,anchor,shop+anchor)
@@ -108,7 +110,7 @@ def main():
         AddBagItem(ITEM_BICYCLE,1);
         FlagSet(FLAG_GOT_BICYCLE);
     }
-    if (gPilotCase == 7) FlagSet(FLAG_SYS_PC_STORAGE_DISABLED);
+    if (gPilotCase == 7 || gPilotCase == 14) FlagSet(FLAG_SYS_PC_STORAGE_DISABLED);
     SetMoney(&gSaveBlock1Ptr->money,10000);
     GameSettings_SetLanguage(LANGUAGE_TEST);
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;''')

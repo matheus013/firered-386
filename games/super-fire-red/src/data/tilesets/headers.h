@@ -1571,3 +1571,14 @@ const struct Tileset gTileset_HoennPilotMotel =
     .metatileAttributes = gMetatileAttributes_HoennPilotMotel,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotWeather =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotWeather,
+    .palettes = gTilesetPalettes_HoennPilotWeather,
+    .metatiles = gMetatiles_HoennPilotWeather,
+    .metatileAttributes = gMetatileAttributes_HoennPilotWeather,
+    .callback = NULL,
+};

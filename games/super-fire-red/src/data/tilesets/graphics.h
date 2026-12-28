@@ -2873,3 +2873,23 @@ const u16 gTilesetPalettes_HoennPilotMotel[][16] = {
     INCBIN_U16("data/tilesets/secondary/hoenn_pilot_motel/palettes/14.gbapal"),
     INCBIN_U16("data/tilesets/secondary/hoenn_pilot_motel/palettes/15.gbapal"),
 };
+
+const u32 gTilesetTiles_HoennPilotWeather[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_weather/tiles.4bpp.lz");
+const u16 gTilesetPalettes_HoennPilotWeather[][16] = {
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_weather/palettes/15.gbapal"),
+};

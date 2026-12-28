@@ -1687,3 +1687,6 @@ Text_TestMsg::
 	.include "data/maps/Hoenn_LilycoveCity_Harbor/scripts.inc"
 	.include "data/maps/Hoenn_LilycoveCity_CoveLilyMotel_1F/scripts.inc"
 	.include "data/maps/Hoenn_LilycoveCity_CoveLilyMotel_2F/scripts.inc"
+	.include "data/maps/Hoenn_Route119_WeatherInstitute_1F/scripts.inc"
+	.include "data/maps/Hoenn_Route119_WeatherInstitute_2F/scripts.inc"
+	.include "data/maps/Hoenn_Route119_House/scripts.inc"
