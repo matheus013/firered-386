@@ -1,0 +1,39 @@
+# VBA Link 1.8 com SDL2
+
+Este alvo reutiliza a CPU, áudio, leitura de ROM e código de comunicação de
+`../vba-link/src`. O Makefile gera cópias adaptadas do frontend SDL e do
+depurador em `build/`. O frontend SDL 1.2 original continua disponível.
+Os antigos overlays YUV foram substituídos pela textura RGB do SDL2.
+
+## Linux
+
+No Debian 12, instale `build-essential pkg-config python3 libsdl2-dev libpng-dev
+zlib1g-dev python3-pil`. Execute a partir de `emulator/modern`.
+
+```sh
+make -j4
+make test
+python3 test_emulator.py build/vba-modern /caminho/local/jogo.gba
+VBA_RESOLUTION=1080 VBA_FILTER=smooth build/vba-modern /caminho/local/jogo.gba
+```
+
+Use `make BUILD=/tmp/vba-build` para compilar fora do repositório. Passe a
+mesma variável a `make test` e ajuste o caminho do executável. O compilador
+emite avisos no código histórico e usa `-fpermissive`.
+
+Alt+F6 alterna o filtro e Alt+F8 alterna a resolução. F6 e F8 sem Alt
+continuam disponíveis para estados. Os filtros aceitos são `nearest`,
+`smooth` e `integer`. O console informa o backend escolhido pelo SDL2.
+Se a aceleração falhar, o emulador tenta o renderizador por software.
+
+## Escopo dos testes
+
+`make test` verifica o módulo de vídeo em memória. O teste de integração
+copia uma ROM fornecida localmente para uma pasta temporária e executa o
+emulador duas vezes. Verifica imagens distintas dos dois filtros, conteúdo
+visível e barras laterais em 1920×1080. Se a ROM estiver em tela preta no
+quadro 120, use `--frames` para selecionar outro quadro.
+
+O teste foi executado com o driver dummy do SDL2 em Linux x86-64.
+A aceleração física, a conexão entre jogadores, a persistência de saves,
+o áudio real e a campanha completa ainda exigem validação separada.
