@@ -319,3 +319,15 @@ python3 -B test_lavaridge_spring.py "$BUILD_TERMAS"
 python3 -B test_hoenn_ports.py "$BUILD_BALSAS"
 python3 -B test_johto_towers.py "$BUILD_TORRES"
 ```
+
+## Faraway Island e Centro Espacial
+
+Os scripts cobrem 21 das 21 espécies lendárias e míticas. As alternativas selvagens de Mew, Jirachi e Deoxys permanecem disponíveis após a Liga nos níveis 85 a 90, com chance de 1% por encontro nas respectivas tabelas.
+
+## Testes no mGBA
+
+- Mew, nível 70. Leia o diário de 6 de fevereiro após a Liga e fale com o marinheiro à direita no porto de Slateport. Seis cenários por idioma. O percurso de ida e volta usou 188 comandos com o diário já lido.
+- Jirachi, nível 70. Com Rayquaza resolvido, interaja com o cristal. Seis cenários por idioma e 63 comandos na visita ao prédio com retorno.
+- Deoxys, nível 30. Após o resgate de Slateport e com o Rainbow Pass, busque o Aurora Ticket no primeiro andar do Centro Espacial. Embarque em Vermilion. Sete cenários por idioma, incluindo a viagem com bilhete preparado. O teste do triângulo começa diante da pedra e completa 11 interações. Foram testados o nocaute e, separadamente, o retorno em modo Normal com a marca de derrota preparada.
+
+As capturas usaram Master Ball em testes instrumentados. Os trechos foram validados separadamente e a campanha completa ainda precisa de uma passagem contínua.

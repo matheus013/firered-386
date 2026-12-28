@@ -4399,15 +4399,32 @@ Fonte: tabela `sViridianForest_FireRed` de `games/super-fire-red/src/data/wild_e
 
 ## Encontros fixos e eventos
 
-A espécie é fixa (100% ao acionar o evento disponível); isso não garante captura. As flags de história, itens e derrotas anteriores continuam necessárias. Eventos fixos derrotados não foram resetados; os novos encontros aleatórios oferecem outra forma de capturar todos os lendários, repetível no Normal e sujeita à cota de área no Hardcore.
+A espécie é fixa (100% ao acionar o evento disponível); isso não garante captura. As flags de história, itens e derrotas anteriores continuam necessárias. Veja os [requisitos dos 21 lendários e míticos](map-audits/legendary-access.md). As chances aleatórias de pós-jogo continuam disponíveis e respeitam a cota de área no Hardcore.
 
 | Local | Pokémon | Nível | Condição / disponibilidade |
 |---|---|---:|---|
-| Birth Island — Exterior | Deoxys | 30 | **Área de evento**: requer acesso por ticket/flags correspondentes; esta hack ainda não fornece novo acesso normal a esses eventos. |
+| Birth Island — Exterior | Deoxys | 30 | Após o resgate de Slateport e o Rainbow Pass, obtenha o Aurora Ticket em Mossdeep e embarque em Vermilion. |
 | Cerulean Cave — B1 F | Mewtwo | 70 | Pós-jogo; concluir a rede de Celio libera Cerulean Cave. |
+| Hoenn — Ancient Tomb | Registeel | 70 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Hoenn — Cave Of Origin — B1 F | Groudon | 70 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Hoenn — Desert Ruins | Regirock | 70 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Hoenn — Faraway Island — Interior | Mew | 70 | Após a Liga, leia o diário de 6 de fevereiro no 3F da Pokémon Mansion e embarque em Slateport. |
+| Hoenn — Island Cave | Regice | 70 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Hoenn — Mossdeep City | Latios | 70 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Hoenn — Mossdeep City — Space Center — 2 F | Jirachi | 70 | Interaja com o cristal no 2F do Centro Espacial de Mossdeep após resolver o encontro com Rayquaza. |
+| Hoenn — Pacifidlog Town | Latias | 70 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Hoenn — Route 101 | Zigzagoon | 84 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Hoenn — Seafloor Cavern — Room 9 | Kyogre | 70 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Hoenn — Sky Pillar — Top | Rayquaza | 70 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Johto — Burned Tower — B1 F | Raikou | 65 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Johto — Burned Tower — B1 F | Entei | 65 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Johto — Burned Tower — B1 F | Suicune | 65 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Johto — Ilex Forest | Celebi | 70 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Johto — Tin Tower — Roof Day | Ho-Oh | 70 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Johto — Whirl Islands — Lugia Chamber | Lugia | 70 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
 | Mt Ember — Summit | Moltres | 50 | Encontro fixo de história; uma oportunidade por objeto/evento. |
-| Navel Rock — Base | Lugia | 70 | **Área de evento**: requer acesso por ticket/flags correspondentes; esta hack ainda não fornece novo acesso normal a esses eventos. |
-| Navel Rock — Summit | Ho-Oh | 70 | **Área de evento**: requer acesso por ticket/flags correspondentes; esta hack ainda não fornece novo acesso normal a esses eventos. |
+| Navel Rock — Base | Lugia | 70 | Exige evento de acesso. Também pode ser encontrado em Johto. |
+| Navel Rock — Summit | Ho-Oh | 70 | Exige evento de acesso. Também pode ser encontrado em Johto. |
 | Pokemon Tower — 6 F | Marowak | 30 | **Não capturável**: fantasma de história, exige Silph Scope. |
 | Power Plant | Zapdos | 50 | Encontro fixo de história; uma oportunidade por objeto/evento. |
 | Power Plant | Electrode | 34 | Poké Ball falsa; duas ocorrências na Power Plant, listadas separadamente. |
@@ -4538,6 +4555,6 @@ Fonte: tabela `sSixIslandAlteringCave_9_FireRed` de `games/super-fire-red/src/da
 
 ## Cobertura e atualização
 
-124 mapas com tabelas comuns de FireRed, 26 entradas de rotas (Route 21 separada em Norte/Sul), 8 tabelas alternativas de Altering Cave e 13 ocorrências fixas/eventos catalogadas. As tabelas de LeafGreen não entram neste guia. Áreas sem tabela aleatória não recebem encontros inventados.
+124 mapas com tabelas comuns de FireRed, 26 entradas de rotas (Route 21 separada em Norte/Sul), 8 tabelas alternativas de Altering Cave e 30 ocorrências fixas/eventos catalogadas. As tabelas de LeafGreen não entram neste guia. Áreas sem tabela aleatória não recebem encontros inventados.
 
 Distribuição reproduzível: `python3 games/super-fire-red/scripts/balance_encounters.py --check`, com cobertura por espécie em `games/super-fire-red/hack-data/encounter_distribution.json`. Gerar novamente os guias: `python3 games/super-fire-red/scripts/generate_guides.py`. Conferir sem escrever: `python3 games/super-fire-red/scripts/generate_guides.py --check`. O gerador valida soma de 100% por método, número de slots, separação das varas, formas de Unown e duplicação somente em Altering Cave. Não altera a ROM.
