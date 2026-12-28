@@ -22,6 +22,11 @@ GROUND = {
     'slither': 'ekans arbok seviper dratini dragonair dunsparce caterpie weedle wurmple',
     'control': 'rattata',
 }
+SKY = {
+    'breeze': 'hoppip skiploom jumpluff vibrava flygon latias latios rayquaza shedinja',
+    'scan': 'porygon porygon2 beldum metang glalie electrode deoxys mewtwo',
+    'control': 'rattata',
+}
 WOODLAND = {
     'perch': 'hoothoot natu pidgeotto farfetchd dodrio delibird togetic pelipper altaria skarmory',
     'feint': 'scizor scyther zangoose mawile kabutops vigoroth electabuzz magmar armaldo',
@@ -139,9 +144,15 @@ def expected(family, tick, horizontal=False):
     frame = (tick // 16) % 2
     if not 28 <= tick < 68 or family == 'control':
         return 0, 0, frame, 1
-    if family in ('drift', 'pulse', 'brace', 'peek', 'greet', 'skip', 'perch', 'feint'):
+    if family in ('drift', 'pulse', 'brace', 'peek', 'greet', 'skip', 'perch', 'feint', 'breeze', 'scan'):
         i = (tick - 28) // 2 % 10
         direction = -1 if tick < 48 or horizontal else 1
+        if family == 'breeze':
+            dx = int(3 <= i <= 8) + int(5 <= i <= 7)
+            return direction * dx, min(i, 9-i), int(2 <= i <= 6), 1
+        if family == 'scan':
+            lift = int(1 <= i <= 7) + int(2 <= i <= 4)
+            return direction * max(0, min(i-1, 3, 9-i)), lift, int(4 <= i <= 7), 1
         if family == 'perch':
             lift = (0, 0, 2, 4, 4, 3, 1, 0, 0, 0)[i]
             return direction * int(3 <= i <= 7), lift, int(i == 1 or 4 <= i <= 7), 1
@@ -244,6 +255,7 @@ def main():
         'shore': (SHORE, [('feebas','splash'), ('paras','sidestep')]),
         'grove': (GROVE, [('roselia','sway'), ('mankey','jab')]),
         'hills': (HILLS, [('minun','scurry'), ('rhydon','stomp')]),
+        'sky': (SKY, [('flygon','breeze'), ('beldum','scan')]),
         'woodland': (WOODLAND, [('natu','perch'), ('scyther','feint')]),
         'greetings': (GREETINGS, [('ampharos','greet'), ('spinda','skip')]),
         'caves': (CAVES, [('onix','brace'), ('trapinch','peek')]),

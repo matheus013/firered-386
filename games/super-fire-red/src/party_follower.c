@@ -203,11 +203,30 @@ enum {
     MOTION_SKIP,
     MOTION_PERCH,
     MOTION_FEINT,
+    MOTION_BREEZE,
+    MOTION_SCAN,
     FLIGHT_HOVER,
     FLIGHT_GLIDE,
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
+    [SPECIES_HOPPIP] = MOTION_BREEZE,
+    [SPECIES_SKIPLOOM] = MOTION_BREEZE,
+    [SPECIES_JUMPLUFF] = MOTION_BREEZE,
+    [SPECIES_VIBRAVA] = MOTION_BREEZE,
+    [SPECIES_FLYGON] = MOTION_BREEZE,
+    [SPECIES_LATIAS] = MOTION_BREEZE,
+    [SPECIES_LATIOS] = MOTION_BREEZE,
+    [SPECIES_RAYQUAZA] = MOTION_BREEZE,
+    [SPECIES_SHEDINJA] = MOTION_BREEZE,
+    [SPECIES_PORYGON] = MOTION_SCAN,
+    [SPECIES_PORYGON2] = MOTION_SCAN,
+    [SPECIES_BELDUM] = MOTION_SCAN,
+    [SPECIES_METANG] = MOTION_SCAN,
+    [SPECIES_GLALIE] = MOTION_SCAN,
+    [SPECIES_ELECTRODE] = MOTION_SCAN,
+    [SPECIES_DEOXYS] = MOTION_SCAN,
+    [SPECIES_MEWTWO] = MOTION_SCAN,
     [SPECIES_HOOTHOOT] = MOTION_PERCH,
     [SPECIES_NATU] = MOTION_PERCH,
     [SPECIES_PIDGEOTTO] = MOTION_PERCH,
@@ -827,6 +846,25 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
         phase -= ARRAY_COUNT(sCoil);
         if (sprite->sLeaderX == sprite->sTrailX)
             direction = -direction;
+    }
+    if (motion == MOTION_BREEZE)
+    {
+        // Rise into the breeze and drift sideways on the descent.
+        static const u8 sRise[] = {0, 1, 2, 3, 4, 4, 3, 2, 1, 0};
+        static const u8 sDrift[] = {0, 0, 0, 1, 1, 2, 2, 2, 1, 0};
+        sprite->x += direction * sDrift[phase];
+        sprite->y -= sRise[phase];
+        *frame = phase >= 2 && phase <= 6;
+        return;
+    }
+    if (motion == MOTION_SCAN)
+    {
+        // Pause at the edge of the sweep, then return on a lower path.
+        static const u8 sSweep[] = {0, 0, 1, 2, 3, 3, 3, 2, 1, 0};
+        sprite->x += direction * sSweep[phase];
+        sprite->y -= (phase >= 1 && phase <= 7) + (phase >= 2 && phase <= 4);
+        *frame = phase >= 4 && phase <= 7;
+        return;
     }
     if (motion == MOTION_PERCH)
     {
