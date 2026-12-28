@@ -200,6 +200,20 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_ECRUTEAK_CITY_HOUSE2",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 39,
+      "y": 40,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ECRUTEAK_CITY_THEATER",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 39,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ECRUTEAK_CITY_SAGE_OFFICE_1",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

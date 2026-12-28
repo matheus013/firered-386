@@ -13,6 +13,13 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Johto_EcruteakCity_Theater_Text_Watch': 'Observe a dança! Conte os saltos\nda dançarina do meio.',
+    'Johto_EcruteakCity_Theater_Text_Question': 'A dançarina do meio saltou\nduas vezes?',
+    'Johto_EcruteakCity_Theater_Text_Hint': 'Olhe para o meio depois que as\noutras duas voltarem ao chão.',
+    'Johto_EcruteakCity_Theater_Text_Right': 'Isso! O último salto é um solo.\nObrigada pela visita!',
+    'Johto_EcruteakCity_SageOffice1_Text_Choice': 'Vai para OLIVINE? Se não, posso\nindicar o caminho de GOLDENROD.',
+    'Johto_EcruteakCity_SageOffice1_Text_West': 'Saia a oeste pela ROTA 38.\nSiga a ROTA 39 ao sul até OLIVINE.',
+    'Johto_EcruteakCity_SageOffice1_Text_South': 'Siga ao sul pela ROTA 37 até a 36.\nA ROTA 35 leva a GOLDENROD.',
     'Johto_GoldenrodCity_UndergroundNorth_Text_Direction': 'O túnel leva ao sul.\nPergunte sobre amizade lá embaixo.',
     'Johto_GoldenrodCity_UndergroundSouth_Text_Direction': 'O túnel leva ao norte.\nA loja de ervas fica lá embaixo.',
     'Johto_GoldenrodCity_Underground_Text_Herbs': 'Ervas amargas podem reduzir\na amizade. O que deseja?',

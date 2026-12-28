@@ -963,7 +963,9 @@
     "Johto_GoldenrodCity_DepartmentStore_5F",
     "Johto_GoldenrodCity_Underground",
     "Johto_GoldenrodCity_UndergroundNorth",
-    "Johto_GoldenrodCity_UndergroundSouth"
+    "Johto_GoldenrodCity_UndergroundSouth",
+    "Johto_EcruteakCity_Theater",
+    "Johto_EcruteakCity_SageOffice1"
   ],
   "gMapGroup_HoennInteriors": [
     "Hoenn_PacifidlogTown_House1",

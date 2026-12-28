@@ -53,8 +53,8 @@ TOWNS = [
      'mart': ['ITEM_POKE_BALL', 'ITEM_GREAT_BALL', 'ITEM_POTION', 'ITEM_SUPER_POTION', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL',
               'ITEM_AWAKENING', 'ITEM_BURN_HEAL', 'ITEM_ICE_HEAL', 'ITEM_REVIVE'],
      'heal': (39, 48), 'flag': 'FLAG_0x8CC',
-     'closed': ['Gate_EcruteakCity_Route38', 'Gate_EcruteakCity_Route42', 'BurnedTower_1F', 'EcruteakCity_SageOffice1',
-                'EcruteakCity_SageOffice2', 'TinTower_1F', 'EcruteakCity_Theater', 'EcruteakCity_Gym', 'BattleFrontier_BattleTowerLobby']},
+     'closed': ['Gate_EcruteakCity_Route38', 'Gate_EcruteakCity_Route42', 'BurnedTower_1F',
+                'EcruteakCity_SageOffice2', 'TinTower_1F', 'EcruteakCity_Gym', 'BattleFrontier_BattleTowerLobby']},
     # Batch 9: Olivine City.
     {'town': 'OlivineCity', 'doors': [((15, 43), 'PokemonCenter_1F'), ((26, 40), 'Mart')],
      'mart': ['ITEM_GREAT_BALL', 'ITEM_SUPER_POTION', 'ITEM_HYPER_POTION', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL',

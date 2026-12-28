@@ -727,6 +727,8 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_GoldenrodCity_Underground/scripts.inc"
 	.include "data/maps/Johto_GoldenrodCity_UndergroundNorth/scripts.inc"
 	.include "data/maps/Johto_GoldenrodCity_UndergroundSouth/scripts.inc"
+	.include "data/maps/Johto_EcruteakCity_Theater/scripts.inc"
+	.include "data/maps/Johto_EcruteakCity_SageOffice1/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"
