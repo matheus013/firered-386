@@ -13,6 +13,19 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Meteor_Text_Scan': 'O navio resgatado viu um meteoro cair no mar.\\pQuer rastrear o sinal?',
+    'Meteor_Text_Landing': 'Uma pedra triangular se move em BIRTH ISLAND!\\pO pulso dela coincide com o de DEOXYS.',
+    'Meteor_Text_Dock': 'Mostre o AURORA TICKET no porto de VERMILION.\\pVá a BIRTH ISLAND e siga a pedra que se move.',
+    'Meteor_Text_Wait': 'Falta o registro do navio. Veja o rádio no 2F.',
+    'Meteor_Text_Pass': 'Ajude CELIO em ONE ISLAND para obter o RAINBOW PASS.',
+    'Comet_Text_Clouds': 'As nuvens escondem o cometa.\nSó RAYQUAZA pode limpar o céu.',
+    'Comet_Text_Wish': 'O cometa ilumina um cristal!\nPedir que JIRACHI desperte?',
+    'Faraway_Text_Chart': 'Uma carta náutica caiu do diário! Um navio foi à ilha de MEW.\\pMostre a carta ao marinheiro à direita no porto de SLATEPORT.',
+    'Faraway_Text_Clue': 'Após a LIGA, leia o diário do 3F da MANSÃO POKéMON em CINNABAR ISLAND.',
+    'Faraway_Text_Sail': 'Conheço esta carta!\nPartir para FARAWAY ISLAND?',
+    'Faraway_Text_Return': 'Voltar ao porto de SLATEPORT?',
+    'Faraway_Text_Mew': 'MEW ri na grama.\nBrincar com MEW?',
+    'Faraway_Text_Retry': 'MEW quer brincar de novo!',
     'DragonRadio_Text_Start': "A ROCKET chamou a bondade de fraqueza.\\pPara o programa, pergunte ao ancião do santuário de DRAGON'S DEN o que é força.",
     'DragonRadio_Text_Repeat': "Use SURF ao norte de BLACKTHORN para chegar ao santuário de DRAGON'S DEN.",
     'DragonRadio_Text_Report': "Estamos no ar! Uma lição de DRAGON'S DEN...\\pForça de verdade é proteger até um rival em perigo!",
