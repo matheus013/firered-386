@@ -3638,7 +3638,18 @@ static void GetPlayerPositionOnRegionMap(void)
         // The two vertically connected Route 26 layouts share a single strip.
         if (gMapHeader.regionMapSectionId == MAPSEC_ROUTE_26)
         {
-            if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE26))
+            // Both houses exit onto the southern layout. Project the door,
+            // not the player's indoor row, onto the two-part route.
+            if (gMapHeader.mapType == MAP_TYPE_INDOOR && gMapHeader.events->warpCount)
+            {
+                const struct WarpEvent *exit = &gMapHeader.events->warps[0];
+                mapHeader = Overworld_GetMapHeaderByGroupAndId(MAP(MAP_JOHTO_ROUTE26));
+                if (exit->warpId < mapHeader->events->warpCount)
+                    y = mapHeader->events->warps[exit->warpId].y;
+                height = mapHeader->mapLayout->height;
+            }
+            if (gMapHeader.mapType == MAP_TYPE_INDOOR
+                || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE26))
             {
                 mapHeader = Overworld_GetMapHeaderByGroupAndId(MAP(MAP_JOHTO_ROUTE26NORTH));
                 y += mapHeader->mapLayout->height;

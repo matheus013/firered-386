@@ -97,9 +97,12 @@ static int GetPageMapSection(int region,int layer,int y,int x) {
 #define Overworld_GetMapHeaderByGroupAndId(n) (&headers[n])
 enum { MAP_JOHTO_ROUTE26, MAP_JOHTO_ROUTE26NORTH };
 static struct Layout { int height; } layouts[2];
-static struct Header { struct Layout *mapLayout; int regionMapSectionId; } headers[2],gMapHeader;
+enum { MAP_TYPE_INDOOR = 1 };
+struct WarpEvent { int y, warpId; };
+static struct Events { int warpCount; struct WarpEvent warps[2]; } doors, indoor;
+static struct Header { struct Layout *mapLayout; int regionMapSectionId, mapType; struct Events *events; } headers[2],gMapHeader;
 static struct Save { struct { int mapNum; } location; } save, *gSaveBlock1Ptr=&save;
-static void check(int region,int section,int left,int top,int w,int h,int width,int mapHeight,int north) {
+static void check(int region,int section,int left,int top,int w,int h,int width,int mapHeight,int north,int door,int expectedRow) {
     int hoenn=region==REGIONMAP_HOENN;
     int index=hoenn ? section : section-KANTO_MAPSEC_START;
     int limit=(hoenn ? REGIONMAP_HOENN_WIDTH : REGIONMAP_JOHTO_WIDTH)-22;
@@ -108,7 +111,11 @@ static void check(int region,int section,int left,int top,int w,int h,int width,
     pos[0]=left; pos[1]=top; size[0]=w; size[1]=h;
     scroll=left<11 ? 0 : left-11>limit ? limit : left-11;
     gMapHeader.regionMapSectionId=section;
-    save.location.mapNum=north;
+    save.location.mapNum=door>=0 ? 2 : north;
+    gMapHeader.mapType=door>=0 ? MAP_TYPE_INDOOR : 0;
+    gMapHeader.events=&indoor;
+    indoor.warpCount=1;
+    indoor.warps[0].warpId=door;
     for(int row=0;row<mapHeight;row++) for(int x=0;x<width;x++) {
         int y=row, height=mapHeight;
         struct Header *mapHeader;
@@ -117,7 +124,7 @@ static void check(int region,int section,int left,int top,int w,int h,int width,
         assert(cursor.x>=0 && cursor.x<22);
         if(section==MAPSEC_ROUTE_26) {
             int offset=north ? 0 : layouts[1].height;
-            assert(cursor.y==top+(row+offset)*h/(layouts[0].height+layouts[1].height));
+            assert(cursor.y==top+((door>=0 ? expectedRow : row)+offset)*h/(layouts[0].height+layouts[1].height));
         }
         int tile=GetPageMapSection(region,LAYER_MAP,cursor.y,cursor.x+scroll);
         if(section==MAPSEC_PETALBURG_WOODS) assert(tile==MAPSEC_ROUTE_104);
@@ -134,10 +141,21 @@ int main(void) {
 """
         for i, name in enumerate(('Johto_Route26', 'Johto_Route26North')):
             harness += f'layouts[{i}].height={heights[name]};headers[{i}].mapLayout=&layouts[{i}];\n'
+        route = read(GAME / 'data/maps/Johto_Route26/map.json')['warp_events']
+        self.assertEqual(len(route), 2)
+        harness += 'headers[0].events=&doors;doors.warpCount=2;\n'
+        for slot, warp in enumerate(route):
+            harness += f"doors.warps[{slot}].y={warp['y']};\n"
         for name, section, box, width, height in maps:
             region = name.split('_')[0].upper()
             north = int(name == 'Johto_Route26North')
-            harness += f'check(REGIONMAP_{region},{section},{",".join(map(str, box))},{width},{height},{north});\n'
+            door = expected_row = -1
+            if name.startswith('Johto_Route26_House'):
+                room = read(GAME / 'data/maps' / name / 'map.json')
+                self.assertEqual(room['map_type'], 'MAP_TYPE_INDOOR')
+                door = int(room['warp_events'][0]['dest_warp_id'])
+                expected_row = next(w['y'] for w in route if w['dest_map'] == room['id'])
+            harness += f'check(REGIONMAP_{region},{section},{",".join(map(str, box))},{width},{height},{north},{door},{expected_row});\n'
         with tempfile.TemporaryDirectory() as tmp:
             exe = Path(tmp) / 'markers.exe'
             subprocess.run(['gcc', '-x', 'c', '-', '-I', str(DATA), '-o', str(exe)],
