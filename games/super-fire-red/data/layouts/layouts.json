@@ -8070,6 +8070,78 @@
       "blockdata_filepath": "data/layouts/Johto_WhirlIslands_LugiaChamber/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_MAHOGANY_TOWN_MART",
+      "name": "Johto_MahoganyTown_Mart_Layout",
+      "width": 11,
+      "height": 9,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Mart",
+      "border_filepath": "data/layouts/Johto_MahoganyTown_Mart/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_MahoganyTown_Mart/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_ROCKET_HIDEOUT_B1F",
+      "name": "Johto_RocketHideout_B1F_Layout",
+      "width": 66,
+      "height": 33,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoRadioRocket",
+      "border_filepath": "data/layouts/Johto_RocketHideout_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_RocketHideout_B1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_ROCKET_HIDEOUT_B2F",
+      "name": "Johto_RocketHideout_B2F_Layout",
+      "width": 38,
+      "height": 30,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoRadioRocket",
+      "border_filepath": "data/layouts/Johto_RocketHideout_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_RocketHideout_B2F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_ROCKET_HIDEOUT_B3F",
+      "name": "Johto_RocketHideout_B3F_Layout",
+      "width": 36,
+      "height": 22,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoRadioRocket",
+      "border_filepath": "data/layouts/Johto_RocketHideout_B3F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_RocketHideout_B3F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_GOLDENROD_CITY_RADIO_TOWER_4F",
+      "name": "Johto_GoldenrodCity_RadioTower_4F_Layout",
+      "width": 32,
+      "height": 16,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoRadioRocket",
+      "border_filepath": "data/layouts/Johto_GoldenrodCity_RadioTower_4F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_GoldenrodCity_RadioTower_4F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_GOLDENROD_CITY_RADIO_TOWER_5F",
+      "name": "Johto_GoldenrodCity_RadioTower_5F_Layout",
+      "width": 34,
+      "height": 16,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoRadioRocket",
+      "border_filepath": "data/layouts/Johto_GoldenrodCity_RadioTower_5F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_GoldenrodCity_RadioTower_5F/map.bin",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }

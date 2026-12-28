@@ -1,7 +1,7 @@
 {
   "id": "MAP_JOHTO_MAHOGANY_TOWN_MART",
   "name": "Johto_MahoganyTown_Mart",
-  "layout": "LAYOUT_MART",
+  "layout": "LAYOUT_JOHTO_MAHOGANY_TOWN_MART",
   "music": "MUS_POKE_CENTER",
   "region_map_section": "MAPSEC_MAHOGANY_TOWN",
   "requires_flash": false,
@@ -51,6 +51,13 @@
       "elevation": 3,
       "dest_map": "MAP_JOHTO_MAHOGANY_TOWN",
       "dest_warp_id": "2"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_JOHTO_ROCKET_HIDEOUT_B1F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

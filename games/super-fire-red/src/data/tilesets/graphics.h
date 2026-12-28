@@ -3465,3 +3465,20 @@ const u16 gTilesetPalettes_JohtoWhirlIslands[][16] = {
     INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/11.gbapal"),
     INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/palettes/12.gbapal"),
 };
+
+const u32 gTilesetTiles_JohtoRadioRocket[] = INCBIN_U32("data/tilesets/secondary/johto_goldenrod_underground_rocket/tiles.4bpp.lz");
+const u16 gTilesetPalettes_JohtoRadioRocket[][16] = {
+    INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/palettes/12.gbapal"),
+};

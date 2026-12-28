@@ -1145,6 +1145,11 @@
     "Johto_WhirlIslands_B2F",
     "Johto_WhirlIslands_B3F",
     "Johto_WhirlIslands_Descent",
-    "Johto_WhirlIslands_LugiaChamber"
+    "Johto_WhirlIslands_LugiaChamber",
+    "Johto_RocketHideout_B1F",
+    "Johto_RocketHideout_B2F",
+    "Johto_RocketHideout_B3F",
+    "Johto_GoldenrodCity_RadioTower_4F",
+    "Johto_GoldenrodCity_RadioTower_5F"
   ]
 }

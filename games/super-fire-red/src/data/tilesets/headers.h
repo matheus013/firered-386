@@ -1923,3 +1923,14 @@ const struct Tileset gTileset_JohtoWhirlIslands =
     .metatileAttributes = gMetatileAttributes_JohtoWhirlIslands,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_JohtoRadioRocket =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoRadioRocket,
+    .palettes = gTilesetPalettes_JohtoRadioRocket,
+    .metatiles = gMetatiles_JohtoRadioRocket,
+    .metatileAttributes = gMetatileAttributes_JohtoRadioRocket,
+    .callback = NULL,
+};

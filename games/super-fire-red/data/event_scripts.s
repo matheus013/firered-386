@@ -783,6 +783,11 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_WhirlIslands_B3F/scripts.inc"
 	.include "data/maps/Johto_WhirlIslands_Descent/scripts.inc"
 	.include "data/maps/Johto_WhirlIslands_LugiaChamber/scripts.inc"
+	.include "data/maps/Johto_RocketHideout_B1F/scripts.inc"
+	.include "data/maps/Johto_RocketHideout_B2F/scripts.inc"
+	.include "data/maps/Johto_RocketHideout_B3F/scripts.inc"
+	.include "data/maps/Johto_GoldenrodCity_RadioTower_4F/scripts.inc"
+	.include "data/maps/Johto_GoldenrodCity_RadioTower_5F/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"

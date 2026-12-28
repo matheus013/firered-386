@@ -507,3 +507,6 @@ const u32 gMetatileAttributes_JohtoAlphWriting[] = INCBIN_U32("data/tilesets/sec
 
 const u16 gMetatiles_JohtoWhirlIslands[] = INCBIN_U16("data/tilesets/secondary/johto_whirl_islands/metatiles.bin");
 const u32 gMetatileAttributes_JohtoWhirlIslands[] = INCBIN_U32("data/tilesets/secondary/johto_whirl_islands/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoRadioRocket[] = INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/metatiles.bin");
+const u32 gMetatileAttributes_JohtoRadioRocket[] = INCBIN_U32("data/tilesets/secondary/johto_goldenrod_underground_rocket/metatile_attributes.bin");
