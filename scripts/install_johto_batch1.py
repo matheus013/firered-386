@@ -184,8 +184,10 @@ def install_town(g, cfg, groups, report):
         t = replace_once(t, '    case MAPSEC_NEW_BARK_TOWN:\n        return FlagGet(FLAG_WORLD_MAP_NEW_BARK_TOWN) ? MAPSECTYPE_VISITED : MAPSECTYPE_NOT_VISITED;\n',
                          f'    case {section}:\n        return FlagGet({flag}) ? MAPSECTYPE_VISITED : MAPSECTYPE_NOT_VISITED;\n', f'    case {section}:\n')
     rm.write_text(t, encoding='utf-8', newline='\n')
+    opened = {w['dest_map'] for w in doors}
+    closed = [name for name in cfg['closed'] if 'MAP_JOHTO_' + snake(name) not in opened]
     report['towns'][cfg['town']] = {'heal_location': {'id': heal_id, 'x': cfg['heal'][0], 'y': cfg['heal'][1]},
-                                    'world_map_flag': flag, 'closed_doors': cfg['closed']}
+                                    'world_map_flag': flag, 'closed_doors': closed}
 
 
 def main():

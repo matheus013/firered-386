@@ -209,8 +209,7 @@
       },
       "world_map_flag": null,
       "closed_doors": [
-        "Gate_RuinsOfAlph_Route32",
-        "UnionCave_1F"
+        "Gate_RuinsOfAlph_Route32"
       ]
     },
     "AzaleaTown": {
@@ -222,7 +221,6 @@
       "world_map_flag": "FLAG_WORLD_MAP_AZALEA_TOWN",
       "closed_doors": [
         "SlowpokeWell_B1F",
-        "Gate_AzaleaTown_IlexForest",
         "AzaleaTown_Gym",
         "UnionCave_1F"
       ]
@@ -235,7 +233,6 @@
       },
       "world_map_flag": "FLAG_WORLD_MAP_GOLDENROD_CITY",
       "closed_doors": [
-        "Gate_GoldenrodCity_Route35",
         "GoldenrodCity_Gym",
         "GoldenrodCity_TrainStation",
         "GoldenrodCity_GameCorner"
@@ -249,8 +246,6 @@
       },
       "world_map_flag": "FLAG_WORLD_MAP_ECRUTEAK_CITY",
       "closed_doors": [
-        "Gate_EcruteakCity_Route38",
-        "Gate_EcruteakCity_Route42",
         "BurnedTower_1F",
         "EcruteakCity_SageOffice2",
         "TinTower_1F",
@@ -281,7 +276,6 @@
       },
       "world_map_flag": "FLAG_WORLD_MAP_MAHOGANY_TOWN",
       "closed_doors": [
-        "Gate_MahoganyTown_Route43",
         "MahoganyTown_Gym",
         "Route43",
         "Route44",
@@ -296,7 +290,6 @@
       },
       "world_map_flag": "FLAG_WORLD_MAP_BLACKTHORN_CITY",
       "closed_doors": [
-        "IcePath_1F",
         "DragonsDenEntrance",
         "BlackthornCity_Gym"
       ]
@@ -309,7 +302,6 @@
       },
       "world_map_flag": "FLAG_WORLD_MAP_CIANWOOD_CITY",
       "closed_doors": [
-        "CliffEdgeGate",
         "CianwoodGym",
         "WhirlIslands_1F",
         "Gate_Route40_TrainerHillCourtyard",
