@@ -6,6 +6,27 @@ Quando o ponto de partida é a rua, o teste atravessa portas e escadas
 pelos controles do jogo. A validação de saves antigos cobre um caso em
 Goldenrod. A campanha completa continua sem validação.
 
+## Cavernas de Johto
+
+Os três percursos começam em um ponto externo preparado pelo teste. O mGBA
+recebe comandos de movimento e de Surf, com repelente e treinadores inativos.
+
+| Teste | Percurso de ida e volta | Limites |
+|---|---|---|
+| `test_dragons_den.py` | 230 comandos do ginásio de Blackthorn ao santuário, com quatro usos de Surf. | A entrada, a caverna e o santuário usam o marcador de Blackthorn. Sem evento do ancião. |
+| `test_ice_path.py` | 378 comandos entre a Rota 44 e Blackthorn pelos cinco mapas. | A queda virou escada bidirecional, o piso rachado permanece estável e uma rocha já está posicionada no B2F. |
+| `test_union_cave.py` | 268 comandos da Rota 33 até o lago no B2F, incluindo três pares de escadas. | Duas saídas aguardam o exterior das Ruínas de Alph. |
+
+O teste `test_johto_cave_save.py` grava em terra firme no santuário de
+Dragon’s Den, no B4F de Ice Path e no B2F de Union Cave. Em cada caso,
+o mGBA reinicia, lê o save e o personagem alcança a saída por comandos
+do jogo. O teste não cobre gravação durante o Surf.
+
+Após o piloto de Johto, aplique `scripts/install_dragons_den.py`,
+`scripts/install_ice_path.py` e `scripts/install_union_cave.py` nessa ordem,
+a partir da raiz. A repetição dos três instaladores não alterou arquivos.
+Os novos andares cobrem a geografia. Ainda faltam eventos e encontros.
+
 ## Pontos de interesse
 
 | Local | O que foi verificado | Limite |
