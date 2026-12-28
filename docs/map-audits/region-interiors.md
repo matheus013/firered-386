@@ -27,11 +27,30 @@ Após o piloto de Johto, aplique `scripts/install_dragons_den.py`,
 a partir da raiz. A repetição dos três instaladores não alterou arquivos.
 Os novos andares cobrem a geografia. Ainda faltam eventos e encontros.
 
+## Lago, teleférico e válvulas
+
+Em Lake of Rage, fale com o senhor na margem sul para chamar o Gyarados vermelho de nível 65. A conversa é opcional, inclusive antes de concluir a missão da rádio. A captura encerra o evento. Fugir ou nocautear permite chamar novamente no modo normal. As regras de captura do Hardcore continuam valendo.
+
+Em Hoenn, depois dos confrontos no estaleiro, use a plataforma da estação na Rota 112. A viagem usa uma transição direta entre os dois interiores. No cume do Mt. Chimney, procure o pesquisador. A pista orienta a escolha no painel da sala 9 da Seafloor Cavern, sob a Rota 128. A solução rende um Shell Bell uma única vez. A ligação com Jagged Pass e as animações do vagão e da lava continuam pendentes.
+
+As creches das Rotas 34 e 117 usam o serviço da Rota 5 de Kanto. A retirada imediata custa 100. O teste de transação selecionou Eevee pelo menu, verificou a retirada e confirmou o saldo final de 900 a partir de 1.000 em cada filial. Não foi testado deixar em uma região e retirar em outra.
+
+| Script de teste | Evidência local no mGBA |
+| --- | --- |
+| test_red_gyarados.py | Seis casos por idioma, incluindo fuga, nocaute, nova tentativa, captura com Master Ball, PC e gravação. O teste automatiza a escolha da bola no controlador de batalha. |
+| test_hoenn_tram.py | Três percursos, incluindo a volta ao ponto inicial na Rota 112 |
+| test_chimney_trails.py | 136 comandos no cume e 126 na caverna, com pontos iniciais independentes |
+| test_chimney_valves.py | Oito casos por idioma, incluindo erro e recompensa única após recarregar |
+| test_story_hints.py | Sete situações de Elm e oito de Birch por idioma |
+| test_regional_daycare.py e test_daycare_transaction.py | Seis visitas e duas transações por idioma |
+
+O teste estático `scripts/test_follower_coverage.py` confere as atribuições das 386 espécies. Há 27 sprites de campo, 27 iniciais e evoluções com rotina por família e 332 ícones com movimentos tabelados. Isso não garante sprites direcionais inéditos para todas as espécies. No mGBA, o perfil `--summit` passou em 95 casos. Os perfis `--glyphs` e `--alphabet` verificaram Rattata, Unown e as 28 formas da espécie.
+
 ## Invasão e confrontos
 
 Após receber a Nugget do DJ, volte ao terceiro andar da Radio Tower e use a escada sul. No estúdio leste do quinto andar, derrote o vigia Rocket antes de enfrentar a chefe. A pista do DJ também aparece em saves que já receberam a recompensa. Elm atualiza a orientação após a primeira vitória.
 
-Depois de resolver o caso da boia, procure o marinheiro à esquerda no segundo andar do estaleiro de Slateport. Vença o agente Aqua para desafiar o montanhista Magma à direita. Birch acompanha as etapas 7 e 8. A etapa 9 encerra este trecho.
+Depois de resolver o caso da boia, procure o marinheiro à esquerda no segundo andar do estaleiro de Slateport. Vença o agente Aqua para desafiar o montanhista Magma à direita. Birch acompanha as etapas 7 e 8. Na etapa 9, Birch indica o teleférico da Rota 112.
 
 | Teste | O que foi verificado |
 | --- | --- |
