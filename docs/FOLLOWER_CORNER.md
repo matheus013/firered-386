@@ -103,3 +103,23 @@ git show 9d3645a:games/super-fire-red/src/party_follower.c > /tmp/hg24-old.c
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg24-before --idle --baseline --source /tmp/hg24-old.c
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg24-after --idle
 ```
+
+## Flutuação de acompanhantes
+
+Magnemite, Magneton, Gastly, Haunter, Koffing, Weezing, Misdreavus, Mew,
+Celebi, Lunatone, Solrock, Baltoy, Claydol, Castform, Duskull, Chimecho e
+Jirachi usam um ciclo de flutuação de 64 atualizações. A posição vertical
+varia de um a quatro pixels acima da trilha. Caminhar e parar preservam a
+fase do ciclo. Os dois quadros do ícone original são alternados a cada 16
+atualizações, sem alterar a colisão ou os gráficos armazenados.
+
+Em Dewford o mGBA registrou 80 posições de Magnemite antes e depois.
+A verificação cobre os extremos, a repetição após 64 atualizações e a
+variação máxima de um pixel entre duas posições consecutivas em repouso.
+A captura 44 mostra o ponto alto. Use uma cópia descartável compilada.
+
+```sh
+git show 954e487:games/super-fire-red/src/party_follower.c > /tmp/hg25-before.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg25-before --hover --baseline --source /tmp/hg25-before.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg25-after --hover
+```

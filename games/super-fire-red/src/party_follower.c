@@ -159,6 +159,33 @@ static u8 UpdateGreeting(struct Sprite *sprite, s16 remaining)
     return step;
 }
 
+// Floating icons glide continuously, even when the trainer stops or turns.
+static bool8 IsFloatingIcon(u16 species)
+{
+    switch (species)
+    {
+    case SPECIES_MAGNEMITE:
+    case SPECIES_MAGNETON:
+    case SPECIES_GASTLY:
+    case SPECIES_HAUNTER:
+    case SPECIES_KOFFING:
+    case SPECIES_WEEZING:
+    case SPECIES_MISDREAVUS:
+    case SPECIES_MEW:
+    case SPECIES_CELEBI:
+    case SPECIES_LUNATONE:
+    case SPECIES_SOLROCK:
+    case SPECIES_BALTOY:
+    case SPECIES_CLAYDOL:
+    case SPECIES_CASTFORM:
+    case SPECIES_DUSKULL:
+    case SPECIES_CHIMECHO:
+    case SPECIES_JIRACHI:
+        return TRUE;
+    }
+    return FALSE;
+}
+
 static void DrawFollower(struct Sprite *sprite, s16 remaining)
 {
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
@@ -166,6 +193,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     s16 dy = sprite->sLeaderY - sprite->sTrailY;
     u8 frame, tick = IdleTick(sprite);
     u8 greeting = UpdateGreeting(sprite, remaining);
+    bool8 floating = !info && IsFloatingIcon(sprite->sIcon);
     const void *tiles;
     u16 size;
 
@@ -207,16 +235,25 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     }
     else
     {
-        // Give the push-off a small lift before the second pose lands.
-        if (remaining >= 9 && remaining <= 14)
-            sprite->y--;
-        frame = remaining ? (remaining <= 8) : ((tick >> 4) & 1);
+        frame = (tick >> 4) & 1;
+        if (floating)
+        {
+            static const u8 sHoverHeight[] = {1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 3, 3, 2, 2, 1};
+            sprite->y -= sHoverHeight[(tick >> 2) & 15];
+        }
+        else if (remaining)
+        {
+            // Give the push-off a small lift before the second pose lands.
+            if (remaining >= 9 && remaining <= 14)
+                sprite->y--;
+            frame = remaining <= 8;
+        }
         tiles = GetMonIconTiles(sprite->sIcon, TRUE) + frame * ICON_BYTES;
         size = ICON_BYTES;
     }
     if (sprite->invisible || ((sprite->sPose >> 5) & 3) != frame)
         RequestSpriteCopy(tiles, (u8 *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), size);
-    tick = remaining ? 0 : tick + 1;
+    tick = remaining && !floating ? 0 : tick + 1;
     sprite->sPose = (greeting << 7) | (frame << 5)
                   | ((tick & 0xE0) << 6) | (tick & 31);
     sprite->invisible = FALSE;

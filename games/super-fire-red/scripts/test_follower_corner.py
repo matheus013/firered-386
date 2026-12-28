@@ -66,14 +66,15 @@ IDLE_PROBE = """
 """
 
 
-def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False):
+def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False, hover=False):
     if build.resolve() == journey.GAME.resolve() or not (build / 'Makefile').is_file():
         raise ValueError('Expected a disposable, preconfigured build')
     out.mkdir(exist_ok=True, parents=True)
     map_id = 'MAP_HOENN_DEWFORD_TOWN'
     steps = [('RIGHT', 'POS', map_id, x, 7, 0) for x in (3, 4, 5)]
     steps.append(('UP', 'POS', map_id, 5, 6, 0))
-    setup = journey.SETUP.replace('SPECIES_BLASTOISE', 'SPECIES_CHARMANDER' if icon else 'SPECIES_PIKACHU')
+    species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_CHARMANDER' if icon else 'SPECIES_PIKACHU'
+    setup = journey.SETUP.replace('SPECIES_BLASTOISE', species)
     with patch.object(journey, 'SETUP', setup):
         journey.instrument(build, steps, (map_id, 2, 7))
     main = build / 'src/main.c'
@@ -87,12 +88,12 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
             if (++sCoastIdle < 90) return;
         }
         else if (++sCoastIdle < 30) return;''')
-    if idle:
+    if idle or hover:
         code = journey.replace_once(code, 'if (++sCoastIdle < 30) return;',
             'if (++sCoastIdle < (sCoastIndex == 4 ? 175 : 30)) return;')
     main.write_text(code)
     anchor = '    sprite->invisible = FALSE;'
-    probe = IDLE_PROBE if idle else GREETING_PROBE if greeting else PROBE
+    probe = IDLE_PROBE if idle else GREETING_PROBE if greeting or hover else PROBE
     (build / 'src/party_follower.c').write_text(journey.replace_once(source.read_text(), anchor, anchor + probe))
     with (out / 'build.log').open('w') as log:
         subprocess.run(['make', '-j4'], cwd=build, stdout=log, stderr=subprocess.STDOUT, check=True)
@@ -109,6 +110,19 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         timeout=60, text=True)
     row = bytes.fromhex(re.search('case=1 stage=3 text=([0-9a-f]+)', result)[1])
     assert row[:2] == bytes([5, 0]) and row[4:8] == bytes([5, 6, 0, 0]), row[:8]
+    if hover:
+        heights = [22 - v for v in row[24:104]]
+        (out / 'motion.json').write_text(json.dumps(heights))
+        assert row[23] >= 80
+        if baseline:
+            assert heights == [0] * 80
+        else:
+            assert min(heights) == 1 and max(heights) == 4
+            assert heights[:16] == heights[64:]
+            assert all(abs(a - b) <= 1 for a, b in zip(heights, heights[1:]))
+        assert all((out / f'corner-case1-step{i}.png').stat().st_size for i in range(0, 80, 2))
+        print('PASS Magnemite hover', heights)
+        return
     if idle:
         poses = list(row[24:104])
         (out / 'motion.json').write_text(json.dumps(poses))
@@ -165,7 +179,10 @@ if __name__ == '__main__':
     parser.add_argument('--icon', action='store_true', help='Check the two-frame Charmander icon')
     parser.add_argument('--greeting', action='store_true', help='Turn toward the follower twice')
     parser.add_argument('--idle', action='store_true', help='Check both directional glances at rest')
+    parser.add_argument('--hover', action='store_true', help='Check a full Magnemite hover cycle')
     args = parser.parse_args()
     if args.idle and (args.icon or args.greeting):
         parser.error('--idle needs the directional Pikachu sheet and no greeting')
-    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting, args.idle)
+    if args.hover and (args.icon or args.greeting or args.idle):
+        parser.error('--hover uses Magnemite without other probes')
+    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting, args.idle, args.hover)
