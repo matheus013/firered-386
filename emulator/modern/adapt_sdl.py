@@ -61,4 +61,62 @@ change("if(systemColorDepth == 16)\n      src += srcPitch;",
        "if(systemColorDepth != 24)\n      src += srcPitch;")
 change("FNT:Y:G:", "FNT:G:")
 change("\n  frameSkip = 2;", "\n  frameSkip = 0;")
+# SDL2 may request an entire legacy ring in a single callback. Keep one
+# extra callback in reserve and explicitly silence any unfilled tail.
+change("sdlSoundCapacity = sdlSoundSamples * 2;", "sdlSoundCapacity = sdlSoundSamples * 4;")
+change("SDL_AudioSpec audio;", "SDL_AudioSpec audio{};")
+change("static void soundCallback(void *, u8 *stream, int len)", """
+struct AudioStats {
+  unsigned long long callbacks, requested, consumed, nonzero;
+  int peak;
+};
+static AudioStats audioStats;
+static bool audioDiagnostics;
+static void soundCallback(void *, u8 *stream, int len)""")
+change("  if (len <= 0 || !emulating)\n    return;", """  if (len <= 0) return;
+  SDL_memset(stream, 0, len);
+  const u8 *start = stream;
+  const int requested = len;""")
+change("  SDL_CondSignal(sdlSoundCond);\n  SDL_mutexV(sdlSoundMutex);\n}\n\nvoid systemWriteDataToSoundBuffer()", """
+  SDL_CondSignal(sdlSoundCond);
+  SDL_mutexV(sdlSoundMutex);
+  if (audioDiagnostics) {
+    ++audioStats.callbacks;
+    audioStats.requested += requested;
+    audioStats.consumed += stream - start;
+    for (; start + 1 < stream; start += 2) {
+      Sint16 sample;
+      SDL_memcpy(&sample, start, sizeof sample);
+      const int magnitude = SDL_abs(int(sample));
+      if (magnitude) ++audioStats.nonzero;
+      if (magnitude > audioStats.peak) audioStats.peak = magnitude;
+    }
+  }
+}
+
+void systemWriteDataToSoundBuffer()""")
+change("  sdlSoundMutex = SDL_CreateMutex();", """  sdlSoundMutex = SDL_CreateMutex();
+  if (!sdlSoundCond || !sdlSoundMutex) {
+    SDL_CloseAudio();
+    if (sdlSoundCond) SDL_DestroyCond(sdlSoundCond);
+    if (sdlSoundMutex) SDL_DestroyMutex(sdlSoundMutex);
+    return false;
+  }
+  audioStats = {};
+  audioDiagnostics = SDL_getenv("VBA_AUDIO_STATS") != nullptr;""")
+# Close the device before freeing the mutex and condition used by the callback.
+remove("  SDL_mutexP(sdlSoundMutex);\n  int iSave = emulating;", "  systemSoundOn = false;")
+change("void systemSoundShutdown()\n{", r"""void systemSoundShutdown()
+{
+  if (!systemSoundOn) return;
+  SDL_CloseAudio();
+  SDL_DestroyCond(sdlSoundCond);
+  SDL_DestroyMutex(sdlSoundMutex);
+  sdlSoundCond = nullptr;
+  sdlSoundMutex = nullptr;
+  if (audioDiagnostics) {
+    fprintf(stderr, "VBA_AUDIO driver=%s callbacks=%llu requested=%llu consumed=%llu nonzero=%llu peak=%d\n",
+            SDL_GetCurrentAudioDriver(), audioStats.callbacks, audioStats.requested,
+            audioStats.consumed, audioStats.nonzero, audioStats.peak);
+  }""")
 Path(sys.argv[2]).write_text(source, encoding="latin1")
