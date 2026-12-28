@@ -53,6 +53,11 @@ Johto_NewBarkTown_Lab_EventScript_Object1_Research::
 	goto_if_not_defeated TRAINER_JOHTO_ROCKET_SCOUT, ElmScout
 	goto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, ElmAdmin
 	goto_if_eq VAR_0x402E, 0, ElmLake
+	goto_if_unset FLAG_0x8F0, ElmBeasts
+	goto_if_unset FLAG_0x8F1, ElmBeasts
+	goto_if_unset FLAG_0x8F2, ElmBeasts
+	goto_if_unset FLAG_0x8F3, ElmSummit
+	goto_if_unset FLAG_0x8F4, ElmIsles
 Elm_DefaultResearch:
 	msgbox Johto_NewBarkTown_Lab_Text_ElmResearchAmbitions, MSGBOX_DEFAULT
 	release
@@ -446,3 +451,27 @@ ElmLake::
 
 ElmLake_Text_Hint::
 	.string "Ask the old man on the south\nshore of the LAKE OF RAGE.$"
+
+ElmBeasts::
+	msgbox ElmBeasts_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmBeasts_Text_Hint::
+	.string "Face the three beasts on B1F\nof the BURNED TOWER.$"
+
+ElmSummit::
+	msgbox ElmSummit_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmSummit_Text_Hint::
+	.string "Look for HO-OH on the roof\nof the BELL TOWER.$"
+
+ElmIsles::
+	msgbox ElmIsles_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmIsles_Text_Hint::
+	.string "Search the WHIRL ISLANDS\nfor LUGIA.$"

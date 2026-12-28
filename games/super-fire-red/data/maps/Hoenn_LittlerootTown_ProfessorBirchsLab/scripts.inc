@@ -38,6 +38,8 @@ Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object1_Later::
 	goto_if_eq VAR_HOENN_STORY, 8, BirchMagma
 	goto_if_eq VAR_HOENN_STORY, 9, BirchChimney
 	goto_if_eq VAR_HOENN_STORY, 10, BirchCavern
+	goto_if_eq VAR_HOENN_STORY, 11, BirchPass
+	goto_if_eq VAR_HOENN_STORY, 12, BirchCoast
 	goto_if_eq VAR_HOENN_STORY, 6, BirchPort
 	msgbox Hoenn_LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait, MSGBOX_DEFAULT
 	release
@@ -206,6 +208,22 @@ BirchCavern::
 
 BirchCavern_Text_Hint::
 	.string "Dive on ROUTE 128. Search deep\ninside SEAFLOOR CAVERN.$"
+
+BirchPass::
+	msgbox BirchPass_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchPass_Text_Hint::
+	.string "Search JAGGED PASS for the\nMAGMA HIDEOUT.$"
+
+BirchCoast::
+	msgbox BirchCoast_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchCoast_Text_Hint::
+	.string "Look for the AQUA HIDEOUT\noff the coast of LILYCOVE.$"
 
 BirchPort::
 	msgbox BirchPort_Text_Hint, MSGBOX_DEFAULT

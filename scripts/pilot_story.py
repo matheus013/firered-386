@@ -84,6 +84,8 @@ def professor_hints(script, source_map, index):
             8: ('BirchMagma', 'Find the hiker on the right\\nupstairs at the shipyard.'),
             9: ('BirchChimney', 'Take the cable car on ROUTE 112\\nto MT. CHIMNEY.'),
             10: ('BirchCavern', 'Dive on ROUTE 128. Search deep\\ninside SEAFLOOR CAVERN.'),
+            11: ('BirchPass', 'Search JAGGED PASS for the\\nMAGMA HIDEOUT.'),
+            12: ('BirchCoast', 'Look for the AQUA HIDEOUT\\noff the coast of LILYCOVE.'),
             6: ('BirchPort', 'Tell the navigator on 2F of\\nthe shipyard about the beacon.'),
         }
     else:
@@ -96,6 +98,11 @@ def professor_hints(script, source_map, index):
         guard += ('\tgoto_if_not_defeated TRAINER_JOHTO_ROCKET_SCOUT, ElmScout\n'
                   '\tgoto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, ElmAdmin\n'
                   '\tgoto_if_eq VAR_0x402E, 0, ElmLake\n'
+                  '\tgoto_if_unset FLAG_0x8F0, ElmBeasts\n'
+                  '\tgoto_if_unset FLAG_0x8F1, ElmBeasts\n'
+                  '\tgoto_if_unset FLAG_0x8F2, ElmBeasts\n'
+                  '\tgoto_if_unset FLAG_0x8F3, ElmSummit\n'
+                  '\tgoto_if_unset FLAG_0x8F4, ElmIsles\n'
                   'Elm_DefaultResearch:\n')
         script += ('\nElmScout::\n\tmsgbox ElmScout_Text_Hint, MSGBOX_DEFAULT\n\trelease\n\tend\n'
                    '\nElmScout_Text_Hint::\n\t.string "Check the east studio on 5F\\nof the RADIO TOWER!$"\n'
@@ -103,6 +110,13 @@ def professor_hints(script, source_map, index):
                    '\nElmAdmin_Text_Hint::\n\t.string "The ROCKET ADMIN is still\\nin the east studio on 5F!$"\n')
         script += ('\nElmLake::\n\tmsgbox ElmLake_Text_Hint, MSGBOX_DEFAULT\n\trelease\n\tend\n'
                    '\nElmLake_Text_Hint::\n\t.string "Ask the old man on the south\\nshore of the LAKE OF RAGE.$"\n')
+        for label, message in (
+            ('ElmBeasts', 'Face the three beasts on B1F\\nof the BURNED TOWER.'),
+            ('ElmSummit', 'Look for HO-OH on the roof\\nof the BELL TOWER.'),
+            ('ElmIsles', 'Search the WHIRL ISLANDS\\nfor LUGIA.'),
+        ):
+            script += (f'\n{label}::\n\tmsgbox {label}_Text_Hint, MSGBOX_DEFAULT\n\trelease\n\tend\n'
+                       f'\n{label}_Text_Hint::\n\t.string "{message}$"\n')
     anchor = branch + '::\n'
     assert script.count(anchor) == 1
     return script.replace(anchor, anchor + guard)
