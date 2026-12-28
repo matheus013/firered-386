@@ -13,6 +13,18 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'ElmField_Text_Hint': 'BIRCH ligou de HOENN! Busque a bolsa dele na ROTA 101.',
+    'ElmNotes_Text_Hint': 'BIRCH pediu suas anotações. Vá ao lab. em LITTLEROOT.',
+    'BirchField_Text_Hint': 'ELM precisa de ajuda em JOHTO! Vá ao lab. em NEW BARK.',
+    'BirchNotes_Text_Hint': 'ELM ligou de JOHTO! Vá a NEW BARK saber da pesquisa dele.',
+    'JointComet_Text_Hint': 'Os laboratórios captaram um sinal no CENTRO ESPACIAL de MOSSDEEP.\\pVeja o cristal no 2F!',
+    'JointLeague_Text_Hint': 'Precisamos de um CAMPEÃO. Vença a LIGA de KANTO!',
+    'JointDiary_Text_Hint': 'Achamos uma pista de MEW! Leia o diário de 6 de fevereiro no 3F da MANSÃO de CINNABAR.',
+    'JointSail_Text_Hint': 'A carta leva a MEW! Fale com o marinheiro à direita no porto de SLATEPORT.',
+    'JointEnd_Text_Hint': 'JOHTO e HOENN concluíram o relatório sobre MEW.\\pSeu nome também está nele!',
+    'Hoenn_Route114_FossilManiacsHouse_Text_Guide': 'Túnel aberto! Reviva fósseis\nno laboratório de CINNABAR.',
+    'FossilDig_Text_Directions': 'Passe pela porta e siga a leste\nsob o deserto.\\pAs rochas de lá são tão antigas\nquanto as do MT. MOON!',
+    'Underpass_Text_Moon': 'Um fóssil! Estude os fósseis do\nMT. MOON antes de escavar aqui.',
     'Meteor_Text_Scan': 'O navio resgatado viu um meteoro cair no mar.\\pQuer rastrear o sinal?',
     'Meteor_Text_Landing': 'Uma pedra triangular se move em BIRTH ISLAND!\\pO pulso dela coincide com o de DEOXYS.',
     'Meteor_Text_Dock': 'Mostre o AURORA TICKET no porto de VERMILION.\\pVá a BIRTH ISLAND e siga a pedra que se move.',
@@ -261,7 +273,6 @@ PT = {
     'Johto_OlivineCity_Lighthouse_3F_Text_TryAgain': 'Veja a ponta da cauda.\nA luz atravessa o mar.',
     'Johto_OlivineCity_Lighthouse_3F_Text_Correct': 'Isso! Os marinheiros veem\na luz a quilômetros daqui.',
     'Hoenn_Route104_MrBrineysHouse_Text_Guide': 'BRINEY: Siga ao sul pela ROTA 105\ne a leste na 106 para DEWFORD.',
-    'Hoenn_Route114_FossilManiacsHouse_Text_Guide': 'Túnel fechado. Para reviver um\nfóssil, procure o lab. de CINNABAR.',
     'Hoenn_Route116_TunnelersRestHouse_Text_Guide': 'O TÚNEL RUSTURF fica a leste.\nEle leva a VERDANTURF.',
     'Hoenn_Route114_LanettesHouse_Text_PC': 'LANETTE: Quer usar meu\nsistema de armazenamento?',
     'Hoenn_Route124_DivingTreasureHuntersHouse_Text_Bring': 'Traga um fragmento colorido.\nEu o troco por uma pedra evolutiva.',
