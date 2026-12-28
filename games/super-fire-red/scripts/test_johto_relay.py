@@ -68,6 +68,13 @@ def main():
     if (gPilotCase == 5) VarSet(VAR_0x402D, 1);
     if (gPilotCase == 7) VarSet(VAR_0x402D, 2);
 """.replace('TEST_LANGUAGE', 'GAME_LANGUAGE_PTBR' if args.ptbr else 'GAME_LANGUAGE_EN'))
+    # The generic walking fixture defeats every regional trainer. Keep the
+    # east studio occupied so the DJ actually gives the invasion clue.
+    setup = driver.replace_once(setup, '        EXTRA_FLAGS', """
+        EXTRA_FLAGS
+        FlagClear(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_SCOUT));
+        FlagClear(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
+""")
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
         run_paths(build, out, [[PANEL], [PANEL], [TECH], [TECH], [TECH], [TECH], [HOST], [HOST]])
 

@@ -1,4 +1,4 @@
-"""Ask both professors about three objectives and check their post-quest dialogue."""
+"""Ask both professors about five objectives and check their post-quest dialogue."""
 import argparse
 from pathlib import Path
 from unittest.mock import patch
@@ -21,25 +21,30 @@ def main():
         parser.error('Use a disposable compiled copy with DEWFORD_ACTIVE unset')
     out = build / ('hints-pt' if args.ptbr else 'hints-en')
     out.mkdir(exist_ok=True)
-    paths = [[start, ('UP', *start)] for start in (ELM, BIRCH) for _ in range(4)]
+    paths = [[start, ('UP', *start)] for start in (ELM, BIRCH) for _ in range(6)]
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook = driver.replace_once(driver.HOOK, anchor, INPUT + anchor)
     setup = '#include "game_settings.h"\n' + driver.SETUP
     config = """
     VarSet(VAR_JOHTO_STORY, 3);
-    VarSet(VAR_0x402D, (gPilotCase - 1) % 4);
-    VarSet(VAR_HOENN_STORY, 4 + (gPilotCase - 1) % 4);
+    VarSet(VAR_0x402D, gPilotCase <= 3 ? gPilotCase - 1 : 3);
+    FlagClear(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_SCOUT));
+    FlagClear(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
+    if (gPilotCase >= 5) FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_SCOUT));
+    if (gPilotCase >= 6) FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
+    VarSet(VAR_HOENN_STORY, 4 + (gPilotCase - 1) % 6);
     FlagClear(FLAG_HIDE_HOENN_BIRCH_LAB_BIRCH);
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
 """
     if args.ptbr:
         config += '    GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);\n'
-    setup = driver.replace_once(setup, '    WarpIntoMap();', '    WarpIntoMap();\n' + config)
+    # Apply the scene after the journey fixture marks all route trainers defeated.
+    setup = setup.rstrip().removesuffix('}') + config + '}\n'
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
         run_paths(build, out, paths)
-    for first in (1, 5):
-        frames = {(out/f'sea-case{i}-step20.png').read_bytes() for i in range(first, first+4)}
-        assert len(frames) == 4, first
+    for first in (1, 7):
+        frames = {(out/f'sea-case{i}-step20.png').read_bytes() for i in range(first, first+6)}
+        assert len(frames) == 6, first
 
 
 if __name__ == '__main__':

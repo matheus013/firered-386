@@ -50,6 +50,8 @@ Johto_NewBarkTown_Lab_EventScript_Object1_Research::
 	goto_if_eq VAR_0x402D, 0, ElmRelay
 	goto_if_eq VAR_0x402D, 1, ElmTech
 	goto_if_eq VAR_0x402D, 2, ElmRadio
+	goto_if_not_defeated TRAINER_JOHTO_ROCKET_SCOUT, ElmScout
+	goto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, ElmAdmin
 Elm_DefaultResearch:
 	msgbox Johto_NewBarkTown_Lab_Text_ElmResearchAmbitions, MSGBOX_DEFAULT
 	release
@@ -419,3 +421,19 @@ ElmRadio::
 
 ElmRadio_Text_Hint::
 	.string "Visit the DJ on 5F of the\nRADIO TOWER in GOLDENROD.$"
+
+ElmScout::
+	msgbox ElmScout_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmScout_Text_Hint::
+	.string "Check the east studio on 5F\nof the RADIO TOWER!$"
+
+ElmAdmin::
+	msgbox ElmAdmin_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmAdmin_Text_Hint::
+	.string "The ROCKET ADMIN is still\nin the east studio on 5F!$"

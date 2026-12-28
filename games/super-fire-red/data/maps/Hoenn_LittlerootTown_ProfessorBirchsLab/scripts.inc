@@ -34,6 +34,8 @@ Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object1::
 Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object1_Later::
 	goto_if_eq VAR_HOENN_STORY, 4, BirchDevon
 	goto_if_eq VAR_HOENN_STORY, 5, BirchStern
+	goto_if_eq VAR_HOENN_STORY, 7, BirchAqua
+	goto_if_eq VAR_HOENN_STORY, 8, BirchMagma
 	goto_if_eq VAR_HOENN_STORY, 6, BirchPort
 	msgbox Hoenn_LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait, MSGBOX_DEFAULT
 	release
@@ -170,6 +172,22 @@ BirchStern::
 
 BirchStern_Text_Hint::
 	.string "Find the engineer on 1F of\nthe shipyard in SLATEPORT.$"
+
+BirchAqua::
+	msgbox BirchAqua_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchAqua_Text_Hint::
+	.string "Find the sailor on the left\nupstairs at the shipyard.$"
+
+BirchMagma::
+	msgbox BirchMagma_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchMagma_Text_Hint::
+	.string "Find the hiker on the right\nupstairs at the shipyard.$"
 
 BirchPort::
 	msgbox BirchPort_Text_Hint, MSGBOX_DEFAULT
