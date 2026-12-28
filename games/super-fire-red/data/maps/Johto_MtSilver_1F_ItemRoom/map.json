@@ -1,0 +1,29 @@
+{
+  "id": "MAP_JOHTO_MT_SILVER_ALCOVE",
+  "name": "Johto_MtSilver_1F_ItemRoom",
+  "layout": "LAYOUT_JOHTO_MT_SILVER_ALCOVE",
+  "music": "MUS_VICTORY_ROAD",
+  "region_map_section": "MAPSEC_ROUTE_28",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_MT_SILVER_1F",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "floor_number": 1
+}

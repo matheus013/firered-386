@@ -797,6 +797,13 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_SafariZone_Top_Mid/scripts.inc"
 	.include "data/maps/Johto_SafariZone_Top_Left/scripts.inc"
 	.include "data/maps/Johto_SafariZone_Top_Right/scripts.inc"
+	.include "data/maps/Johto_MtSilver_Outside/scripts.inc"
+	.include "data/maps/Johto_MtSilver_1F_WaterfallRoom/scripts.inc"
+	.include "data/maps/Johto_MtSilver_2F/scripts.inc"
+	.include "data/maps/Johto_MtSilver_3F/scripts.inc"
+	.include "data/maps/Johto_MtSilver_Summit/scripts.inc"
+	.include "data/maps/Johto_MtSilver_1F_MoltresRoom/scripts.inc"
+	.include "data/maps/Johto_MtSilver_1F_ItemRoom/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"

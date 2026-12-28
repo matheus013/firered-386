@@ -1,0 +1,50 @@
+{
+  "id": "MAP_JOHTO_MT_SILVER_1F",
+  "name": "Johto_MtSilver_1F_WaterfallRoom",
+  "layout": "LAYOUT_JOHTO_MT_SILVER_1F",
+  "music": "MUS_VICTORY_ROAD",
+  "region_map_section": "MAPSEC_ROUTE_28",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 43,
+      "y": 46,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_MT_SILVER_OUTSIDE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 44,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_MT_SILVER_2F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_MT_SILVER_BASIN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 31,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_MT_SILVER_ALCOVE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "floor_number": 1
+}

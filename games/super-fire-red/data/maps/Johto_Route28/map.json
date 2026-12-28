@@ -17,6 +17,11 @@
       "map": "MAP_JOHTO_ROUTE26NORTH",
       "offset": 29,
       "direction": "right"
+    },
+    {
+      "map": "MAP_JOHTO_MT_SILVER_OUTSIDE",
+      "direction": "left",
+      "offset": -6
     }
   ],
   "object_events": [],

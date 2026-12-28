@@ -1167,6 +1167,13 @@
     "Johto_SafariZone_Low_Right",
     "Johto_SafariZone_Top_Mid",
     "Johto_SafariZone_Top_Left",
-    "Johto_SafariZone_Top_Right"
+    "Johto_SafariZone_Top_Right",
+    "Johto_MtSilver_Outside",
+    "Johto_MtSilver_1F_WaterfallRoom",
+    "Johto_MtSilver_2F",
+    "Johto_MtSilver_3F",
+    "Johto_MtSilver_Summit",
+    "Johto_MtSilver_1F_MoltresRoom",
+    "Johto_MtSilver_1F_ItemRoom"
   ]
 }

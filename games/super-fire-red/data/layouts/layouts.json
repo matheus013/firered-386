@@ -8250,6 +8250,90 @@
       "secondary_tileset": "gTileset_JohtoPilotCianwoodCity",
       "border_filepath": "data/layouts/Johto_SafariZone_Top_Right/border.bin",
       "blockdata_filepath": "data/layouts/Johto_SafariZone_Top_Right/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_MT_SILVER_OUTSIDE",
+      "name": "Johto_MtSilver_Outside_Layout",
+      "width": 44,
+      "height": 36,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotNorthEast",
+      "secondary_tileset": "gTileset_JohtoPilotMahoganyTown",
+      "blockdata_filepath": "data/layouts/Johto_MtSilver_Outside/map.bin",
+      "border_filepath": "data/layouts/Johto_MtSilver_Outside/border.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_MT_SILVER_1F",
+      "name": "Johto_MtSilver_1F_WaterfallRoom_Layout",
+      "width": 60,
+      "height": 50,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotGeneral",
+      "secondary_tileset": "gTileset_JohtoPilotCaveGray",
+      "blockdata_filepath": "data/layouts/Johto_MtSilver_1F_WaterfallRoom/map.bin",
+      "border_filepath": "data/layouts/Johto_MtSilver_1F_WaterfallRoom/border.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_MT_SILVER_2F",
+      "name": "Johto_MtSilver_2F_Layout",
+      "width": 51,
+      "height": 51,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotNorthEast",
+      "secondary_tileset": "gTileset_JohtoPilotCaveGray",
+      "blockdata_filepath": "data/layouts/Johto_MtSilver_2F/map.bin",
+      "border_filepath": "data/layouts/Johto_MtSilver_2F/border.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_MT_SILVER_3F",
+      "name": "Johto_MtSilver_3F_Layout",
+      "width": 55,
+      "height": 25,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotNorthEast",
+      "secondary_tileset": "gTileset_JohtoPilotCaveGray",
+      "blockdata_filepath": "data/layouts/Johto_MtSilver_3F/map.bin",
+      "border_filepath": "data/layouts/Johto_MtSilver_3F/border.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_MT_SILVER_SUMMIT",
+      "name": "Johto_MtSilver_Summit_Layout",
+      "width": 21,
+      "height": 27,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotGeneral",
+      "secondary_tileset": "gTileset_JohtoPilotCaveIce",
+      "blockdata_filepath": "data/layouts/Johto_MtSilver_Summit/map.bin",
+      "border_filepath": "data/layouts/Johto_MtSilver_Summit/border.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_MT_SILVER_BASIN",
+      "name": "Johto_MtSilver_1F_MoltresRoom_Layout",
+      "width": 35,
+      "height": 35,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotGeneral",
+      "secondary_tileset": "gTileset_JohtoPilotCaveGray",
+      "blockdata_filepath": "data/layouts/Johto_MtSilver_1F_MoltresRoom/map.bin",
+      "border_filepath": "data/layouts/Johto_MtSilver_1F_MoltresRoom/border.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_MT_SILVER_ALCOVE",
+      "name": "Johto_MtSilver_1F_ItemRoom_Layout",
+      "width": 20,
+      "height": 20,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotGeneral",
+      "secondary_tileset": "gTileset_JohtoPilotCaveGray",
+      "blockdata_filepath": "data/layouts/Johto_MtSilver_1F_ItemRoom/map.bin",
+      "border_filepath": "data/layouts/Johto_MtSilver_1F_ItemRoom/border.bin"
     }
   ]
 }
