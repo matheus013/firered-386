@@ -16,7 +16,7 @@
       "layout": "LAYOUT_HOENN_VERDANTURF_TOWN",
       "secondary": "gTileset_HoennPilotMauville",
       "music": "MUS_PALLET",
-      "warps": 6
+      "warps": 7
     },
     "Hoenn_VerdanturfTown_PokemonCenter_1F": {
       "layout": "LAYOUT_POKEMON_CENTER_1F",
@@ -45,8 +45,6 @@
       "MAP_TERRA_CAVE_ENTRANCE"
     ],
     "RusturfTunnel": [],
-    "VerdanturfTown": [
-      "MAP_VERDANTURF_TOWN_BATTLE_TENT_LOBBY"
-    ]
+    "VerdanturfTown": []
   }
 }

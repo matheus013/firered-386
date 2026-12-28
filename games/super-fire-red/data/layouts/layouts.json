@@ -7350,6 +7350,66 @@
       "secondary_tileset": "gTileset_UndergroundPath",
       "border_filepath": "data/layouts/Johto_GoldenrodCity_Underground/border.bin",
       "blockdata_filepath": "data/layouts/Johto_GoldenrodCity_Underground/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_BATTLE_TENT_LOBBY",
+      "name": "Hoenn_BattleTentLobby_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotTent",
+      "blockdata_filepath": "data/layouts/Hoenn_BattleTentLobby/map.bin",
+      "border_filepath": "data/layouts/Hoenn_BattleTentLobby/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_MAUVILLE_CITY_GAME_CORNER",
+      "name": "Hoenn_MauvilleCity_GameCorner_Layout",
+      "width": 22,
+      "height": 11,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotArcade",
+      "blockdata_filepath": "data/layouts/Hoenn_MauvilleCity_GameCorner/map.bin",
+      "border_filepath": "data/layouts/Hoenn_MauvilleCity_GameCorner/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_MOSSDEEP_CITY_GAME_CORNER_1F",
+      "name": "Hoenn_MossdeepCity_GameCorner_1F_Layout",
+      "width": 12,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotMinigame",
+      "blockdata_filepath": "data/layouts/Hoenn_MossdeepCity_GameCorner_1F/map.bin",
+      "border_filepath": "data/layouts/Hoenn_MossdeepCity_GameCorner_1F/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_1F_STAIRS_UNBLOCKED",
+      "name": "Hoenn_SootopolisCity_MysteryEventsHouse_1F_StairsUnblocked_Layout",
+      "width": 11,
+      "height": 8,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotMystery",
+      "blockdata_filepath": "data/layouts/Hoenn_SootopolisCity_MysteryEventsHouse_1F_StairsUnblocked/map.bin",
+      "border_filepath": "data/layouts/Hoenn_SootopolisCity_MysteryEventsHouse_1F_StairsUnblocked/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_B1F",
+      "name": "Hoenn_SootopolisCity_MysteryEventsHouse_B1F_Layout",
+      "width": 12,
+      "height": 9,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotMystery",
+      "blockdata_filepath": "data/layouts/Hoenn_SootopolisCity_MysteryEventsHouse_B1F/map.bin",
+      "border_filepath": "data/layouts/Hoenn_SootopolisCity_MysteryEventsHouse_B1F/border.bin"
     }
   ]
 }

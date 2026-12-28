@@ -10,7 +10,7 @@
       "layout": "LAYOUT_HOENN_SLATEPORT_CITY",
       "secondary": "gTileset_HoennPilotSlateport",
       "music": "MUS_VERMILLION",
-      "warps": 9
+      "warps": 10
     },
     "Hoenn_SlateportCity_PokemonCenter_1F": {
       "layout": "LAYOUT_POKEMON_CENTER_1F",
@@ -37,7 +37,6 @@
       "MAP_ROUTE110_TRICK_HOUSE_ENTRANCE"
     ],
     "SlateportCity": [
-      "MAP_SLATEPORT_CITY_BATTLE_TENT_LOBBY",
       "MAP_SLATEPORT_CITY_HARBOR"
     ]
   }

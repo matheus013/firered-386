@@ -13,6 +13,20 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Hoenn_MauvilleCity_GameCorner_Text_Case': 'Traga um porta-fichas do\nrestaurante de CELADON.',
+    'Hoenn_MauvilleCity_GameCorner_Text_Coins': 'Boas-vindas a MAUVILLE!\nQuer comprar fichas?',
+    'Hoenn_MauvilleCity_GameCorner_Text_Play': 'Quer jogar nesta máquina?',
+    'Hoenn_FallarborTown_BattleTentLobby_Text_Question': 'EARTHQUAKE pode atingir o seu\naliado em uma batalha em dupla?',
+    'Hoenn_FallarborTown_BattleTentLobby_Text_Lesson': 'Pode atingir um aliado no chão.\nUse PROTECT ou troque com cuidado.',
+    'Hoenn_VerdanturfTown_BattleTentLobby_Text_Question': 'EARTHQUAKE costuma acertar\no tipo Voador?',
+    'Hoenn_VerdanturfTown_BattleTentLobby_Text_Lesson': 'Voadores costumam escapar de\nEARTHQUAKE. Planeje a dupla!',
+    'Hoenn_SlateportCity_BattleTentLobby_Text_Question': 'HELPING HAND pode reforçar\no ataque de um aliado?',
+    'Hoenn_SlateportCity_BattleTentLobby_Text_Lesson': 'HELPING HAND reforça o ataque\ndo aliado no mesmo turno.',
+    'Hoenn_MossdeepCity_GameCorner_1F_Text_Question': 'Desafio! Pode voltar à superfície\nem qualquer ponto do fundo do mar?',
+    'Hoenn_MossdeepCity_GameCorner_1F_Text_Lesson': 'Procure um ponto onde a luz\natravessa a água.',
+    'Hoenn_SootopolisCity_MysteryEventsHouse_B1F_Text_Question': 'Com 509 EVs, um POKéMON já\npode ganhar a Fita de Esforço?',
+    'Hoenn_SootopolisCity_MysteryEventsHouse_B1F_Text_Lesson': 'É preciso ter 510 EVs. Busque\na fita na DEVON em RUSTBORO.',
+    'Hoenn_MauvilleCity_GameCorner_Text_Tables': 'A roleta está fechada. Experimente\nas máquinas à esquerda.',
     'Johto_EcruteakCity_SageOffice2_Text_Tip': 'Olhe para seu parceiro lá fora.\nApós o salto, aperte A para saudar!',
     'Johto_EcruteakCity_SageOffice2_Text_Max': 'Amizade máxima! Olhe para seu\nparceiro e aperte A após o salto.\\pEle vai pular duas vezes!',
     'Johto_EcruteakCity_Theater_Text_Watch': 'Observe a dança! Conte os saltos\nda dançarina do meio.',

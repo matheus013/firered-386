@@ -10,7 +10,7 @@
       "layout": "LAYOUT_HOENN_FALLARBOR_TOWN",
       "secondary": "gTileset_HoennPilotFallarbor",
       "music": "MUS_PALLET",
-      "warps": 4
+      "warps": 5
     },
     "Hoenn_FallarborTown_PokemonCenter_1F": {
       "layout": "LAYOUT_POKEMON_CENTER_1F",
@@ -39,8 +39,6 @@
       "MAP_TERRA_CAVE_ENTRANCE",
       "MAP_TERRA_CAVE_ENTRANCE"
     ],
-    "FallarborTown": [
-      "MAP_FALLARBOR_TOWN_BATTLE_TENT_LOBBY"
-    ]
+    "FallarborTown": []
   }
 }

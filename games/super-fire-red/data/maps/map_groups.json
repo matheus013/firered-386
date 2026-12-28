@@ -1078,7 +1078,14 @@
     "Hoenn_LilycoveCity_ContestHall",
     "Hoenn_Route111_OldLadysRestStop",
     "Hoenn_Route111_WinstrateFamilysHouse",
-    "Hoenn_Route113_GlassWorkshop"
+    "Hoenn_Route113_GlassWorkshop",
+    "Hoenn_FallarborTown_BattleTentLobby",
+    "Hoenn_VerdanturfTown_BattleTentLobby",
+    "Hoenn_SlateportCity_BattleTentLobby",
+    "Hoenn_MauvilleCity_GameCorner",
+    "Hoenn_MossdeepCity_GameCorner_1F",
+    "Hoenn_SootopolisCity_MysteryEventsHouse_1F",
+    "Hoenn_SootopolisCity_MysteryEventsHouse_B1F"
   ],
   "gMapGroup_JohtoInteriors": [
     "Johto_EcruteakCity_SageOffice2"

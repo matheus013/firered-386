@@ -104,6 +104,13 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_SOOTOPOLIS_CITY_GYM_1F",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 51,
+      "y": 36,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_1F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
