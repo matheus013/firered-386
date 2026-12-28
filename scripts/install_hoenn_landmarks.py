@@ -52,6 +52,63 @@ EXHIBITS = {
 }
 
 
+DEVON_TEXT = {
+    "Lobby": "Friendship checks on 2F.\nEffort Ribbons on 3F.",
+    "Training": "Train EVs with the scientist\nat any HOENN Pokémon Center.",
+    "BondLow": "Your lead is still wary.\nTake walks together.",
+    "BondGrowing": "Your lead is warming to you.\nKeep traveling together.",
+    "BondHigh": "Your lead is very fond of you.\nYou are almost inseparable!",
+    "BondMax": "Your lead trusts you completely.\nFriendship is at its peak!",
+    "EVsLow": "Your lead can still train.\nThe ribbon needs 510 EVs.",
+    "EVsMax": "Your lead has 510 EVs!\nVisit the ribbon desk on 3F.",
+    "RibbonLow": "Bring a partner with 510 EVs\nat the front of your party.",
+    "RibbonGiven": "Your lead earned an Effort\nRibbon for all that training!",
+    "RibbonOwned": "I recognize that Effort Ribbon!\nYour lead already has one.",
+}
+
+
+def devon_staff(header, floor):
+    name = header['name']
+    scripts = []
+
+    def staff(role, sprite, x, y, lines, checks=()):
+        label = f'{name}_{role}'
+        header['object_events'].append(dict(
+            type='object', graphics_id='OBJ_EVENT_GFX_'+sprite, x=x, y=y, elevation=3,
+            movement_type='MOVEMENT_TYPE_FACE_DOWN', movement_range_x=0, movement_range_y=0,
+            trainer_type='TRAINER_TYPE_NONE', trainer_sight_or_berry_tree_id='0',
+            script=label, flag='0'))
+        scripts.extend(['', label+'::', '\tlock', '\tfaceplayer'])
+        scripts.extend('\t'+check.replace('@', label+'_') for check in checks)
+        for key in lines:
+            scripts.extend([label+'_'+key+'::', f'\tmsgbox {name}_Text_{key}, MSGBOX_DEFAULT',
+                            '\trelease', '\tend', ''])
+        for key in lines:
+            caption = DEVON_TEXT[key].replace('\n', '\\n')
+            scripts.extend([f'{name}_Text_{key}::', f'\t.string "{caption}$"', ''])
+
+    if floor == 1:
+        staff('Reception', 'WOMAN_1', 2, 6, ['Lobby'])
+        staff('CoachGuide', 'MAN', 15, 5, ['Training'])
+    elif floor == 2:
+        staff('Friendship', 'SCIENTIST', 6, 5, ['BondLow','BondGrowing','BondHigh','BondMax'], [
+            'specialvar VAR_RESULT, GetLeadMonFriendship',
+            'goto_if_ge VAR_RESULT, 6, @BondMax',
+            'goto_if_ge VAR_RESULT, 5, @BondHigh',
+            'goto_if_ge VAR_RESULT, 2, @BondGrowing'])
+        staff('Effort', 'SCIENTIST', 10, 5, ['EVsLow','EVsMax'], [
+            'specialvar VAR_RESULT, AreLeadMonEVsMaxedOut',
+            'goto_if_eq VAR_RESULT, TRUE, @EVsMax'])
+    else:
+        staff('Award', 'GENTLEMAN', 3, 5, ['RibbonGiven','RibbonLow','RibbonOwned'], [
+            'specialvar VAR_RESULT, LeadMonHasEffortRibbon',
+            'goto_if_eq VAR_RESULT, TRUE, @RibbonOwned',
+            'specialvar VAR_RESULT, AreLeadMonEVsMaxedOut',
+            'goto_if_eq VAR_RESULT, FALSE, @RibbonLow',
+            'special GiveLeadMonEffortRibbon'])
+    return '\n'.join(scripts).rstrip()+'\n'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
@@ -127,6 +184,8 @@ def main():
             dest = data/f'maps/{name}/map.json'
             dest.parent.mkdir(exist_ok=True)
             content = f'{name}_MapScripts::\n\t.byte 0\n'
+            if target == 'devon':
+                content += devon_staff(header, floor)
             if secondary.endswith('_museum'):
                 printed = set()
                 for spot in h['bg_events']:

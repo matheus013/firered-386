@@ -13,6 +13,17 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Hoenn_RustboroCity_DevonCorp_1F_Text_Lobby': 'Amizade no segundo andar.\nFita de Esforço no terceiro.',
+    'Hoenn_RustboroCity_DevonCorp_1F_Text_Training': 'Treine EVs com o cientista\nnos Centros Pokémon de HOENN.',
+    'Hoenn_RustboroCity_DevonCorp_2F_Text_BondLow': 'Seu parceiro ainda tem receio.\nCaminhem juntos.',
+    'Hoenn_RustboroCity_DevonCorp_2F_Text_BondGrowing': 'Seu parceiro já confia em você.\nContinuem viajando juntos.',
+    'Hoenn_RustboroCity_DevonCorp_2F_Text_BondHigh': 'Seu parceiro gosta de você.\nSão quase inseparáveis!',
+    'Hoenn_RustboroCity_DevonCorp_2F_Text_BondMax': 'Seu parceiro confia em você.\nA amizade está no máximo!',
+    'Hoenn_RustboroCity_DevonCorp_2F_Text_EVsLow': 'Seu parceiro ainda pode treinar.\nA fita exige 510 EVs.',
+    'Hoenn_RustboroCity_DevonCorp_2F_Text_EVsMax': 'Seu parceiro tem 510 EVs!\nVá ao terceiro andar.',
+    'Hoenn_RustboroCity_DevonCorp_3F_Text_RibbonGiven': 'Seu parceiro ganhou a Fita\nde Esforço pelo treinamento!',
+    'Hoenn_RustboroCity_DevonCorp_3F_Text_RibbonLow': 'Ponha um parceiro com 510 EVs\nna frente da equipe.',
+    'Hoenn_RustboroCity_DevonCorp_3F_Text_RibbonOwned': 'Reconheço a Fita de Esforço!\nSeu parceiro já ganhou uma.',
     'Hoenn_SkyPillar_Top_Text_First': '{PLAYER} assinou o livro do cume!\nSKY PILLAR, acima da ROTA 131.',
     'Hoenn_SkyPillar_Top_Text_Return': 'Seu nome continua aqui, {PLAYER}!\nPACIFIDLOG fica a oeste.',
     'VermilionCity_Text_RegionSailorDestinations': 'HOENN: LITTLEROOT TOWN\nJOHTO: NEW BARK TOWN',
