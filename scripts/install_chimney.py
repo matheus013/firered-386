@@ -1,10 +1,10 @@
 """Install the Mt. Chimney summit with its two station doors."""
-import json
 from pathlib import Path
 import struct
 
 from install_union_cave import read, write
 from region_groups import register_map
+from hoenn_public import person
 
 GAME = Path('games/super-fire-red')
 SOURCE = Path('../map-references/pokeemerald')
@@ -36,7 +36,13 @@ def register():
                 connections=None,object_events=[],coord_events=[],bg_events=[],region_map_section='MAPSEC_MT_CHIMNEY',show_map_name=True,
                 warp_events=[dict(x=17+i,y=36,elevation=0,dest_map='MAP_HOENN_MT_CHIMNEY_CABLE_CAR_STATION',
                                   dest_warp_id=str(i)) for i in range(2)])
+    area['object_events'] = [person('SCIENTIST',13,6,'Chimney_Researcher')]
     write(data/'maps'/NAME/'map.json',area)
+    site = data/'maps/Hoenn_SeafloorCavern_Room9/map.json'
+    cavern = read(site)
+    if not any(obj['script'] == 'Seafloor_Engineer' for obj in cavern['object_events']):
+        cavern['object_events'].append(person('SCIENTIST_F',18,42,'Seafloor_Engineer'))
+    write(site,cavern)
 
 
 def convert():
