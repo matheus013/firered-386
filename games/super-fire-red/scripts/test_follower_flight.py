@@ -12,7 +12,7 @@ CONTROL = ['doduo', 'rattata', 'natu', 'magnemite']
 TOWN = 'MAP_HOENN_DEWFORD_TOWN'
 STEPS = [(key, 'POS', TOWN, x, y, 0) for key, x, y in (
     ('RIGHT',3,7), ('RIGHT',4,7), ('RIGHT',5,7), ('UP',5,6),
-    ('DOWN',5,7), ('LEFT',4,7))]
+    ('DOWN',5,7), ('LEFT',4,7), ('LEFT',3,7), ('UP',3,6))]
 
 # Begin a new step before the previous cycle ends. Interrupt
 # the northward idle by facing the follower, press A and resume walking.
@@ -26,6 +26,25 @@ PAUSE = """
         else if (++sCoastIdle < (sCoastIndex == 3 ? 47 : 30)) return;"""
 
 PROBE = """
+    {
+        extern u8 gPilotResult[];
+        extern volatile u32 gPilotShot;
+        struct Sprite *player = &gSprites[gPlayerAvatar.spriteId];
+        s16 shift = -sprite->y2;
+        if (sprite->oam.priority != player->oam.priority || shift < 0 || shift > 4)
+            gPilotResult[17] = 1;
+        if (!sprite->invisible && abs(shift - gPilotResult[16]) > 1)
+            gPilotResult[17] = 2;
+        gPilotResult[16] = shift;
+        if (shift > gPilotResult[18]) gPilotResult[18] = shift;
+        if (!remaining && sprite->sLeaderX == MAP_OFFSET + 3)
+        {
+            if (sprite->sLeaderY == MAP_OFFSET + 7 && sprite->sTrailX == MAP_OFFSET + 4)
+                gPilotResult[19] = shift;
+            if (sprite->sLeaderY == MAP_OFFSET + 6)
+                gPilotResult[20] = shift;
+        }
+    }
     if (sprite->sLeaderX == MAP_OFFSET + 5)
     {
         extern volatile u32 gPilotShot;
@@ -42,7 +61,11 @@ PROBE = """
                 gPilotResult[24+i] = (((6-y) & 15) << 4) | frame | sprite->oam.matrixNum;
             }
             if (remaining == 8) gPilotShot = 21;
-            if (i == 28) gPilotShot = 22;
+            if (i == 28)
+            {
+                gPilotResult[21] = -sprite->y2;
+                gPilotShot = 22;
+            }
         }
         if (sprite->sLeaderY == MAP_OFFSET + 6 && sprite->sTrailY == MAP_OFFSET + 7)
         {
@@ -55,7 +78,11 @@ PROBE = """
                                       | 4;
             }
             if (remaining == 8) gPilotShot = 23;
-            if (i == 33) gPilotShot = 24;
+            if (i == 33)
+            {
+                gPilotResult[22] = -sprite->y2;
+                gPilotShot = 24;
+            }
             if (greeting)
             {
                 u8 j = gPilotResult[12]++;
@@ -69,8 +96,10 @@ PROBE = """
 
 
 def verify(row, species, baseline, delta):
-    assert row[:2] == bytes([7,0]) and row[4:8] == bytes([4,7-delta,0,0]), (species,list(row[:24]))
+    assert row[:2] == bytes([9,0]) and row[4:8] == bytes([3,6-delta,0,0]), (species,list(row[:24]))
     assert row[8] >= 48 and row[10] >= 40 and row[12] > 21, (species,list(row[:24]))
+    lift = 0 if delta or baseline else 4
+    assert row[16:23] == bytes([0,0,lift,lift,0,lift,0]), (species, list(row[:24]))
     if species in CONTROL or baseline:
         return
     assert row[15] == 0, (species,list(row[:24]))
@@ -126,7 +155,8 @@ def main():
         ref = re.findall(r'case=(\d+) stage=3 text=([0-9a-f]+)', args.reference.read_text())
         assert len(ref) >= len(CONTROL)
         for label, (_, old), (_, new) in zip(CONTROL,ref[-len(CONTROL):],records[-len(CONTROL):]):
-            assert old == new, ('Control changed', label)
+            # The roof correction only changes the visual offset (bytes 16-22).
+            assert old[:32] == new[:32] and old[46:] == new[46:], ('Control changed', label)
     for i, ((num, raw), sp) in enumerate(zip(records,species),1):
         assert int(num) == i
         row = bytes.fromhex(raw)

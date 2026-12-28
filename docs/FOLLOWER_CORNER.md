@@ -244,3 +244,16 @@ python3 games/super-fire-red/scripts/test_follower_flight.py "$BUILD" /tmp/fligh
 ~~~
 
 Retire --plaza dos dois comandos para repetir junto ao telhado. Os passos 20 e 22 mostram o avanço e a curva. Os passos 23 e 24 mostram o repouso e a saudação.
+
+## Ajuste junto ao beiral
+
+Ao passar de lado sob uma borda em primeiro plano sobre solo comum ou areia, o acompanhante pode subir até quatro pixels dentro do próprio quadrado. A verificação exige bloqueio logo abaixo e área livre acima, sem água ou outro personagem. A sondagem ocorre ao mudar de quadrado e o deslocamento varia até um pixel por quadro. A profundidade do sprite e o caminho lógico permanecem intactos. A parte coberta pelo telhado continua corretamente escondida.
+
+No mGBA o roteiro de voo foi ampliado para os dois sentidos. Passaram 25 percursos em frente ao Centro de Dewford e 25 pela praça livre. O deslocamento observado foi de quatro pixels junto ao beiral e zero na praça e após a saída da borda. Os quatro controles mantiveram as amostras originais de caminhada e saudação. A comparação usou seis percursos na versão anterior. Sete regressões de Surf e três de gestos também passaram. A verificação visual foi local em Dewford. A regra não identifica todos os tipos de telhado do jogo.
+
+~~~sh
+git show 1b5113e7:games/super-fire-red/src/party_follower.c > /tmp/roof-pre.c
+python3 games/super-fire-red/scripts/test_follower_flight.py "$BUILD" /tmp/roof-before --quick --baseline /tmp/roof-pre.c
+python3 games/super-fire-red/scripts/test_follower_flight.py "$BUILD" /tmp/roof-after --reference /tmp/roof-before/emulator.log
+python3 games/super-fire-red/scripts/test_follower_flight.py "$BUILD" /tmp/roof-clear --plaza
+~~~

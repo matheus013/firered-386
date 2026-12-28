@@ -10,6 +10,7 @@
 #include "pokemon_icon.h"
 #include "script.h"
 #include "constants/map_types.h"
+#include "constants/metatile_behaviors.h"
 #include "constants/event_objects.h"
 #include "constants/species.h"
 
@@ -77,6 +78,7 @@ static const struct SpriteTemplate sFollowerTemplate = {
 #define sFromX data[5]
 #define sFromY data[6]
 #define sPose data[7] // Idle tick (0-4,11-13), uploaded frame (5-6), greeting progress (7-10).
+#define FOLLOWER_EAVE (1 << 14)
 
 static u8 IdleTick(const struct Sprite *sprite)
 {
@@ -493,9 +495,40 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     if (sprite->invisible || ((sprite->sPose >> 5) & 3) != frame)
         RequestSpriteCopy(tiles, (u8 *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), size);
     tick = remaining && !flight ? 0 : tick + 1;
-    sprite->sPose = (greeting << 7) | (frame << 5)
+    sprite->sPose = (sprite->sPose & FOLLOWER_EAVE) | (greeting << 7) | (frame << 5)
                   | ((tick & 0xE0) << 6) | (tick & 31);
     sprite->invisible = FALSE;
+}
+
+// A walkable foreground tile can be the upper lip of a building below it.
+// Give the companion a little headroom within its own tile, but keep the
+// normal layer priority so the roof still hides the part behind it.
+static bool8 HasEaveClearance(s16 x, s16 y)
+{
+    u8 terrain = MapGridGetMetatileBehaviorAt(x, y);
+
+    return (terrain == MB_NORMAL || terrain == MB_SAND)
+        && MapGridGetMetatileLayerTypeAt(x, y) == METATILE_LAYER_TYPE_NORMAL
+        && MapGridGetCollisionAt(x, y + 1)
+        && !MapGridGetCollisionAt(x, y - 1)
+        && MapGridGetMetatileLayerTypeAt(x, y - 1) == METATILE_LAYER_TYPE_COVERED
+        && !MetatileBehavior_IsSurfable(MapGridGetMetatileBehaviorAt(x, y - 1))
+        && GetObjectEventIdByXY(x, y - 1) == OBJECT_EVENTS_COUNT;
+}
+
+static void EaseEaveOffset(struct Sprite *sprite, s16 remaining)
+{
+    s16 target = sprite->sPose & FOLLOWER_EAVE ? -4 : 0;
+
+    if (sprite->invisible)
+        sprite->y2 = 0;
+    if (!(remaining & 1))
+    {
+        if (sprite->y2 < target)
+            sprite->y2++;
+        else if (sprite->y2 > target)
+            sprite->y2--;
+    }
 }
 
 void UpdatePartyFollower(bool8 gameplay)
@@ -544,6 +577,9 @@ void UpdatePartyFollower(bool8 gameplay)
         sprite->sTrailY = sprite->sLeaderY;
         sprite->sLeaderX = x;
         sprite->sLeaderY = y;
+        sprite->sPose &= ~FOLLOWER_EAVE;
+        if (!dy && HasEaveClearance(sprite->sTrailX, sprite->sTrailY))
+            sprite->sPose |= FOLLOWER_EAVE;
     }
     if ((x == sprite->sTrailX && y == sprite->sTrailY)
         || GetObjectEventIdByXY(sprite->sTrailX, sprite->sTrailY) != OBJECT_EVENTS_COUNT
@@ -560,5 +596,6 @@ void UpdatePartyFollower(bool8 gameplay)
     sprite->y = y - 10 + 16 * (sprite->sTrailY - sprite->sLeaderY) + remaining * sprite->sFromY;
     sprite->oam.priority = leader->oam.priority;
     sprite->subpriority = leader->subpriority + 1;
+    EaseEaveOffset(sprite, remaining);
     DrawFollower(sprite, remaining);
 }
