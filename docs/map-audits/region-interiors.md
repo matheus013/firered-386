@@ -10,7 +10,12 @@ Goldenrod. A campanha completa continua sem validação.
 
 | Local | O que foi verificado | Limite |
 |---|---|---|
-| Ginásios de Johto | `test_johto_gyms.py` verifica a entrada e saída dos oito prédios. | Faltam líderes e validação integral dos demais ginásios. |
+| Ginásios de Johto | `test_johto_gyms.py` verifica as oito entradas e saídas e percorre o corredor central de Olivine até o pedestal. Há testes dos outros sete percursos. | Sem batalhas de líderes. Os percursos começam na rua de cada ginásio. |
+| Violet | `test_johto_switches.py` testa duas passarelas e as colisões em 74 comandos de ida e volta. | Usa interruptores de piso, sem elevador vertical. |
+| Cianwood | Três interruptores abrem a subida em sequência. O percurso de 88 comandos verifica a passagem em cada etapa. | Sem animação de cachoeira. |
+| Mahogany | `test_mahogany_ice.py` percorre os dois campos de gelo em 43 comandos. A análise estática encontrou saída nos 121 pontos de parada alcançáveis. | A rocha em (17, 23) faz o papel do treinador ausente. Rever ao incluir os treinadores. |
+| Goldenrod | `test_goldenrod_gym.py` testa as duas ordens dos interruptores e a colisão com os bloqueios ainda fechados. A guia explica o objetivo em inglês e PT-BR. | Os dois interruptores são uma adaptação local do labirinto. |
+| Saves de ginásio | `test_johto_gym_save.py` grava, reinicia o mGBA, carrega e volta à rua em Violet, Cianwood, Goldenrod e Mahogany. | Um ponto de gravação por ginásio, incluindo o primeiro interruptor de Goldenrod e a passarela de Violet. |
 | Azalea | `test_johto_platforms.py` cobre o percurso da rua ao pedestal e de volta em 48 comandos e verifica seis pares de paradas nos dois sentidos. | Os trilhos seguem trajetos fixos. |
 | Blackthorn | 172 comandos da rua ao pedestal e de volta. `test_blackthorn_save.py` salva na quarta ponte, reinicia o mGBA, carrega e volta à rua. | Quatro pontes se estendem em sequência. Sem rotação de tabuleiro. |
 | Ecruteak | `test_ecruteak_ridge.py` valida uma queda, a recuperação e o trajeto até o pedestal e de volta. A camada escura fica atrás do jogador. | 102 posições de queda configuradas. O teste exercita uma delas. |
