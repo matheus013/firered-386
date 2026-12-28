@@ -460,4 +460,5 @@ gSpecials::
 	def_special Randomizer_PrepareStarter
 	def_special BufferMonCategory
 	def_special IsPlayerPartyAndPokemonStorageFull
+	def_special IsJohtoSafariHabitat
 gSpecialsEnd::

@@ -5,6 +5,15 @@
 #include "script.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
+#include "constants/maps.h"
+
+bool8 IsJohtoSafariHabitat(void)
+{
+    const struct WarpData *location = &gSaveBlock1Ptr->location;
+    return location->mapGroup == MAP_GROUP(MAP_JOHTO_SAFARI_ZONE_LOW_MID)
+        && location->mapNum >= MAP_NUM(MAP_JOHTO_SAFARI_ZONE_LOW_MID)
+        && location->mapNum <= MAP_NUM(MAP_JOHTO_SAFARI_ZONE_TOP_RIGHT);
+}
 
 EWRAM_DATA u8 gNumSafariBalls = 0;
 EWRAM_DATA u16 gSafariZoneStepCounter = 0;
