@@ -439,8 +439,8 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
-| Johto | 74 | 66 conexões externas direcionadas com inversa. Caminho estático entre New Bark, Cherrygrove e Violet via portão da Rota 31. | Percorrer os dois trechos no mGBA em uma sessão. |
-| Hoenn | 62 | 36 fronteiras com células compatíveis e 111 saídas com retorno. Ida e volta Dewford–Slateport com encontros ativos no mGBA. | Validar Rota 104–105–106–Dewford no mGBA. |
+| Johto | 74 | 66 conexões externas direcionadas com inversa. Caminho estático entre New Bark, Cherrygrove e Violet via portão da Rota 31. | [Ida e volta no mGBA](JOHTO_JOURNEY.md) em 692 comandos com Repel. Falta testar com encontros ativos. |
+| Hoenn | 62 | 36 fronteiras com células compatíveis e 111 saídas com retorno. Ida e volta Dewford–Slateport com encontros ativos no mGBA. | [Rota 104–Dewford–Slateport e retorno](map-audits/hoenn-west-coast.md) em 928 comandos com Repel. Falta incluir combates a oeste. |
 
 Os 136 mapas incluem interiores. O número não mede o percentual de campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido

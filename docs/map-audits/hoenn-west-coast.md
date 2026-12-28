@@ -47,9 +47,35 @@ desta execução está em `games/super-fire-red/output/tests/hoenn-west-coast/`.
 
 ## Limites da execução
 
-A compilação usada é anterior à integração do Pokémon seguidor. Os arquivos
+A primeira compilação era anterior à integração do Pokémon seguidor. Os arquivos
 `map.json` e `map.bin` dos quatro mapas externos coincidiram com os arquivos
 da expansão. A preparação concedeu a quinta insígnia, Blastoise no nível 100
 com Surf e Repel, e marcou os treinadores como derrotados. A execução cobre
 geografia, transições e portas. Progressão da campanha, combates, cura,
 persistência e o comportamento do seguidor exigem testes separados.
+
+## Costa sul em uma sessão
+
+O segundo teste repetiu os 422 comandos com o acompanhante atualizado.
+A opção `--slateport` prolonga a mesma viagem após a saída do Centro de
+Dewford. No mGBA foram 928 comandos em uma sessão e 28 capturas verificadas,
+sem reposicionar o jogador após a preparação inicial.
+
+| Comando | Local | Captura |
+| ---: | --- | ---: |
+| 212 | Saída do Centro de Dewford | 7 |
+| 465 | Entrada no Centro de Slateport | 14 |
+| 466 | Saída em Slateport | 15 |
+| 700 | Desembarque em Dewford | 21 |
+| 928 | Retorno à Rota 104 em (39, 62) | 27 |
+
+```sh
+python3 scripts/run_hoenn_west_coast.py "$build" --slateport
+```
+
+Use uma cópia de teste compilada com as fontes atuais. O relatório fica
+em `$build/south-results/`. A cópia local ficou em
+`games/super-fire-red/output/tests/hoenn-south/`. Esta viagem inclui
+quatro ativações de Surf e a passagem pelos dois Centros. Repel e as
+flags de treinadores vencidos continuam ativos. A validação com combates
+cobre [o trecho oriental](../DEWFORD_SLATEPORT.md).
