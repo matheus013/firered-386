@@ -1,9 +1,11 @@
-# Travessia de Dewford a Slateport
+# Travessia de Dewford a Slateport e volta
 
 O teste começa na saída do Centro de Dewford, em (2, 11). O carregador de Novo Jogo
 posiciona o personagem uma vez. A partir daí, o mGBA envia comandos de direção e
 confirmação. O teste compara mapa, coordenadas e estado de Surf com a posição
-esperada após cada movimento. O personagem entra no Centro de Slateport e sai pela porta.
+esperada após cada movimento. O personagem entra no Centro de Slateport, sai pela
+porta e volta até a frente do Centro de Dewford na mesma sessão. O mGBA
+completou os 506 comandos, com 16 capturas e sem reposicionar o personagem.
 
 A preparação fornece Blastoise no nível 100 com Surf, a quinta insígnia, Repel e
 treinadores de rota já vencidos. A execução cobre a navegação em uma viagem de
@@ -21,6 +23,13 @@ precisam de testes próprios.
 | 212 | Slateport | 20, 59 | Em terra |
 | 253 | Interior do Centro | 7, 8 | Em terra |
 | 254 | Centro Pokémon de Slateport | 19, 20 | Em terra |
+| 295 | Route 109 | 20, 0 | Em terra |
+| 323 | Route 109 | 16, 24 | Surf |
+| 365 | Route 108 | 59, 9 | Surf |
+| 425 | Route 107 | 59, 9 | Surf |
+| 487 | Dewford | 19, 9 | Surf |
+| 488 | Dewford | 19, 10 | Em terra |
+| 506 | Centro Pokémon de Dewford | 2, 11 | Em terra |
 
 O planejador evita a área de deslocamento dos NPCs móveis. Por isso, a aproximação
 à praia usa dois passos a mais que o caminho mínimo com NPCs parados.
@@ -50,3 +59,8 @@ Os registros ficam em `games/super-fire-red/output/tests/dewford-journey/`.
 Confira o estado final em `results.json`, o retorno do emulador em
 `emulator.log` e as capturas dos pontos de passagem. A ROM instrumentada
 fica em uma pasta temporária separada da versão distribuída.
+
+As capturas locais `coast-case1-step8.png`, `coast-case1-step10.png` e
+`coast-case1-step15.png` mostram a saída de Slateport, a segunda ativação de
+Surf e o retorno a Dewford. A leitura do índice de comando para verificar a
+animação na memória de vídeo usa 16 bits, distinguindo os passos 90 e 346.

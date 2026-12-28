@@ -28,7 +28,7 @@ int main(int argc, char **argv)
             core->setKeys(core, core->busRead16(core, addrKeys));
             core->runFrame(core);
 #ifdef CHECK_HOENN_WATER
-            if (core->busRead32(core, addrStage) == 1 && core->busRead8(core, addrResult) == 90) {
+            if (core->busRead32(core, addrStage) == 1 && core->busRead16(core, addrResult) == 90) {
                 for (unsigned i = 0; i < 4; i++) {
                     unsigned hash = 1;
                     for (unsigned j = 0; j < 6 * 32; j += 4)

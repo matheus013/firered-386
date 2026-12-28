@@ -36,6 +36,20 @@ def plan():
     assert steps[-1][2:] == ('MAP_HOENN_SLATEPORT_CITY', 19, 20, 0)
     assert sum(s[1] == 'SURF' for s in steps) == 1
     assert sum(s[5] != t[5] for s, t in zip(steps, steps[1:])) == 2
+    # Slateport's Center has already been visited and exited. Retrace the
+    # outdoor path in the same session, acquiring Surf again on Route 109.
+    outward = steps[:-2]
+    assert all(step[1] == 'DOOR' for step in steps[-2:])
+    previous = [('NONE', 'POS', 'MAP_HOENN_DEWFORD_TOWN', 2, 11, 0)] + outward[:-1]
+    opposite = {'UP': 'DOWN', 'DOWN': 'UP', 'LEFT': 'RIGHT', 'RIGHT': 'LEFT'}
+    for current, target in reversed(list(zip(outward, previous))):
+        mode = 'MAP' if current[2] != target[2] else 'SURF' if target[5] and not current[5] else 'POS'
+        steps.append((opposite[current[0]], mode, *target[2:]))
+    assert steps[-1][2:] == ('MAP_HOENN_DEWFORD_TOWN', 2, 11, 0)
+    assert [s[2] for s in steps[len(outward)+2:] if s[1] == 'MAP'] == [
+        'MAP_HOENN_ROUTE109', 'MAP_HOENN_ROUTE108', 'MAP_HOENN_ROUTE107', 'MAP_HOENN_DEWFORD_TOWN']
+    assert sum(s[1] == 'SURF' for s in steps) == 2
+    assert sum(s[5] != t[5] for s, t in zip(steps, steps[1:])) == 4
     return steps
 
 
@@ -227,12 +241,12 @@ def run(build, steps, shots, report):
                                      indent=2) + '\n')
         raise RuntimeError(f'At step {done}: map, xy, surf={list(row[2:7])}, expected {steps[done-1] if done else "start"}')
     screenshots = [OUT / f'coast-case1-step{i}.png' for i in range(len(shots))]
-    if len(shots) != 9 or any(not p.is_file() or not p.stat().st_size for p in screenshots):
+    if len(shots) != 16 or any(not p.is_file() or not p.stat().st_size for p in screenshots):
         raise RuntimeError(f'Missing coastal screenshots for checkpoints {shots}')
     report.write_text(json.dumps({'status': 'passed', 'inputs': len(steps), 'checkpoints': shots,
                                   'steps': steps, 'fixture': 'Badge 5, Surf, Repel, route trainers defeated'},
                                  indent=2) + '\n')
-    print(f'PASS: {len(steps)} inputs, {len(shots)} screenshots, Dewford to Slateport', flush=True)
+    print(f'PASS: {len(steps)} inputs, {len(shots)} screenshots, Dewford to Slateport and back', flush=True)
 
 
 if __name__ == '__main__':
