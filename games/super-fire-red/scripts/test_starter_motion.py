@@ -22,6 +22,11 @@ GROUND = {
     'slither': 'ekans arbok seviper dratini dragonair dunsparce caterpie weedle wurmple',
     'control': 'rattata',
 }
+GREETINGS = {
+    'greet': 'blissey ampharos flaaffy clefable nidorina lickitung exeggutor slowking golduck',
+    'skip': 'aipom snubbull sneasel kecleon spinda smeargle',
+    'control': 'rattata',
+}
 CAVES = {'brace': 'larvitar onix graveler sudowoodo nosepass torkoal marowak pinsir granbull', 'peek': 'diglett dugtrio trapinch nincada geodude gligar', 'control': 'rattata'}
 REEF = {
     'drift': 'horsea seadra kingdra tentacool tentacruel staryu starmie gyarados mantine milotic huntail gorebyss kyogre surskit',
@@ -129,9 +134,15 @@ def expected(family, tick, horizontal=False):
     frame = (tick // 16) % 2
     if not 28 <= tick < 68 or family == 'control':
         return 0, 0, frame, 1
-    if family in ('drift', 'pulse', 'brace', 'peek'):
+    if family in ('drift', 'pulse', 'brace', 'peek', 'greet', 'skip'):
         i = (tick - 28) // 2 % 10
         direction = -1 if tick < 48 or horizontal else 1
+        if family == 'greet':
+            dx = int(1 <= i <= 7) + int(3 <= i <= 5)
+            return direction * dx, int(i in (6, 7)), int(1 <= i <= 5), 1
+        if family == 'skip':
+            lift = max(0, 3 - (i - 2)**2) if i < 5 else 2 - abs(i - 7)
+            return direction * max(0, min(i-1, 2, 8-i)), max(0, lift), int(lift > 0), 1
         if family == 'brace':
             return direction * min(i // 2, 2, (10-i) // 2), int(i in (3, 4)), int(2 <= i <= 7), 1
         if family == 'peek':
@@ -222,6 +233,7 @@ def main():
         'shore': (SHORE, [('feebas','splash'), ('paras','sidestep')]),
         'grove': (GROVE, [('roselia','sway'), ('mankey','jab')]),
         'hills': (HILLS, [('minun','scurry'), ('rhydon','stomp')]),
+        'greetings': (GREETINGS, [('ampharos','greet'), ('spinda','skip')]),
         'caves': (CAVES, [('onix','brace'), ('trapinch','peek')]),
         'reef': (REEF, [('mantine','drift'), ('swalot','pulse')]),
         'meadow': (MEADOW, [('raikou','prance'), ('gardevoir','focus')]),

@@ -199,11 +199,28 @@ enum {
     MOTION_PULSE,
     MOTION_BRACE,
     MOTION_PEEK,
+    MOTION_GREET,
+    MOTION_SKIP,
     FLIGHT_HOVER,
     FLIGHT_GLIDE,
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
+    [SPECIES_BLISSEY] = MOTION_GREET,
+    [SPECIES_AMPHAROS] = MOTION_GREET,
+    [SPECIES_FLAAFFY] = MOTION_GREET,
+    [SPECIES_CLEFABLE] = MOTION_GREET,
+    [SPECIES_NIDORINA] = MOTION_GREET,
+    [SPECIES_LICKITUNG] = MOTION_GREET,
+    [SPECIES_EXEGGUTOR] = MOTION_GREET,
+    [SPECIES_SLOWKING] = MOTION_GREET,
+    [SPECIES_GOLDUCK] = MOTION_GREET,
+    [SPECIES_AIPOM] = MOTION_SKIP,
+    [SPECIES_SNUBBULL] = MOTION_SKIP,
+    [SPECIES_SNEASEL] = MOTION_SKIP,
+    [SPECIES_KECLEON] = MOTION_SKIP,
+    [SPECIES_SPINDA] = MOTION_SKIP,
+    [SPECIES_SMEARGLE] = MOTION_SKIP,
     [SPECIES_LARVITAR] = MOTION_BRACE,
     [SPECIES_ONIX] = MOTION_BRACE,
     [SPECIES_GRAVELER] = MOTION_BRACE,
@@ -789,6 +806,25 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
         phase -= ARRAY_COUNT(sCoil);
         if (sprite->sLeaderX == sprite->sTrailX)
             direction = -direction;
+    }
+    if (motion == MOTION_GREET)
+    {
+        // Lean toward the trainer, pause, then rise back onto both feet.
+        static const u8 sLean[] = {0, 1, 1, 2, 2, 2, 1, 1, 0, 0};
+        sprite->x += direction * sLean[phase];
+        sprite->y -= phase == 6 || phase == 7;
+        *frame = phase >= 1 && phase <= 5;
+        return;
+    }
+    if (motion == MOTION_SKIP)
+    {
+        // A high outward hop and a smaller hop back, landing between them.
+        static const u8 sBounce[] = {0, 2, 3, 2, 0, 0, 1, 2, 1, 0};
+        static const u8 sStep[] = {0, 0, 1, 2, 2, 2, 2, 1, 0, 0};
+        sprite->x += direction * sStep[phase];
+        sprite->y -= sBounce[phase];
+        *frame = sBounce[phase] != 0;
+        return;
     }
     if (motion == MOTION_BRACE)
     {
