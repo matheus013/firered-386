@@ -2413,3 +2413,43 @@ const u16 gTilesetPalettes_HoennPilotCableClub[][16] = {
     INCBIN_U16("data/tilesets/secondary/hoenn_pilot_cable_club/palettes/14.gbapal"),
     INCBIN_U16("data/tilesets/secondary/hoenn_pilot_cable_club/palettes/15.gbapal"),
 };
+
+const u32 gTilesetTiles_HoennPilotOrigin[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_origin/tiles.4bpp.lz");
+const u16 gTilesetPalettes_HoennPilotOrigin[][16] = {
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/palettes/15.gbapal"),
+};
+
+const u32 gTilesetTiles_HoennPilotSkyPillar[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_sky_pillar/tiles.4bpp.lz");
+const u16 gTilesetPalettes_HoennPilotSkyPillar[][16] = {
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/palettes/15.gbapal"),
+};

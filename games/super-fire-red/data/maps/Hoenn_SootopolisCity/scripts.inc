@@ -1,3 +1,7 @@
-@ Hoenn batch 18 (scripts/install_hoenn_batch2.py).
 Hoenn_SootopolisCity_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Hoenn_SootopolisCity_OnTransition
 	.byte 0
+
+Hoenn_SootopolisCity_OnTransition:
+	setworldmapflag FLAG_WORLD_MAP_SOOTOPOLIS_CITY
+	end

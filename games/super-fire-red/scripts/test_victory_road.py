@@ -32,15 +32,19 @@ def main():
         parser.error('Provide a disposable GBA build with DEWFORD_ACTIVE unset')
     out = build / 'victory'
     out.mkdir(exist_ok=True)
+    run_paths(build, out, DOORS + LADDERS)
+
+
+def run_paths(build, out, paths, baseline=False):
     starts, steps, ends = [], [], []
-    for path in DOORS + LADDERS:
+    for path in paths:
         name, x, y = path[0]
         starts.append(f'case {len(starts)+1}: SetWarpDestination(MAP_GROUP({name}), MAP_NUM({name}), -1, {x}, {y}); break;')
         for i, (key, name, x, y) in enumerate([('', *path[0]), *path[1:]], 1):
             button = 'DPAD_' + key if key else '0'
             steps.append(f'{{{button}, MAP_GROUP({name}), MAP_NUM({name}), {x}, {y}, 0, {i}}}')
         ends.append(len(steps))
-    driver.instrument(build, [])
+    driver.instrument(build, [], source=build if baseline else driver.GAME)
     p = build / 'src/main.c'
     source = p.read_text()
     anchor = 'static const struct CoastStep sCoastSteps[] = {'

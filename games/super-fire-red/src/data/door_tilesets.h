@@ -9,6 +9,10 @@ extern const struct Tileset gTileset_HoennPilotFallarbor;
 extern const struct Tileset gTileset_HoennPilotFortree;
 extern const struct Tileset gTileset_HoennPilotLilycove;
 extern const struct Tileset gTileset_HoennPilotDewford;
+extern const struct Tileset gTileset_HoennPilotPacifidlog;
+extern const struct Tileset gTileset_HoennPilotMossdeepCity;
+extern const struct Tileset gTileset_HoennPilotSootopolis;
+extern const struct Tileset gTileset_HoennPilotEverGrande;
 #include "hoenn_pilot_doors.h"
 extern const struct Tileset gTileset_JohtoPilotGeneral;
 extern const struct Tileset gTileset_JohtoPilotNewBarkTown;
@@ -50,5 +54,9 @@ static const struct DoorTilesetBinding sDoorTilesetBindings[] = {
     {&gTileset_HoennPilotGeneral, &gTileset_HoennPilotDewford, sHoennPilotDoors_Dewford},
     {&gTileset_JohtoPilotGeneral, &gTileset_JohtoPilotViridianCity, sJohtoPilotDoors_Goldenrod},
     {&gTileset_JohtoPilotNorthEast, &gTileset_JohtoPilotViridianCity, sJohtoPilotDoors_Goldenrod},
+    {&gTileset_HoennPilotGeneral, &gTileset_HoennPilotPacifidlog, sHoennPilotDoors_Pacifidlog},
+    {&gTileset_HoennPilotGeneral, &gTileset_HoennPilotMossdeepCity, sHoennPilotDoors_MossdeepCity},
+    {&gTileset_HoennPilotGeneral, &gTileset_HoennPilotSootopolis, sHoennPilotDoors_Sootopolis},
+    {&gTileset_HoennPilotGeneral, &gTileset_HoennPilotEverGrande, sHoennPilotDoors_EverGrande},
     {NULL, NULL, NULL}
 };

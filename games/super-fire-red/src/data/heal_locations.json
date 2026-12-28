@@ -343,6 +343,38 @@
       "y": 11,
       "respawn_map": "MAP_HOENN_DEWFORD_TOWN_POKEMON_CENTER_1F",
       "respawn_npc": 1
+    },
+    {
+      "id": "HEAL_LOCATION_PACIFIDLOG_TOWN",
+      "map": "MAP_HOENN_PACIFIDLOG_TOWN",
+      "x": 8,
+      "y": 16,
+      "respawn_map": "MAP_HOENN_PACIFIDLOG_TOWN_POKEMON_CENTER_1F",
+      "respawn_npc": 1
+    },
+    {
+      "id": "HEAL_LOCATION_MOSSDEEP_CITY",
+      "map": "MAP_HOENN_MOSSDEEP_CITY",
+      "x": 28,
+      "y": 17,
+      "respawn_map": "MAP_HOENN_MOSSDEEP_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": 1
+    },
+    {
+      "id": "HEAL_LOCATION_SOOTOPOLIS_CITY",
+      "map": "MAP_HOENN_SOOTOPOLIS_CITY",
+      "x": 43,
+      "y": 32,
+      "respawn_map": "MAP_HOENN_SOOTOPOLIS_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": 1
+    },
+    {
+      "id": "HEAL_LOCATION_EVER_GRANDE_CITY",
+      "map": "MAP_HOENN_EVER_GRANDE_CITY",
+      "x": 27,
+      "y": 49,
+      "respawn_map": "MAP_HOENN_EVER_GRANDE_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": 1
     }
   ]
 }

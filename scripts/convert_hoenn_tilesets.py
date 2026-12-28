@@ -74,6 +74,9 @@ def main():
             layout = layouts[json.loads((a.source / f'data/maps/{m}/map.json').read_text())['layout']]
             for f in ('blockdata_filepath', 'border_filepath'):
                 used |= {v & 1023 for (v,) in struct.iter_unpack('<H', (a.source / layout[f]).read_bytes()) if (v & 1023) >= SPLIT}
+    if a.secondary == 'pacifidlog' and 'SkyPillar_Outside' in a.maps:
+        # The open doorway is installed by an event rather than the base layout.
+        used.update((0x2AA, 0x2B2))
     # Secondary metatiles: FireRed has 384 ids (640-1023). A larger table keeps only the listed maps' metatiles,
     # in source order; the report's metatile_order lets the installers remap blocks and attributes.
     sec_metatiles = len(sec_raw) // 16

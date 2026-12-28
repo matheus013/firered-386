@@ -1637,6 +1637,10 @@
 #define FLAG_WORLD_MAP_VERDANTURF_TOWN                             FLAG_0x8CD
 #define FLAG_WORLD_MAP_OLIVINE_CITY                                FLAG_0x8CE
 #define FLAG_WORLD_MAP_MAUVILLE_CITY                               FLAG_0x8CF
+#define FLAG_WORLD_MAP_EVER_GRANDE_CITY                            FLAG_0x8DB
+#define FLAG_WORLD_MAP_SOOTOPOLIS_CITY                             FLAG_0x8DA
+#define FLAG_WORLD_MAP_MOSSDEEP_CITY                               FLAG_0x8D9
+#define FLAG_WORLD_MAP_PACIFIDLOG_TOWN                             FLAG_0x8DC
 #define FLAG_WORLD_MAP_DEWFORD_TOWN                                FLAG_0x8D8
 #define FLAG_WORLD_MAP_LILYCOVE_CITY                               FLAG_0x8D7
 #define FLAG_WORLD_MAP_FORTREE_CITY                                FLAG_0x8D6

@@ -707,7 +707,8 @@
     "Hoenn_MossdeepCity",
     "Hoenn_EverGrandeCity",
     "Hoenn_Underwater_SeafloorCavern",
-    "Hoenn_SeafloorCavern_Entrance"
+    "Hoenn_SeafloorCavern_Entrance",
+    "Hoenn_SootopolisCity"
   ],
   "gMapGroup_Hoenn": [
     "Hoenn_LittlerootTown",
@@ -817,7 +818,24 @@
     "Hoenn_EverGrandeCity_HallOfFame",
     "Hoenn_EverGrandeCity_PhoebesRoom",
     "Hoenn_EverGrandeCity_PokemonLeague_1F",
-    "Hoenn_EverGrandeCity_SidneysRoom"
+    "Hoenn_EverGrandeCity_SidneysRoom",
+    "Hoenn_CaveOfOrigin_Entrance",
+    "Hoenn_CaveOfOrigin_1F",
+    "Hoenn_CaveOfOrigin_B1F",
+    "Hoenn_SkyPillar_1F",
+    "Hoenn_SkyPillar_2F",
+    "Hoenn_SkyPillar_3F",
+    "Hoenn_SkyPillar_4F",
+    "Hoenn_SkyPillar_5F",
+    "Hoenn_SkyPillar_Entrance",
+    "Hoenn_SkyPillar_Outside",
+    "Hoenn_SkyPillar_Top",
+    "Hoenn_PacifidlogTown_PokemonCenter_1F",
+    "Hoenn_MossdeepCity_PokemonCenter_1F",
+    "Hoenn_MossdeepCity_Mart",
+    "Hoenn_SootopolisCity_PokemonCenter_1F",
+    "Hoenn_SootopolisCity_Mart",
+    "Hoenn_EverGrandeCity_PokemonCenter_1F"
   ],
   "gMapGroup_Johto": [
     "Johto_NewBarkTown",

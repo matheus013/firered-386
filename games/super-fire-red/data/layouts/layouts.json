@@ -6150,6 +6150,138 @@
       "blockdata_filepath": "data/layouts/Hoenn_EverGrandeCity_SidneysRoom/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_CAVE_OF_ORIGIN_ENTRANCE",
+      "name": "Hoenn_CaveOfOrigin_Entrance_Layout",
+      "width": 19,
+      "height": 26,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotOrigin",
+      "border_filepath": "data/layouts/Hoenn_CaveOfOrigin_Entrance/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_CaveOfOrigin_Entrance/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_CAVE_OF_ORIGIN_1F",
+      "name": "Hoenn_CaveOfOrigin_1F_Layout",
+      "width": 23,
+      "height": 23,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotOrigin",
+      "border_filepath": "data/layouts/Hoenn_CaveOfOrigin_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_CaveOfOrigin_1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_CAVE_OF_ORIGIN_B1F",
+      "name": "Hoenn_CaveOfOrigin_B1F_Layout",
+      "width": 19,
+      "height": 19,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotOrigin",
+      "border_filepath": "data/layouts/Hoenn_CaveOfOrigin_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_CaveOfOrigin_B1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_SKY_PILLAR_1F",
+      "name": "Hoenn_SkyPillar_1F_Layout",
+      "width": 14,
+      "height": 14,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotSkyPillar",
+      "border_filepath": "data/layouts/Hoenn_SkyPillar_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_SkyPillar_1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_SKY_PILLAR_2F",
+      "name": "Hoenn_SkyPillar_2F_Layout",
+      "width": 14,
+      "height": 14,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotSkyPillar",
+      "border_filepath": "data/layouts/Hoenn_SkyPillar_2F/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_SkyPillar_2F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_SKY_PILLAR_3F",
+      "name": "Hoenn_SkyPillar_3F_Layout",
+      "width": 14,
+      "height": 14,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotSkyPillar",
+      "border_filepath": "data/layouts/Hoenn_SkyPillar_3F/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_SkyPillar_3F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_SKY_PILLAR_4F",
+      "name": "Hoenn_SkyPillar_4F_Layout",
+      "width": 14,
+      "height": 14,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotSkyPillar",
+      "border_filepath": "data/layouts/Hoenn_SkyPillar_4F/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_SkyPillar_4F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_SKY_PILLAR_5F",
+      "name": "Hoenn_SkyPillar_5F_Layout",
+      "width": 14,
+      "height": 14,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotSkyPillar",
+      "border_filepath": "data/layouts/Hoenn_SkyPillar_5F/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_SkyPillar_5F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_SKY_PILLAR_ENTRANCE",
+      "name": "Hoenn_SkyPillar_Entrance_Layout",
+      "width": 18,
+      "height": 18,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotCave",
+      "border_filepath": "data/layouts/Hoenn_SkyPillar_Entrance/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_SkyPillar_Entrance/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_SKY_PILLAR_OUTSIDE",
+      "name": "Hoenn_SkyPillar_Outside_Layout",
+      "width": 28,
+      "height": 23,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotSkyPillar",
+      "border_filepath": "data/layouts/Hoenn_SkyPillar_Outside/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_SkyPillar_Outside/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_SKY_PILLAR_TOP",
+      "name": "Hoenn_SkyPillar_Top_Layout",
+      "width": 27,
+      "height": 24,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotSkyPillar",
+      "border_filepath": "data/layouts/Hoenn_SkyPillar_Top/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_SkyPillar_Top/map.bin",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }

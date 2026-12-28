@@ -106,10 +106,13 @@ BATCHES = {
           'MAPSEC_ROUTE_107': 'ROUTE 107'}),
     15: ({'Route108': ('MUS_ROUTE24', 'gTileset_HoennPilotRoute108', 'route108')}, {},
          {'MAPSEC_ROUTE_108': 'ROUTE 108'}),
-    17: ({'MossdeepCity': ('MUS_VERMILLION', 'gTileset_HoennPilotMossdeepCity', 'mossdeep_city')}, {},
+    17: ({'MossdeepCity': ('MUS_VERMILLION', 'gTileset_HoennPilotMossdeepCity', 'mossdeep_city')},
+         {'MossdeepCity': ({(28, 16): 'PokemonCenter_1F', (37, 18): 'Mart'}, (28, 17), 'FLAG_0x8D9')},
          {'MAPSEC_MOSSDEEP_CITY': 'MOSSDEEP CITY'}),
     18: ({'SootopolisCity': ('MUS_LAVENDER', 'gTileset_HoennPilotSootopolis', 'sootopolis'),
-          'EverGrandeCity': ('MUS_VERMILLION', 'gTileset_HoennPilotEverGrande', 'ever_grande')}, {},
+          'EverGrandeCity': ('MUS_VERMILLION', 'gTileset_HoennPilotEverGrande', 'ever_grande')},
+         {'SootopolisCity': ({(43, 31): 'PokemonCenter_1F', (17, 29): 'Mart'}, (43, 32), 'FLAG_0x8DA'),
+          'EverGrandeCity': ({(27, 48): 'PokemonCenter_1F'}, (27, 49), 'FLAG_0x8DB')},
          {'MAPSEC_SOOTOPOLIS_CITY': 'SOOTOPOLIS CITY', 'MAPSEC_EVER_GRANDE_CITY': 'EVER GRANDE CITY'}),
     # Route 130 uses General alone (no secondary blocks, including its border).
     # Keep it on the adjacent Pacifidlog pair to avoid loading an unused Cave set.
@@ -117,7 +120,8 @@ BATCHES = {
              for i in range(124, 130)},
           **{f'Route{i}': ('MUS_ROUTE24', 'gTileset_HoennPilotPacifidlog', 'pacifidlog')
              for i in range(130, 135)},
-          'PacifidlogTown': ('MUS_PALLET', 'gTileset_HoennPilotPacifidlog', 'pacifidlog')}, {},
+          'PacifidlogTown': ('MUS_PALLET', 'gTileset_HoennPilotPacifidlog', 'pacifidlog')},
+         {'PacifidlogTown': ({(8, 15): 'PokemonCenter_1F'}, (8, 16), 'FLAG_0x8DC')},
          {**{f'MAPSEC_ROUTE_{i}': f'ROUTE {i}' for i in range(124, 135)},
           'MAPSEC_PACIFIDLOG_TOWN': 'PACIFIDLOG TOWN'}),
 }
@@ -166,15 +170,21 @@ def main():
     if (g / 'data/maps/Hoenn_EverGrandeCity_PokemonLeague_1F/map.json').is_file():
         em_ids['MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F'] = 'EverGrandeCity_PokemonLeague_1F'
 
+    for cave in ('CaveOfOrigin_Entrance', 'SkyPillar_Entrance'):
+        if (g / 'data/maps' / ('Hoenn_' + cave) / 'map.json').is_file():
+            em_ids['MAP_' + snake(cave)] = cave
+
     # Warps kept per new exterior: to another installed exterior, or a town door to a FireRed interior.
     kept, renumber = {}, {}
     for src in EXTERIORS:
         doors = TOWNS.get(src, ({},))[0]
         kept[src], renumber[src], closed = [], {}, []
         source_warps = list(enumerate(headers[src]['warp_events']))
+        if src == 'SootopolisCity':
+            source_warps.sort(key=lambda pair: pair[1]['dest_map'] != 'MAP_CAVE_OF_ORIGIN_ENTRANCE')
         if src == 'EverGrandeCity':
             # Victory Road already uses slots 0 and 1. The League returns to slot 2.
-            source_warps.sort(key=lambda pair: pair[1]['dest_map'] != 'MAP_VICTORY_ROAD_1F')
+            source_warps.sort(key=lambda pair: 0 if pair[1]['dest_map'] == 'MAP_VICTORY_ROAD_1F' else 1 if 'POKEMON_LEAGUE' in pair[1]['dest_map'] else 2)
         for i, w in source_warps:
             if w['dest_map'] in em_ids or (w['x'], w['y']) in doors:
                 renumber[src][i] = len(kept[src])
@@ -189,6 +199,8 @@ def main():
         folder = g / 'data/layouts' / name
         folder.mkdir(parents=True, exist_ok=True)
         em_layout = em_layouts[headers[src]['layout']]
+        if src == 'Route131' and 'MAP_SKY_PILLAR_ENTRANCE' in em_ids:
+            em_layout = em_layouts['LAYOUT_ROUTE131_SKY_PILLAR']
         if order_report:  # compacted secondary metatiles (convert_hoenn_tilesets.py metatile_order): remap from Emerald
             order = json.loads((a.report.parent / f'hoenn-tilesets-{order_report[0]}.json').read_text(encoding='utf-8'))['metatile_order']
             new_id = {512 + old: 640 + i for i, old in enumerate(order)}

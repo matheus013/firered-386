@@ -499,7 +499,12 @@
       "id": "MAPSEC_MIRAGE_ISLAND"
     },
     {
-      "id": "MAPSEC_CAVE_OF_ORIGIN"
+      "id": "MAPSEC_CAVE_OF_ORIGIN",
+      "hoenn_x": 21,
+      "hoenn_y": 7,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "CAVE OF ORIGIN"
     },
     {
       "id": "MAPSEC_SOUTHERN_ISLAND",
@@ -542,7 +547,12 @@
       "id": "MAPSEC_INSIDE_OF_TRUCK"
     },
     {
-      "id": "MAPSEC_SKY_PILLAR"
+      "id": "MAPSEC_SKY_PILLAR",
+      "hoenn_x": 19,
+      "hoenn_y": 10,
+      "hoenn_width": 1,
+      "hoenn_height": 1,
+      "hoenn_name": "SKY PILLAR"
     },
     {
       "id": "MAPSEC_SECRET_BASE"

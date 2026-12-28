@@ -342,3 +342,9 @@ const u32 gMetatileAttributes_HoennPilotPokemonCenter[] = INCBIN_U32("data/tiles
 
 const u16 gMetatiles_HoennPilotCableClub[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_cable_club/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotCableClub[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_cable_club/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotOrigin[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_origin/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotOrigin[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_origin/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotSkyPillar[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotSkyPillar[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_sky_pillar/metatile_attributes.bin");

@@ -43,6 +43,28 @@ def crossings(source, destination, direction, offset):
 
 
 class HoennConnectivity(unittest.TestCase):
+    def test_warp_storage_limits(self):
+        # SaveBlock1.WarpData stores both numbers as signed bytes.
+        groups = json.loads((GAME / 'data/maps/map_groups.json').read_text())
+        self.assertLessEqual(len(groups['group_order']), 128)
+        for group in groups['group_order']:
+            self.assertLessEqual(len(groups[group]), 128, group)
+
+    def test_eastern_centers(self):
+        locations = json.loads((GAME / 'src/data/heal_locations.json').read_text())['heal_locations']
+        for town in ('EverGrandeCity', 'SootopolisCity', 'PacifidlogTown', 'MossdeepCity'):
+            directory = GAME / 'data/maps' / ('Hoenn_' + town)
+            city = json.loads((directory / 'map.json').read_text())
+            center = directory.with_name(directory.name + '_PokemonCenter_1F')
+            interior = json.loads((center / 'map.json').read_text())
+            heal, = [entry for entry in locations if entry.get('respawn_map') == interior['id']]
+            door, = [warp for warp in city['warp_events'] if warp['dest_map'] == interior['id']]
+            self.assertEqual((heal['map'], heal['x'], heal['y']), (city['id'], door['x'], door['y'] + 1))
+            self.assertEqual(interior['object_events'][heal['respawn_npc'] - 1]['graphics_id'], 'OBJ_EVENT_GFX_NURSE')
+            self.assertIn('setrespawn ' + heal['id'], (center / 'scripts.inc').read_text())
+            flag = city['id'].replace('MAP_HOENN_', 'FLAG_WORLD_MAP_')
+            self.assertIn('setworldmapflag ' + flag, (directory / 'scripts.inc').read_text())
+
     def test_offsets_clipping_and_blocked_cells(self):
         # The only opening has a positive horizontal offset and a negative
         # vertical offset. A wraparound at -1 must not manufacture a crossing.

@@ -1,3 +1,7 @@
-@ Hoenn batch 18 (scripts/install_hoenn_batch2.py).
 Hoenn_EverGrandeCity_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Hoenn_EverGrandeCity_OnTransition
 	.byte 0
+
+Hoenn_EverGrandeCity_OnTransition:
+	setworldmapflag FLAG_WORLD_MAP_EVER_GRANDE_CITY
+	end

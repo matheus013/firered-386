@@ -46,7 +46,7 @@
       "layout": "LAYOUT_HOENN_ROUTE131",
       "secondary": "gTileset_HoennPilotPacifidlog",
       "music": "MUS_ROUTE24",
-      "warps": 0
+      "warps": 1
     },
     "Hoenn_Route132": {
       "layout": "LAYOUT_HOENN_ROUTE132",
@@ -70,7 +70,11 @@
       "layout": "LAYOUT_HOENN_PACIFIDLOG_TOWN",
       "secondary": "gTileset_HoennPilotPacifidlog",
       "music": "MUS_PALLET",
-      "warps": 0
+      "warps": 1
+    },
+    "Hoenn_PacifidlogTown_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "heal_location": "HEAL_LOCATION_PACIFIDLOG_TOWN"
     }
   },
   "closed_doors": {
@@ -85,14 +89,11 @@
     "Route128": [],
     "Route129": [],
     "Route130": [],
-    "Route131": [
-      "MAP_SKY_PILLAR_ENTRANCE"
-    ],
+    "Route131": [],
     "Route132": [],
     "Route133": [],
     "Route134": [],
     "PacifidlogTown": [
-      "MAP_PACIFIDLOG_TOWN_POKEMON_CENTER_1F",
       "MAP_PACIFIDLOG_TOWN_HOUSE1",
       "MAP_PACIFIDLOG_TOWN_HOUSE2",
       "MAP_PACIFIDLOG_TOWN_HOUSE3",

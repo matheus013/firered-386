@@ -4,21 +4,40 @@
       "layout": "LAYOUT_HOENN_SOOTOPOLIS_CITY",
       "secondary": "gTileset_HoennPilotSootopolis",
       "music": "MUS_LAVENDER",
-      "warps": 0
+      "warps": 3
     },
     "Hoenn_EverGrandeCity": {
       "layout": "LAYOUT_HOENN_EVER_GRANDE_CITY",
       "secondary": "gTileset_HoennPilotEverGrande",
       "music": "MUS_VERMILLION",
-      "warps": 3
+      "warps": 4
+    },
+    "Hoenn_SootopolisCity_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "heal_location": "HEAL_LOCATION_SOOTOPOLIS_CITY"
+    },
+    "Hoenn_SootopolisCity_Mart": {
+      "layout": "LAYOUT_MART",
+      "items": [
+        "ITEM_ULTRA_BALL",
+        "ITEM_HYPER_POTION",
+        "ITEM_MAX_POTION",
+        "ITEM_FULL_HEAL",
+        "ITEM_REVIVE",
+        "ITEM_MAX_REPEL",
+        "ITEM_X_ATTACK",
+        "ITEM_X_DEFEND",
+        "ITEM_SHADOW_MAIL"
+      ]
+    },
+    "Hoenn_EverGrandeCity_PokemonCenter_1F": {
+      "layout": "LAYOUT_POKEMON_CENTER_1F",
+      "heal_location": "HEAL_LOCATION_EVER_GRANDE_CITY"
     }
   },
   "closed_doors": {
     "SootopolisCity": [
-      "MAP_SOOTOPOLIS_CITY_POKEMON_CENTER_1F",
-      "MAP_SOOTOPOLIS_CITY_MART",
       "MAP_SOOTOPOLIS_CITY_GYM_1F",
-      "MAP_CAVE_OF_ORIGIN_ENTRANCE",
       "MAP_SOOTOPOLIS_CITY_HOUSE1",
       "MAP_SOOTOPOLIS_CITY_HOUSE2",
       "MAP_SOOTOPOLIS_CITY_HOUSE3",
@@ -29,8 +48,6 @@
       "MAP_SOOTOPOLIS_CITY_LOTAD_AND_SEEDOT_HOUSE",
       "MAP_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_1F"
     ],
-    "EverGrandeCity": [
-      "MAP_EVER_GRANDE_CITY_POKEMON_CENTER_1F"
-    ]
+    "EverGrandeCity": []
   }
 }
