@@ -27,6 +27,25 @@ Após o piloto de Johto, aplique `scripts/install_dragons_den.py`,
 a partir da raiz. A repetição dos três instaladores não alterou arquivos.
 Os novos andares cobrem a geografia. Ainda faltam eventos e encontros.
 
+## Missões e fazenda
+
+Em Johto, examine o painel no primeiro subsolo da loja de Mahogany. Leve a frequência ao técnico no terceiro subsolo e decida se quer cortar a transmissão. O DJ no quinto andar da torre de Goldenrod entrega uma Nugget pela restauração. Depois de vencer Silver, Elm dá pistas conforme a etapa. A missão pode começar pelo painel sem falar com Elm.
+
+Em Hoenn, vença May e procure a recepção da Devon em Rustboro. O engenheiro no térreo do estaleiro de Slateport explica como distinguir a boia falsa. Ajude o navegador no andar superior a escolher a sinalização segura para receber três Dive Balls. Birch acompanha o objetivo atual.
+
+Na Rota 39, a casa vende Moomoo Milk por 500. No celeiro, o jogador ouve o rebanho e recebe uma indicação da loja. Ainda não há animais visíveis.
+
+| Teste no mGBA | Casos por idioma | Cobertura |
+| --- | ---: | --- |
+| test_johto_relay.py | 8 | Painel, recusa, aceite, recompensa única e retomada |
+| test_hoenn_beacon.py | 9 | Ordem dos eventos, resposta incorreta, recompensa e retomada |
+| test_story_hints.py | 8 | Três etapas por professor e diálogo após concluir |
+| test_johto_farm.py | 3 | Compra e retorno pelas duas portas do celeiro |
+
+Os 56 casos em inglês e PT-BR começam em posições preparadas. Faltam viagens contínuas entre cidades e batalhas das equipes Rocket e Aqua. Os testes não validam as campanhas completas.
+
+O perfil `--woodland` de `test_starter_motion.py` acrescenta 10 pequenos saltos e 9 fintas. Passaram 82 casos com controle, interrupções, orientação horizontal e Surf.
+
 ## Safari, Mt. Silver e Equipe Rocket
 
 O lote acrescenta 21 mapas, 36 saídas e 20 conexões direcionadas. Os testes de percurso no mGBA usaram partidas preparadas e comandos de movimento. Cada linha representa uma ida e volta independente.
@@ -39,7 +58,7 @@ O lote acrescenta 21 mapas, 36 saídas e 20 conexões direcionadas. Os testes de
 | test_rocket_radio.py | Goldenrod até o estúdio oeste do quinto andar | 86 |
 | test_rocket_radio.py | Goldenrod até o estúdio leste do quinto andar | 78 |
 
-O caminho do Mt. Silver dispensa Rock Climb. Red e os eventos e batalhas da Equipe Rocket continuam pendentes. O quiz da torre passou em seis casos em português.
+O caminho do Mt. Silver dispensa Rock Climb. Red, as batalhas e o restante da história da Equipe Rocket continuam pendentes. O quiz da torre passou em seis casos em português.
 
 ### Centros, salas laterais e captura
 
