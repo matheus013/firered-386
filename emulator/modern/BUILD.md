@@ -23,14 +23,14 @@ emite avisos no código histórico e usa `-fpermissive`.
 
 Alt+F6 alterna o filtro e Alt+F8 alterna a resolução. F6 e F8 sem Alt
 continuam disponíveis para estados. Os filtros aceitos são `nearest`,
-`smooth`, `integer` e `sharp`. O console informa o backend escolhido pelo SDL2.
+`smooth`, `integer`, `sharp` e `curves`. O console informa o backend escolhido pelo SDL2.
 Se a aceleração falhar, o emulador tenta o renderizador por software.
 
 ## Escopo dos testes
 
 `make test` verifica o módulo de vídeo em memória. O teste de integração
 copia uma ROM fornecida localmente para uma pasta temporária e executa o
-emulador três vezes. Verifica imagens distintas dos três filtros, conteúdo
+emulador quatro vezes. Verifica imagens distintas dos quatro filtros, conteúdo
 visível e barras laterais em 1920×1080. Se a ROM estiver em tela preta no
 quadro 120, use `--frames` para selecionar outro quadro.
 
@@ -89,3 +89,17 @@ taxa de quadros sustentada precisam ser medidas separadamente.
 python test_emulator.py .\vba-modern.exe jogo.gba --gpu --resolution 1440 --screenshots prints
 python test_emulator.py .\vba-modern.exe jogo.gba --gpu --resolution 2160 --screenshots prints
 ```
+
+## Diagonais em 4K
+
+No launcher selecione `d3d11`, `2160` e `curves`. Alt+F6 permite alternar
+entre os filtros durante o jogo. O filtro é opcional e preserva os perfis
+anteriores. A CPU examina quatro vizinhos de cada pixel e arredonda cantos
+com vizinhos da mesma cor em uma textura 3×. A GPU interpola a textura
+até a saída final. Isso pode suavizar também os cantos da fonte. Para manter
+a geometria quadrada, use `sharp`. Nenhuma arte é gravada na ROM.
+
+Verificamos os quatro filtros em Direct3D 11 na RTX 4070 Ti em 3840×2160
+e comparamos o quadro 2050 com `sharp` e `curves`. O teste sintético do SDL
+em 1440p verifica canto, borda reta, centro e ponto isolado. A verificação
+de imagem não mede latência nem desempenho sustentado.

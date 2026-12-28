@@ -12,11 +12,11 @@
 namespace {
 SDL_Window *window;
 SDL_Renderer *renderer;
-SDL_Texture *texture, *intermediate;
+SDL_Texture *texture, *intermediate, *curves;
 SDL_Surface *screen;
 std::string caption = "VBA Link Modern";
 int preset = 0;
-enum Filter { Nearest, Smooth, Integer, Sharp, FilterCount };
+enum Filter { Nearest, Smooth, Integer, Sharp, Curves, FilterCount };
 Filter filter = Nearest;
 unsigned frames, stopAt;
 
@@ -74,6 +74,48 @@ SDL_Texture *sharpPass()
     return intermediate;
 }
 
+// Round a corner only where two matching neighbours form a turn.
+// Keep the center and the four axial samples intact, including thin strokes.
+SDL_Texture *curvePass()
+{
+    if (!curves) {
+        curves=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_RGB888,SDL_TEXTUREACCESS_STREAMING,
+                                 screen->w*3,screen->h*3);
+        if (!curves) return nullptr;
+        if (SDL_SetTextureScaleMode(curves,SDL_ScaleModeLinear)) {
+            SDL_DestroyTexture(curves);
+            curves=nullptr;
+            return nullptr;
+        }
+        std::fprintf(stderr,"VBA_CURVES target=%dx%d\n",screen->w*3,screen->h*3);
+    }
+    void *pixels;
+    int pitch;
+    if (SDL_LockTexture(curves,nullptr,&pixels,&pitch)) return nullptr;
+    const int stride=screen->pitch/4;
+    for (int y=0; y<screen->h; ++y) {
+        auto *row=static_cast<const Uint32 *>(screen->pixels)+y*stride;
+        auto *out=static_cast<Uint32 *>(pixels)+3*y*(pitch/4);
+        for (int x=0; x<screen->w; ++x, out+=3) {
+            const Uint32 center=row[x]&0xffffff;
+            const Uint32 up=row[y ? x-stride : x]&0xffffff;
+            const Uint32 down=row[y+1<screen->h ? x+stride : x]&0xffffff;
+            const Uint32 left=row[x ? x-1 : x]&0xffffff;
+            const Uint32 right=row[x+1<screen->w ? x+1 : x]&0xffffff;
+            const bool turn=up!=down && left!=right;
+            auto *mid=out+pitch/4;
+            auto *bottom=mid+pitch/4;
+            out[1]=mid[0]=mid[1]=mid[2]=bottom[1]=center;
+            out[0]=turn && left==up ? up : center;
+            out[2]=turn && right==up ? up : center;
+            bottom[0]=turn && left==down ? down : center;
+            bottom[2]=turn && right==down ? down : center;
+        }
+    }
+    SDL_UnlockTexture(curves);
+    return curves;
+}
+
 void capture()
 {
     const char *file = SDL_getenv("VBA_CAPTURE");
@@ -89,7 +131,7 @@ void capture()
 
 void announce()
 {
-    const char *names[] = {"Nearest", "Smooth", "Integer", "Sharp"};
+    const char *names[] = {"Nearest", "Smooth", "Integer", "Sharp", "Curves"};
     int w=0, h=0;
     SDL_GetRendererOutputSize(renderer, &w, &h);
     std::string message = caption + " | " + std::to_string(w) + "x" + std::to_string(h) + " | " + names[filter];
@@ -110,6 +152,7 @@ SDL_Surface *modernVideoMode(int width, int height, int, Uint32 flags)
         if (mode && !std::strcmp(mode,"smooth")) filter=Smooth;
         if (mode && !std::strcmp(mode,"integer")) filter=Integer;
         if (mode && !std::strcmp(mode,"sharp")) filter=Sharp;
+        if (mode && !std::strcmp(mode,"curves")) filter=Curves;
         const char *limit = SDL_getenv("VBA_FRAMES");
         stopAt = limit ? std::strtoul(limit,nullptr,10) : 0;
         auto size = GpuPreset(preset);
@@ -147,6 +190,8 @@ SDL_Surface *modernVideoMode(int width, int height, int, Uint32 flags)
         if (upload) SDL_DestroyTexture(upload);
         return nullptr;
     }
+    if (curves) SDL_DestroyTexture(curves);
+    curves=nullptr;
     if (intermediate) SDL_DestroyTexture(intermediate);
     intermediate=nullptr;
     if (texture) SDL_DestroyTexture(texture);
@@ -166,8 +211,17 @@ int modernPresent(SDL_Surface *surface)
     const auto fit = GpuFit(w,h,surface->w,surface->h,0,filter==Integer);
     SDL_Rect rect{(w-fit.w)/2,(h-fit.h)/2,fit.w,fit.h};
     SDL_SetRenderDrawColor(renderer,0,0,0,255);
-    if (SDL_UpdateTexture(texture,nullptr,surface->pixels,surface->pitch)) return -1;
     SDL_Texture *source = texture;
+    if (filter==Curves && fit.h>surface->h) {
+        source=curvePass();
+        if (!source) {
+            SDL_Log("Curves unavailable, switching to nearest: %s",SDL_GetError());
+            filter=Nearest;
+            source=texture;
+            announce();
+        }
+    }
+    if (source==texture && SDL_UpdateTexture(texture,nullptr,surface->pixels,surface->pitch)) return -1;
     if (filter==Sharp && fit.h>surface->h) {
         source = sharpPass();
         if (!source) {
@@ -231,6 +285,8 @@ bool modernVideoEvent(const SDL_Event &event)
 
 void modernVideoQuit()
 {
+    if (curves) SDL_DestroyTexture(curves);
+    curves=nullptr;
     if (intermediate) SDL_DestroyTexture(intermediate);
     intermediate=nullptr;
     if (texture) SDL_DestroyTexture(texture);
