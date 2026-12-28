@@ -52,6 +52,26 @@ Goldenrod. A campanha completa continua sem validação.
   piso e retornou à rua. Comparados a `d0dae22f`, os índices dos mapas,
   as saídas anteriores e os 587 layouts originais foram preservados.
 
+## Novos grupos e interiores
+
+- A sala dos fundos da Casa dos Sábios usa o primeiro índice do grupo 46.
+  Entre pela Casa dos Sábios em Ecruteak e use a passagem no canto superior
+  esquerdo. A porta externa secundária do mapa de referência continua sem
+  acesso direto. Quatro visitas conferiram as dicas sobre a reação do
+  acompanhante em inglês e português, com amizade 70 e 255.
+- As três recepções de tendas em Fallarbor, Verdanturf e Slateport oferecem
+  perguntas sobre batalhas em dupla e consulta de EVs. Os torneios seguem
+  pendentes. Mossdeep tem uma atividade de perguntas, sem minijogo multiplayer.
+- Os dois andares da casa de eventos de Sootopolis permitem ida e volta pela
+  escada. O subsolo explica o limite da Fita de Esforço. A visita especial
+  de treinador ainda falta.
+- Goldenrod e Mauville compartilham a planta e as máquinas do salão de jogos.
+  O teste comprou 50 e 500 moedas, conferiu saldo e cancelamento. Não cobriu
+  uma partida completa. A roleta permanece fechada.
+- `test_hoenn_halls.py` cobre essas seis entradas de Hoenn e o salão de
+  Goldenrod em 18 percursos por idioma, com 366 comandos em cada bateria.
+  `test_sage_annex.py` cobre a passagem entre os grupos 44 e 46.
+
 ## Serviços e residências
 
 - As 22 casas comuns de Johto reutilizam três plantas mobiliadas. A residência
@@ -85,6 +105,9 @@ Na pasta `games/super-fire-red/scripts`, use uma compilação descartável
 separada por execução. Os scripts instrumentam os fontes da cópia.
 
 ```sh
+python3 -B test_overlay_memory.py "$BUILD_MEMORIA"
+python3 -B test_sage_annex.py "$BUILD_SABIOS"
+python3 -B test_hoenn_halls.py "$BUILD_SALOES" --ptbr
 python3 -B test_devon_services.py "$BUILD_DEVON" --tour --ptbr
 python3 -B test_lilycove_shops.py "$BUILD_LOJA" --all-items
 python3 -B test_lilycove_exits.py "$BUILD_SAIDA"

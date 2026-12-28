@@ -439,10 +439,10 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
-| Johto | 127 | 70 conexões direcionadas e 327 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
-| Hoenn | 235 | 114 conexões de borda, 12 de mergulho e 662 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
+| Johto | 129 | 70 conexões direcionadas e 334 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
+| Hoenn | 242 | 114 conexões de borda, 12 de mergulho e 682 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 362 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+Os 371 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
 (26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
@@ -494,7 +494,7 @@ em 298 comandos. Os testes usam início preparado e Repel. O [relatório de
 pixels](map-audits/hoenn-sky-pillar-pixels.json) inclui a nova praia.
 Faltam os encontros de história e a mecânica da bicicleta Mach.
 
-O grupo 43 permanece com 125 mapas e o grupo 45 tem 110 interiores.
+O grupo 43 permanece com 125 mapas e o grupo 45 tem 117 interiores.
 Os índices anteriores foram preservados. Não houve carregamento de save
 antigo. O script scripts/install_hoenn_houses.py converte 22 layouts com
 324 tiles secundários da referência local. A reinstalação dos lotes em
@@ -550,21 +550,36 @@ O porto de Vermilion mostra os dois destinos após a Liga. Na Rota 30, a casa do
 
 O save usa três campos de oito bits com sinal em `struct WarpData`.
 Os IDs não negativos vão de 0 a 127. O teste `scripts/test_region_warp_graph.py`
-rejeita o primeiro índice fora da faixa. Para ampliar Johto, reserve um grupo
-novo ao fim de `group_order` e preserve os índices que já aparecem em saves.
+rejeita o primeiro índice fora da faixa. O grupo 46 recebeu a segunda sala dos sábios de
+Ecruteak e o salão de jogos de Goldenrod. Os instaladores usam
+`scripts/region_groups.py` para criar um grupo ao fim de `group_order`
+quando os 128 IDs de uma família se esgotam. Os mapas existentes mantêm
+seus números. O teste sintético registra 257 mapas e confere as duas
+mudanças de grupo, a reinstalação e a recusa quando faltam IDs de grupo.
 
 | Grupo | Mapas usados | Posições restantes |
 |---|---:|---:|
 | 43 · Hoenn | 125 | 3 |
 | 44 · Johto | 127 | 1 |
-| 45 · Interiores de Hoenn | 110 | 18 |
+| 45 · Interiores de Hoenn | 117 | 11 |
+| 46 · Interiores de Johto | 2 | 126 |
 
-Na compilação de GBA de `58e73a71`, o linker registrou 261.104 bytes
-de EWRAM em 262.144, com 1.040 bytes sem alocação estática. A IWRAM
-ocupou 29.824 bytes em 32.768. A folga estática não mede o espaço
-livre no heap durante as batalhas. Para novas animações, priorize tabelas
-constantes em ROM e meça o impacto antes de reservar buffers permanentes.
+### Memória e restauração da tela
 
-O mGBA executou 900 quadros da compilação sem instrumentação até a escolha
-do modo. A [auditoria de interiores](map-audits/region-interiors.md) registra
-separadamente as viagens com entradas programadas e os testes de save.
+| Medida do linker | Antes | Depois |
+|---|---:|---:|
+| EWRAM estática | 261.104 B | 249.652 B |
+| Folga de EWRAM estática | 1.040 B | 12.492 B |
+| IWRAM | 29.824 B | 29.824 B |
+
+A Ajuda pede 16 KiB temporários ao heap. Quando não há um bloco contíguo,
+ela emite o som de erro e não abre. A tela de recuperação de gravação
+usa uma reserva própria e reutiliza parte do buffer de descompressão.
+A folga estática não representa o espaço livre no heap durante a batalha.
+
+`test_overlay_memory.py` verificou a restauração dos dados gráficos e o
+retorno do controle em quatro situações, com e sem pressão sobre o heap.
+As seis capturas de referência permaneceram idênticas. O teste aciona a
+tela de erro por software. Falhas físicas da memória flash não foram testadas.
+`test_interior_save.py` completou seis gravações e seis retomadas após a mudança.
+Veja os percursos na [auditoria de interiores](map-audits/region-interiors.md).
