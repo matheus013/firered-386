@@ -12,8 +12,50 @@ Johto_LakeOfRage_EventScript_Object1::
 	end
 
 Johto_LakeOfRage_EventScript_Object3::
+	goto_if_questlog EventScript_ReleaseEnd
+	goto_if_eq VAR_0x402E, 1, LakeRage_Calm
+	lock
+	faceplayer
+	msgbox LakeRage_Text_Wake, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LakeRage_End
+	specialvar VAR_RESULT, IsPlayerPartyAndPokemonStorageFull
+	goto_if_eq VAR_RESULT, TRUE, LakeRage_Full
+	closemessage
+	playmoncry SPECIES_GYARADOS, CRY_MODE_NORMAL
+	waitmoncry
+	special CreateLakeOfRageGyarados
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, LakeRage_Retry
+	setvar VAR_0x402E, 1
+	msgbox LakeRage_Text_Caught, MSGBOX_DEFAULT
+LakeRage_End:
+	release
+	end
+
+LakeRage_Retry::
+	msgbox LakeRage_Text_Retry, MSGBOX_DEFAULT
+	goto LakeRage_End
+
+LakeRage_Full::
+	msgbox LakeRage_Text_Full, MSGBOX_DEFAULT
+	goto LakeRage_End
+
+LakeRage_Calm::
 	msgbox Johto_LakeOfRage_Text_GrampsCleared, MSGBOX_NPC
 	end
+
+LakeRage_Text_Wake::
+	.string "A red GYARADOS is circling!\nCall it to the shore?$"
+
+LakeRage_Text_Caught::
+	.string "You caught the red GYARADOS!\nThe waves are settling.$"
+
+LakeRage_Text_Retry::
+	.string "It slipped under the waves.\nWe can call it back.$"
+
+LakeRage_Text_Full::
+	.string "Your party and PC are full.\nMake room before calling it.$"
 
 Johto_LakeOfRage_EventScript_Object4::
 	trainerbattle_single TRAINER_JOHTO_RAYMOND, Johto_LakeOfRage_Text_FisherRaymondSeen, Johto_LakeOfRage_Text_FisherRaymondBeaten

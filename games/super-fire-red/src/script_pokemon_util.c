@@ -1,6 +1,8 @@
 #include "global.h"
 #include "gflib.h"
 #include "berry.h"
+#include "field_specials.h"
+#include "random.h"
 #include "daycare.h"
 #include "event_data.h"
 #include "load_save.h"
@@ -123,6 +125,18 @@ bool8 DoesPartyHaveEnigmaBerry(void)
         GetBerryNameByBerryType(ItemIdToBerryType(ITEM_ENIGMA_BERRY), gStringVar1);
 
     return hasItem;
+}
+
+// Use the actual trainer ID so the red coloration survives capture and trade.
+void CreateLakeOfRageGyarados(void)
+{
+    u32 trainer = GetPlayerTrainerId();
+    u16 low = Random();
+    u16 high = HIHALF(trainer) ^ LOHALF(trainer) ^ low ^ (Random() % 8);
+
+    ZeroEnemyPartyMons();
+    CreateMon(&gEnemyParty[0], SPECIES_GYARADOS, 65, USE_RANDOM_IVS, TRUE,
+              ((u32)high << 16) | low, OT_ID_PLAYER_ID, 0);
 }
 
 void CreateScriptedWildMon(u16 species, u8 level, u16 item)

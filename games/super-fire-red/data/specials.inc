@@ -461,4 +461,5 @@ gSpecials::
 	def_special BufferMonCategory
 	def_special IsPlayerPartyAndPokemonStorageFull
 	def_special IsJohtoSafariHabitat
+	def_special CreateLakeOfRageGyarados
 gSpecialsEnd::
