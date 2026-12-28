@@ -40,9 +40,12 @@ def run_paths(build, out, paths, baseline=False):
     for path in paths:
         name, x, y = path[0]
         starts.append(f'case {len(starts)+1}: SetWarpDestination(MAP_GROUP({name}), MAP_NUM({name}), -1, {x}, {y}); break;')
-        for i, (key, name, x, y) in enumerate([('', *path[0]), *path[1:]], 1):
+        for i, (key, name, x, y, *flags) in enumerate([('', *path[0]), *path[1:]], 1):
+            surfing, = flags or [0]
+            if surfing not in (0, 1) or i > 255:
+                raise ValueError('Invalid Surf state or screenshot ID')
             button = 'DPAD_' + key if key else '0'
-            steps.append(f'{{{button}, MAP_GROUP({name}), MAP_NUM({name}), {x}, {y}, 0, {i}}}')
+            steps.append(f'{{{button}, MAP_GROUP({name}), MAP_NUM({name}), {x}, {y}, {surfing}, {i}}}')
         ends.append(len(steps))
     driver.instrument(build, [], source=build if baseline else driver.GAME)
     p = build / 'src/main.c'
