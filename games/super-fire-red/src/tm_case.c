@@ -736,7 +736,12 @@ static void List_ItemPrintFunc(u8 windowId, u32 itemIndex, u8 y)
 
 // Item descriptions also appear in wider bag windows. Reflow locally rather
 // than drawing their pre-existing 198px lines into this 144px panel.
-static u8 TMCase_FormatDescription(const u8 *text, bool8 draw)
+static void DrawTMCaseLine(const u8 *line, u8 row)
+{
+    TMCase_Print(WIN_DESCRIPTION, FONT_SMALL, line, 2, 3 + 12 * row, 0, 0, TEXT_SKIP_DRAW, COLOR_LIGHT);
+}
+
+u8 TMCase_FormatDescription(const u8 *text, void (*drawLine)(const u8 *, u8))
 {
     const u8 *source = L10n_GetText(text);
     static const u8 space[] = {CHAR_SPACE, EOS};
@@ -758,8 +763,8 @@ static u8 TMCase_FormatDescription(const u8 *text, bool8 draw)
         StringAppend(candidate, word);
         if (line[0] != EOS && GetStringWidth(FONT_SMALL, candidate, 0) > 140)
         {
-            if (draw && lines < 5)
-                TMCase_Print(WIN_DESCRIPTION, FONT_SMALL, line, 2, 3 + 12 * lines, 0, 0, TEXT_SKIP_DRAW, COLOR_LIGHT);
+            if (drawLine != NULL && lines < 5)
+                drawLine(line, lines);
             lines++;
             StringCopy(line, word);
         }
@@ -767,8 +772,8 @@ static u8 TMCase_FormatDescription(const u8 *text, bool8 draw)
     }
     if (line[0] != EOS)
     {
-        if (draw && lines < 5)
-            TMCase_Print(WIN_DESCRIPTION, FONT_SMALL, line, 2, 3 + 12 * lines, 0, 0, TEXT_SKIP_DRAW, COLOR_LIGHT);
+        if (drawLine != NULL && lines < 5)
+            drawLine(line, lines);
         lines++;
     }
     return lines;
@@ -782,7 +787,7 @@ static void PrintDescription(s32 itemIndex)
     else
         str = gText_TMCaseWillBePutAway;
     FillWindowPixelBuffer(WIN_DESCRIPTION, 0);
-    TMCase_FormatDescription(str, TRUE);
+    TMCase_FormatDescription(str, DrawTMCaseLine);
     CopyWindowToVram(WIN_DESCRIPTION, COPYWIN_GFX);
 }
 

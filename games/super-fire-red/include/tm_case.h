@@ -16,6 +16,8 @@ enum {
 #define TMCASE_KEEP_PREV 0xFF
 
 void InitTMCase(u8 type, void (* exitCallback)(void), bool8 allowSelectClose);
+// Both the TM Case and TM shops have 140 pixels for five lines.
+u8 TMCase_FormatDescription(const u8 *text, void (*drawLine)(const u8 *, u8));
 void ResetTMCaseCursorPos(void);
 void Pokedude_InitTMCase(void);
 

@@ -3,6 +3,7 @@
 #include "malloc.h"
 #include "gflib.h"
 #include "shop.h"
+#include "tm_case.h"
 #include "menu.h"
 #include "data.h"
 #include "graphics.h"
@@ -580,6 +581,11 @@ static void PokeMartWriteNameAndIdAt(struct ListMenuItem *list, u16 index, u8 *d
     list->index = index;
 }
 
+static void DrawTMShopLine(const u8 *line, u8 row)
+{
+    BuyMenuPrint(5, FONT_SMALL, line, 2, 2 + 12 * row, 0, 0, TEXT_SKIP_DRAW, 0);
+}
+
 static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, struct ListMenu *list)
 {
     const u8 *description;
@@ -608,7 +614,8 @@ static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, s
     {
         FillWindowPixelBuffer(6, PIXEL_FILL(0));
         LoadTmHmNameInMart(item);
-        BuyMenuPrint(5, FONT_NORMAL, description, 2, 3, 1, 0, 0, 0);
+        TMCase_FormatDescription(description, DrawTMShopLine);
+        CopyWindowToVram(5, COPYWIN_GFX);
     }
 }
 
