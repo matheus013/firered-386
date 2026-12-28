@@ -331,3 +331,9 @@ Os scripts cobrem 21 das 21 espécies lendárias e míticas. As alternativas sel
 - Deoxys, nível 30. Após o resgate de Slateport e com o Rainbow Pass, busque o Aurora Ticket no primeiro andar do Centro Espacial. Embarque em Vermilion. Sete cenários por idioma, incluindo a viagem com bilhete preparado. O teste do triângulo começa diante da pedra e completa 11 interações. Foram testados o nocaute e, separadamente, o retorno em modo Normal com a marca de derrota preparada.
 
 As capturas usaram Master Ball em testes instrumentados. Os trechos foram validados separadamente e a campanha completa ainda precisa de uma passagem contínua.
+
+## Rota 114 e Desert Underpass
+
+Entre na casa do pesquisador de fósseis, atravesse o túnel e siga para leste. Quem escolheu Dome no Mt. Moon encontra Helix. Quem escolheu Helix encontra Dome. Sem a escolha de Kanto, a escavação aguarda. A mochila cheia preserva o item para outra tentativa e a coleta bem-sucedida impede uma segunda recompensa.
+
+O mGBA cobriu três transições preparadas em `test_fossil_dig.py` e cinco cenários em `test_underpass_fossil.py`. O NPC mudou de posição na casa. O teste de compatibilidade com o commit `870bffa4` sinaliza essa mudança. A expansão exige uma partida nova.

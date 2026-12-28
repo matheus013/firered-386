@@ -2907,3 +2907,14 @@ O mGBA gerou cinco pares de capturas isoladas em `output/markers/` sem o
 acompanhante. Foram conferidos Petalburg Woods, Ilex Forest, Rota 114 e
 ambos os lados da transição da Rota 26. Essa verificação do menu é separada
 dos testes de caminhada e Surf.
+
+## Integração de Johto e Hoenn na main
+
+**A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
+
+- A expansão registra 493 mapas e 1.397 saídas. A [Rota 114](map-audits/region-interiors.md) liga a casa do pesquisador ao túnel e ao Desert Underpass.
+- Elm e Birch indicam onde retomar a pesquisa na outra região. Ao concluir os dois arcos de pesquisa, os professores compartilham pistas de Jirachi e Mew. As pistas não alteram os requisitos dos [encontros](map-audits/legendary-access.md).
+- Pikachu, Chansey, Kangaskhan e Doduo ganharam [saltos nas curvas](FOLLOWER_CORNER.md).
+- A integração atualiza o código. A validação das duas campanhas em sequência e a publicação de uma nova versão permanecem pendentes.
+
+No mGBA, os relatórios dos professores passaram em 14 situações por idioma. O teste comparou o texto dos dois laboratórios em cinco etapas compartilhadas. Os 37 casos anteriores em PT-BR também passaram. A compilação integrada iniciou por 900 quadros. Os testes usam cenas preparadas. O histórico anterior à integração continua registrando as regras da época.

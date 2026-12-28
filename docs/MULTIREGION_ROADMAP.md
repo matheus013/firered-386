@@ -31,15 +31,10 @@ significa licença irrestrita. Nenhum desses recursos foi incorporado nesta etap
 
 ## Ordem de implementação
 
-### Isolamento e política de builds
+### Integração e publicação
 
-- Branch de trabalho: `codex/firered-johto-hoenn`, criada a partir do `main` local
-  em `be492c2`. Nenhum merge ou push para `main` nesta etapa.
-- Não gerar builds ROM/PC, releases ou atualizar downloads durante o inventário
-  e desenvolvimento inicial. Nesta fase executar apenas validadores de dados.
-- Antes da conclusão haverá necessidade de builds locais de validação; somente
-  nessa etapa, em diretório isolado, sem substituir builds distribuídas ou saves.
-- Publicar a versão final apenas após os critérios abaixo e revisão da integração.
+A expansão foi integrada à `main` a partir de `codex/firered-johto-hoenn`. O código inclui mapas, eventos e testes em desenvolvimento. A distribuição de uma nova versão depende da validação de novos saves, das campanhas e dos [testes de integração](TEST_CHECKLIST.md). Os testes no mGBA usam builds locais isoladas.
+
 - Não há workflows ativos em `.github/workflows` nesta branch após a retirada
   dos workflows HeartGold. O workflow aninhado do FireRed não é executado pelo GitHub.
 
@@ -153,8 +148,7 @@ Decisões de 08/11/2026:
 Somente `games/super-fire-red` permanece em `games/`. Super Z-A (incluindo ZA-MODS.md),
 Super HeartGold/SoulSilver e seus dois workflows foram movidos para
 `C:/Users/mathe/Documents/ChatGPT/archived-projects-2026-11-07/`.
-Não foram apagadas ROMs, saves externos nem outros worktrees. As remoções locais
-de arquivos rastreados são mantidas na branch de expansão; não alteram o main remoto.
+Não foram apagadas ROMs, saves externos nem outros worktrees. O histórico do projeto arquivado permanece acessível no Git pelo commit `789dc63c`.
 
 ### Interiores convertidos e exclusão de conteúdo doador
 
@@ -440,9 +434,9 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
 | Johto | 222 | 94 conexões direcionadas e 594 saídas. Trainer Hill na Rota 40. Trio da Burned Tower, Ho-Oh e Lugia. [Invasão e confrontos](map-audits/region-interiors.md#invasão-e-confrontos). [Missões e fazenda](map-audits/region-interiors.md#missões-e-fazenda). [Safari, Mt. Silver e Equipe Rocket](map-audits/region-interiors.md#safari-mt-silver-e-equipe-rocket) com percursos de ida e volta. [Cavernas e ilhas](map-audits/region-interiors.md#cavernas-e-ilhas) com quatro acessos pela Rota 41. [Ruínas de Alph e torres](map-audits/region-interiors.md#ruínas-de-alph-e-torres-de-ecruteak) validadas por percursos locais. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
-| Hoenn | 269 | 114 conexões de borda, 12 de mergulho e 798 saídas. Sky Pillar, Latios, Latias e as três ruínas dos Regis. Jagged Pass, os dois esconderijos, Groudon e Kyogre. [Teleférico e válvulas](map-audits/region-interiors.md#lago-teleférico-e-válvulas). [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
+| Hoenn | 271 | 114 conexões de borda, 12 de mergulho e 803 saídas. Sky Pillar, Latios, Latias e as três ruínas dos Regis. Jagged Pass, os dois esconderijos, Groudon e Kyogre. [Teleférico e válvulas](map-audits/region-interiors.md#lago-teleférico-e-válvulas). [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 491 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+Os 493 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
 (26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
@@ -563,7 +557,7 @@ mudanças de grupo, a reinstalação e a recusa quando faltam IDs de grupo.
 | 44 · Johto | 127 | 0 |
 | 45 · Interiores de Hoenn | 127 | 0 |
 | 46 · Interiores de Johto | 95 | 32 |
-| 47 · Interiores de Hoenn 2 | 16 | 111 |
+| 47 · Interiores de Hoenn 2 | 18 | 109 |
 
 ### Memória e restauração da tela
 

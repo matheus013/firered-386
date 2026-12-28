@@ -1,5 +1,16 @@
 # Checklist de testes — FireRed 386
 
+**A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
+
+## Integração em main
+
+- [ ] Completar Johto e Hoenn em ambas as ordens desde Vermilion, em saves contínuos, sem preparar flags.
+- [ ] Salvar e retomar partidas criadas na própria versão dentro e fora de interiores, incluindo a Rota 114.
+- [ ] Repetir a campanha em Hardcore com as restrições de captura e cura.
+- [ ] Conferir no mesmo save a disponibilidade das 386 espécies e as condições dos [21 eventos](map-audits/legendary-access.md).
+
+## Resultados por versão
+
 **v0.5.0-preview.4, 23/10/2026:** [interface e acesso ao editor](UI_REVIEW.md), com novos testes de limites em pixels, golpes expandidos/Fada e EVs desde o início no Normal. Resultados e SHA próprios em [games/super-fire-red/hack-data/ui_review_validation.json](../games/super-fire-red/hack-data/ui_review_validation.json). A documentação abaixo preserva os testes históricos de cada versão.
 
 **Prévia anterior v0.5.0-preview.3:** [validação da IA, golpes e interface](MODERNIZATION.md) e [revisão do PT-BR](PTBR_REVIEW.md). Validação anterior da v0.4.0-dev: [novas funcionalidades](FEATURE_TEST_RESULTS.md), com proveniência da ROM e limites. Os resultados antigos abaixo mantêm suas versões de referência. Campanha Normal/Hardcore sem assistência e VBA Link ainda pendentes.

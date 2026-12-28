@@ -1,6 +1,6 @@
 # Créditos de mapas e gráficos regionais
 
-Recursos de terceiros usados nos pilotos de Johto e Hoenn (branch `codex/firered-johto-hoenn`).
+Recursos de terceiros usados nos pilotos de Johto e Hoenn integrados à `main`.
 Pokémon e seus mapas originais pertencem aos respectivos titulares; este é um projeto de fãs,
 sem afiliação oficial.
 

@@ -1,5 +1,7 @@
 # Validação das funcionalidades — v0.4.0-dev
 
+**A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
+
 Executada em 22/10/2026 com a ROM SHA-256 `881869fbaa37abe13becbb071759ff1225984910fdb410d11818e88b56a0990d`. As sete etapas da suíte de funcionalidades passaram; o binário de produção ficou congelado durante a execução. [Resultados estruturados](../games/super-fire-red/hack-data/feature_tests/features.json).
 
 | Área | Verificação e resultado |

@@ -1,5 +1,7 @@
 # Campanha e pós-jogo — testes assistidos da v0.3.1-dev
 
+**A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
+
 **Resultado: os marcos testados passaram em cenários assistidos. Uma campanha normal completa e uma tentativa Hardcore completa ainda não estão homologadas.**
 
 Auditoria de 21/10/2026, ROM de referência SHA-256 `d880845011b29532abf333cc082da02b20eee97cf9f7767fe5fd61acf3b55cf8`. Foram aprovados **114 checkpoints**: 30 de eventos da história, 81 na sequência de líderes/Liga/Sevii/opcionais/Torre e três confrontos adicionais do rival. Não foi exigida a captura dos 386, conforme a escolha do usuário.
