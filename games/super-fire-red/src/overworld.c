@@ -1458,6 +1458,8 @@ void CB1_Overworld(void)
     }
 }
 
+void UpdatePartyFollower(bool8 gameplay);
+
 static void OverworldBasic(void)
 {
     ScriptContext_RunScript();
@@ -1466,6 +1468,8 @@ static void OverworldBasic(void)
     CameraUpdate();
     SetQuestLogEvent_Arrived();
     UpdateCameraPanning();
+    UpdatePartyFollower(gMain.callback2 == CB2_Overworld && gMain.callback1 == CB1_Overworld
+                        && gQuestLogState != QL_STATE_PLAYBACK && QL_GetPlaybackState() != QL_PLAYBACK_STATE_RUNNING);
     BuildOamBuffer();
     UpdatePaletteFade();
     UpdateTilesetAnimations();
