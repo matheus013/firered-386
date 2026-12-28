@@ -2011,3 +2011,36 @@ const struct Tileset gTileset_HoennPilotAquabase =
     .metatileAttributes = gMetatileAttributes_HoennPilotAquabase,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotRuins =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotRuins,
+    .palettes = gTilesetPalettes_HoennPilotRuins,
+    .metatiles = gMetatiles_HoennPilotRuins,
+    .metatileAttributes = gMetatileAttributes_HoennPilotRuins,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_JohtoHall,
+    .palettes = gTilesetPalettes_JohtoHill,
+    .metatiles = gMetatiles_JohtoHall,
+    .metatileAttributes = gMetatileAttributes_JohtoHall,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoHill =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoHill,
+    .palettes = gTilesetPalettes_JohtoHill,
+    .metatiles = gMetatiles_JohtoHill,
+    .metatileAttributes = gMetatileAttributes_JohtoHill,
+    .callback = NULL,
+};

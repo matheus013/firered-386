@@ -29,7 +29,7 @@ def install(game, hns):
                                       x=x, y=y, movement_type='MOVEMENT_TYPE_FACE_DOWN',
                                       script=data['name'] + '_Talk')]
         if outside == 'Route40':
-            # Trainer Hill is absent. Do not strand the player north of the gate.
+            # A fresh install has no northern destination yet. Restore it below on upgrades.
             route = maps/'Johto_Route40/map.json'
             shore = json.loads(route.read_bytes())
             shore['warp_events'] = [w for w in shore['warp_events']
@@ -39,6 +39,9 @@ def install(game, hns):
         else:
             data['music'] = 'MUS_MT_MOON'
         save(path, data)
+    if (maps/'Johto_TrainerHill_Entrance/map.json').exists():
+        from install_trainer_hill import install as install_hill
+        install_hill(game, hns)
 
 
 if __name__ == '__main__':

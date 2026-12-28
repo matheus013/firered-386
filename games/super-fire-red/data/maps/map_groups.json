@@ -1196,7 +1196,13 @@
     "Johto_Route34_DayCare",
     "Johto_Gate_Route40_TrainerHill_Courtyard",
     "Johto_EmbeddedTower",
-    "Johto_TohjoFalls_GiovanniRoom"
+    "Johto_TohjoFalls_GiovanniRoom",
+    "Johto_TrainerHill_Entrance",
+    "Johto_TrainerHill_1F",
+    "Johto_TrainerHill_2F",
+    "Johto_TrainerHill_3F",
+    "Johto_TrainerHill_4F",
+    "Johto_TrainerHill_Roof"
   ],
   "gMapGroup_HoennInteriors_2": [
     "Hoenn_MagmaHideout_2F_1R",
@@ -1207,6 +1213,9 @@
     "Hoenn_MagmaHideout_3F_3R",
     "Hoenn_MagmaHideout_4F",
     "Hoenn_AquaHideout_B1F",
-    "Hoenn_AquaHideout_B2F"
+    "Hoenn_AquaHideout_B2F",
+    "Hoenn_DesertRuins",
+    "Hoenn_IslandCave",
+    "Hoenn_AncientTomb"
   ]
 }

@@ -18,7 +18,7 @@ def visit(entry, baseline):
     outside, room = "MAP_JOHTO_" + area, "MAP_JOHTO_" + house
     if baseline:
         return [(outside, x, y)]
-    target = 3 if area == "ROUTE40" else ry - 1
+    target = 2 if area == "ROUTE40" else ry - 1
     return [(outside, x, y),
             *(("UP", room, rx, h) for h in range(ry, target - 1, -1)),
             *(("DOWN", room, rx, h) for h in range(target + 1, ry + 1)),
@@ -26,8 +26,9 @@ def visit(entry, baseline):
 
 
 TALK = """
-    if (sCoastIndex == sStops[gPilotCase - 1] + (gPilotCase == 1 ? 7 : 3) && sCoastFrames < 320)
+    if (sCoastIndex == sStops[gPilotCase - 1] + (gPilotCase == 1 ? 8 : 3) && sCoastFrames < 320)
     {
+        if (gPilotCase == 1 && sCoastFrames == 1) gPilotKeys = DPAD_RIGHT;
         if (sCoastFrames == 25) gPilotKeys = A_BUTTON;
         if (sCoastFrames == 180)
         {

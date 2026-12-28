@@ -395,6 +395,13 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_ROUTE111_WINSTRATE_FAMILYS_HOUSE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 29,
+      "y": 87,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_DESERT_RUINS",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

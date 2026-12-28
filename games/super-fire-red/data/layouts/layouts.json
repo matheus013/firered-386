@@ -8634,6 +8634,114 @@
       "blockdata_filepath": "data/layouts/Hoenn_AquaHideout_B2F/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_DESERT_RUINS",
+      "name": "Hoenn_DesertRuins_Layout",
+      "width": 17,
+      "height": 33,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotRuins",
+      "border_filepath": "data/layouts/Hoenn_DesertRuins/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_DesertRuins/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_ISLAND_CAVE",
+      "name": "Hoenn_IslandCave_Layout",
+      "width": 17,
+      "height": 33,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotRuins",
+      "border_filepath": "data/layouts/Hoenn_IslandCave/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_IslandCave/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_ANCIENT_TOMB",
+      "name": "Hoenn_AncientTomb_Layout",
+      "width": 17,
+      "height": 33,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotRuins",
+      "border_filepath": "data/layouts/Hoenn_AncientTomb/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_AncientTomb/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_TRAINER_HILL_ENTRANCE",
+      "name": "Johto_TrainerHill_Entrance_Layout",
+      "width": 19,
+      "height": 17,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoHall",
+      "secondary_tileset": "gTileset_JohtoHill",
+      "border_filepath": "data/layouts/Johto_TrainerHill_Entrance/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TrainerHill_Entrance/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_TRAINER_HILL_1F",
+      "name": "Johto_TrainerHill_1F_Layout",
+      "width": 16,
+      "height": 21,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoHall",
+      "secondary_tileset": "gTileset_JohtoHill",
+      "border_filepath": "data/layouts/Johto_TrainerHill_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TrainerHill_1F/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_TRAINER_HILL_2F",
+      "name": "Johto_TrainerHill_2F_Layout",
+      "width": 16,
+      "height": 21,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoHall",
+      "secondary_tileset": "gTileset_JohtoHill",
+      "border_filepath": "data/layouts/Johto_TrainerHill_2F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TrainerHill_2F/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_TRAINER_HILL_3F",
+      "name": "Johto_TrainerHill_3F_Layout",
+      "width": 16,
+      "height": 21,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoHall",
+      "secondary_tileset": "gTileset_JohtoHill",
+      "border_filepath": "data/layouts/Johto_TrainerHill_3F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TrainerHill_3F/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_TRAINER_HILL_4F",
+      "name": "Johto_TrainerHill_4F_Layout",
+      "width": 16,
+      "height": 21,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoHall",
+      "secondary_tileset": "gTileset_JohtoHill",
+      "border_filepath": "data/layouts/Johto_TrainerHill_4F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TrainerHill_4F/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_TRAINER_HILL_ROOF",
+      "name": "Johto_TrainerHill_Roof_Layout",
+      "width": 25,
+      "height": 16,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoHall",
+      "secondary_tileset": "gTileset_JohtoHill",
+      "border_filepath": "data/layouts/Johto_TrainerHill_Roof/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TrainerHill_Roof/map.bin"
     }
   ]
 }

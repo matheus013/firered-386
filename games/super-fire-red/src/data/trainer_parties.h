@@ -19749,3 +19749,23 @@ static const struct TrainerMonNoItemDefaultMoves sParty_HoennMagmaScout[] = {
     { .iv = 160, .lvl = 81, .species = SPECIES_CAMERUPT },
     { .iv = 160, .lvl = 81, .species = SPECIES_MIGHTYENA },
 };
+
+static const struct TrainerMonNoItemDefaultMoves sParty_JohtoHill1[] = {
+    { .iv = 160, .lvl = 79, .species = SPECIES_SWELLOW },
+    { .iv = 160, .lvl = 79, .species = SPECIES_DONPHAN },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_JohtoHill2[] = {
+    { .iv = 160, .lvl = 80, .species = SPECIES_RAICHU },
+    { .iv = 160, .lvl = 80, .species = SPECIES_GYARADOS },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_JohtoHill3[] = {
+    { .iv = 160, .lvl = 81, .species = SPECIES_TORKOAL },
+    { .iv = 160, .lvl = 81, .species = SPECIES_SHIFTRY },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_JohtoHill4[] = {
+    { .iv = 160, .lvl = 82, .species = SPECIES_METAGROSS },
+    { .iv = 160, .lvl = 82, .species = SPECIES_SALAMENCE },
+};

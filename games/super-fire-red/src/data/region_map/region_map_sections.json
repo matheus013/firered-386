@@ -556,13 +556,28 @@
       "id": "MAPSEC_SCORCHED_SLAB"
     },
     {
-      "id": "MAPSEC_ISLAND_CAVE"
+      "id": "MAPSEC_ISLAND_CAVE",
+      "hoenn_name": "ISLAND CAVE",
+      "hoenn_x": 0,
+      "hoenn_y": 10,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
-      "id": "MAPSEC_DESERT_RUINS"
+      "id": "MAPSEC_DESERT_RUINS",
+      "hoenn_name": "DESERT RUINS",
+      "hoenn_x": 8,
+      "hoenn_y": 3,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
-      "id": "MAPSEC_ANCIENT_TOMB"
+      "id": "MAPSEC_ANCIENT_TOMB",
+      "hoenn_name": "ANCIENT TOMB",
+      "hoenn_x": 13,
+      "hoenn_y": 2,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
       "id": "MAPSEC_INSIDE_OF_TRUCK"

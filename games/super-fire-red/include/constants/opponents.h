@@ -1076,7 +1076,12 @@
 #define TRAINER_HOENN_AQUA_SCOUT                          1010
 #define TRAINER_HOENN_MAGMA_SCOUT                         1011
 
-#define NUM_TRAINERS                             1012
+#define TRAINER_JOHTO_HILL_1                            1012
+#define TRAINER_JOHTO_HILL_2                            1013
+#define TRAINER_JOHTO_HILL_3                            1014
+#define TRAINER_JOHTO_HILL_4                            1015
+
+#define NUM_TRAINERS                             1016
 #define MAX_TRAINERS_COUNT                       768
 // Ids from MAX_TRAINERS_COUNT up keep their flags in EXTRA_TRAINER_FLAGS_START, then EXTRA_TRAINER_FLAGS_2_START
 // (constants/flags.h); NUM_TRAINERS must fit in MAX_TRAINERS_COUNT + 216 + 67 = 1051, checked in battle_setup.c.
