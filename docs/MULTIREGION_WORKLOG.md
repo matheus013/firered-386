@@ -2889,3 +2889,21 @@ movimentos com Repel e em 514 com 22 vitórias (9 treinadores e 13 selvagens).
 A equipe e o acesso a Surf foram preparados. A [persistência do Rare
 Candy](ROUTE108_HIDDEN_ITEM.md) passou após salvar e continuar na Rota 108.
 Na Rota 109 há evidência de coleta de seis itens, sem recarga individual.
+
+## Marcador de posição e cobertura de rotas
+
+A contagem por número de rota considera 26 a 48 em Johto e 101 a 134
+em Hoenn. Johto tem 20 de 23 e Hoenn tem 23 de 34. São 43 de 57 (75,4%).
+A metade norte da Rota 26 não acrescenta uma rota. A métrica exclui cidades,
+interiores, cavernas, eventos e testes de acesso. Não mede a campanha.
+
+A projeção do marcador foi verificada nas 197.621 coordenadas dos 136 mapas
+registrados com `scripts/test_region_markers.py`. As duas metades da Rota 26
+compartilham a mesma faixa vertical. Em Ilex Forest, Dark Cave e Rota 114,
+o marcador evita células externas ao contorno do local. Petalburg Woods
+e Rusturf Tunnel usam a posição correspondente nas Rotas 104 e 116.
+
+O mGBA gerou cinco pares de capturas isoladas em `output/markers/` sem o
+acompanhante. Foram conferidos Petalburg Woods, Ilex Forest, Rota 114 e
+ambos os lados da transição da Rota 26. Essa verificação do menu é separada
+dos testes de caminhada e Surf.

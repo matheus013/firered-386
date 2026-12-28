@@ -3562,6 +3562,47 @@ static void ScrollRegionMapPage(s8 delta)
     }
 }
 
+static u8 GetPageMapSection(u8 whichMap, u8 layer, s16 y, s16 x);
+
+// A section's bounding rectangle may include ocean or a neighbouring section.
+// Single-cell overlays (Petalburg Woods and Rusturf Tunnel) use Emerald's
+// explicit position on the underlying route.
+static void PositionPlayerOnPage(u8 region, u16 mapsec, u16 width, u16 height, u16 x, u16 y)
+{
+    u16 left, top, w, h, i, j, best = 0xFFFF;
+    if (region == REGIONMAP_HOENN)
+    {
+        left = sHoennMapSectionTopLeftCorners[mapsec][0];
+        top = sHoennMapSectionTopLeftCorners[mapsec][1];
+        w = sHoennMapSectionDimensions[mapsec][0];
+        h = sHoennMapSectionDimensions[mapsec][1];
+    }
+    else
+    {
+        left = sMapSectionTopLeftCorners[mapsec - KANTO_MAPSEC_START][0];
+        top = sMapSectionTopLeftCorners[mapsec - KANTO_MAPSEC_START][1];
+        w = sMapSectionDimensions[mapsec - KANTO_MAPSEC_START][0];
+        h = sMapSectionDimensions[mapsec - KANTO_MAPSEC_START][1];
+    }
+    x = width ? (u32)x * w / width : 0;
+    y = height ? (u32)y * h / height : 0;
+    sMapCursor->x = left - GetRegionMapScroll(region);
+    sMapCursor->y = top;
+    for (j = 0; j < h; j++)
+    {
+        for (i = 0; i < w; i++)
+        {
+            u16 distance = (i > x ? i - x : x - i) + (j > y ? j - y : y - j);
+            if (distance < best && GetPageMapSection(region, LAYER_MAP, top + j, left + i) == mapsec)
+            {
+                sMapCursor->x = left + i - GetRegionMapScroll(region);
+                sMapCursor->y = top + j;
+                best = distance;
+            }
+        }
+    }
+}
+
 static void GetPlayerPositionOnRegionMap(void)
 {
     u16 width;
@@ -3572,6 +3613,31 @@ static void GetPlayerPositionOnRegionMap(void)
 
     const struct MapHeader * mapHeader;
     struct WarpData * warp;
+
+    // The expansion pages include their own cave and forest sections. The
+    // escape warp would incorrectly point at the last outdoor entrance.
+    if (IsRegionMapPage(GetRegionMapPlayerIsOn()))
+    {
+        height = gMapHeader.mapLayout->height;
+        y = gSaveBlock1Ptr->pos.y;
+        // The two vertically connected Route 26 layouts share a single strip.
+        if (gMapHeader.regionMapSectionId == MAPSEC_ROUTE_26)
+        {
+            if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_ROUTE26))
+            {
+                mapHeader = Overworld_GetMapHeaderByGroupAndId(MAP(MAP_JOHTO_ROUTE26NORTH));
+                y += mapHeader->mapLayout->height;
+            }
+            else
+            {
+                mapHeader = Overworld_GetMapHeaderByGroupAndId(MAP(MAP_JOHTO_ROUTE26));
+            }
+            height += mapHeader->mapLayout->height;
+        }
+        PositionPlayerOnPage(GetRegionMapPlayerIsOn(), gMapHeader.regionMapSectionId,
+                             gMapHeader.mapLayout->width, height, gSaveBlock1Ptr->pos.x, y);
+        return;
+    }
 
     switch (GetMapTypeByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
     {
@@ -3623,40 +3689,6 @@ static void GetPlayerPositionOnRegionMap(void)
         break;
     }
 
-    if (IsRegionMapPage(GetRegionMapPlayerIsOn()))
-    {
-        u16 mapsec = sMapCursor->selectedMapsec, left, top, w, h;
-        if (mapsec < KANTO_MAPSEC_START)
-        {
-            left = sHoennMapSectionTopLeftCorners[mapsec][0], top = sHoennMapSectionTopLeftCorners[mapsec][1];
-            w = sHoennMapSectionDimensions[mapsec][0], h = sHoennMapSectionDimensions[mapsec][1];
-        }
-        else
-        {
-            left = sMapSectionTopLeftCorners[mapsec - KANTO_MAPSEC_START][0], top = sMapSectionTopLeftCorners[mapsec - KANTO_MAPSEC_START][1];
-            w = sMapSectionDimensions[mapsec - KANTO_MAPSEC_START][0], h = sMapSectionDimensions[mapsec - KANTO_MAPSEC_START][1];
-        }
-        if (w == 0)
-            w = 1;
-        if (h == 0)
-            h = 1;
-        divisor = width / w;
-        x /= divisor ? divisor : 1;
-        if (x >= w)
-            x = w - 1;
-        divisor = height / h;
-        y /= divisor ? divisor : 1;
-        if (y >= h)
-            y = h - 1;
-        // Page column -> screen column (InitRegionMapType scrolled the page to this section).
-        sMapCursor->x = left + x - GetRegionMapScroll(GetRegionMapPlayerIsOn());
-        if (sMapCursor->x < 0)
-            sMapCursor->x = 0;
-        if (sMapCursor->x >= MAP_VISIBLE_COLUMNS)
-            sMapCursor->x = MAP_VISIBLE_COLUMNS - 1;
-        sMapCursor->y = top + y;
-        return;
-    }
     // Off-map regions start the cursor on Pallet Town instead of indexing outside the section tables.
     if (!IsMapsecOnRegionMaps(sMapCursor->selectedMapsec))
     {

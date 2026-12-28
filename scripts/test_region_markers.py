@@ -1,0 +1,136 @@
+"""Exercise the GBA marker projection against every registered expansion map."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+GAME = Path(__file__).resolve().parents[1] / 'games/super-fire-red'
+DATA = GAME / 'src/data/region_map'
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def cases():
+    groups = read(GAME / 'data/maps/map_groups.json')
+    layouts = {e['id']: e for e in read(GAME / 'data/layouts/layouts.json')['layouts'] if 'id' in e}
+    sections = {e['id']: e for e in read(DATA / 'region_map_sections.json')['map_sections']}
+    for group in groups['group_order']:
+        for name in groups[group]:
+            if not name.startswith(('Hoenn_', 'Johto_')):
+                continue
+            m = read(GAME / f'data/maps/{name}/map.json')
+            sec = sections[m['region_map_section']]
+            prefix = 'hoenn_' if name.startswith('Hoenn_') else ''
+            box = [sec[prefix + key] for key in ('x', 'y', 'width', 'height')]
+            layout = layouts[m['layout']]
+            yield name, sec['id'], box, layout['width'], layout['height']
+
+
+class RegionMarkers(unittest.TestCase):
+    def test_section_positions(self):
+        overlays = {'MAPSEC_PETALBURG_WOODS': [0, 8, 1, 1],
+                    'MAPSEC_RUSTURF_TUNNEL': [2, 5, 1, 1]}
+        for name, section, box, width, height in cases():
+            x, y, w, h = box
+            self.assertTrue(min(w, h, width, height) > 0, name)
+            region = name.split('_')[0].lower()
+            grid = [line.strip(' {},').split(', ') for line in
+                    (DATA / f'region_map_layout_{region}.h').read_text().splitlines()
+                    if line.startswith('    {')]
+            if section in overlays:
+                self.assertEqual(box, overlays[section])
+                self.assertIn(grid[y][x], ('MAPSEC_ROUTE_104', 'MAPSEC_ROUTE_116'))
+            else:
+                points = [(i, j) for j, row in enumerate(grid) for i, s in enumerate(row) if s == section]
+                self.assertTrue(points, name)
+                self.assertTrue(all(x <= i < x+w and y <= j < y+h for i, j in points), name)
+
+    @unittest.skipUnless(shutil.which('gcc'), 'host gcc required')
+    def test_compiled_projection(self):
+        source = (GAME / 'src/region_map.c').read_text()
+        project = source[source.index('static void PositionPlayerOnPage('):]
+        project = project[:project.index('\n}') + 2]
+        route26 = source[source.index('        if (gMapHeader.regionMapSectionId == MAPSEC_ROUTE_26)'):]
+        route26 = route26[:route26.index('        PositionPlayerOnPage(')]
+        maps = list(cases())
+        heights = {name: height for name, _, _, _, height in maps}
+        ids = [e['id'] for e in read(DATA / 'region_map_sections.json')['map_sections']]
+        if 'MAPSEC_NONE' not in ids:
+            ids.append('MAPSEC_NONE')
+        harness = """
+#include <assert.h>
+#include <stdint.h>
+typedef uint8_t u8;
+typedef uint16_t u16;
+typedef uint32_t u32;
+enum { REGIONMAP_HOENN, REGIONMAP_JOHTO, LAYER_MAP, MAP_HEIGHT=15 };
+enum { """ + ','.join(ids) + """ };
+#define KANTO_MAPSEC_START MAPSEC_PALLET_TOWN
+#include "region_map_layout_hoenn.h"
+#include "region_map_layout_johto.h"
+static struct { int x,y; } cursor, *sMapCursor = &cursor;
+static u16 sHoennMapSectionTopLeftCorners[256][2], sHoennMapSectionDimensions[256][2];
+static u16 sMapSectionTopLeftCorners[256][2], sMapSectionDimensions[256][2];
+static int scroll;
+static int GetRegionMapScroll(int region) { return scroll; }
+static int GetPageMapSection(int region,int layer,int y,int x) {
+    assert(y>=0 && y<15);
+    assert(x>=0 && x<(region==REGIONMAP_HOENN ? REGIONMAP_HOENN_WIDTH : REGIONMAP_JOHTO_WIDTH));
+    return region==REGIONMAP_HOENN ? sRegionMapSections_Hoenn[y][x] : sRegionMapSections_Johto[y][x];
+}
+""" + project + """
+#define MAP_NUM(n) (n)
+#define MAP(n) (n)
+#define Overworld_GetMapHeaderByGroupAndId(n) (&headers[n])
+enum { MAP_JOHTO_ROUTE26, MAP_JOHTO_ROUTE26NORTH };
+static struct Layout { int height; } layouts[2];
+static struct Header { struct Layout *mapLayout; int regionMapSectionId; } headers[2],gMapHeader;
+static struct Save { struct { int mapNum; } location; } save, *gSaveBlock1Ptr=&save;
+static void check(int region,int section,int left,int top,int w,int h,int width,int mapHeight,int north) {
+    int hoenn=region==REGIONMAP_HOENN;
+    int index=hoenn ? section : section-KANTO_MAPSEC_START;
+    int limit=(hoenn ? REGIONMAP_HOENN_WIDTH : REGIONMAP_JOHTO_WIDTH)-22;
+    u16 *pos=(hoenn ? sHoennMapSectionTopLeftCorners : sMapSectionTopLeftCorners)[index];
+    u16 *size=(hoenn ? sHoennMapSectionDimensions : sMapSectionDimensions)[index];
+    pos[0]=left; pos[1]=top; size[0]=w; size[1]=h;
+    scroll=left<11 ? 0 : left-11>limit ? limit : left-11;
+    gMapHeader.regionMapSectionId=section;
+    save.location.mapNum=north;
+    for(int row=0;row<mapHeight;row++) for(int x=0;x<width;x++) {
+        int y=row, height=mapHeight;
+        struct Header *mapHeader;
+""" + route26 + """
+        PositionPlayerOnPage(region,section,width,height,x,y);
+        assert(cursor.x>=0 && cursor.x<22);
+        if(section==MAPSEC_ROUTE_26) {
+            int offset=north ? 0 : layouts[1].height;
+            assert(cursor.y==top+(row+offset)*h/(layouts[0].height+layouts[1].height));
+        }
+        int tile=GetPageMapSection(region,LAYER_MAP,cursor.y,cursor.x+scroll);
+        if(section==MAPSEC_PETALBURG_WOODS) assert(tile==MAPSEC_ROUTE_104);
+        else if(section==MAPSEC_RUSTURF_TUNNEL) assert(tile==MAPSEC_ROUTE_116);
+        else assert(tile==section);
+    }
+}
+int main(void) {
+"""
+        for i, name in enumerate(('Johto_Route26', 'Johto_Route26North')):
+            harness += f'layouts[{i}].height={heights[name]};headers[{i}].mapLayout=&layouts[{i}];\n'
+        for name, section, box, width, height in maps:
+            region = name.split('_')[0].upper()
+            north = int(name == 'Johto_Route26North')
+            harness += f'check(REGIONMAP_{region},{section},{",".join(map(str, box))},{width},{height},{north});\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = Path(tmp) / 'markers.exe'
+            subprocess.run(['gcc', '-x', 'c', '-', '-I', str(DATA), '-o', str(exe)],
+                           text=True, input=harness + 'return 0;}\n', check=True)
+            subprocess.run([str(exe)], cwd=tmp, check=True)
+
+
+if __name__ == '__main__':
+    unittest.main()
