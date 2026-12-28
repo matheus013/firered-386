@@ -40,7 +40,13 @@ Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object1_Later::
 	goto_if_eq VAR_HOENN_STORY, 10, BirchCavern
 	goto_if_eq VAR_HOENN_STORY, 11, BirchPass
 	goto_if_eq VAR_HOENN_STORY, 12, BirchCoast
+	goto_if_eq VAR_HOENN_STORY, 13, BirchDepths
+	goto_if_eq VAR_HOENN_STORY, 14, BirchTide
 	goto_if_eq VAR_HOENN_STORY, 6, BirchPort
+	goto_if_lt VAR_HOENN_STORY, 15, Birch_DefaultResearch
+	goto_if_unset FLAG_0x8F5, BirchOrigin
+	goto_if_unset FLAG_0x8F6, BirchSea
+Birch_DefaultResearch:
 	msgbox Hoenn_LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait, MSGBOX_DEFAULT
 	release
 	end
@@ -225,6 +231,22 @@ BirchCoast::
 BirchCoast_Text_Hint::
 	.string "Look for the AQUA HIDEOUT\noff the coast of LILYCOVE.$"
 
+BirchDepths::
+	msgbox BirchDepths_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchDepths_Text_Hint::
+	.string "Go deeper into the MAGMA\nHIDEOUT on JAGGED PASS.$"
+
+BirchTide::
+	msgbox BirchTide_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchTide_Text_Hint::
+	.string "Search the inner rooms of the\nAQUA HIDEOUT by LILYCOVE.$"
+
 BirchPort::
 	msgbox BirchPort_Text_Hint, MSGBOX_DEFAULT
 	release
@@ -232,3 +254,19 @@ BirchPort::
 
 BirchPort_Text_Hint::
 	.string "Tell the navigator on 2F of\nthe shipyard about the beacon.$"
+
+BirchOrigin::
+	msgbox BirchOrigin_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchOrigin_Text_Hint::
+	.string "Look for GROUDON on B1F\nof the CAVE OF ORIGIN.$"
+
+BirchSea::
+	msgbox BirchSea_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchSea_Text_Hint::
+	.string "Look for KYOGRE deep inside\nSEAFLOOR CAVERN.$"

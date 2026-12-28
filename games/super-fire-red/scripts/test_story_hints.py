@@ -21,7 +21,7 @@ def main():
         parser.error('Use a disposable compiled copy with DEWFORD_ACTIVE unset')
     out = build / ('hints-pt' if args.ptbr else 'hints-en')
     out.mkdir(exist_ok=True)
-    paths = [[start, ('UP', *start)] for start in [ELM] * 10 + [BIRCH] * 10]
+    paths = [[start, ('UP', *start)] for start in [ELM] * 12 + [BIRCH] * 14]
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook = driver.replace_once(driver.HOOK, anchor, INPUT + anchor)
     setup = '#include "game_settings.h"\n' + driver.SETUP
@@ -41,7 +41,11 @@ def main():
     }
     if (gPilotCase >= 9) FlagSet(FLAG_0x8F3);
     if (gPilotCase >= 10) FlagSet(FLAG_0x8F4);
-    VarSet(VAR_HOENN_STORY, gPilotCase >= 11 ? gPilotCase - 7 : 4);
+    if (gPilotCase >= 11) FlagSet(FLAG_0x8F7);
+    if (gPilotCase >= 12) FlagSet(FLAG_0x8F8);
+    VarSet(VAR_HOENN_STORY, gPilotCase < 13 ? 4 : gPilotCase >= 24 ? 15 : gPilotCase - 9);
+    if (gPilotCase >= 25) FlagSet(FLAG_0x8F5);
+    if (gPilotCase >= 26) FlagSet(FLAG_0x8F6);
     FlagClear(FLAG_HIDE_HOENN_BIRCH_LAB_BIRCH);
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
 """
@@ -51,7 +55,7 @@ def main():
     setup = setup.rstrip().removesuffix('}') + config + '}\n'
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
         run_paths(build, out, paths)
-    for first, count in ((1, 10), (11, 10)):
+    for first, count in ((1, 12), (13, 14)):
         frames = {(out/f'sea-case{i}-step20.png').read_bytes() for i in range(first, first+count)}
         assert len(frames) == count, first
 

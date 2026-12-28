@@ -86,6 +86,8 @@ def professor_hints(script, source_map, index):
             10: ('BirchCavern', 'Dive on ROUTE 128. Search deep\\ninside SEAFLOOR CAVERN.'),
             11: ('BirchPass', 'Search JAGGED PASS for the\\nMAGMA HIDEOUT.'),
             12: ('BirchCoast', 'Look for the AQUA HIDEOUT\\noff the coast of LILYCOVE.'),
+            13: ('BirchDepths', 'Go deeper into the MAGMA\\nHIDEOUT on JAGGED PASS.'),
+            14: ('BirchTide', 'Search the inner rooms of the\\nAQUA HIDEOUT by LILYCOVE.'),
             6: ('BirchPort', 'Tell the navigator on 2F of\\nthe shipyard about the beacon.'),
         }
     else:
@@ -103,6 +105,8 @@ def professor_hints(script, source_map, index):
                   '\tgoto_if_unset FLAG_0x8F2, ElmBeasts\n'
                   '\tgoto_if_unset FLAG_0x8F3, ElmSummit\n'
                   '\tgoto_if_unset FLAG_0x8F4, ElmIsles\n'
+                  '\tgoto_if_unset FLAG_0x8F7, ElmFalls\n'
+                  '\tgoto_if_unset FLAG_0x8F8, ElmForest\n'
                   'Elm_DefaultResearch:\n')
         script += ('\nElmScout::\n\tmsgbox ElmScout_Text_Hint, MSGBOX_DEFAULT\n\trelease\n\tend\n'
                    '\nElmScout_Text_Hint::\n\t.string "Check the east studio on 5F\\nof the RADIO TOWER!$"\n'
@@ -110,13 +114,25 @@ def professor_hints(script, source_map, index):
                    '\nElmAdmin_Text_Hint::\n\t.string "The ROCKET ADMIN is still\\nin the east studio on 5F!$"\n')
         script += ('\nElmLake::\n\tmsgbox ElmLake_Text_Hint, MSGBOX_DEFAULT\n\trelease\n\tend\n'
                    '\nElmLake_Text_Hint::\n\t.string "Ask the old man on the south\\nshore of the LAKE OF RAGE.$"\n')
-        for label, message in (
+        objectives = (
             ('ElmBeasts', 'Face the three beasts on B1F\\nof the BURNED TOWER.'),
             ('ElmSummit', 'Look for HO-OH on the roof\\nof the BELL TOWER.'),
             ('ElmIsles', 'Search the WHIRL ISLANDS\\nfor LUGIA.'),
-        ):
-            script += (f'\n{label}::\n\tmsgbox {label}_Text_Hint, MSGBOX_DEFAULT\n\trelease\n\tend\n'
-                       f'\n{label}_Text_Hint::\n\t.string "{message}$"\n')
+            ('ElmFalls', 'Find the radio in a hidden\\nroom at TOHJO FALLS.'),
+            ('ElmForest', 'Visit the shrine in ILEX\\nFOREST to meet CELEBI.'),
+        )
+    else:
+        guard += ('\tgoto_if_lt VAR_HOENN_STORY, 15, Birch_DefaultResearch\n'
+                  '\tgoto_if_unset FLAG_0x8F5, BirchOrigin\n'
+                  '\tgoto_if_unset FLAG_0x8F6, BirchSea\n'
+                  'Birch_DefaultResearch:\n')
+        objectives = (
+            ('BirchOrigin', 'Look for GROUDON on B1F\\nof the CAVE OF ORIGIN.'),
+            ('BirchSea', 'Look for KYOGRE deep inside\\nSEAFLOOR CAVERN.'),
+        )
+    for label, message in objectives:
+        script += (f'\n{label}::\n\tmsgbox {label}_Text_Hint, MSGBOX_DEFAULT\n\trelease\n\tend\n'
+                   f'\n{label}_Text_Hint::\n\t.string "{message}$"\n')
     anchor = branch + '::\n'
     assert script.count(anchor) == 1
     return script.replace(anchor, anchor + guard)

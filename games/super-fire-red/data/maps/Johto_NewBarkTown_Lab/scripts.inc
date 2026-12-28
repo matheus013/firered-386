@@ -58,6 +58,8 @@ Johto_NewBarkTown_Lab_EventScript_Object1_Research::
 	goto_if_unset FLAG_0x8F2, ElmBeasts
 	goto_if_unset FLAG_0x8F3, ElmSummit
 	goto_if_unset FLAG_0x8F4, ElmIsles
+	goto_if_unset FLAG_0x8F7, ElmFalls
+	goto_if_unset FLAG_0x8F8, ElmForest
 Elm_DefaultResearch:
 	msgbox Johto_NewBarkTown_Lab_Text_ElmResearchAmbitions, MSGBOX_DEFAULT
 	release
@@ -475,3 +477,19 @@ ElmIsles::
 
 ElmIsles_Text_Hint::
 	.string "Search the WHIRL ISLANDS\nfor LUGIA.$"
+
+ElmFalls::
+	msgbox ElmFalls_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmFalls_Text_Hint::
+	.string "Find the radio in a hidden\nroom at TOHJO FALLS.$"
+
+ElmForest::
+	msgbox ElmForest_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmForest_Text_Hint::
+	.string "Visit the shrine in ILEX\nFOREST to meet CELEBI.$"
