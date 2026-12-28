@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Hoenn_SkyPillar_Top_Text_First': '{PLAYER} assinou o livro do cume!\nSKY PILLAR, acima da ROTA 131.',
+    'Hoenn_SkyPillar_Top_Text_Return': 'Seu nome continua aqui, {PLAYER}!\nPACIFIDLOG fica a oeste.',
     'VermilionCity_Text_RegionSailorDestinations': 'HOENN: LITTLEROOT TOWN\nJOHTO: NEW BARK TOWN',
     'Hoenn_LilycoveCity_LilycoveMuseum_1F_FantasyPainting_Text': 'Uma torre surge do mar.\nUma fita verde gira ao redor.',
     'Hoenn_LilycoveCity_LilycoveMuseum_1F_BerryPainting_Text': 'Uma tigela de frutas. Uma\ndelas tem uma mordidinha.',
