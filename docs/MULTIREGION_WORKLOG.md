@@ -2918,3 +2918,7 @@ dos testes de caminhada e Surf.
 - A integração atualiza o código. A validação das duas campanhas em sequência e a publicação de uma nova versão permanecem pendentes.
 
 No mGBA, os relatórios dos professores passaram em 14 situações por idioma. O teste comparou o texto dos dois laboratórios em cinco etapas compartilhadas. Os 37 casos anteriores em PT-BR também passaram. A compilação integrada iniciou por 900 quadros. Os testes usam cenas preparadas. O histórico anterior à integração continua registrando as regras da época.
+
+## Após a prévia v0.6.0-preview.1
+
+A [missão do farol, o diário de bordo e a Trick House](map-audits/region-interiors.md#farol-diário-de-bordo-e-trick-house) ampliaram os eventos de Johto e Hoenn. A Rota 110 ganhou dois interiores e seis saídas registradas. Quatro acompanhantes receberam ajustes nas curvas. O mGBA iniciou a compilação integrada por 900 quadros. A suíte regional local executou 58 testes, com 56 aprovados e dois ignorados. As campanhas completas continuam pendentes.

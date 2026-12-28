@@ -337,3 +337,9 @@ As capturas usaram Master Ball em testes instrumentados. Os trechos foram valida
 Entre na casa do pesquisador de fósseis, atravesse o túnel e siga para leste. Quem escolheu Dome no Mt. Moon encontra Helix. Quem escolheu Helix encontra Dome. Sem a escolha de Kanto, a escavação aguarda. A mochila cheia preserva o item para outra tentativa e a coleta bem-sucedida impede uma segunda recompensa.
 
 O mGBA cobriu três transições preparadas em `test_fossil_dig.py` e cinco cenários em `test_underpass_fossil.py`. O NPC mudou de posição na casa. O teste de compatibilidade com o commit `870bffa4` sinaliza essa mudança. A expansão exige uma partida nova.
+
+## Farol, diário de bordo e Trick House
+
+- **Johto.** No 3F do farol de Olivine, descubra por que a luz enfraqueceu. Procure a herbalista na casa a nordeste do ginásio de Cianwood e retorne ao farol. A missão registra o remédio sem ocupar a mochila. O quiz fica disponível após a entrega. O mGBA cobriu oito cenários por idioma em posições preparadas, sem testar a travessia marítima.
+- **Hoenn.** Após o resgate, fale com o navegador no 2F do estaleiro de Slateport. As quatro pistas acompanham a situação do passe, a pesquisa em Mossdeep, o embarque para Birth Island e o registro de Deoxys. O teste compara quatro telas de diálogo por idioma.
+- **Rota 110.** Na Trick House, entre pelo pergaminho atrás da mesa e procure o mestre no nordeste do labirinto. O PP Max é único. O teste `test_trick_walk.py` começa diante da entrada, chega ao mestre no passo 50 e retorna à rua no passo 100 sem reposicionar o jogador. Os diálogos e a recompensa foram testados à parte em cinco cenários, incluindo mochila cheia e revisita.

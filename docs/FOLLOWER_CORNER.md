@@ -338,3 +338,7 @@ Os valores se referem ao teste isolado, antes de outras alterações de memória
 ## Curvas com salto
 
 Pikachu, Chansey, Kangaskhan e Doduo iniciam a virada a seis pixels do destino em curvas de 90 graus. O salto acrescenta até dois pixels de altura visual. A posição de colisão continua seguindo o trajeto original. O teste `test_follower_corner.py --bank` verificou 16 amostras por espécie no mGBA e usou Pidgey como controle. A cobertura segue em 27 espécies com folhas direcionais e 359 com ícones.
+
+## Deslizamento nas curvas
+
+Lapras, Kabuto, Omanyte e Voltorb viram a oito pixels do destino e sobem um pixel ao deslizar pela curva. O mGBA verificou 16 amostras de movimento por espécie, com Pikachu como controle. A mudança usa as folhas direcionais existentes.
