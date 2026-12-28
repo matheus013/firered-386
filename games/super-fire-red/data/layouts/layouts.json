@@ -6846,6 +6846,18 @@
       "secondary_tileset": "gTileset_HoennPilotDepartmentStore",
       "border_filepath": "data/layouts/Hoenn_LilycoveCity_DepartmentStoreRooftop/border.bin",
       "blockdata_filepath": "data/layouts/Hoenn_LilycoveCity_DepartmentStoreRooftop/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_ROUTE30_MR_POKEMONS_HOUSE",
+      "name": "Johto_Route30_MrPokemonsHouse_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotHouseLab",
+      "border_filepath": "data/layouts/Johto_Route30_MrPokemonsHouse/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_Route30_MrPokemonsHouse/map.bin"
     }
   ]
 }

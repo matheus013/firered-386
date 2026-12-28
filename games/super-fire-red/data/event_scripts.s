@@ -682,6 +682,7 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_ReceptionGate/scripts.inc"
 	.include "data/maps/Johto_CliffEdgeGate/scripts.inc"
 	.include "data/maps/Johto_CliffEdgeCave/scripts.inc"
+	.include "data/maps/Johto_Route30_MrPokemonsHouse/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"

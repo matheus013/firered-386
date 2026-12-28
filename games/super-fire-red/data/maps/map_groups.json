@@ -918,7 +918,8 @@
     "Johto_Route48",
     "Johto_ReceptionGate",
     "Johto_CliffEdgeGate",
-    "Johto_CliffEdgeCave"
+    "Johto_CliffEdgeCave",
+    "Johto_Route30_MrPokemonsHouse"
   ],
   "gMapGroup_HoennInteriors": [
     "Hoenn_PacifidlogTown_House1",

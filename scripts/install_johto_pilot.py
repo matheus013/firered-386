@@ -380,6 +380,11 @@ def main():
         # Events come from install_pilot_events.py; a rerun of this installer keeps them.
         if (g / f'data/maps/{name}/map.json').exists():
             previous = json.loads((g / f'data/maps/{name}/map.json').read_text(encoding='utf-8'))
+            # Route 30 has a project-only interior, registered separately from the HNS map set.
+            if m == 'Route30':
+                for slot, door in enumerate(previous['warp_events']):
+                    if door['dest_map'] == 'MAP_JOHTO_ROUTE30_MR_POKEMONS_HOUSE':
+                        out['warp_events'].insert(slot, door)
             for key in ('object_events', 'coord_events', 'bg_events'):
                 out[key] = previous.get(key) or []
         (g / f'data/maps/{name}').mkdir(parents=True, exist_ok=True)

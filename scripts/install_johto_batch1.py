@@ -8,7 +8,7 @@ who sets the respawn, and a clerk with the HGSS Mart list of that town. Warps th
 
 Batch 1: Cherrygrove City (HNS only stocks Potion and Antidote there before the Pokedex; HGSS list used).
 Batch 2: Violet City (HGSS list without Flower Mail, which FireRed does not have).
-Houses, gyms, schools, towers, Mr. Pokemon's house and Dark Cave stay closed.
+Route 30 retains the separate entrance to Mr. Pokemon's house.
 """
 import argparse
 import json
@@ -25,7 +25,7 @@ TOWNS = [
      'mart': ['ITEM_POKE_BALL', 'ITEM_POTION', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL', 'ITEM_AWAKENING'],
      'heal': (47, 8), 'flag': 'FLAG_0x8C7',
      'closed': ['CherrygroveCity_House1', 'CherrygroveCity_House2', 'CherrygroveCity_House3', 'Route30_House',
-                'Route30_MrPokemonsHouse', 'DarkCave_SouthSide']},
+                'DarkCave_SouthSide']},
     {'town': 'VioletCity', 'doors': [((39, 45), 'PokemonCenter_1F'), ((16, 35), 'Mart')],
      'mart': ['ITEM_POKE_BALL', 'ITEM_POTION', 'ITEM_ESCAPE_ROPE', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL',
               'ITEM_AWAKENING', 'ITEM_X_DEFEND', 'ITEM_X_ATTACK', 'ITEM_X_SPEED'],

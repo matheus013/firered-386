@@ -13,6 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Johto_Route30_MrPokemonsHouse_Text_Visitor': 'Seu parceiro ainda está tímido.\nTentem caminhar juntos!',
+    'Johto_Route30_MrPokemonsHouse_Text_Partner': 'Seu parceiro anda no seu ritmo.\nA amizade está crescendo!',
+    'Johto_Route30_MrPokemonsHouse_Text_Close': 'Seu parceiro confia em você.\nQue belo time vocês formam!',
+    'Johto_Route30_MrPokemonsHouse_Text_Best': 'Amizade no máximo! Seu parceiro\nreconhece até seus passos.',
+    'Johto_Route30_MrPokemonsHouse_Text_Notes': 'Diário do Sr. Pokémon\nA amizade cresce nas caminhadas.',
+    'Johto_Route30_Text_Mailbox': 'Casa do Sr. Pokémon\nAvaliação de amizade',
     'Hoenn_RustboroCity_DevonCorp_1F_Text_Lobby': 'Amizade no segundo andar.\nFita de Esforço no terceiro.',
     'Hoenn_RustboroCity_DevonCorp_1F_Text_Training': 'Treine EVs com o cientista\nnos Centros Pokémon de HOENN.',
     'Hoenn_RustboroCity_DevonCorp_2F_Text_BondLow': 'Seu parceiro ainda tem receio.\nCaminhem juntos.',
@@ -226,7 +232,6 @@ PT = {
     'Johto_Route30_Text_YoungsterMikeyAfter': 'Virar um bom Treinador é bem difícil.' + P + 'Vou batalhar com outras pessoas para melhorar.',
     'Johto_Route30_Text_Sign': 'Route 30' + P + 'Violet City - Cherrygrove City',
     'Johto_Route30_Text_TrainerTips': 'Dicas para Treinadores' + P + 'Não roube os Pokémon dos outros!' + P + 'Poké Balls são só para jogar em Pokémon selvagens!',
-    'Johto_Route30_Text_Mailbox': 'Casa do Mr. Pokémon\nFechada para visitas.',
     'Johto_Route31_Text_BugCatcherWade1_Seen': 'Eu capturei um monte de Pokémon. Deixa eu batalhar com você!',
     'Johto_Route31_Text_BugCatcherWade1_Beaten': 'Aaaaah…',
     'Johto_Route31_Text_BugCatcherWade1_After': 'Dá para capturar Pokémon mesmo andando com seis.' + P + 'Se capturar mais um, ele vai direto para a sua Caixa.',
