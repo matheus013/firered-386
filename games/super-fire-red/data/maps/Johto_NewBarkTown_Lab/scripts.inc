@@ -46,6 +46,11 @@ Johto_NewBarkTown_Lab_EventScript_Object1_Choose::
 	end
 
 Johto_NewBarkTown_Lab_EventScript_Object1_Research::
+	goto_if_lt VAR_JOHTO_STORY, 3, Elm_DefaultResearch
+	goto_if_eq VAR_0x402D, 0, ElmRelay
+	goto_if_eq VAR_0x402D, 1, ElmTech
+	goto_if_eq VAR_0x402D, 2, ElmRadio
+Elm_DefaultResearch:
 	msgbox Johto_NewBarkTown_Lab_Text_ElmResearchAmbitions, MSGBOX_DEFAULT
 	release
 	end
@@ -390,3 +395,27 @@ Johto_NewBarkTown_Lab_Text_CrammedWithBooksOnPokemon::
 @ HNS_modern data/text/check_furniture.inc: Text_EmptyTrashCan
 Johto_NewBarkTown_Lab_Text_EmptyTrashCan::
 	.string "It's empty.$"
+
+ElmRelay::
+	msgbox ElmRelay_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmRelay_Text_Hint::
+	.string "Check the panel under the MART\nin MAHOGANY. I hear static!$"
+
+ElmTech::
+	msgbox ElmTech_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmTech_Text_Hint::
+	.string "Take the frequency to the\ntechnician on B3F.$"
+
+ElmRadio::
+	msgbox ElmRadio_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmRadio_Text_Hint::
+	.string "Visit the DJ on 5F of the\nRADIO TOWER in GOLDENROD.$"

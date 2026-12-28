@@ -1,0 +1,46 @@
+"""Ask both professors about three objectives and check their post-quest dialogue."""
+import argparse
+from pathlib import Path
+from unittest.mock import patch
+
+import test_dewford_journey as driver
+from test_hoenn_beacon import INPUT
+from test_victory_road import run_paths
+
+ELM = ('MAP_JOHTO_NEW_BARK_TOWN_LAB', 6, 4)
+BIRCH = ('MAP_HOENN_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB', 6, 5)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('build', type=Path)
+    parser.add_argument('--ptbr', action='store_true')
+    args = parser.parse_args()
+    build = args.build.resolve()
+    if build == driver.GAME or not (build/'pokefirered.elf').exists() or driver.ACTIVE:
+        parser.error('Use a disposable compiled copy with DEWFORD_ACTIVE unset')
+    out = build / ('hints-pt' if args.ptbr else 'hints-en')
+    out.mkdir(exist_ok=True)
+    paths = [[start, ('UP', *start)] for start in (ELM, BIRCH) for _ in range(4)]
+    anchor = '    if (arrived && field && surf == step->surfing)'
+    hook = driver.replace_once(driver.HOOK, anchor, INPUT + anchor)
+    setup = '#include "game_settings.h"\n' + driver.SETUP
+    config = """
+    VarSet(VAR_JOHTO_STORY, 3);
+    VarSet(VAR_0x402D, (gPilotCase - 1) % 4);
+    VarSet(VAR_HOENN_STORY, 4 + (gPilotCase - 1) % 4);
+    FlagClear(FLAG_HIDE_HOENN_BIRCH_LAB_BIRCH);
+    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
+"""
+    if args.ptbr:
+        config += '    GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);\n'
+    setup = driver.replace_once(setup, '    WarpIntoMap();', '    WarpIntoMap();\n' + config)
+    with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
+        run_paths(build, out, paths)
+    for first in (1, 5):
+        frames = {(out/f'sea-case{i}-step20.png').read_bytes() for i in range(first, first+4)}
+        assert len(frames) == 4, first
+
+
+if __name__ == '__main__':
+    main()

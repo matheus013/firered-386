@@ -60,7 +60,47 @@ def install_constants(game: Path):
             header.write_text(text.replace(line, line + added if 'flags' in header.name else added + line, 1), encoding='utf-8', newline='\n')
 
 
+def professor_hints(script, source_map, index):
+    """Let returning players ask their professor about the current objective."""
+    if index != 1:
+        return script
+    if source_map == 'NewBarkTown_Lab':
+        branch = 'Johto_NewBarkTown_Lab_EventScript_Object1_Research'
+        variable = 'VAR_0x402D'
+        guard = '\tgoto_if_lt VAR_JOHTO_STORY, 3, Elm_DefaultResearch\n'
+        hints = {
+            0: ('ElmRelay', 'Check the panel under the MART\\nin MAHOGANY. I hear static!'),
+            1: ('ElmTech', 'Take the frequency to the\\ntechnician on B3F.'),
+            2: ('ElmRadio', 'Visit the DJ on 5F of the\\nRADIO TOWER in GOLDENROD.'),
+        }
+    elif source_map == 'LittlerootTown_ProfessorBirchsLab':
+        branch = 'Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object1_Later'
+        variable = 'VAR_HOENN_STORY'
+        guard = ''
+        hints = {
+            4: ('BirchDevon', 'Ask at the DEVON front desk\\nin RUSTBORO CITY.'),
+            5: ('BirchStern', 'Find the engineer on 1F of\\nthe shipyard in SLATEPORT.'),
+            6: ('BirchPort', 'Tell the navigator on 2F of\\nthe shipyard about the beacon.'),
+        }
+    else:
+        return script
+    for stage, (label, message) in hints.items():
+        guard += f'\tgoto_if_eq {variable}, {stage}, {label}\n'
+        script += (f'\n{label}::\n\tmsgbox {label}_Text_Hint, MSGBOX_DEFAULT\n\trelease\n\tend\n'
+                   f'\n{label}_Text_Hint::\n\t.string "{message}$"\n')
+    if source_map == 'NewBarkTown_Lab':
+        guard += 'Elm_DefaultResearch:\n'
+    anchor = branch + '::\n'
+    assert script.count(anchor) == 1
+    return script.replace(anchor, anchor + guard)
+
+
 def object_script(source_map, index, name, text, local_id):
+    script = base_object_script(source_map, index, name, text, local_id)
+    return professor_hints(script, source_map, index) if script else script
+
+
+def base_object_script(source_map, index, name, text, local_id):
     """Script for a story object; text(label) brings in a source text, local_id(source index) its local id."""
     n = name
     if source_map in johto_pilot_story.OBJECTS:
@@ -123,7 +163,8 @@ def object_script(source_map, index, name, text, local_id):
         for starter, trainer in STARTERS:
             out.append(f'\n{s}_Vs{starter.title()}::\n\ttrainerbattle_no_intro {trainer}, {text("Route103_Text_MayDefeated")}\n\tgoto {s}_Beaten\n\tend\n')
         out.append(f'\n{s}_Beaten::\n\tsetvar VAR_HOENN_STORY, 4\n\tgoto {s}_After\n\tend\n\n'
-                   f'{s}_After::\n\tmsgbox {text("Route103_Text_MayTimeToHeadBack")}, MSGBOX_DEFAULT\n\trelease\n\tend\n')
+                   f'{s}_After::\n\tgoto_if_eq VAR_HOENN_STORY, 4, Hoenn_Beacon_May\n\tmsgbox {text("Route103_Text_MayTimeToHeadBack")}, MSGBOX_DEFAULT\n\trelease\n\tend\n')
+        out.append('\nHoenn_Beacon_May::\n\tmsgbox Hoenn_Beacon_Text_May, MSGBOX_DEFAULT\n\trelease\n\tend\n\nHoenn_Beacon_Text_May::\n\t.string "MAY: A beacon went dark! Ask at\\nDEVON in RUSTBORO CITY.$"\n')
         return ''.join(out)
     return None
 

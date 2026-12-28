@@ -32,6 +32,9 @@ Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object1::
 	end
 
 Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object1_Later::
+	goto_if_eq VAR_HOENN_STORY, 4, BirchDevon
+	goto_if_eq VAR_HOENN_STORY, 5, BirchStern
+	goto_if_eq VAR_HOENN_STORY, 6, BirchPort
 	msgbox Hoenn_LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait, MSGBOX_DEFAULT
 	release
 	end
@@ -151,3 +154,27 @@ Hoenn_LittlerootTown_ProfessorBirchsLab_Text_CrammedWithBooksOnPokemon::
 Hoenn_LittlerootTown_ProfessorBirchsLab_Text_PCUsedForResearch::
 	.string "It's a PC used for research.\n"
 	.string "Better not mess around with it.$"
+
+BirchDevon::
+	msgbox BirchDevon_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchDevon_Text_Hint::
+	.string "Ask at the DEVON front desk\nin RUSTBORO CITY.$"
+
+BirchStern::
+	msgbox BirchStern_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchStern_Text_Hint::
+	.string "Find the engineer on 1F of\nthe shipyard in SLATEPORT.$"
+
+BirchPort::
+	msgbox BirchPort_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchPort_Text_Hint::
+	.string "Tell the navigator on 2F of\nthe shipyard about the beacon.$"
