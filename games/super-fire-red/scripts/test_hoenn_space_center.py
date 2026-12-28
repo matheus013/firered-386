@@ -29,7 +29,10 @@ def plan():
     enter('UP', GROUND, 7, 9)
     walk('U7 R6')
     enter('UP', UPPER, 13, 2)
-    walk('D4 L6')
+    # Follow the aisle past the radio scientist to Jirachi's crystal.
+    walk('D1 L7')
+    steps[-1] = ('LEFT', 'MAP', UPPER, 6, 3, 0)
+    walk('R7 D3 L6')
     steps[-1] = ('LEFT', 'MAP', UPPER, 7, 6, 0)
     walk('R6 U4')
     enter('UP', GROUND, 13, 2)
@@ -49,7 +52,7 @@ def main():
     out = build / 'space'
     out.mkdir(exist_ok=True)
     steps = [] if args.baseline else plan()
-    shots = driver.instrument(build, steps, START, source=build)
+    shots = driver.instrument(build, steps, START, source=build if args.baseline else driver.GAME)
     run_cases(build, out, 1)
     match = re.search(r'case=1 stage=3 text=([0-9a-f]+)', (out/'emulator.log').read_text())
     if not match:

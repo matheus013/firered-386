@@ -63,9 +63,20 @@ for action in ('catch', 'hidden', 'flee', 'normal', 'hardcore'):
         after = 1 << bit if action in ('catch', 'hardcore') else mask
         REGI_CASES.append(('MAP_HOENN_' + site, 8, 8, 0, mask, 0 if mask else species, after))
 
+OBSERVATORY = ('MAP_HOENN_MOSSDEEP_CITY_SPACE_CENTER_2F', 6, 3)
+STAR_CASES = [
+    (*OBSERVATORY, 15, 1, 409, 3),  # available immediately after Rayquaza
+    (*OBSERVATORY, 15, 0, 0, 0),    # sky still covered
+    (*OBSERVATORY, 17, 3, 0, 3),    # already caught
+    (*OBSERVATORY, 16, 1, 409, 1),  # flee during the radio mission
+    (*OBSERVATORY, 17, 1, 409, 1),  # normal KO
+    (*OBSERVATORY, 17, 1, 409, 3),  # hardcore KO
+]
+
 CHECK = """
             static const u16 flags[] = {TEST_FLAGS};
             int i;
+            gPilotResult[18] = VarGet(VAR_HOENN_STORY);
             gPilotResult[17] = GetMonData(&gPlayerParty[1], MON_DATA_SPECIES) >> 8;
             for (i = 0; i < ARRAY_COUNT(flags); i++)
                 if (FlagGet(flags[i])) gPilotResult[13] |= 1 << i;
@@ -82,12 +93,18 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--regis', action='store_true', help='Check all three ruins')
     group.add_argument('--sky', action='store_true', help='Check Rayquaza, Latios and Latias')
+    group.add_argument('--star', action='store_true', help='Check Jirachi at the Space Center')
     args = parser.parse_args()
     cases = SKY_CASES if args.sky else CASES
     prefix = 'sky' if args.sky else 'weather'
     total = (3 if args.sky else 2) if args.baseline else len(cases)
     flee, knockout, hardcore = (11, 14, 17) if args.sky else (7, 9, 11)
     flag_ids = FLAGS
+    if args.star:
+        flag_ids = ['FLAG_0x8F9', 'FLAG_0x8FF']
+        cases, prefix = STAR_CASES, 'star'
+        total = 1 if args.baseline else len(cases)
+        flee, knockout, hardcore = 4, 5, 6
     if args.regis:
         if args.baseline:
             parser.error('Use test_regi_doors.py --baseline for the pre-expansion maps')
@@ -120,6 +137,8 @@ def main():
     attack = 'MOVE_ICE_BEAM' if args.sky else '(gPilotCase % 2 ? MOVE_ICE_BEAM : MOVE_THUNDERBOLT)'
     if args.regis:
         attack = 'MOVE_BRICK_BREAK'
+    if args.star:
+        attack = 'MOVE_FLAMETHROWER'
     setup = setup.replace('MOVE_SURF', f'(gPilotCase >= {knockout} ? {attack} : MOVE_SURF)')
     anchor = next(line for line in setup.splitlines() if 'SetWarpDestination(' in line)
     setup = driver.replace_once(setup, anchor, """
@@ -164,11 +183,13 @@ def main():
     finally:
         controller.write_text(original)
     records = re.findall(r'case=(\d+) stage=3 text=([0-9a-f]+)', (out/'emulator.log').read_text())
-    rows = [list(bytes.fromhex(raw)[:18]) for _, raw in records]
+    rows = [list(bytes.fromhex(raw)[:19]) for _, raw in records]
     print(rows)
     assert len(rows) == (total)
-    for i, (row, (_, x, y, _, before, species, after)) in enumerate(zip(rows, cases), 1):
+    for i, (row, (_, x, y, stage, before, species, after)) in enumerate(zip(rows, cases), 1):
         assert row[0] == 1 and row[4:8] == [x, y, 0, 0], i
+        if args.star:
+            assert row[18] == stage, (i, row)
         if args.baseline or not species:
             assert row[8] == 0 and row[13:16] == [before, 1, 0], i
         else:

@@ -31,3 +31,33 @@ SkyRelay_Text_Signal::
 
 SkyRelay_Text_Safe::
 	.string "All ships are in port. Our\nradio watch is finally over.$"
+
+Comet_Wish::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	goto_if_unset FLAG_0x8F9, Comet_Clouds
+	msgbox Comet_Text_Wish, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennStone_End
+	specialvar VAR_RESULT, IsPlayerPartyAndPokemonStorageFull
+	goto_if_eq VAR_RESULT, TRUE, HoennStone_Full
+	closemessage
+	special QuestLog_CutRecording
+	playmoncry SPECIES_JIRACHI, CRY_MODE_ENCOUNTER
+	waitmoncry
+	setwildbattle SPECIES_JIRACHI, 70
+	special StartLegendaryBattle
+	waitstate
+	call SkyStone_Check
+	setflag FLAG_0x8FF
+	removeobject VAR_LAST_TALKED
+	goto HoennStone_End
+
+Comet_Clouds::
+	msgbox Comet_Text_Clouds, MSGBOX_DEFAULT
+	goto HoennStone_End
+
+Comet_Text_Clouds::
+	.string "The comet is lost in the clouds.\nOnly RAYQUAZA can clear the sky.$"
+
+Comet_Text_Wish::
+	.string "The comet lights up a crystal!\nWish for JIRACHI to awaken?$"
