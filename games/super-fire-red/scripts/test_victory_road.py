@@ -36,9 +36,9 @@ def main():
 
 
 def run_paths(build, out, paths, baseline=False):
-    starts, steps, ends = [], [], []
+    starts, steps, ends, final_surf = [], [], [], []
     for path in paths:
-        name, x, y = path[0]
+        name, x, y = path[0][:3]
         starts.append(f'case {len(starts)+1}: SetWarpDestination(MAP_GROUP({name}), MAP_NUM({name}), -1, {x}, {y}); break;')
         for i, (key, name, x, y, *flags) in enumerate([('', *path[0]), *path[1:]], 1):
             surfing, = flags or [0]
@@ -47,6 +47,7 @@ def run_paths(build, out, paths, baseline=False):
             button = 'DPAD_' + key if key else '0'
             steps.append(f'{{{button}, MAP_GROUP({name}), MAP_NUM({name}), {x}, {y}, {surfing}, {i}}}')
         ends.append(len(steps))
+        final_surf.append(surfing)
     driver.instrument(build, [], source=build if baseline else driver.GAME)
     p = build / 'src/main.c'
     source = p.read_text()
@@ -69,7 +70,7 @@ def run_paths(build, out, paths, baseline=False):
     failures = []
     for i, (number, data) in enumerate(records):
         row = bytes.fromhex(data)
-        if int(number) != i+1 or int.from_bytes(row[:2], 'little') != ends[i] or row[7] or row[6]:
+        if int(number) != i+1 or int.from_bytes(row[:2], 'little') != ends[i] or row[7] or row[6] != final_surf[i]:
             failures.append((number, list(row[:8])))
     if len(records) != len(ends) or failures:
         raise RuntimeError((len(records), failures))
