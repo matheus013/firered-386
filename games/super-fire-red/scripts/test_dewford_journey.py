@@ -201,7 +201,7 @@ u16 GetTrainerFlagId(u16 trainerId);
 void CoastSetup(void)
 {
     u16 move = MOVE_SURF;
-    SetWarpDestination(MAP_GROUP(MAP_HOENN_DEWFORD_TOWN), MAP_NUM(MAP_HOENN_DEWFORD_TOWN), -1, 2, 11);
+    SetWarpDestination(MAP_GROUP(COAST_ORIGIN), MAP_NUM(COAST_ORIGIN), -1, COAST_X, COAST_Y);
     SetLastHealLocationWarp(HEAL_LOCATION_PALLET_TOWN);
     WarpIntoMap();
     CreateMon(&gPlayerParty[0], SPECIES_BLASTOISE, 100, 31, FALSE, 0, OT_ID_PLAYER_ID, 0);
@@ -249,8 +249,9 @@ def replace_once(source, old, new):
     return source.replace(old, new)
 
 
-def instrument(build, steps):
-    rows = ['{0, MAP_GROUP(MAP_HOENN_DEWFORD_TOWN), MAP_NUM(MAP_HOENN_DEWFORD_TOWN), 2, 11, 0, 1}']
+def instrument(build, steps, origin=('MAP_HOENN_DEWFORD_TOWN', 2, 11)):
+    location, x, y = origin
+    rows = [f'{{0, MAP_GROUP({location}), MAP_NUM({location}), {x}, {y}, 0, 1}}']
     shots = [0]
     for i, (key, mode, location, x, y, surf) in enumerate(steps, 1):
         shot = 0
@@ -272,7 +273,8 @@ def instrument(build, steps):
     world = world.replace('#include "global.h"', '#include "global.h"\nvoid CoastSetup(void);', 1)
     trainers = json.loads((GAME / 'hack-data/region_pilot_trainers.json').read_text())['trainers']
     flags = '\n    '.join(f'FlagSet(GetTrainerFlagId({name}));' for name, entry in trainers.items() if entry.get('slot'))
-    (build / 'src/overworld.c').write_text(define + world + SETUP.replace('EXTRA_FLAGS', flags))
+    setup = SETUP.replace('COAST_ORIGIN', origin[0]).replace('COAST_X', str(origin[1])).replace('COAST_Y', str(origin[2]))
+    (build / 'src/overworld.c').write_text(define + world + setup.replace('EXTRA_FLAGS', flags))
     return shots
 
 
@@ -299,7 +301,7 @@ def main():
     run(build, steps, shots, report)
 
 
-def run(build, steps, shots, report):
+def run(build, steps, shots, report, *, expected_shots=16, route='Dewford to Slateport and back'):
     symbols = {parts[2]: parts[0] for line in subprocess.check_output(
         ['arm-none-eabi-nm', 'pokefirered.elf'], cwd=build, text=True).splitlines()
         if len(parts := line.split()) == 3}
@@ -323,7 +325,7 @@ def run(build, steps, shots, report):
                                      indent=2) + '\n')
         raise RuntimeError(f'At step {done}: map, xy, surf={list(row[2:7])}, expected {steps[done-1] if done else "start"}')
     screenshots = [OUT / f'coast-case1-step{i}.png' for i in range(len(shots))]
-    if len(shots) != 16 or any(not p.is_file() or not p.stat().st_size for p in screenshots):
+    if len(shots) != expected_shots or any(not p.is_file() or not p.stat().st_size for p in screenshots):
         raise RuntimeError(f'Missing coastal screenshots for checkpoints {shots}')
     battles = dict(started=row[8], won=row[9], trainers=row[10], wild=row[11])
     if ACTIVE and any(not (OUT / f'coast-case1-battle{i}.png').is_file() for i in range(row[8])):
@@ -335,7 +337,7 @@ def run(build, steps, shots, report):
     report.write_text(json.dumps({'status': 'passed', 'inputs': len(steps), 'checkpoints': shots,
                                   'steps': steps, 'fixture': fixture, 'battles': battles},
                                  indent=2) + '\n')
-    print(f'PASS: {len(steps)} inputs, {len(shots)} screenshots, Dewford to Slateport and back', flush=True)
+    print(f'PASS: {len(steps)} inputs, {len(shots)} screenshots, {route}', flush=True)
 
 
 if __name__ == '__main__':
