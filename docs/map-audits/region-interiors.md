@@ -3,8 +3,8 @@
 Cada percurso usa uma cópia descartável da compilação de GBA no mGBA.
 Os testes preparam a posição inicial, o idioma, a equipe e o inventário.
 Quando o ponto de partida é a rua, o teste atravessa portas e escadas
-pelos controles do jogo. A validação de saves antigos cobre um caso em Goldenrod. A campanha
-completa continua sem validação.
+pelos controles do jogo. A validação de saves antigos cobre um caso em
+Goldenrod. A campanha completa continua sem validação.
 
 ## Pontos de interesse
 
@@ -67,6 +67,13 @@ completa continua sem validação.
   quadros das transições.
 
 ## Como repetir
+
+Para comparar a árvore atual com os índices anteriores à ampliação, execute
+`python -B scripts/audit_region_save_ids.py d0dae22f` na raiz. Troque a revisão
+para auditar outro ponto de partida. Mudanças de planta aparecem na lista
+de mapas que exigem teste de recarga. O programa interrompe a verificação
+se uma posição anterior de grupo, mapa, saída ou NPC mudar.
+
 
 Na raiz do repositório, execute `python -B -m unittest scripts.test_region_warp_graph scripts.test_hoenn_doors`.
 O teste confere os índices e as coordenadas dos destinos. Duas passagens
