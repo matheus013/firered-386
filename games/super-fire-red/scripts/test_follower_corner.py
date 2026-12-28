@@ -96,6 +96,7 @@ def bound_probe(x, y, dx, dy):
 
 BIRDS = ["pidgey", "pidgeot", "fearow", "spearow"]
 GLIDE = ["lapras", "omanyte", "kabuto", "voltorb"]
+HOPPERS = ["pikachu", "chansey", "kangaskhan", "doduo"]
 
 def check_bound(row, out, species, direction, baseline, glance):
     def pose(x, y):
@@ -322,7 +323,12 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
             continue
         rise = int(4 <= i <= 12) if baseline else int(2 <= i <= 14) + int(6 <= i <= 10)
         turn = 0 if baseline else 4
-        if bank:
+        if bank in HOPPERS or (bank is None and not baseline):
+            rise = int(2 <= i <= 14) + int(6 <= i <= 10)
+            turn = 4 if baseline else 6
+            if not baseline:
+                rise += int(3 <= i <= 9) + int(5 <= i <= 7)
+        elif bank:
             rise = int(2 <= i <= 14) + int(6 <= i <= 10)
             turn = 4 if baseline else 8
             if not baseline:
@@ -346,10 +352,10 @@ if __name__ == '__main__':
     parser.add_argument('--peek', choices=['meowth', 'nidoran_f', 'nidoran_m', 'nidorino'])
     parser.add_argument('--spar', choices=['machop', 'machoke', 'poliwrath', 'cubone'])
     parser.add_argument('--waddle', choices=['psyduck', 'slowpoke', 'slowbro', 'seel'])
-    parser.add_argument('--bound', choices=['pikachu', 'chansey', 'kangaskhan', 'doduo'] + GLIDE + BIRDS)
+    parser.add_argument('--bound', choices=HOPPERS + GLIDE + BIRDS)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     parser.add_argument('--glance', action='store_true', help='Verify the second 80 frames of --bound')
-    parser.add_argument('--bank', choices=BIRDS, help='Check a bird turning mid-stride')
+    parser.add_argument('--bank', choices=BIRDS + HOPPERS, help='Check a banking bird or a corner hop')
     args = parser.parse_args()
     if args.bank and any((args.bound, args.icon, args.idle, args.greeting, args.bird, args.hover,
                           args.twirl, args.peek, args.spar, args.waddle)):

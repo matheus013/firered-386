@@ -704,6 +704,12 @@ static void DrawIdleGlide(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     *dy = phase < 5 ? sideY : -sideY;
 }
 
+static bool8 IsFieldHopper(u16 species)
+{
+    return species == SPECIES_PIKACHU || species == SPECIES_CHANSEY
+        || species == SPECIES_KANGASKHAN || species == SPECIES_DODUO;
+}
+
 // Look to the right, bound sideways and spring back with a smaller hop.
 // The lift is screen-relative but the step follows the direction of the trail.
 static void DrawIdleBound(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
@@ -714,8 +720,7 @@ static void DrawIdleBound(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
     if (tick < 32 || tick >= 68)
         return;
-    if (sprite->sIcon != SPECIES_PIKACHU && sprite->sIcon != SPECIES_CHANSEY
-        && sprite->sIcon != SPECIES_KANGASKHAN && sprite->sIcon != SPECIES_DODUO)
+    if (!IsFieldHopper(sprite->sIcon))
         return;
     sideX = -*dy;
     sideY = *dx;
@@ -1072,18 +1077,28 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     const void *tiles;
     u16 size;
 
-    // Birds turn at the top of a short arc. The other followers turn later.
-    bool8 bank = remaining && remaining <= 16 && info && IsFieldBird(sprite->sIcon)
-        && (sprite->sFromX || sprite->sFromY) && sprite->sFromX * dx + sprite->sFromY * dy == 0;
-    if (bank)
+    // Only lift on a right-angle turn. Keep straight steps and reversals level.
+    s16 dot = sprite->sFromX * dx + sprite->sFromY * dy;
+    u8 turnAt = 4;
+    if (remaining && remaining <= 16 && info && (sprite->sFromX || sprite->sFromY) && !dot)
     {
-        u8 lift = (remaining < 8 ? remaining : 16 - remaining) / 2;
-        sprite->y -= lift > 3 ? 3 : lift;
+        if (IsFieldBird(sprite->sIcon))
+        {
+            u8 lift = (remaining < 8 ? remaining : 16 - remaining) / 2;
+            sprite->y -= lift > 3 ? 3 : lift;
+            turnAt = 8;
+        }
+        else if (IsFieldHopper(sprite->sIcon))
+        {
+            // A short spring into the new heading, landing before the tile edge.
+            turnAt = 6;
+            sprite->y -= (remaining >= 3 && remaining <= 9) + (remaining >= 5 && remaining <= 7);
+        }
     }
 
     // Keep moving along the tile path, without cutting across an obstacle.
     if (remaining && (sprite->sFromX || sprite->sFromY)
-        && (remaining > (bank ? 8 : 4) || sprite->sFromX * dx + sprite->sFromY * dy != 0))
+        && (remaining > turnAt || dot != 0))
     {
         dx = -sprite->sFromX;
         dy = -sprite->sFromY;
