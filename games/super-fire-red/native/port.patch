@@ -2450,8 +2450,8 @@
      PokeSum_ShowOrHideMonMarkingsSprite(FALSE);
 --- a/src/region_map.c
 +++ b/src/region_map.c
-@@ -3368,6 +3368,92 @@
-     }
+@@ -3896,6 +3896,92 @@
+     return GetPageMapSection(whichMap, layer, y, x + GetRegionMapScroll(whichMap));
  }
  
 +#ifdef PLATFORM_SDL2
