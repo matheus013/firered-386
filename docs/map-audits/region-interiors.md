@@ -14,7 +14,9 @@ Depois da válvula na Seafloor Cavern, desça o Mt. Chimney por Jagged Pass e pr
 
 Resolva os encontros de Groudon e Kyogre para ativar a pedra de Rayquaza no topo do Sky Pillar. Depois, procure Latios ao lado do Centro Espacial de Mossdeep e Latias perto do Centro Pokémon de Pacifidlog, em qualquer ordem. Os três aparecem no nível 70.
 
-As câmaras de Regirock (Desert Ruins, Rota 111), Regice (Island Cave, Rota 105) e Registeel (Ancient Tomb, Rota 120) têm identificadores de área próprios para o Hardcore. As portas estão abertas e os três encontros são de nível 70. Os enigmas de Emerald continuam pendentes.
+As câmaras de Regirock (Desert Ruins, Rota 111), Regice (Island Cave, Rota 105) e Registeel (Ancient Tomb, Rota 120) têm identificadores de área próprios para o Hardcore. As três câmaras usam enigmas próprios. Examine a pedra de lados diferentes seguindo a pista. Errar reinicia a sequência. Depois de abrir o selo, examine a pedra novamente para iniciar o encontro de nível 70.
+
+Após derrotar o administrador Rocket na Radio Tower, fale com a DJ no 5F em Goldenrod. Ouça o ancião no santuário de Dragon’s Den e volte à DJ para encerrar o programa. A resposta correta rende um Dragon Fang. Em Hoenn, depois de Rayquaza, procure o cientista no 2F do Centro Espacial de Mossdeep e retransmita o sinal no 2F do estaleiro de Slateport para receber um PP Up.
 
 Em Johto, após a missão da Radio Tower, ouça o rádio com o cientista na sala de Giovanni em Tohjo Falls. Examine o santuário de Ilex Forest para chamar Celebi no nível 70. A missão do rádio é o requisito. As pistas de Elm sobre Celebi aparecem depois das pistas dos demais lendários.
 
@@ -27,7 +29,7 @@ A geografia dos esconderijos cobre oito mapas Magma e três Aqua. A missão se c
 | test_jagged_pass.py | Oito percursos, incluindo cume → base Magma → Rota 112 e costa de Lilycove → cientista Aqua. |
 | test_hideout_logs.py | Sete casos por idioma, incluindo ordem, repetições, avanço de 11 para 12 e 13 e retomada após salvar na base Aqua. |
 | test_johto_retreats.py | Entrada, interação e saída no portão da Rota 40, Embedded Tower e sala de Giovanni em Tohjo Falls. A saída norte agora leva a Trainer Hill. |
-| test_story_hints.py | Doze estados de Elm e vinte de Birch por idioma, com comparação das telas de diálogo. |
+| test_story_hints.py | Quinze estados de Elm e 22 de Birch por idioma, com comparação das telas de diálogo. |
 | test_follower_corner.py | Lapras, Kabuto, Omanyte e Voltorb deslizam para os lados quando param. Cada um foi testado em uma orientação diferente. O teste confere 80 amostras por espécie e inclui Pikachu como controle. Continuam disponíveis 27 espécies com vistas direcionais. |
 | test_hideout_floors.py | 54 transições internas verificadas separadamente. O painel do cais Aqua oferece um atalho de mão única. |
 | test_hideout_walk.py | Do contato no primeiro andar ao contato final e de volta, com partida preparada por sentido. Magma exigiu 300 e 297 comandos. Aqua exigiu 127 e 34. |
@@ -35,13 +37,18 @@ A geografia dos esconderijos cobre oito mapas Magma e três Aqua. A missão se c
 | test_hoenn_legends.py | Doze casos por idioma, incluindo captura, fuga e nocaute em ambos os modos. |
 | test_celebi.py | Oito casos por idioma, incluindo rádio, altar, fuga e captura. Não cobre a caminhada entre Tohjo Falls e Ilex Forest. |
 | test_follower_corner.py --bound | Pidgey, Pidgeot, Spearow e Fearow viram em saltos alternados. Foram conferidos 80 quadros por espécie e um controle com Lapras. |
+| test_dragon_broadcast.py | Nove cenários por idioma, incluindo recompensa e retomada. Não cobre a viagem inteira de Goldenrod a Blackthorn. |
+| test_sky_relay.py | Oito cenários por idioma com erro, nova tentativa, prêmio e recarga. Posições preparadas em cada cidade. |
+| test_regi_seals.py | Três sequências por idioma com erro e acerto. O teste separado de batalhas prepara selos abertos. |
+| test_minor_caves.py | Entrada e retorno na Altering Cave de Hoenn pela Rota 103 e na Scorched Slab pela Rota 120 com Surf. |
+| test_follower_affection.py | Sete casos de amizade. Os 27 sprites direcionais viram durante o cumprimento duplo a partir de 220 de amizade. |
 | test_trainer_hill.py | Do portão da Rota 40 de Johto até o telhado e de volta em 204 comandos. Quatro duplas em PT-BR com atributos aumentados para o teste, registro do prêmio e uma unidade de Leftovers. Faltam cronômetro, elevador, pátio e revanche. |
 | test_hoenn_legends.py --sky | 19 cenários por idioma para Rayquaza, Latios e Latias. A subida de Sky Pillar desde a Rota 131 e o retorno também passaram em 298 comandos. |
 | test_hoenn_legends.py --regis | 15 cenários por idioma com captura, ausência após captura, fuga e nocaute nos dois modos. As ações de batalha foram instrumentadas. |
 | test_regi_doors.py | Três entradas até as pedras e volta. Um quarto caso começa de Surf e desembarca na ilha da Rota 105. |
 | test_follower_corner.py --bound pikachu --glance | Passos laterais nas duas direções. Testes com Pikachu, Lapras, Chansey e Pidgeot cobrem as quatro orientações da trilha. |
 
-A auditoria de IDs sobre `15fa7443` não encontrou mapas antigos deslocados. A compilação sem os controles de teste iniciou por 900 quadros no mGBA. O uso estático foi de 249.652 bytes de EWRAM e 29.824 bytes de IWRAM.
+A auditoria de IDs sobre `884ee650` não encontrou mapas antigos deslocados. A compilação sem os controles de teste iniciou por 900 quadros no mGBA. O uso estático foi de 249.652 bytes de EWRAM e 29.824 bytes de IWRAM.
 
 ## Cavernas de Johto
 
