@@ -1,7 +1,6 @@
 """Append the eight Johto gym interiors from the local HNS_modern reference.
 
-This layer installs geography only. Puzzle triggers, trainers and leaders are not
-imported. No foreign scripts are run, in particular no fall or trap warps.
+This layer installs geography only. The Ecruteak ridge uses local recovery triggers. No foreign scripts are run.
 """
 import argparse
 from collections import defaultdict
@@ -59,6 +58,9 @@ def tileset(game, hns, key, used, names):
         value = attrs[i]
         kind = value & 255
         out[i*4:i*4+4] = convert_attributes(struct.pack('<H', value), {kind: RULES[names[kind]]})
+        if key == 'ecruteak_city_gym':
+            # Keep the dark cover over the path, but below the player and follower.
+            out[i*4+3] = (out[i*4+3] & ~0x60) | 0x20
     (dst/'metatile_attributes.bin').write_bytes(out)
     for file in ('graphics.h', 'headers.h', 'metatiles.h'):
         path = game/'src/data/tilesets'/file
@@ -70,6 +72,19 @@ def tileset(game, hns, key, used, names):
         template = text[start:end]
         block = template.replace('JohtoPilotGateStandard', symbol(key)).replace('johto_pilot_gate_standard', folder)
         path.write_bytes((text.rstrip() + '\n\n' + block + '\n').encode())
+
+
+def ridge(header, gym, blocks):
+    # The source also marks four solid railing tiles. Leave those impassable.
+    holes = gym['warp_events'][2:]
+    assert all(w['dest_map'] == gym['id'] and w['dest_warp_id'] == '1' for w in holes)
+    script = header['name'] + '_LostFooting'
+    header['coord_events'] = [
+        dict(type='trigger', x=w['x'], y=w['y'], elevation=0, var='VAR_TEMP_0',
+             var_value='0', script=script)
+        for w in holes if not blocks[w['y'] * 17 + w['x']] & 0xc00]
+    assert len(header['coord_events']) == 102
+    return f'\n{script}::\n\twarp {header["id"]}, 10, 43\n\twaitstate\n\tend\n'
 
 
 def install(game, hns):
@@ -118,9 +133,12 @@ def install(game, hns):
                       coord_events=[], bg_events=[])
         folder = data/'maps'/name
         register_map(groups, JOHTO_ROOMS, name)
+        events = f'{name}_MapScripts::\n\t.byte 0\n'
+        if city == 'EcruteakCity':
+            events += ridge(header, gym, words((game/new['blockdata_filepath']).read_bytes()))
         write(folder/'map.json', header)
         write(town_file, town)
-        (folder/'scripts.inc').write_bytes(f'{name}_MapScripts::\n\t.byte 0\n'.encode())
+        (folder/'scripts.inc').write_bytes(events.encode())
         include = f'\t.include "data/maps/{name}/scripts.inc"\n'
         if include not in scripts:
             anchor = [line for line in scripts.splitlines(True) if 'data/maps/Johto_' in line][-1]
