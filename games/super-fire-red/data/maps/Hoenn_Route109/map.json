@@ -17,6 +17,11 @@
       "map": "MAP_HOENN_SLATEPORT_CITY",
       "offset": 0,
       "direction": "up"
+    },
+    {
+      "map": "MAP_HOENN_ROUTE108",
+      "offset": 40,
+      "direction": "left"
     }
   ],
   "object_events": [

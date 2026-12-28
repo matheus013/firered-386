@@ -2704,3 +2704,122 @@ fronteira começam na água. Não se percorreu toda a costa desde Kanto nem a ca
 completa. Beth de Johto ainda fica fora da batalha pelo time com Ghost e Normal
 incompatível com o golpe fixo do fixture; sua conversa continua testada. Não foram
 alterados times, dano ou dificuldade para obter vitória nos testes.
+
+
+## 17/11/2026 — Hoenn lote 15: Route 108
+
+Na branch `codex/firered-johto-hoenn`, instalada a Route 108 (60 × 20),
+com conexões recíprocas à Route 107 e à Route 109. O deslocamento vertical
+−40 da conexão para a Route 109 foi preservado. Total: 136 mapas de expansão
+(62 Hoenn, 74 Johto). IDs de mapas existentes foram preservados; o novo foi
+acrescentado ao final do grupo.
+
+Fonte consultada no GitHub e reutilizada localmente: [pret/pokeemerald,
+Route108](https://github.com/pret/pokeemerald/blob/731ad5bfd6e6f265508d0efcca0ba42f9dcf5881/data/maps/Route108/map.json),
+commit `731ad5bfd6e6f265508d0efcca0ba42f9dcf5881`.
+
+### Conteúdo e limites
+
+- Seis treinadores, com primeira batalha e conversa após vitória. IDs 1002–1007;
+  1008 treinadores no total, abaixo do limite atual de flags (1051).
+- Star Piece na ilha, com flag persistente própria `FLAG_0x13E`.
+- Encontros de Surf e pesca importados do Emerald. A distribuição dos 386
+  Pokémon em Kanto permanece validada pelo gerador de encontros.
+- 18 falas traduzidas para PT-BR; localização regenerada com 9.547 entradas
+  e nenhuma entrada recusada pelo gerador.
+- Abandoned Ship sem warp enquanto seu interior não estiver instalado.
+  Rare Candy oculto e Match Call/revanche do Cory não foram importados.
+- Times mantêm espécies/formato da fonte e +60 níveis, como os lotes geográficos
+  vizinhos. Ainda precisam da revisão competitiva geral para duplas.
+
+| Treinador | Time instalado |
+|---|---|
+| JEROME | Tentacruel 86 |
+| TARA | Horsea 85, Marill 85 |
+| MATTHEW | Carvanha 86 |
+| MISSY | Goldeen 86 |
+| CAROLINA | Manectric 84, Swellow 84, Manectric 84 |
+| CORY | Wingull 84, Machop 84, Tentacool 84 |
+
+### Gráficos e regressões
+
+A primeira associação ao tileset de Dewford estava incorreta: o teste de
+metatiles detectou três IDs sem gráficos. O layout original usa Slateport.
+Recompactar SlateportCity + Route109 + Route108 exigiria 421 tiles secundários,
+acima do limite de 384; foi criado `gTileset_HoennPilotRoute108`, uma cópia
+compacta de Slateport específica para a rota, com 48 tiles secundários.
+O conversor verificou 271.872 comparações de pixels RGBA sem divergência e
+nenhum metatile vazio no conjunto final. Os tilesets anteriores foram preservados.
+
+O comportamento Emerald `MB_STAIRS_OUTSIDE_ABANDONED_SHIP` foi convertido para
+piso normal, mantendo colisão/elevação e sem o comportamento de ponte exclusivo
+do Emerald; o acesso ao navio não está ativo.
+
+38 testes Python de regiões e 2 testes nativos de portas passaram no WSL.
+O novo teste de exportação de paletas elevou a suíte Python para 39 testes, todos aprovados.
+Foi necessário instalar `python3-pil` no ambiente WSL atual; a primeira execução
+sem Pillow falhou na importação dos testes gráficos e não contou como aprovação.
+A suíte instrumentada terminou com aprovação das duas novas fronteiras nos dois sentidos.
+
+Artefatos de importação: `docs/map-audits/hoenn-batch15.json`,
+`hoenn-batch15-attributes.json` e `hoenn-tilesets-route108.json`.
+ROM distribuída, release e branch `main` não foram atualizadas.
+
+A build inicial detectou ausência das paletas 13–15: o conversor escrevia só
+13 arquivos, enquanto o cabeçalho da engine referencia 16. Corrigido o gerador
+para preencher os bancos não usados com preto e acrescentado teste regressivo.
+A execução que falhou na compilação não foi considerada aprovada.
+
+Auditoria independente do atlas efetivamente instalado:
+`audit_hoenn_layout_pixels.py` comparou os 1.200 blocos da Route 108,
+307.200 pixels, colisões e elevações com o Emerald: nenhuma divergência.
+Relatório: `docs/map-audits/hoenn-route108-pixels.json`. A prévia estática
+foi inspecionada em `games/super-fire-red/output/tests/route108-static.png`.
+Essa auditoria não inclui sprites, animação, scripts ou jogabilidade.
+
+Comando para reproduzir a auditoria de pixels:
+
+```sh
+python scripts/audit_hoenn_layout_pixels.py --source ../map-references/pokeemerald --map Route108 --report docs/map-audits/hoenn-route108-pixels.json --preview games/super-fire-red/output/tests/route108-static.png
+```
+
+Reprodução da importação (usar diretório de staging novo na primeira etapa):
+
+```sh
+python scripts/prepare_region_pilot.py --source ../map-references/pokeemerald --maps Route108 --out .build/region-pilots/hoenn-batch15 --report .build/region-pilots/hoenn-batch15.json
+python scripts/convert_hoenn_tilesets.py --source ../map-references/pokeemerald --secondary slateport --maps Route108 --primary-out .build/region-pilots/hoenn-batch15-primary --secondary-out games/super-fire-red/data/tilesets/secondary/hoenn_pilot_route108 --report docs/map-audits/hoenn-tilesets-route108.json
+python scripts/install_hoenn_batch2.py --references ../map-references --staged .build/region-pilots/hoenn-batch15 --game games/super-fire-red --report docs/map-audits/hoenn-batch15.json --batch 15
+python scripts/convert_hoenn_batch1_attributes.py --source ../map-references/pokeemerald --batch 15 --report docs/map-audits/hoenn-batch15-attributes.json
+python scripts/install_pilot_events.py --references ../map-references --game games/super-fire-red --report docs/map-audits/pilot-events.json
+python scripts/import_region_encounters.py --references ../map-references
+python games/super-fire-red/scripts/balance_trainers.py
+python games/super-fire-red/scripts/balance_encounters.py
+python scripts/region_pilot_ptbr.py
+python games/super-fire-red/scripts/generate_locale.py
+```
+
+Os registros do tileset e os IDs de treinador fazem parte do código versionado;
+esses comandos regeneram os dados a partir deles. O relatório de atributos
+registra somente o delta da execução (entradas já preenchidas são preservadas).
+
+## Resultado do lote 15 de Hoenn em 17/11/2026
+
+A Route 108 conecta as Routes 107 e 109. A expansão soma 62 mapas de Hoenn
+e 74 de Johto. Passaram 1.552/1.552 cenários da ROM isolada, 39 testes Python
+e 2 testes nativos de portas. Os nove casos de Surf incluem oito fronteiras
+nos dois sentidos. O percurso contínuo de 245 operações cobre os pilotos.
+A viagem completa pela costa e as campanhas ainda precisam de validação.
+O navio permanece fechado. A batalha de Beth em Johto segue fora da suíte.
+
+Resultados locais em `games/super-fire-red/output/tests/region-batch15.log`
+e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
+
+### Continuidade da costa de Dewford
+
+Antes de gerar os nove casos de Surf, a suíte agora verifica se há um caminho
+de água conectado entre as margens de Dewford e da Route 109 pelas Routes 107
+e 108. A busca evita as posições iniciais dos NPCs e exige conexões recíprocas.
+O teste passou nos mapas instalados e detectou uma barreira simulada na coluna
+30 da Route 108. Os sete casos anteriores mantiveram as mesmas entradas e saídas.
+A verificação estática foi executada separadamente após os 1.552 cenários.
+Ainda falta navegar pelo trecho inteiro em uma única sessão no emulador.

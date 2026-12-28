@@ -530,6 +530,14 @@ EVENTS = {
         2: ('npc', 'DewfordTown_Text_GettingItchToFish', 'Old Rod fisherman: the gift branch is left out')},
         {0: ('sign', 'DewfordTown_Text_TownSign'), 1: ('sign', 'DewfordTown_Text_GymSign'), 2: ('pcsign', None),
          3: ('pcsign', None), 4: ('sign', 'DewfordTown_Text_HallSign')}),
+    'Route108': (EMERALD, {
+        0: ('trainer', ('TRAINER_HOENN_JEROME', 'Route108_Text_JeromeIntro', 'Route108_Text_JeromeDefeated', 'Route108_Text_JeromePostBattle'), ''),
+        1: ('trainer', ('TRAINER_HOENN_TARA', 'Route108_Text_TaraIntro', 'Route108_Text_TaraDefeated', 'Route108_Text_TaraPostBattle'), ''),
+        2: ('trainer', ('TRAINER_HOENN_MATTHEW', 'Route108_Text_MatthewIntro', 'Route108_Text_MatthewDefeated', 'Route108_Text_MatthewPostBattle'), ''),
+        3: ('trainer', ('TRAINER_HOENN_MISSY', 'Route108_Text_MissyIntro', 'Route108_Text_MissyDefeated', 'Route108_Text_MissyPostBattle'), ''),
+        4: ('trainer', ('TRAINER_HOENN_CAROLINA', 'Route108_Text_CarolinaIntro', 'Route108_Text_CarolinaDefeated', 'Route108_Text_CarolinaPostBattle'), ''),
+        5: ('trainer', ('TRAINER_HOENN_CORY', 'Route108_Text_CoryIntro', 'Route108_Text_CoryDefeated', 'Route108_Text_CoryPostBattle'), ''),
+        6: ('itemflag', None, 'Star Piece')}, {}),
     'Route107': (EMERALD, {
         0: ('trainer', ('TRAINER_HOENN_DARRIN', 'Route107_Text_DarrinIntro', 'Route107_Text_DarrinDefeated', 'Route107_Text_DarrinPostBattle'), ''),
         1: ('trainer', ('TRAINER_HOENN_TONY', 'Route107_Text_TonyIntro', 'Route107_Text_TonyDefeated', 'Route107_Text_TonyPostBattle'), ''),
@@ -1059,6 +1067,7 @@ ITEM_FLAGS = {('Route102', 5): ('ITEM_POTION', 'FLAG_HIDE_HOENN_ROUTE102_POTION'
               ('Route123', 39): ('ITEM_PP_UP', 'FLAG_HIDE_HOENN_ROUTE123_PP_UP', 'FLAG_0x13A'),
               ('Route123', 42): ('ITEM_REVIVAL_HERB', 'FLAG_HIDE_HOENN_ROUTE123_REVIVAL_HERB', 'FLAG_0x13B'),
               ('Route105', 4): ('ITEM_IRON', 'FLAG_HIDE_HOENN_ROUTE105_IRON', 'FLAG_0x13C'),
+              ('Route108', 6): ('ITEM_STAR_PIECE', 'FLAG_HIDE_HOENN_ROUTE108_STAR_PIECE', 'FLAG_0x13E'),
               ('Route106', 4): ('ITEM_PROTEIN', 'FLAG_HIDE_HOENN_ROUTE106_PROTEIN', 'FLAG_0x13D'),
               # one-time gifts (kind 'gift'): the flag marks the item as given
               ('CherrygroveCity', 1): ('ITEM_MYSTIC_WATER', 'FLAG_GOT_JOHTO_MYSTIC_WATER', 'FLAG_0x0B6')}

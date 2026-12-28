@@ -7104,6 +7104,118 @@
         }
       ]
     },
+    "Hoenn_Route108": {
+      "source": "pokeemerald/Route108",
+      "events": [
+        {
+          "kind": "trainer",
+          "source_index": 0,
+          "source_script": "Route108_EventScript_Jerome",
+          "source_sprite": "OBJ_EVENT_GFX_SWIMMER_M",
+          "firered_sprite": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+          "text": [
+            "TRAINER_HOENN_JEROME",
+            "Route108_Text_JeromeIntro",
+            "Route108_Text_JeromeDefeated",
+            "Route108_Text_JeromePostBattle"
+          ],
+          "note": "",
+          "x": 52,
+          "y": 13
+        },
+        {
+          "kind": "trainer",
+          "source_index": 1,
+          "source_script": "Route108_EventScript_Tara",
+          "source_sprite": "OBJ_EVENT_GFX_SWIMMER_F",
+          "firered_sprite": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+          "text": [
+            "TRAINER_HOENN_TARA",
+            "Route108_Text_TaraIntro",
+            "Route108_Text_TaraDefeated",
+            "Route108_Text_TaraPostBattle"
+          ],
+          "note": "",
+          "x": 35,
+          "y": 12
+        },
+        {
+          "kind": "trainer",
+          "source_index": 2,
+          "source_script": "Route108_EventScript_Matthew",
+          "source_sprite": "OBJ_EVENT_GFX_SWIMMER_M",
+          "firered_sprite": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+          "text": [
+            "TRAINER_HOENN_MATTHEW",
+            "Route108_Text_MatthewIntro",
+            "Route108_Text_MatthewDefeated",
+            "Route108_Text_MatthewPostBattle"
+          ],
+          "note": "",
+          "x": 13,
+          "y": 13
+        },
+        {
+          "kind": "trainer",
+          "source_index": 3,
+          "source_script": "Route108_EventScript_Missy",
+          "source_sprite": "OBJ_EVENT_GFX_SWIMMER_F",
+          "firered_sprite": "OBJ_EVENT_GFX_SWIMMER_F_WATER",
+          "text": [
+            "TRAINER_HOENN_MISSY",
+            "Route108_Text_MissyIntro",
+            "Route108_Text_MissyDefeated",
+            "Route108_Text_MissyPostBattle"
+          ],
+          "note": "",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "kind": "trainer",
+          "source_index": 4,
+          "source_script": "Route108_EventScript_Carolina",
+          "source_sprite": "OBJ_EVENT_GFX_WOMAN_5",
+          "firered_sprite": "OBJ_EVENT_GFX_WOMAN_3",
+          "text": [
+            "TRAINER_HOENN_CAROLINA",
+            "Route108_Text_CarolinaIntro",
+            "Route108_Text_CarolinaDefeated",
+            "Route108_Text_CarolinaPostBattle"
+          ],
+          "note": "",
+          "x": 41,
+          "y": 5
+        },
+        {
+          "kind": "trainer",
+          "source_index": 5,
+          "source_script": "Route108_EventScript_Cory",
+          "source_sprite": "OBJ_EVENT_GFX_SAILOR",
+          "firered_sprite": "OBJ_EVENT_GFX_SAILOR",
+          "text": [
+            "TRAINER_HOENN_CORY",
+            "Route108_Text_CoryIntro",
+            "Route108_Text_CoryDefeated",
+            "Route108_Text_CoryPostBattle"
+          ],
+          "note": "",
+          "x": 43,
+          "y": 5
+        },
+        {
+          "kind": "itemflag",
+          "source_index": 6,
+          "source_script": "Route108_EventScript_ItemStarPiece",
+          "source_sprite": "OBJ_EVENT_GFX_ITEM_BALL",
+          "firered_sprite": "OBJ_EVENT_GFX_ITEM_BALL",
+          "text": null,
+          "note": "Star Piece",
+          "x": 42,
+          "y": 4
+        }
+      ]
+    },
     "Hoenn_Route107": {
       "source": "pokeemerald/Route107",
       "events": [

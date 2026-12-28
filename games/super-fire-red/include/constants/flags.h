@@ -190,6 +190,7 @@
 #define FLAG_HIDE_HOENN_ROUTE123_REVIVAL_HERB FLAG_0x13B // Region item (scripts/install_pilot_events.py)
 #define FLAG_HIDE_HOENN_ROUTE105_IRON FLAG_0x13C // Region item (scripts/install_pilot_events.py)
 #define FLAG_HIDE_HOENN_ROUTE106_PROTEIN FLAG_0x13D // Region item (scripts/install_pilot_events.py)
+#define FLAG_HIDE_HOENN_ROUTE108_STAR_PIECE FLAG_0x13E // Region item (scripts/install_pilot_events.py)
 #define FLAG_HIDE_JOHTO_ROUTE29_POTION FLAG_0x077 // Region pilot item (scripts/install_pilot_events.py)
 #define FLAG_GOT_JOHTO_AIDE_POTION FLAG_0x027 // Region pilot story (scripts/pilot_story.py)
 #define FLAG_GOT_JOHTO_AIDE_BALLS FLAG_0x07F // Region pilot story (scripts/pilot_story.py)

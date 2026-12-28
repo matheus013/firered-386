@@ -38,9 +38,9 @@ SPLIT, FR_PRIMARY, FR_SECONDARY = 512, 640, 384
 
 def write_palettes(folder, palettes):
     (folder / 'palettes').mkdir(parents=True, exist_ok=True)
-    for i in range(13):
+    for i in range(16):
         (folder / 'palettes' / f'{i:02}.pal').write_text(
-            'JASC-PAL\n0100\n16\n' + '\n'.join(' '.join(map(str, c)) for c in palettes[i]) + '\n', newline='\n')
+            'JASC-PAL\n0100\n16\n' + '\n'.join(' '.join(map(str, c)) for c in palettes.get(i, [(0, 0, 0)] * 16)) + '\n', newline='\n')
 
 
 def main():

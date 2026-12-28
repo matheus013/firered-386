@@ -185,7 +185,8 @@
       "hoenn_x": 6,
       "hoenn_y": 14,
       "hoenn_width": 2,
-      "hoenn_height": 1
+      "hoenn_height": 1,
+      "hoenn_name": "ROUTE 108"
     },
     {
       "id": "MAPSEC_ROUTE_109",

@@ -687,7 +687,8 @@
     "Hoenn_Route105",
     "Hoenn_Route106",
     "Hoenn_DewfordTown",
-    "Hoenn_Route107"
+    "Hoenn_Route107",
+    "Hoenn_Route108"
   ],
   "gMapGroup_Hoenn": [
     "Hoenn_LittlerootTown",
@@ -750,7 +751,8 @@
     "Hoenn_Route106",
     "Hoenn_DewfordTown",
     "Hoenn_Route107",
-    "Hoenn_DewfordTown_PokemonCenter_1F"
+    "Hoenn_DewfordTown_PokemonCenter_1F",
+    "Hoenn_Route108"
   ],
   "gMapGroup_Johto": [
     "Johto_NewBarkTown",

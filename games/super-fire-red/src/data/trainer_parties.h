@@ -19547,3 +19547,82 @@ static const struct TrainerMonNoItemDefaultMoves sParty_HoennCamron[] = {
     .species = SPECIES_STARYU,
     }
 };
+
+// Region geography: pokeemerald TRAINER_JEROME, levels +60.
+static const struct TrainerMonNoItemDefaultMoves sParty_HoennJerome[] = {
+    {
+    .iv = 0,
+    .lvl = 86,
+    .species = SPECIES_TENTACRUEL,
+    }
+};
+
+// Region geography: pokeemerald TRAINER_TARA, levels +60.
+static const struct TrainerMonNoItemDefaultMoves sParty_HoennTara[] = {
+    {
+    .iv = 0,
+    .lvl = 85,
+    .species = SPECIES_HORSEA,
+    },
+    {
+    .iv = 0,
+    .lvl = 85,
+    .species = SPECIES_MARILL,
+    }
+};
+
+// Region geography: pokeemerald TRAINER_MATTHEW, levels +60.
+static const struct TrainerMonNoItemDefaultMoves sParty_HoennMatthew[] = {
+    {
+    .iv = 0,
+    .lvl = 86,
+    .species = SPECIES_CARVANHA,
+    }
+};
+
+// Region geography: pokeemerald TRAINER_MISSY, levels +60.
+static const struct TrainerMonNoItemDefaultMoves sParty_HoennMissy[] = {
+    {
+    .iv = 0,
+    .lvl = 86,
+    .species = SPECIES_GOLDEEN,
+    }
+};
+
+// Region geography: pokeemerald TRAINER_CAROLINA, levels +60.
+static const struct TrainerMonNoItemDefaultMoves sParty_HoennCarolina[] = {
+    {
+    .iv = 50,
+    .lvl = 84,
+    .species = SPECIES_MANECTRIC,
+    },
+    {
+    .iv = 50,
+    .lvl = 84,
+    .species = SPECIES_SWELLOW,
+    },
+    {
+    .iv = 50,
+    .lvl = 84,
+    .species = SPECIES_MANECTRIC,
+    }
+};
+
+// Region geography: pokeemerald TRAINER_CORY_1, levels +60.
+static const struct TrainerMonNoItemDefaultMoves sParty_HoennCory[] = {
+    {
+    .iv = 0,
+    .lvl = 84,
+    .species = SPECIES_WINGULL,
+    },
+    {
+    .iv = 0,
+    .lvl = 84,
+    .species = SPECIES_MACHOP,
+    },
+    {
+    .iv = 0,
+    .lvl = 84,
+    .species = SPECIES_TENTACOOL,
+    }
+};

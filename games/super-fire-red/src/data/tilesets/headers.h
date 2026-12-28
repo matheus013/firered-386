@@ -1175,3 +1175,14 @@ const struct Tileset gTileset_JohtoPilotViridianCity =
     .metatileAttributes = gMetatileAttributes_JohtoPilotViridianCity,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotRoute108 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotRoute108,
+    .palettes = gTilesetPalettes_HoennPilotRoute108,
+    .metatiles = gMetatiles_HoennPilotRoute108,
+    .metatileAttributes = gMetatileAttributes_HoennPilotRoute108,
+    .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
+};

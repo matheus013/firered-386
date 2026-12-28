@@ -104,11 +104,13 @@ BATCHES = {
          {'DewfordTown': ({(2, 10): 'PokemonCenter_1F'}, (2, 11), 'FLAG_0x8D8')},
          {'MAPSEC_ROUTE_105': 'ROUTE 105', 'MAPSEC_ROUTE_106': 'ROUTE 106', 'MAPSEC_DEWFORD_TOWN': 'DEWFORD TOWN',
           'MAPSEC_ROUTE_107': 'ROUTE 107'}),
+    15: ({'Route108': ('MUS_ROUTE24', 'gTileset_HoennPilotRoute108', 'route108')}, {},
+         {'MAPSEC_ROUTE_108': 'ROUTE 108'}),
 }
 # Every Hoenn exterior in the expansion, in install order (connections only link the installed ones).
 ALL_EXTERIORS = ['LittlerootTown', 'Route101', 'OldaleTown', 'Route102', 'Route103', 'PetalburgCity',
                  'Route104', 'PetalburgWoods', 'RustboroCity', 'Route116', 'RusturfTunnel', 'VerdanturfTown',
-                 'Route117', 'MauvilleCity', 'Route110', 'SlateportCity', 'Route118', 'Route111', 'Route109', 'Route112', 'LavaridgeTown', 'Route113', 'FallarborTown', 'Route114', 'Route115', 'Route119', 'FortreeCity', 'Route120', 'Route121', 'LilycoveCity', 'Route122', 'Route123', 'Route105', 'Route106', 'DewfordTown', 'Route107']
+                 'Route117', 'MauvilleCity', 'Route110', 'SlateportCity', 'Route118', 'Route111', 'Route109', 'Route112', 'LavaridgeTown', 'Route113', 'FallarborTown', 'Route114', 'Route115', 'Route119', 'FortreeCity', 'Route120', 'Route121', 'LilycoveCity', 'Route122', 'Route123', 'Route105', 'Route106', 'DewfordTown', 'Route107', 'Route108']
 DOORS = [  # metatile, symbol in hoenn_pilot_doors.h (already defined for the Petalburg pair)
     (0x061, 'PokeCenter', 'DOOR_SOUND_SLIDING'), (0x041, 'PokeMart', 'DOOR_SOUND_SLIDING')]
 

@@ -1,11 +1,11 @@
 # FireRed 386
 
-## Prioridade: Kanto + Johto + Hoenn — 15/11/2026
+## Prioridade: Kanto + Johto + Hoenn — 17/11/2026
 
 O único jogo ativo deste repositório é **Super FireRed**. A prioridade inicial é
 integrar os mapas completos de **Johto e Hoenn**, preservando Kanto e as melhorias
-existentes. **135 mapas estão registrados na expansão (61 de Hoenn e 74 de
-Johto), incluindo o lote de Dewford validado nos cenários disponíveis. As regiões completas e suas
+existentes. **136 mapas estão registrados na expansão (62 de Hoenn e 74 de
+Johto), incluindo a Route 108 entre as Routes 107 e 109. As regiões completas e suas
 campanhas ainda não estão prontas.**
 
 **Branch de expansão:** `codex/firered-johto-hoenn`. ROMs instrumentadas de teste
@@ -18,14 +18,13 @@ atualizadas nesta fase. Integração em `main` somente após validação final.
 | Inventário técnico | 518/957 mapas auditados; 13/100 IDs coincidentes | Classificar regiões e resolver dependências antes da importação |
 | Importação piloto | Pilotos e percurso contínuo inicial validados | Ampliar os testes à geografia e campanha completas |
 | Johto completa | 18 lotes; cidades até Blackthorn/Cianwood, cavernas parciais e Tohjo Falls | Completar interiores, andares restantes, eventos e percurso |
-| Hoenn completa | 14 lotes, incluindo Lilycove/Routes 122–123 e Dewford/Routes 105–107 | Completar áreas restantes, interiores, eventos e travessias aquáticas |
+| Hoenn completa | 15 lotes, incluindo Lilycove/Routes 122–123 e Dewford/Routes 105–108 | Completar áreas restantes, interiores, eventos e travessias aquáticas |
 | Integração multirregional | Balsa, mapas regionais, Fly, cura e save/Continue implementados | Ampliar cobertura das cidades, quest log e saves antigos |
 | Eventos e progressão | Histórias iniciais de Hoenn e Johto implementadas; May e Silver em duplas | Desafios completos e percurso de campanha sem bloqueios |
 
-Validação de 15/11: **1.537 casos instrumentados e 307 batalhas
-de rota vencidas**, mais 38 testes Python e 2 testes nativos de portas. Há também um percurso contínuo dos
+Validação de 17/11: **1.552 casos instrumentados aprovados**, mais 39 testes Python e 2 testes nativos de portas. Há também um percurso contínuo dos
 pilotos entre Vermilion, Hoenn e Johto com 245 operações de entrada. Os demais casos
-posicionam o jogador no cenário. Sete casos cobrem Surf/desembarque e seis
+posicionam o jogador no cenário. Nove casos cobrem Surf/desembarque e oito
 conexões marítimas; as interações locais dos nadadores estão cobertas. A batalha
 da Beth de Johto ainda tem uma lacuna de cobertura. Isso **não equivale a concluir as campanhas**.
 

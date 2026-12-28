@@ -1,9 +1,23 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from PIL import Image
-from convert_hoenn_graphics import pad_sheet, rendered_entry
+from convert_hoenn_graphics import pad_sheet, rendered_entry, palette
+from convert_hoenn_tilesets import write_palettes
 
 
 class GraphicsTests(unittest.TestCase):
+    def test_palette_export_satisfies_firered_sixteen_bank_header(self):
+        colors = [(8, 16, 24)] * 16
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            write_palettes(root, {0: colors, 12: colors})
+            self.assertEqual(palette(root / 'palettes/12.pal'), colors)
+            for bank in range(16):
+                self.assertEqual(len(palette(root / f'palettes/{bank:02}.pal')), 16)
+            for bank in (13, 14, 15):
+                self.assertEqual(palette(root / f'palettes/{bank:02}.pal'), [(0, 0, 0)] * 16)
+
     def test_flips_transparency_and_palette(self):
         sheet = Image.new('P', (8, 8), 0)
         sheet.putpixel((0, 0), 1)

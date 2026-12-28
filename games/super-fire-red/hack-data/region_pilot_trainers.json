@@ -7708,6 +7708,145 @@
           0
         ]
       ]
+    },
+    "TRAINER_HOENN_JEROME": {
+      "new": true,
+      "party": "sParty_HoennJerome",
+      "name": "JEROME",
+      "source": "TRAINER_JEROME",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_TENTACRUEL",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_TARA": {
+      "new": true,
+      "party": "sParty_HoennTara",
+      "name": "TARA",
+      "source": "TRAINER_TARA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_HORSEA",
+          25,
+          0
+        ],
+        [
+          "SPECIES_MARILL",
+          25,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MATTHEW": {
+      "new": true,
+      "party": "sParty_HoennMatthew",
+      "name": "MATTHEW",
+      "source": "TRAINER_MATTHEW",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_M",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_M",
+      "music": "TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_CARVANHA",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_MISSY": {
+      "new": true,
+      "party": "sParty_HoennMissy",
+      "name": "MISSY",
+      "source": "TRAINER_MISSY",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SWIMMER_F",
+      "trainer_pic": "TRAINER_PIC_SWIMMER_F",
+      "music": "F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_SWIMMER",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_GOLDEEN",
+          26,
+          0
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CAROLINA": {
+      "new": true,
+      "party": "sParty_HoennCarolina",
+      "name": "CAROLINA",
+      "source": "TRAINER_CAROLINA",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_COOLTRAINER",
+      "trainer_pic": "TRAINER_PIC_COOLTRAINER_F",
+      "music": "F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_COOL",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_MANECTRIC",
+          24,
+          50
+        ],
+        [
+          "SPECIES_SWELLOW",
+          24,
+          50
+        ],
+        [
+          "SPECIES_MANECTRIC",
+          24,
+          50
+        ]
+      ]
+    },
+    "TRAINER_HOENN_CORY": {
+      "new": true,
+      "party": "sParty_HoennCory",
+      "name": "CORY",
+      "source": "TRAINER_CORY_1",
+      "source_repo": "pokeemerald",
+      "trainer_class": "TRAINER_CLASS_SAILOR",
+      "trainer_pic": "TRAINER_PIC_SAILOR",
+      "music": "TRAINER_ENCOUNTER_MUSIC_MALE",
+      "level_offset": 60,
+      "double": false,
+      "team": [
+        [
+          "SPECIES_WINGULL",
+          24,
+          0
+        ],
+        [
+          "SPECIES_MACHOP",
+          24,
+          0
+        ],
+        [
+          "SPECIES_TENTACOOL",
+          24,
+          0
+        ]
+      ]
     }
   }
 }

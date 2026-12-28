@@ -422,3 +422,15 @@ aquáticos e 30 batalhas de nadadores foram incluídas; 1.537 casos e 307 batalh
 rota passaram. Falta a viagem contínua completa pelo mar e a batalha da Beth de Johto.
 O rebalanceamento de todos os treinadores para duplas também segue pendente: os
 lotes geográficos ainda preservam o formato simples/duplo dos times da fonte.
+
+## Resultado do lote 15 de Hoenn em 17/11/2026
+
+A Route 108 conecta as Routes 107 e 109. A expansão soma 62 mapas de Hoenn
+e 74 de Johto. Passaram 1.552/1.552 cenários da ROM isolada, 39 testes Python
+e 2 testes nativos de portas. Os nove casos de Surf incluem oito fronteiras
+nos dois sentidos. O percurso contínuo de 245 operações cobre os pilotos.
+A viagem completa pela costa e as campanhas ainda precisam de validação.
+O navio permanece fechado. A batalha de Beth em Johto segue fora da suíte.
+
+Resultados locais em `games/super-fire-red/output/tests/region-batch15.log`
+e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.

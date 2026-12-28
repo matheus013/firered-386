@@ -156,6 +156,9 @@ TABLES = [
      'MAP_HOENN_ROUTE121', 'gHoennRoute121_Pilot', ['land_mons', 'water_mons', 'fishing_mons'], 'Emerald tables unchanged'),
     ('pokeemerald', '731ad5bfd6e6f265508d0efcca0ba42f9dcf5881', 'gLilycoveCity', 'MAP_LILYCOVE_CITY',
      'MAP_HOENN_LILYCOVE_CITY', 'gHoennLilycoveCity_Pilot', ['water_mons', 'fishing_mons'], 'Emerald tables unchanged'),
+    # Hoenn batch 15
+    ('pokeemerald', '731ad5bfd6e6f265508d0efcca0ba42f9dcf5881', 'gRoute108', 'MAP_ROUTE108',
+     'MAP_HOENN_ROUTE108', 'gHoennRoute108_Pilot', ['water_mons', 'fishing_mons'], 'Emerald tables unchanged'),
     # Hoenn batch 14
     ('pokeemerald', '731ad5bfd6e6f265508d0efcca0ba42f9dcf5881', 'gRoute105', 'MAP_ROUTE105',
      'MAP_HOENN_ROUTE105', 'gHoennRoute105_Pilot', ['water_mons', 'fishing_mons'], 'Emerald tables unchanged'),

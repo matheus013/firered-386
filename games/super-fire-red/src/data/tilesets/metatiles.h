@@ -303,3 +303,6 @@ const u16 gMetatiles_JohtoPilotCaveGray[] = INCBIN_U16("data/tilesets/secondary/
 const u32 gMetatileAttributes_JohtoPilotCaveGray[] = INCBIN_U32("data/tilesets/secondary/johto_pilot_cave_gray/metatile_attributes.bin");
 const u16 gMetatiles_JohtoPilotViridianCity[] = INCBIN_U16("data/tilesets/secondary/johto_pilot_viridian_city/metatiles.bin");
 const u32 gMetatileAttributes_JohtoPilotViridianCity[] = INCBIN_U32("data/tilesets/secondary/johto_pilot_viridian_city/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotRoute108[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotRoute108[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_route108/metatile_attributes.bin");

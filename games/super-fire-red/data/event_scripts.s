@@ -573,6 +573,7 @@ gStdScriptsEnd::
 	.include "data/maps/Hoenn_DewfordTown/scripts.inc"
 	.include "data/maps/Hoenn_Route107/scripts.inc"
 	.include "data/maps/Hoenn_DewfordTown_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/Hoenn_Route108/scripts.inc"
 	.include "data/maps/Johto_NewBarkTown/scripts.inc"
 	.include "data/maps/Johto_Route29/scripts.inc"
 	.include "data/maps/Johto_NewBarkTown_PlayersHouse_1F/scripts.inc"

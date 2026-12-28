@@ -2156,3 +2156,23 @@ const u16 gTilesetPalettes_JohtoPilotViridianCity[][16] = {
     INCBIN_U16("data/tilesets/secondary/johto_pilot_viridian_city/palettes/11.gbapal"),
     INCBIN_U16("data/tilesets/secondary/johto_pilot_viridian_city/palettes/12.gbapal"),
 };
+
+const u32 gTilesetTiles_HoennPilotRoute108[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_route108/tiles.4bpp.lz");
+const u16 gTilesetPalettes_HoennPilotRoute108[][16] = {
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/12.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/13.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/14.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/hoenn_pilot_route108/palettes/15.gbapal"),
+};
