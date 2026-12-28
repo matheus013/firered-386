@@ -1,5 +1,6 @@
 """Build single-cell inputs from Dewford's east shore to the Slateport Center door."""
 from collections import deque
+import struct
 
 from region_water_cases import coastal_grid
 
@@ -34,7 +35,13 @@ def dewford_path(game, layouts, tilesets):
     """Yield a list of (key, mode, map ID, x, y, surfing) after each input."""
     maps = ['DewfordTown', 'Route107', 'Route108', 'Route109', 'SlateportCity']
     grids = [coastal_grid(game, layouts, tilesets, 'Hoenn_' + name) for name in maps]
-    for header, _, _, water, land in grids:
+    for header, width, _, water, land in grids:
+        # The beach chairs on Route 109 have zero collision bits but elevation 4.
+        # Stay on the ground plane (3) or neutral tiles (0) after landing.
+        blocks = (game / layouts[header['layout']]['blockdata_filepath']).read_bytes()
+        for index, (block,) in enumerate(struct.iter_unpack('<H', blocks)):
+            if block >> 12 not in (0, 3):
+                land.discard((index % width, index // width))
         for obj in header['object_events']:
             if not obj['movement_type'].startswith(('MOVEMENT_TYPE_WANDER', 'MOVEMENT_TYPE_WALK_SEQUENCE')):
                 continue

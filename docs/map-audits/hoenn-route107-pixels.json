@@ -1,0 +1,8 @@
+{
+  "map": "Route107",
+  "cells": 1200,
+  "pixels": 307200,
+  "status": "passed",
+  "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+  "target_layout_sha256": "55612caac93a29a358871036af38ae33196391983136bdc5195b325633ffacd6"
+}

@@ -2837,3 +2837,13 @@ partir de (19,10) em Dewford, ativar Surf para cima, seguir 137 passos à direit
 e 26 para cima até (16,23) na Route 109. O caminho cruza linhas de visão.
 A busca não simula treinadores em movimento, batalhas ou o diálogo de Surf.
 Os 1.552 cenários da rodada anterior continuam sendo a última evidência de ROM.
+
+## Travessia contínua aprovada no mGBA
+
+[De Dewford a Slateport](DEWFORD_SLATEPORT.md) em 234 passos e oito capturas.
+A primeira tentativa parou no passo 180 diante da cadeira de elevação 4 em
+(20,13) na Route 109. O planejador passou a usar piso de elevação 0 ou 3
+após desembarcar. A segunda tentativa chegou a (19,20) em Slateport.
+A posição inicial é preparada em Dewford. A viagem usa Repel e treinadores
+já derrotados. Passaram também 42 testes Python. A suíte de 1.552 cenários
+é de uma execução anterior. Veja a [revisão visual](QUALIDADE_VISUAL.md).

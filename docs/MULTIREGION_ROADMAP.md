@@ -434,3 +434,13 @@ O navio permanece fechado. A batalha de Beth em Johto segue fora da suíte.
 
 Resultados locais em `games/super-fire-red/output/tests/region-batch15.log`
 e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
+
+## Travessia contínua aprovada no mGBA
+
+[De Dewford a Slateport](DEWFORD_SLATEPORT.md) em 234 passos e oito capturas.
+A primeira tentativa parou no passo 180 diante da cadeira de elevação 4 em
+(20,13) na Route 109. O planejador passou a usar piso de elevação 0 ou 3
+após desembarcar. A segunda tentativa chegou a (19,20) em Slateport.
+A posição inicial é preparada em Dewford. A viagem usa Repel e treinadores
+já derrotados. Passaram também 42 testes Python. A suíte de 1.552 cenários
+é de uma execução anterior. Veja a [revisão visual](QUALIDADE_VISUAL.md).

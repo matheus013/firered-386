@@ -28,6 +28,10 @@ posicionam o jogador no cenário. Nove casos cobrem Surf/desembarque e oito
 conexões marítimas; as interações locais dos nadadores estão cobertas. A batalha
 da Beth de Johto ainda tem uma lacuna de cobertura. Isso **não equivale a concluir as campanhas**.
 
+A [travessia de Dewford a Slateport](docs/DEWFORD_SLATEPORT.md) passou no mGBA
+em 234 passos contínuos, com Repel e treinadores já vencidos. A suíte Python
+agora tem 42 testes aprovados. Veja o [guia de qualidade visual](docs/QUALIDADE_VISUAL.md).
+
 [Pesquisa de fontes e roadmap de mapas](docs/MULTIREGION_ROADMAP.md).
 [Diário de implementação e testes](docs/MULTIREGION_WORKLOG.md) ·
 [Sequência e times dos desafios dos pilotos](docs/REGION_PILOT_CHALLENGES.md).

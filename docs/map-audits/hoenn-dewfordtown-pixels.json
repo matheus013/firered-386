@@ -1,0 +1,8 @@
+{
+  "map": "DewfordTown",
+  "cells": 400,
+  "pixels": 102400,
+  "status": "passed",
+  "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+  "target_layout_sha256": "099e067853c452b06297574756467ce8ce78dec5fa36e6899d8ac9e621a8fca6"
+}
