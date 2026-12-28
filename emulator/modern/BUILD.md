@@ -52,3 +52,21 @@ Em uma RTX 4070 Ti os dois filtros passaram em 1080p com VSync.
 O WASAPI consumiu 434176 bytes em 106 callbacks em 300 quadros.
 Os números dependem do jogo e do dispositivo. O teste mede entrega de PCM
 ao callback e não verifica os alto-falantes.
+
+## Cabo virtual para dois jogadores
+
+Use duas pastas com cópias independentes do jogo e saves separados.
+Em uma rede privada confiável, use uma linha por instância. Para outro
+computador, substitua 127.0.0.1 pelo endereço do servidor.
+
+```powershell
+.\vba-modern.exe --link 0 --linknum 2 --linktime 1000 --flash-size 1 jogo.gba
+.\vba-modern.exe --link 1 --linkaddr 127.0.0.1 --linktime 1000 --flash-size 1 jogo.gba
+```
+
+O servidor aguarda o cliente. Reserve a porta TCP 6478. Para testar com
+Pillow e binutils ARM instalados, use
+`python windows/test_link.py .\vba-modern.exe`.
+O teste monta uma ROM de diagnóstico e verifica 16 pares de palavras
+seriais em duas instâncias locais. Trocas no jogo, rede entre PCs,
+RFU e sessões com três ou quatro jogadores ainda precisam de validação.

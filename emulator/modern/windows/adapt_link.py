@@ -14,6 +14,22 @@ def replace_block(text, start, end, new):
 
 p = src / 'sdl/SDL.cpp'
 s = p.read_text(encoding='latin1')
+# In the legacy speed mode the server reads a previous response. The SDL
+# client sends nothing speculatively, so both ends must use synchronous SIO.
+s = s.replace('lanlink.speed=1;', 'lanlink.speed=0;')
+s = s.replace('ls.Init(NULL);', '''if (lanlink.numgbas < 1 || lanlink.numgbas > 3 ||
+                ls.Init(NULL) != 0 || pthread_join(lanlink.thread, NULL) != 0 ||
+                !lanlink.connected) {
+                fprintf(stderr, "TCP link server failed.\\n");
+                return 1;
+            }
+            lanlink.thread = 0;''')
+s = s.replace('lc.Init(gethostbyname(ipserver), NULL);', '''if (!ipserver || lc.Init(gethostbyname(ipserver), NULL) != 0 ||
+                pthread_join(lanlink.thread, NULL) != 0 || !lanlink.connected) {
+                fprintf(stderr, "TCP link handshake failed.\\n");
+                return 1;
+            }
+            lanlink.thread = 0;''')
 s = s.replace('home = getenv("USERPROFILE");', 'char *home = getenv("USERPROFILE");')
 s = s.replace('homeDir = getenv("HOME");', '''homeDir = getenv("USERPROFILE");
   if (!homeDir) homeDir = ".";''')
@@ -42,6 +58,15 @@ p.write_text(s)
 
 p = src / 'GBALink.cpp'
 s = p.read_text().replace('WaitForSingleObject(', 'WaitForLinkEvent(')
+# CheckConn receives the first request, it does not send the reply.
+s = s.replace('oncesend = true;\n\t}\n\treturn;\n}\n\nvoid lclient::Recv',
+              'oncesend = false;\n\t}\n\treturn;\n}\n\nvoid lclient::Recv')
+# A two-player client already has both words. Let CheckConn poll for the
+# next request instead of blocking emulation waiting for a future packet.
+s = s.replace('if(linkid) lc.Recv();\n\t\t\t\t\telse ls.Recv();',
+              '''if (linkid && lanlink.numgbas == 1) lc.numtransfers = 0;
+                    else if (linkid) lc.Recv();
+                    else ls.Recv();''')
 s = replace_block(s, 'unsigned long GetLastError()', 'void StartLink', '')
 s = s.replace('retcode=pthread_cond_timedwait(&tEvent, &tMut, &timeout);',
               'pthread_mutex_lock(&tMut);\n    retcode=pthread_cond_timedwait(&tEvent, &tMut, &timeout);\n    pthread_mutex_unlock(&tMut);')
@@ -79,6 +104,21 @@ s = s.replace('return errno;', 'return WSAGetLastError();')
 s = s.replace('fcntl(lanlink.tcpsocket, F_GETFL, &notblock)', 'ioctlsocket(lanlink.tcpsocket, FIONBIO, &notblock)')
 s = s.replace('fcntl(lanlink.tcpsocket, F_GETFL, &block);', '')
 s = s.replace('if(errno!=EWOULDBLOCK)', 'if(WSAGetLastError()!=WSAEWOULDBLOCK)')
+# Winsock reports connection refusal on exceptfds. Never retry connect on
+# the same socket or hold startup forever when a server is unreachable.
+start = s.index('if(connect(lanlink.tcpsocket,')
+s = s[:start] + replace_block(s[start:], 'if(connect(', 'if (!link_transport::receive_exact(',
+    '''if (connect(lanlink.tcpsocket, (sockaddr *)&lc.serverinfo, sizeof(sockaddr_in)) == SOCKET_ERROR) {
+        if (WSAGetLastError() != WSAEWOULDBLOCK) return NULL;
+        FD_ZERO(&fdset);
+        FD_SET(lanlink.tcpsocket, &fdset);
+        fd_set failed = fdset;
+        wsocktimeout.tv_sec = 10;
+        wsocktimeout.tv_usec = 0;
+        if (select(0, NULL, &fdset, &failed, &wsocktimeout) <= 0 ||
+            FD_ISSET(lanlink.tcpsocket, &failed)) return NULL;
+    }
+    ''')
 s = s.replace('MSG_DONTWAIT | MSG_PEEK', 'MSG_PEEK')
 s = s.replace('errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR',
               'WSAGetLastError() != WSAEWOULDBLOCK && WSAGetLastError() != WSAEINTR')
