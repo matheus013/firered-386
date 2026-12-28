@@ -271,3 +271,20 @@ python3 games/super-fire-red/scripts/test_starter_motion.py "$BUILD" /tmp/paws-a
 python3 games/super-fire-red/scripts/test_starter_motion.py "$BUILD" /tmp/paws-turn --paws --portraits --turn
 python3 games/super-fire-red/scripts/test_starter_motion.py "$BUILD" /tmp/paws-surf --paws
 ~~~
+
+## Retorno à rua depois dos interiores
+
+Em uma cópia descartável compilada, execute
+`python3 games/super-fire-red/scripts/test_follower_interiors.py "$BUILD"`.
+Deixe DEWFORD_ACTIVE sem definir. O teste no mGBA inicia cada caso na rua e usa
+o direcional e A para circular pelas portas, escadas e elevador.
+
+- Pikachu sobe até a cobertura da loja de Lilycove e pega o elevador do 5F ao 1F (72 posições).
+- Eevee entra e sai duas vezes da casa do Sr. Pokémon na Rota 30 (53 posições).
+- Taillow sobe ao 2F do Cove Lily Motel e retorna à rua (38 posições).
+
+As 163 verificações com o jogador parado cobrem a presença de um único sprite
+e sua paleta na rua, a liberação de ambos nos interiores e o retorno visível
+a um bloco do jogador após o primeiro passo. Há uma verificação extra com o
+menu do elevador aberto. As capturas e o log ficam em $BUILD/follower-interiors.
+O teste não examina cada quadro dos fades nem valida o restante da campanha.
