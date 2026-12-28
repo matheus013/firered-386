@@ -1,0 +1,145 @@
+"""Probe starter icons through a turn, Surf, a map seam and dismount in mGBA."""
+import argparse
+import re
+from pathlib import Path
+from unittest.mock import patch
+import test_dewford_journey as journey
+from test_sea_routes import run_cases
+
+FAMILIES = {
+    'grass': 'bulbasaur ivysaur venusaur chikorita bayleef meganium treecko grovyle sceptile',
+    'fire': 'charmander charmeleon charizard cyndaquil quilava typhlosion torchic combusken blaziken',
+    'water': 'squirtle wartortle blastoise totodile croconaw feraligatr mudkip marshtomp swampert',
+    'control': 'rattata',
+}
+TOWN = 'MAP_HOENN_DEWFORD_TOWN'
+ROUTE = 'MAP_HOENN_ROUTE107'
+PATH = [('RIGHT', 'POS', TOWN, 19, 11, 0), ('UP', 'POS', TOWN, 19, 10, 0),
+        ('UP', 'SURF', TOWN, 19, 9, 1), ('RIGHT', 'MAP', ROUTE, 0, 9, 1),
+        ('LEFT', 'MAP', TOWN, 19, 9, 1), ('DOWN', 'POS', TOWN, 19, 10, 0),
+        ('DOWN', 'POS', TOWN, 19, 11, 0), ('LEFT', 'POS', TOWN, 18, 11, 0)]
+
+PROBE = """
+// 80 position and animation samples before Surf, then a fresh first pose on land.
+    if (!remaining)
+    {
+        extern u8 gPilotResult[];
+        extern volatile u32 gPilotShot;
+        struct Sprite *leader = &gSprites[gPlayerAvatar.spriteId];
+        if (sprite->sLeaderX == MAP_OFFSET + 19 && sprite->sLeaderY == MAP_OFFSET + 10
+            && sprite->sTrailY == MAP_OFFSET + 11 && gPilotResult[23] < 80)
+        {
+            u8 i = gPilotResult[23]++;
+            gPilotResult[24+i] = (((sprite->x - leader->x) & 7) << 5)
+                               | (((22 - (sprite->y - leader->y)) & 7) << 2)
+                               | (frame << 1) | (sprite->oam.matrixNum != 0);
+            if (i == 38 || i == 58 || i == 74)
+                gPilotShot = i + 1;
+        }
+        if (sprite->sLeaderX == MAP_OFFSET + 19 && sprite->sLeaderY == MAP_OFFSET + 11
+            && sprite->sTrailY == MAP_OFFSET + 10 && !gPilotResult[11])
+        {
+            gPilotResult[11] = 1;
+            gPilotResult[12] = sprite->x - leader->x;
+            gPilotResult[13] = sprite->y - leader->y + 16;
+            gPilotResult[14] = frame;
+        }
+    }
+"""
+
+CHECK_WATER = """
+    if (surf && field && arrived && sCoastIdle == 20)
+    {
+        extern bool8 StarterIsDrawn(void);
+        if (StarterIsDrawn()) gPilotResult[7] = 2;
+        gPilotResult[8]++;
+    }
+"""
+
+FIND = """
+bool8 StarterIsDrawn(void)
+{
+    u8 i;
+    for (i = 0; i < MAX_SPRITES; i++)
+        if (gSprites[i].inUse && gSprites[i].template == &sFollowerTemplate)
+            return TRUE;
+    return FALSE;
+}
+"""
+
+
+def expected(family, tick):
+    frame = (tick // 16) % 2
+    if not 28 <= tick < 68 or family == 'control':
+        return 0, 0, frame, 1
+    phase = ((tick - 28) % 20) // 2
+    sway = [0,1,2,2,2,2,2,1,1,0][phase] * (1 if tick < 48 else -1)
+    if family == 'grass':
+        return sway, int(3 <= phase <= 6), int(tick >= 48), 1
+    if family == 'water':
+        return sway, [0,0,0,1,1,2,2,2,1,0][phase], int(phase >= 5), 1
+    lift = [0,1,2,3,4,4,3,2,1,0][phase]
+    return 0, lift if tick < 48 else lift//2, int(2 <= phase <= 7), 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('build', type=Path)
+    parser.add_argument('out', type=Path)
+    parser.add_argument('--baseline', type=Path, help='Path to the old party_follower.c')
+    parser.add_argument('--quick', action='store_true')
+    parser.add_argument('--portraits', action='store_true', help='Capture icons in the open plaza instead of the beach')
+    args = parser.parse_args()
+    build, out = args.build.resolve(), args.out.resolve()
+    if build == journey.GAME or not (build/'pokefirered.elf').exists() or journey.ACTIVE:
+        parser.error('Use a disposable build with DEWFORD_ACTIVE unset')
+    out.mkdir(parents=True, exist_ok=True)
+    cases = [(species, group) for group, names in FAMILIES.items()
+             for species in names.split()[:1 if args.quick else None]]
+    count = len(cases)
+    route, origin, probe = PATH, (TOWN,18,11), PROBE
+    if args.portraits:
+        origin = (TOWN,4,7)
+        route = [('RIGHT','POS',TOWN,5,7,0), ('UP','POS',TOWN,5,6,0)]
+        probe = PROBE.replace('MAP_OFFSET + 19','MAP_OFFSET + 5').replace(
+            'MAP_OFFSET + 10','MAP_OFFSET + 6').replace('MAP_OFFSET + 11','MAP_OFFSET + 7')
+    else:
+        cases += [('treecko','grass'), ('torchic','fire'), ('mudkip','water')]
+    party = ', '.join('SPECIES_'+sp.upper() for sp, _ in cases)
+    setup = journey.SETUP.replace('    u16 move = MOVE_SURF;', '''
+    extern volatile u32 gPilotCase;
+    static const u16 species[] = {''' + party + '''};
+    u16 move = MOVE_SURF;''').replace('CreateMon(&gPlayerParty[0], SPECIES_BLASTOISE', 'CreateMon(&gPlayerParty[0], species[gPilotCase-1]')
+    setup = setup.replace('    CalculatePlayerPartyCount();', '''
+    CreateMon(&gPlayerParty[1], SPECIES_BLASTOISE, 100, 31, FALSE, 0, OT_ID_PLAYER_ID, 0);
+    CalculatePlayerPartyCount();''').replace('SetMonData(&gPlayerParty[0], MON_DATA_MOVE1', 'SetMonData(&gPlayerParty[1], MON_DATA_MOVE1')
+    anchor = '    if (arrived && field && surf == step->surfing)'
+    hook = journey.replace_once(journey.HOOK, anchor, CHECK_WATER + anchor)
+    hook = journey.replace_once(hook, 'if (++sCoastIdle < 30) return;',
+        f'if (++sCoastIdle < (sCoastIndex == 2 ? (gPilotCase <= {count} ? 105 : 53) : 30)) return;')
+    with patch.object(journey,'HOOK',hook), patch.object(journey,'SETUP',setup):
+        journey.instrument(build, route, origin)
+    source = args.baseline or journey.GAME/'src/party_follower.c'
+    anchor = '    sprite->invisible = FALSE;'
+    (build/'src/party_follower.c').write_text(journey.replace_once(source.read_text(),anchor,anchor+probe)+FIND)
+    run_cases(build,out,len(cases))
+    records = re.findall(r'case=(\d+) stage=3 text=([0-9a-f]+)',(out/'emulator.log').read_text())
+    assert len(records) == len(cases)
+    for i, ((num, raw),(sp, group)) in enumerate(zip(records,cases),1):
+        row = bytes.fromhex(raw)
+        assert int(num) == i and row[:2] == bytes([len(route)+1,0]), (sp, list(row[:24]))
+        if args.portraits:
+            assert row[4:8] == bytes([5,6,0,0]), (sp, list(row[:24]))
+        else:
+            assert row[4:9] == bytes([18,11,0,0,3]), (sp, list(row[:24]))
+            assert row[11:15] == bytes([1,0,6,0]), (sp, list(row[:24]))
+        assert row[23] == (80 if i <= count else 55), (sp, row[23])
+        for tick,v in enumerate(row[24:24+row[23]]):
+            actual = ((v>>5)+4)%8-4, (v>>2)&7, (v>>1)&1, v&1
+            target = expected('control' if args.baseline else group, tick)
+            assert actual == target, (sp, tick, actual, target)
+        print('PASS', i, sp, row[23], 'plaza samples' if args.portraits else 'samples, Surf, Route 107, return')
+
+
+if __name__ == '__main__':
+    main()

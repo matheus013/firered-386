@@ -329,6 +329,53 @@ static void DrawIdleBound(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     }
 }
 
+// Keep the two original icon poses. Move along the last horizontal facing,
+// not toward a hard-coded edge of the screen, and never move the trail.
+static void DrawStarterIdle(struct Sprite *sprite, u8 tick, u8 *frame)
+{
+    static const s8 sSway[] = {0, 1, 2, 2, 2, 2, 2, 1, 1, 0};
+    static const s8 sBounce[] = {0, 1, 2, 3, 4, 4, 3, 2, 1, 0};
+    static const s8 sRipple[] = {0, 0, 0, 1, 1, 2, 2, 2, 1, 0};
+    u16 species = sprite->sIcon;
+    s16 facing = sprite->oam.matrixNum ? 1 : -1;
+    u8 phase;
+
+    if (tick < 28 || tick >= 68)
+        return;
+    // Each region stores the Grass, Fire and Water families consecutively.
+    if (species >= SPECIES_BULBASAUR && species <= SPECIES_BLASTOISE)
+        species -= SPECIES_BULBASAUR;
+    else if (species >= SPECIES_CHIKORITA && species <= SPECIES_FERALIGATR)
+        species -= SPECIES_CHIKORITA;
+    else if (species >= SPECIES_TREECKO && species <= SPECIES_SWAMPERT)
+        species -= SPECIES_TREECKO;
+    else
+        return;
+
+    phase = ((tick - 28) % 20) / 2;
+    if (species < 3)
+    {
+        // Sway in the breeze, first forward and then back.
+        sprite->x += (tick < 48 ? facing : -facing) * sSway[phase];
+        if (phase >= 3 && phase <= 6)
+            sprite->y--;
+        *frame = tick >= 48;
+    }
+    else if (species < 6)
+    {
+        // A quick leap followed by a lower rebound.
+        sprite->y -= tick < 48 ? sBounce[phase] : sBounce[phase] / 2;
+        *frame = phase >= 2 && phase <= 7;
+    }
+    else
+    {
+        // Follow a small wave, with the crest offset from the lateral sway.
+        sprite->x += (tick < 48 ? facing : -facing) * sSway[phase];
+        sprite->y -= sRipple[phase];
+        *frame = phase >= 5;
+    }
+}
+
 static void DrawFollower(struct Sprite *sprite, s16 remaining)
 {
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
@@ -383,6 +430,9 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     }
     else
     {
+        // Do not resume a half-finished idle motion after greeting the player.
+        if (greeting && !floating)
+            tick = 0;
         frame = (tick >> 4) & 1;
         if (floating)
         {
@@ -395,6 +445,10 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
             if (remaining >= 9 && remaining <= 14)
                 sprite->y--;
             frame = remaining <= 8;
+        }
+        else if (!greeting && !sprite->invisible)
+        {
+            DrawStarterIdle(sprite, tick, &frame);
         }
         tiles = GetMonIconTiles(sprite->sIcon, TRUE) + frame * ICON_BYTES;
         size = ICON_BYTES;

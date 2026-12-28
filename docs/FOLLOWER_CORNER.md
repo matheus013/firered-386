@@ -212,3 +212,19 @@ for dir in north south east west; do
   python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" "output/hg32-after/$dir" --bound pikachu --direction "$dir"
 done
 ~~~
+
+## Iniciais de Kanto, Johto e Hoenn
+
+As 27 espécies dessas nove famílias usam os dois quadros de ícone originais. Durante uma pausa, as famílias de Planta balançam para os lados, as de Fogo dão dois saltos de alturas diferentes e as de Água acompanham uma onda curta. A orientação horizontal vem do último deslocamento. As imagens desses ícones continuam sem uma vista traseira exclusiva.
+
+O teste test_starter_motion.py começa na praia de Dewford. Em cada execução, o jogador dá um passo à direita e outro para cima, usa Surf, cruza a divisa da Rota 107, retorna, desembarca e volta ao ponto inicial. O grupo de teste contém um Blastoise com Surf em segundo lugar. Os treinadores e encontros estão desativados. As asserções comparam posições, quadros e orientação em repouso, ausência do acompanhante terrestre em três pontos na água e alinhamento do primeiro quadro em terra.
+
+O teste completo usa 80 amostras por espécie, inclui Rattata como controle e interrompe a pausa após 55 amostras em três casos extras, com Treecko, Torchic e Mudkip. A referência rápida restringe os casos de 80 amostras ao trio de Kanto e ao controle.
+
+~~~sh
+git show 67dd347f:games/super-fire-red/src/party_follower.c > /tmp/hg33-pre.c
+python3 games/super-fire-red/scripts/test_starter_motion.py "$BUILD" /tmp/ref33 --quick --baseline /tmp/hg33-pre.c
+python3 games/super-fire-red/scripts/test_starter_motion.py "$BUILD" /tmp/current33
+~~~
+
+A opção --quick --portraits testa os três iniciais de Kanto e o controle em uma praça de Dewford onde os telhados não encobrem o acompanhante. Nos passos 38 e 58 aparecem as duas metades do movimento, e o passo 74 registra o retorno. Um cumprimento reinicia o ciclo dos ícones em terra para o acompanhante não retomar um salto pela metade.
