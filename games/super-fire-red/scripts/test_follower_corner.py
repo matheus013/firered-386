@@ -97,7 +97,7 @@ def bound_probe(x, y, dx, dy):
 BIRDS = ["pidgey", "pidgeot", "fearow", "spearow"]
 GLIDE = ["lapras", "omanyte", "kabuto", "voltorb"]
 
-def check_bound(row, out, species, direction, baseline):
+def check_bound(row, out, species, direction, baseline, glance):
     def pose(x, y):
         return 3 if x > 0 else 2 if x < 0 else int(y < 0)
 
@@ -105,7 +105,14 @@ def check_bound(row, out, species, direction, baseline):
     samples = [(((v >> 5) + 4) % 8 - 4, ((v >> 2) & 7) - 5, v & 3) for v in row[24:104]]
     (out / 'motion.json').write_text(json.dumps(samples))
     expected = [(0, 0, pose(dx, dy))] * 80
-    if species in BIRDS:
+    if glance:
+        for start, sign in [(16, 1), (48, -1)]:
+            x, y = -dy*sign, dx*sign
+            for i in range(20):
+                distance = 0 if baseline else min(i//2, (19-i)//2, 2)
+                lift = int(not baseline and i in (2, 3, 4, 15, 16, 17))
+                expected[start+i] = (x*distance, y*distance-lift, pose(x, y))
+    elif species in BIRDS:
         for start, sign, heights in [(24, 1, [1,2,3,4,5,5,5,4,3,2,1]), (40, -1, [1,2,3,3,3,2,1])]:
             facing = pose(dx, dy) if baseline else pose(-dy*sign, dx*sign)
             for tick, height in enumerate(heights, start):
@@ -130,7 +137,7 @@ def check_bound(row, out, species, direction, baseline):
     print('PASS', species, direction, '80 directional offsets and poses')
 
 
-def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False, hover=False, bird=False, twirl=None, peek=None, spar=None, waddle=None, bound=None, direction="north"):
+def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False, hover=False, bird=False, twirl=None, peek=None, spar=None, waddle=None, bound=None, direction="north", glance=False):
     if build.resolve() == journey.GAME.resolve() or not (build / 'Makefile').is_file():
         raise ValueError('Expected a disposable, preconfigured build')
     out.mkdir(exist_ok=True, parents=True)
@@ -169,6 +176,8 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         probe = PEEK_PROBE
     if bound:
         probe = bound_probe(5+dx, 7+dy, dx, dy)
+        if glance:
+            probe = probe.replace('i = gPilotResult[23]++;', 'i = gPilotResult[23]++ - 80;')
     (build / 'src/party_follower.c').write_text(journey.replace_once(source.read_text(), anchor, anchor + probe))
     with (out / 'build.log').open('w') as log:
         subprocess.run(['make', '-j4'], cwd=build, stdout=log, stderr=subprocess.STDOUT, check=True)
@@ -186,7 +195,7 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     row = bytes.fromhex(re.search('case=1 stage=3 text=([0-9a-f]+)', result)[1])
     assert row[:2] == bytes([5, 0]) and row[4:8] == bytes([5+dx, 7+dy, 0, 0]), row[:8]
     if bound:
-        return check_bound(row, out, bound, direction, baseline)
+        return check_bound(row, out, bound, direction, baseline, glance)
     if waddle:
         assert row[23] >= 80
         samples = [(((v >> 4) + 8) % 16 - 8, (v >> 2) & 3, v & 3) for v in row[24:104]]
@@ -331,7 +340,10 @@ if __name__ == '__main__':
     parser.add_argument('--waddle', choices=['psyduck', 'slowpoke', 'slowbro', 'seel'])
     parser.add_argument('--bound', choices=['pikachu', 'chansey', 'kangaskhan', 'doduo'] + GLIDE + BIRDS)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
+    parser.add_argument('--glance', action='store_true', help='Verify the second 80 frames of --bound')
     args = parser.parse_args()
+    if args.glance and not args.bound:
+        parser.error('--glance requires --bound')
     if args.bound and any((args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek, args.spar, args.waddle)):
         parser.error('--bound needs a separate run')
     if args.direction != 'north' and not args.bound:
@@ -350,4 +362,4 @@ if __name__ == '__main__':
         parser.error('--twirl needs a separate run')
     if args.peek and (args.icon or args.greeting or args.idle or args.hover or args.bird or args.twirl):
         parser.error('--peek needs a separate run')
-    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek, args.spar, args.waddle, args.bound, args.direction)
+    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek, args.spar, args.waddle, args.bound, args.direction, args.glance)

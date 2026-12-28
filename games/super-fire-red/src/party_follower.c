@@ -1091,9 +1091,19 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
             tick = 0;
         else if ((tick >= 96 && tick < 116) || (tick >= 128 && tick < 148))
         {
+            // Take a small step into each glance and settle before turning back.
+            u8 phase = tick < 128 ? tick - 96 : tick - 128;
             s16 oldX = dx;
+            if (phase >= 10)
+                phase = 19 - phase;
             dx = tick < 128 ? -dy : dy;
             dy = tick < 128 ? oldX : -oldX;
+            if (phase >= 2)
+            {
+                s16 distance = phase >= 4 ? 2 : 1;
+                sprite->x += dx * distance;
+                sprite->y += dy * distance - (phase <= 4);
+            }
         }
         DrawBirdHop(sprite, tick, &dx, &dy);
         DrawIdleTwirl(sprite, tick, &dx, &dy);
