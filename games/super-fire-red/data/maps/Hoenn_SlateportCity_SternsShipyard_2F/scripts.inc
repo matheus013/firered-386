@@ -3,6 +3,8 @@ Hoenn_SlateportCity_SternsShipyard_2F_MapScripts::
 
 Hoenn_SlateportCity_SternsShipyard_2F_Navigator::
 	goto_if_eq VAR_HOENN_STORY, 6, Hoenn_Beacon_Check
+	goto_if_eq VAR_HOENN_STORY, 7, Hoenn_Scouts_Sailor
+	goto_if_eq VAR_HOENN_STORY, 8, Hoenn_Scouts_Hiker
 	msgbox Hoenn_SlateportCity_SternsShipyard_2F_Text_Navigator, MSGBOX_NPC
 	end
 
@@ -25,6 +27,7 @@ Hoenn_Beacon_Check::
 	goto_if_eq VAR_RESULT, FALSE, Hoenn_Beacon_Full
 	setvar VAR_HOENN_STORY, 7
 	msgbox Hoenn_Beacon_Text_Clear, MSGBOX_DEFAULT
+	msgbox Hoenn_Scouts_Text_Sailor, MSGBOX_DEFAULT
 	release
 	end
 
@@ -49,3 +52,72 @@ Hoenn_Beacon_Text_Retry::
 
 Hoenn_Beacon_Text_Full::
 	.string "Make room for 3 DIVE BALLS.\nThen confirm the signal again.$"
+
+Hoenn_Scouts_Aqua::
+	goto_if_lt VAR_HOENN_STORY, 7, Hoenn_Scouts_Busy
+	goto_if_ge VAR_HOENN_STORY, 9, Hoenn_Scouts_Safe
+	goto_if_eq VAR_HOENN_STORY, 8, Hoenn_Scouts_Hiker
+	trainerbattle_double TRAINER_HOENN_AQUA_SCOUT, Hoenn_Scouts_Text_AquaStart, Hoenn_Scouts_Text_AquaLoss, Hoenn_Scouts_Text_Pair, Hoenn_Scouts_AquaWon
+	end
+
+Hoenn_Scouts_AquaWon::
+	setvar VAR_HOENN_STORY, 8
+	msgbox Hoenn_Scouts_Text_Hiker, MSGBOX_DEFAULT
+	release
+	end
+
+Hoenn_Scouts_Magma::
+	goto_if_lt VAR_HOENN_STORY, 7, Hoenn_Scouts_Busy
+	goto_if_eq VAR_HOENN_STORY, 7, Hoenn_Scouts_Sailor
+	goto_if_ge VAR_HOENN_STORY, 9, Hoenn_Scouts_Safe
+	trainerbattle_double TRAINER_HOENN_MAGMA_SCOUT, Hoenn_Scouts_Text_MagmaStart, Hoenn_Scouts_Text_MagmaLoss, Hoenn_Scouts_Text_Pair, Hoenn_Scouts_MagmaWon
+	end
+
+Hoenn_Scouts_MagmaWon::
+	setvar VAR_HOENN_STORY, 9
+	msgbox Hoenn_Scouts_Text_Safe, MSGBOX_DEFAULT
+	release
+	end
+
+Hoenn_Scouts_Sailor::
+	msgbox Hoenn_Scouts_Text_Sailor, MSGBOX_NPC
+	end
+
+Hoenn_Scouts_Hiker::
+	msgbox Hoenn_Scouts_Text_Hiker, MSGBOX_NPC
+	end
+
+Hoenn_Scouts_Busy::
+	msgbox Hoenn_Scouts_Text_Busy, MSGBOX_NPC
+	end
+
+Hoenn_Scouts_Safe::
+	msgbox Hoenn_Scouts_Text_Safe, MSGBOX_NPC
+	end
+
+Hoenn_Scouts_Text_Sailor::
+	.string "That sailor on the left had\nthe decoy beacon!$"
+
+Hoenn_Scouts_Text_Hiker::
+	.string "The hiker beside me stole\nthe survey charts!$"
+
+Hoenn_Scouts_Text_Busy::
+	.string "Just checking the cargo.$"
+
+Hoenn_Scouts_Text_Pair::
+	.string "Bring two healthy POKéMON!$"
+
+Hoenn_Scouts_Text_AquaStart::
+	.string "I planted the beacon for AQUA!\nYou ruined my diversion!$"
+
+Hoenn_Scouts_Text_AquaLoss::
+	.string "So much for my disguise!$"
+
+Hoenn_Scouts_Text_MagmaStart::
+	.string "MAGMA needs those charts to\nreach SEAFLOOR CAVERN!$"
+
+Hoenn_Scouts_Text_MagmaLoss::
+	.string "Fine! Take the charts back!$"
+
+Hoenn_Scouts_Text_Safe::
+	.string "The crew has the charts again.\nOur plan is sunk.$"
