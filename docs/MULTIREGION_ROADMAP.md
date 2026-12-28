@@ -439,10 +439,10 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
-| Johto | 80 | 70 conexões direcionadas e 214 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
-| Hoenn | 202 | 114 conexões de borda, 12 de mergulho e 558 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
+| Johto | 118 | 70 conexões direcionadas e 299 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
+| Hoenn | 226 | 114 conexões de borda, 12 de mergulho e 626 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 282 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+Os 344 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
 (26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
@@ -481,8 +481,7 @@ provocou queda. O retorno do subsolo foi verificado em sessão separada.
 Os líderes, as batalhas e as insígnias desses ginásios estão pendentes.
 
 Os 52 interiores de um andar incluem residências, o salão de Dewford,
-a loja de decorações de Fortree e o fã-clube de Lilycove. Eles ainda
-não têm moradores, serviços ou itens. O teste test_hoenn_houses.py
+a loja de decorações de Fortree e o fã-clube de Lilycove. Há moradores em 48 dessas casas e serviços nas outras quatro. O teste test_hoenn_houses.py
 validou 104 idas e voltas no mGBA, com início preparado diante de cada
 porta e dois lados de saída. A opção --baseline captura apenas o exterior.
 Execute os scripts de games/super-fire-red/scripts em cópias compiladas
@@ -495,7 +494,7 @@ em 298 comandos. Os testes usam início preparado e Repel. O [relatório de
 pixels](map-audits/hoenn-sky-pillar-pixels.json) inclui a nova praia.
 Faltam os encontros de história e a mecânica da bicicleta Mach.
 
-O grupo 43 permanece com 125 mapas e o grupo 45 tem 77 interiores.
+O grupo 43 permanece com 125 mapas e o grupo 45 tem 101 interiores.
 Os índices anteriores foram preservados. Não houve carregamento de save
 antigo. O script scripts/install_hoenn_houses.py converte 22 layouts com
 324 tiles secundários da referência local. A reinstalação dos lotes em
@@ -537,7 +536,7 @@ e não mede o equilíbrio da campanha. Veja a [revisão visual](QUALIDADE_VISUAL
 
 Os oito ginásios têm interiores. Os seis desta etapa incluem dois andares em Lavaridge. No mGBA, test_early_gyms.py e test_western_gyms.py percorreram a entrada, a posição prevista para o líder e a saída em Rustboro, Dewford, Mauville, Petalburg, Fortree e Lavaridge. Os quatro interruptores de Mauville foram acionados. Faltam a escuridão de Dewford, as barreiras giratórias de Fortree, os efeitos de vapor e os bloqueios por batalha. Treinadores, líderes e balanceamento permanecem pendentes.
 
-A Devon tem três pisos. Os museus de Slateport e Lilycove têm dois cada. A loja de Lilycove tem cinco andares e terraço. O teste test_hoenn_landmarks.py passou em sete portas externas e nove pares de escadas com retorno no mGBA. Cada teste começa diante da passagem. Falta testar a caminhada contínua pelos prédios, as compras nos seis balcões do segundo ao quarto andar e implementar decorações e eventos da Devon. O painel do elevador atende do primeiro ao quinto andar. test_lilycove_lift.py validou no mGBA os cinco destinos e o cancelamento com B, incluindo a retomada do movimento. O terraço continua acessível pela escada.
+A Devon tem três pisos. Os museus de Slateport e Lilycove têm dois cada. A loja de Lilycove tem cinco andares e terraço. O teste test_hoenn_landmarks.py passou em sete portas externas e nove pares de escadas com retorno no mGBA. Cada teste começa diante da passagem. A [auditoria dos interiores](map-audits/region-interiors.md) cobre compras nos dez balcões e os novos serviços da Devon. Falta a história da empresa e o sistema de decorações. O painel do elevador atende do primeiro ao quinto andar. test_lilycove_lift.py validou no mGBA os cinco destinos e o cancelamento com B, incluindo a retomada do movimento. O terraço continua acessível pela escada.
 
 Os instaladores de 15 lotes externos preservaram a ordem das passagens. A [revisão de design](GAME_DESIGN_REVIEW.md) registra riscos das novas regiões, incluindo a cota de curas no Hardcore.
 
@@ -545,4 +544,4 @@ Os instaladores de 15 lotes externos preservaram a ordem das passagens. A [revis
 
 Os museus de Slateport e Lilycove oferecem 34 interações em 62 pontos com 33 textos distintos. O mGBA validou um ponto de cada interação em inglês e PT-BR, incluindo as instruções de mergulho. Os 25 Centros das duas regiões têm um cientista que abre o editor de atributos. Os testes de cada Centro começaram no próprio interior.
 
-O porto de Vermilion mostra os dois destinos após a Liga. A placa da Rota 30 informa que a casa permanece fechada. A bolsa de Birch avisa sobre o PC e o combate antes da escolha. O guia do Sky Pillar registra a chegada. O percurso de Surf desde a Rota 131, subida e volta passou com 298 comandos e 23 capturas no mGBA. O [relatório de design](GAME_DESIGN_REVIEW.md) detalha cobertura e pendências.
+O porto de Vermilion mostra os dois destinos após a Liga. Na Rota 30, a casa do Sr. Pokémon oferece uma avaliação de amizade e um diário de viagem. A bolsa de Birch avisa sobre o PC e o combate antes da escolha. O guia do Sky Pillar registra a chegada. O percurso de Surf desde a Rota 131, subida e volta passou com 298 comandos e 23 capturas no mGBA. O [relatório de design](GAME_DESIGN_REVIEW.md) detalha cobertura e pendências.

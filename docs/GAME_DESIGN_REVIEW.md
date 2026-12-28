@@ -41,7 +41,7 @@ Dos 21 itens originais, nove receberam mudanças completas no código, um recebe
 | HC03 · f9dd80eb | Editor em 15 Centros de Hoenn e 10 de Johto. | No mGBA, cada teste começou dentro do Centro em Normal antes da Liga. Aproximação, abertura, cancelamento e movimento passaram nos 25. Edição real testada separadamente em Viridian. |
 | UX02–UX05 · f0f81af3 | Disponibilidade acompanha a seleção, aviso de sucesso sai ao navegar, cursor começa em EVs quando necessário e B prevalece sobre A. | Testes em PT-BR com ovo, troca de membro, bloqueios, cancelamento simultâneo e aplicação. As 25 telas de Natureza passaram no teste de cores do Hardcore. |
 | GEO-03 · 3a71cbd3 | Parcial. Museu de Slateport ensina A para descer e B para subir. | Ainda falta orientar no local do primeiro mergulho. |
-| GEO-04 e GEO-07 · 2743401d | Placa da Rota 30 indica fechamento. Na Rota 101, a bolsa informa o destino do inicial e a dificuldade antes da escolha. | As duas mensagens foram verificadas no mGBA. A casa continua fechada. |
+| GEO-04 e GEO-07 · 2743401d e 7ffd2e81 | A casa do Sr. Pokémon está aberta e sinalizada na Rota 30. Na Rota 101, a bolsa informa o destino do inicial e a dificuldade antes da escolha. | O mGBA verificou a entrada, quatro faixas de amizade, o diário e a volta à rota em PT-BR e inglês. A missão do ovo continua pendente. |
 | GEO-05 · de1f95d2 | O guia no topo do Sky Pillar registra a primeira visita em VAR_SKY_PILLAR_LOG. | Duas conversas com respostas distintas e percurso de ida e volta desde a Rota 131. Falta reabrir o save. |
 | GEO-06 · 2d4315a0 | Menu único de embarque em Vermilion. | Desembarques em Littleroot e New Bark, B, Sair e ausência do marinheiro antes da Liga verificados no mGBA. |
 
