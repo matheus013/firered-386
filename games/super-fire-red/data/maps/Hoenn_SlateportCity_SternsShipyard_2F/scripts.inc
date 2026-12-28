@@ -160,5 +160,32 @@ SkyRelay_Text_Reward::
 	.string "Two flashes! The last ship\nmade it past the reef.\pThe crew sent you a PP UP.\nThanks for bringing them home!$"
 
 SkyRelay_Harbor::
-	msgbox SkyRelay_Text_Safe, MSGBOX_NPC
+	goto_if_set FLAG_FOUGHT_DEOXYS, ShipLog_Final
+	goto_if_set FLAG_ENABLE_SHIP_BIRTH_ISLAND, ShipLog_Ferry
+	goto_if_lt VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, ShipLog_Celio
+	msgbox ShipLog_Text_Mossdeep, MSGBOX_NPC
 	end
+
+ShipLog_Celio::
+	msgbox ShipLog_Text_Celio, MSGBOX_NPC
+	end
+
+ShipLog_Ferry::
+	msgbox ShipLog_Text_Ferry, MSGBOX_NPC
+	end
+
+ShipLog_Final::
+	msgbox ShipLog_Text_Final, MSGBOX_NPC
+	end
+
+ShipLog_Text_Celio::
+	.string "Our crew saw a meteor!\nHelp CELIO on ONE ISLAND get\lyour RAINBOW PASS first.$"
+
+ShipLog_Text_Mossdeep::
+	.string "I sent the ship's log to the\nSPACE CENTER in MOSSDEEP.\pAsk the team on 1F about\nthe meteor we saw at sea.$"
+
+ShipLog_Text_Ferry::
+	.string "Sail from VERMILION to\nBIRTH ISLAND.\pFollow the stone in as few\nsteps as you can!$"
+
+ShipLog_Text_Final::
+	.string "So that flash was DEOXYS!\nI'll add your discovery to\lthe ship's log.$"
