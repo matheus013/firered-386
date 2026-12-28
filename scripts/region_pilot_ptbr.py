@@ -69,7 +69,7 @@ PT = {
     'Johto_SproutTower_3F_Text_Question': 'Um golpe VOADOR causa dano\nextra a BELLSPROUT?',
     'Johto_SproutTower_3F_Text_TryAgain': 'Pense nas folhas do caule.\nEle é do tipo PLANTA também.',
     'Johto_SproutTower_3F_Text_Correct': 'Sim! VOADOR vence PLANTA.\nO vento dobra o caule.',
-    'Johto_GoldenrodCity_RadioTower_1F_Text_Hint': 'Aqui é a RÁDIO GOLDENROD!\nO quiz fica no último andar.',
+    'Johto_GoldenrodCity_RadioTower_1F_Text_Hint': 'Aqui é a RÁDIO GOLDENROD!\nO quiz fica no 3º andar.',
     'Johto_GoldenrodCity_RadioTower_2F_Text_Hint': 'Ouça antes de responder.\nA locutora toca um grito.',
     'Johto_GoldenrodCity_RadioTower_3F_Text_Question': 'Você acabou de ouvir um MEOWTH?',
     'Johto_GoldenrodCity_RadioTower_3F_Text_TryAgain': 'Era PIKACHU!\nQuer ouvir de novo?',
