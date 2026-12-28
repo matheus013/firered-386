@@ -45,3 +45,23 @@ no Centro Pokémon. Para repetir em um ambiente de build com agbcc em cache:
 ```sh
 FOLLOWER_DIRECTIONS=1 python3 games/super-fire-red/scripts/test_party_follower.py
 ```
+
+## Curva com ícones de duas poses
+
+As espécies sem folha direcional mantêm a última orientação horizontal
+quando seguem para norte ou sul. Antes, o ícone se virava para oeste
+mesmo vindo do leste. A primeira pose sobe um pixel enquanto faltam
+de 14 a 9 pixels para terminar o passo. A segunda retorna à altura normal.
+As imagens originais permanecem intactas e continuam sem vista de costas.
+
+No mesmo percurso de Dewford, o mGBA registrou 16 posições e oito
+capturas por execução. Em `corner-case1-step2.png`, Charmander agora
+continua olhando para a direita. Em `corner-case1-step12.png`, ele está
+um pixel acima da posição anterior. A regressão com Pikachu passou
+com os mesmos valores de posição e direção da versão anterior.
+
+```sh
+git show cdc9d5e:games/super-fire-red/src/party_follower.c > /tmp/old-icon.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg22-before --icon --baseline --source /tmp/old-icon.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg22-after --icon
+```

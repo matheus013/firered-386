@@ -152,7 +152,10 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         dx = -sprite->sFromX;
         dy = -sprite->sFromY;
     }
-    sprite->oam.matrixNum = dx > 0 ? 8 : 0;
+    // Two-frame icons have no back view. Keep their last horizontal
+    // orientation during vertical travel instead of snapping west.
+    if (info || dx)
+        sprite->oam.matrixNum = dx > 0 ? 8 : 0;
     if (info)
     {
         frame = dx ? 2 : (dy < 0);
@@ -168,6 +171,9 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     }
     else
     {
+        // Give the push-off a small lift before the second pose lands.
+        if (remaining >= 9 && remaining <= 14)
+            sprite->y--;
         frame = remaining ? (remaining <= 8) : (tick >> 4);
         tiles = GetMonIconTiles(sprite->sIcon, TRUE) + frame * ICON_BYTES;
         size = ICON_BYTES;

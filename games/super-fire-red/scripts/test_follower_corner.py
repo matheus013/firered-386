@@ -34,14 +34,14 @@ PROBE = """
 """
 
 
-def run(build, source, out, baseline=False):
+def run(build, source, out, baseline=False, icon=False):
     if build.resolve() == journey.GAME.resolve() or not (build / 'Makefile').is_file():
         raise ValueError('Expected a disposable, preconfigured build')
     out.mkdir(exist_ok=True, parents=True)
     map_id = 'MAP_HOENN_DEWFORD_TOWN'
     steps = [('RIGHT', 'POS', map_id, x, 7, 0) for x in (3, 4, 5)]
     steps.append(('UP', 'POS', map_id, 5, 6, 0))
-    setup = journey.SETUP.replace('SPECIES_BLASTOISE', 'SPECIES_PIKACHU')
+    setup = journey.SETUP.replace('SPECIES_BLASTOISE', 'SPECIES_CHARMANDER' if icon else 'SPECIES_PIKACHU')
     with patch.object(journey, 'SETUP', setup):
         journey.instrument(build, steps, (map_id, 2, 7))
     main = build / 'src/main.c'
@@ -74,6 +74,11 @@ def run(build, source, out, baseline=False):
     for i in range(16):
         if i % 2 == 0:
             assert (out / f'corner-case1-step{i}.png').stat().st_size > 0
+        if icon:
+            rise = int(not baseline and 9 <= i <= 14)
+            flip = 0 if baseline and i <= 4 else 8
+            assert samples[i] == [-i, 22 - i - rise, int(0 < i <= 8), flip], (i, samples[i])
+            continue
         rise = int(4 <= i <= 12) if baseline else int(2 <= i <= 14) + int(6 <= i <= 10)
         facing = [1, 0] if i <= (0 if baseline else 4) else [2, 8]
         assert samples[i] == [-i, 24 - i - rise, *facing], (i, samples[i])
@@ -85,5 +90,6 @@ if __name__ == '__main__':
     parser.add_argument('out', type=Path)
     parser.add_argument('--source', type=Path, default=journey.GAME / 'src/party_follower.c')
     parser.add_argument('--baseline', action='store_true')
+    parser.add_argument('--icon', action='store_true', help='Check the two-frame Charmander icon')
     args = parser.parse_args()
-    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline)
+    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon)
