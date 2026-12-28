@@ -179,6 +179,13 @@ TABLES = [
     ('HNS_modern', 'bf25b6ecd23c009b899da570d62a210f35e01809', 'gRoute36', 'MAP_ROUTE36',
      'MAP_JOHTO_ROUTE36', 'gJohtoRoute36_Pilot', ['land_mons'], 'day table; Rock Smash left out'),
 ]
+# The two western Safari habitats have no Surf or fishing slots.
+for area in ('Low_Mid', 'Low_Left', 'Low_Right', 'Top_Mid', 'Top_Left', 'Top_Right'):
+    fields = ['land_mons'] if area.endswith('_Left') else ['land_mons', 'water_mons', 'fishing_mons']
+    TABLES.append(('HNS_modern', 'bf25b6ecd23c009b899da570d62a210f35e01809',
+                   f'gSafariZone_{area}0', f'MAP_SAFARI_ZONE_{area.upper()}',
+                   f'MAP_JOHTO_SAFARI_ZONE_{area.upper()}', f'gJohtoSafariZone_{area}_Pilot',
+                   fields, 'Safari habitat slots unchanged'))
 
 
 def main():

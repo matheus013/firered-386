@@ -1,2 +1,9 @@
 Johto_SafariZone_Low_Mid_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Johto_SafariZone_Low_Mid_OnTransition
 	.byte 0
+
+Johto_SafariZone_Low_Mid_OnTransition::
+	goto_if_set FLAG_SYS_SAFARI_MODE, Johto_SafariZone_Low_Mid_Done
+	special EnterSafariMode
+Johto_SafariZone_Low_Mid_Done:
+	end

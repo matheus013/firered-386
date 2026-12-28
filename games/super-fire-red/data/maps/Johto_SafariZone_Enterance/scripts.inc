@@ -1,2 +1,9 @@
 Johto_SafariZone_Enterance_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Johto_SafariZone_Enterance_OnTransition
 	.byte 0
+
+Johto_SafariZone_Enterance_OnTransition::
+	goto_if_unset FLAG_SYS_SAFARI_MODE, Johto_SafariZone_Enterance_Done
+	special ExitSafariMode
+Johto_SafariZone_Enterance_Done:
+	end
