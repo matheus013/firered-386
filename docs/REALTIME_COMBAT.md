@@ -1,9 +1,9 @@
 # Combate em tempo real no Super FireRed
 
-## Recomendação
+## Backlog sem previsão de implementação
 
-Testar uma arena opcional 1 contra 1 em uma branch experimental depois de
-consolidar os mapas. Manter os combates por turnos como padrão e preservar
+A proposta de uma arena opcional 1 contra 1 permanece arquivada.
+A expansão continua com o combate atual. Manter os combates por turnos como padrão e preservar
 as batalhas duplas, o modo Hardcore, o multiplayer e os eventos especiais.
 A pesquisa não modifica a ROM nem o formato do save.
 

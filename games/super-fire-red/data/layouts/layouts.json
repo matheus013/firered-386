@@ -6282,6 +6282,126 @@
       "blockdata_filepath": "data/layouts/Hoenn_SkyPillar_Top/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_PACIFIDLOG_TOWN_HOUSE1",
+      "name": "Hoenn_PacifidlogTown_House1_Layout",
+      "width": 10,
+      "height": 9,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotHouse",
+      "border_filepath": "data/layouts/Hoenn_PacifidlogTown_House1/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_PacifidlogTown_House1/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_PACIFIDLOG_TOWN_HOUSE2",
+      "name": "Hoenn_PacifidlogTown_House2_Layout",
+      "width": 10,
+      "height": 9,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotHouse",
+      "border_filepath": "data/layouts/Hoenn_PacifidlogTown_House2/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_PacifidlogTown_House2/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_HOUSE2",
+      "name": "Hoenn_House2_Layout",
+      "width": 11,
+      "height": 8,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotHouse",
+      "border_filepath": "data/layouts/Hoenn_House2/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_House2/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_HOUSE1",
+      "name": "Hoenn_House1_Layout",
+      "width": 10,
+      "height": 9,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotHouse",
+      "border_filepath": "data/layouts/Hoenn_House1/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_House1/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_HOUSE_WITH_BED",
+      "name": "Hoenn_HouseWithBed_Layout",
+      "width": 10,
+      "height": 8,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotHouse",
+      "border_filepath": "data/layouts/Hoenn_HouseWithBed/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_HouseWithBed/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_MOSSDEEP_CITY_STEVENS_HOUSE",
+      "name": "Hoenn_MossdeepCity_StevensHouse_Layout",
+      "width": 11,
+      "height": 8,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotHouse",
+      "border_filepath": "data/layouts/Hoenn_MossdeepCity_StevensHouse/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_MossdeepCity_StevensHouse/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_SOOTOPOLIS_CITY_HOUSE1",
+      "name": "Hoenn_SootopolisCity_House1_Layout",
+      "width": 8,
+      "height": 7,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotHouse",
+      "border_filepath": "data/layouts/Hoenn_SootopolisCity_House1/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_SootopolisCity_House1/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_SOOTOPOLIS_CITY_HOUSE2",
+      "name": "Hoenn_SootopolisCity_House2_Layout",
+      "width": 8,
+      "height": 7,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotHouse",
+      "border_filepath": "data/layouts/Hoenn_SootopolisCity_House2/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_SootopolisCity_House2/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_SOOTOPOLIS_CITY_HOUSE3",
+      "name": "Hoenn_SootopolisCity_House3_Layout",
+      "width": 8,
+      "height": 7,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotHouse",
+      "border_filepath": "data/layouts/Hoenn_SootopolisCity_House3/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_SootopolisCity_House3/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_SOOTOPOLIS_CITY_LOTAD_AND_SEEDOT_HOUSE",
+      "name": "Hoenn_SootopolisCity_LotadAndSeedotHouse_Layout",
+      "width": 8,
+      "height": 7,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotHouse",
+      "border_filepath": "data/layouts/Hoenn_SootopolisCity_LotadAndSeedotHouse/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_SootopolisCity_LotadAndSeedotHouse/map.bin"
     }
   ]
 }

@@ -4,7 +4,7 @@
       "layout": "LAYOUT_HOENN_MOSSDEEP_CITY",
       "secondary": "gTileset_HoennPilotMossdeepCity",
       "music": "MUS_VERMILLION",
-      "warps": 2
+      "warps": 7
     },
     "Hoenn_MossdeepCity_PokemonCenter_1F": {
       "layout": "LAYOUT_POKEMON_CENTER_1F",
@@ -27,12 +27,7 @@
   },
   "closed_doors": {
     "MossdeepCity": [
-      "MAP_MOSSDEEP_CITY_HOUSE1",
       "MAP_MOSSDEEP_CITY_GYM",
-      "MAP_MOSSDEEP_CITY_HOUSE2",
-      "MAP_MOSSDEEP_CITY_HOUSE3",
-      "MAP_MOSSDEEP_CITY_STEVENS_HOUSE",
-      "MAP_MOSSDEEP_CITY_HOUSE4",
       "MAP_MOSSDEEP_CITY_SPACE_CENTER_1F",
       "MAP_MOSSDEEP_CITY_GAME_CORNER_1F"
     ]

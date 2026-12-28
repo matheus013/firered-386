@@ -1340,3 +1340,14 @@ const struct Tileset gTileset_HoennPilotSkyPillar =
     .metatileAttributes = gMetatileAttributes_HoennPilotSkyPillar,
     .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
 };
+
+const struct Tileset gTileset_HoennPilotHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotHouse,
+    .palettes = gTilesetPalettes_HoennPilotHouse,
+    .metatiles = gMetatiles_HoennPilotHouse,
+    .metatileAttributes = gMetatileAttributes_HoennPilotHouse,
+    .callback = NULL,
+};

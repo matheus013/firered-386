@@ -440,9 +440,9 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
 | Johto | 80 | 70 conexões direcionadas e 214 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
-| Hoenn | 125 | 114 conexões de borda, 12 de mergulho e 242 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
+| Hoenn | 143 | 114 conexões de borda, 12 de mergulho e 296 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 205 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+Os 223 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
 (26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
@@ -458,8 +458,17 @@ As novas áreas ainda precisam de encontros, treinadores e eventos.
 Os Centros Pokémon de Sootopolis, Ever Grande, Mossdeep e Pacifidlog e as lojas
 de Sootopolis e Mossdeep abriram. O teste test_hoenn_services.py validou as seis
 portas de ida e volta em sessões independentes. Os testes estáticos verificam
-a enfermeira, o ponto de retorno e a marcação de visita. Ainda falta testar
-compras, cura, derrota e Fly em jogo. Os demais interiores continuam pendentes.
+a enfermeira, o ponto de retorno e a marcação de visita. O mGBA confirmou as
+[compras](map-audits/hoenn-mart-purchases.md) nos dois modos e a
+[cura](map-audits/hoenn-nurses.md) nos quatro centros. Faltam os testes
+de derrota, Fly, limite de cura no Hardcore e saída pela opção SEE YA.
+
+Há 18 casas acessíveis em Pacifidlog (5), Mossdeep (5) e Sootopolis (8).
+Os interiores ainda não possuem moradores, diálogos ou itens. O script
+games/super-fire-red/scripts/test_hoenn_houses.py validou 36 idas e voltas
+no mGBA, com início preparado diante de cada porta e dois lados de saída.
+Para repetir, passe uma cópia compilada descartável como argumento.
+A opção --baseline captura apenas a posição de partida na versão anterior.
 
 No mGBA, test_cave_of_origin.py percorreu os três mapas desde Sootopolis até
 B1F e voltou em 118 comandos. O teste test_sky_pillar.py partiu de Surf na
@@ -468,16 +477,16 @@ em 298 comandos. Os testes usam início preparado e Repel. O [relatório de
 pixels](map-audits/hoenn-sky-pillar-pixels.json) inclui a nova praia.
 Faltam os encontros de história e a mecânica da bicicleta Mach.
 
-O grupo 43 de Hoenn tem 125 mapas. WarpData em include/global.h usa índices
-com sinal de 8 bits. Manter os índices de 0 a 124 estáveis e criar um grupo
-adicional no fim de group_order para a próxima leva. Conferir a identificação
-regional, os destinos de Fly, a tela de mapa e a compatibilidade com saves
-anteriores antes de distribuir novos mapas. O teste test_warp_storage_limits
-rejeita grupos ou listas de grupos com mais de 128 entradas.
+O grupo 43 permanece com 125 mapas. O novo grupo 45, gMapGroup_HoennInteriors,
+foi anexado depois de Johto com 18 casas. A comparação do registro anterior
+confirmou que os índices de todos os mapas existentes foram preservados.
+Não houve teste de carregamento de um save antigo. O instalador
+scripts/install_hoenn_houses.py usa a referência local de Emerald, dez
+layouts e um conjunto secundário de 207 tiles. O instalador dos lotes
+16–18 preserva os índices das portas novas.
 
-O [estudo de combate em tempo real](REALTIME_COMBAT.md) é uma proposta
-separada da campanha. Times e balanceamento permanecem no backlog.
-A [Seafloor Cavern](map-audits/hoenn-seafloor.md) foi percorrida da Rota 128 pelas nove salas e de volta em 396 comandos com Repel. Faltam os quebra-cabeças de pedras, eventos e encontros.
+O [combate em tempo real](REALTIME_COMBAT.md), a revisão dos times e o
+balanceamento estão no backlog. O combate atual permanece em uso.
 
 ### Ever Grande e Victory Road
 

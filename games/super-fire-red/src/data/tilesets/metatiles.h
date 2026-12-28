@@ -348,3 +348,6 @@ const u32 gMetatileAttributes_HoennPilotOrigin[] = INCBIN_U32("data/tilesets/sec
 
 const u16 gMetatiles_HoennPilotSkyPillar[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sky_pillar/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotSkyPillar[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_sky_pillar/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotHouse[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_house/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotHouse[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_house/metatile_attributes.bin");

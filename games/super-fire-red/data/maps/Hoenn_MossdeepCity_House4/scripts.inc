@@ -1,0 +1,2 @@
+Hoenn_MossdeepCity_House4_MapScripts::
+	.byte 0

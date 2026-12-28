@@ -240,6 +240,16 @@ def main():
         if (mdir / 'map.json').exists():  # keep events written by install_pilot_events.py
             old = json.loads((mdir / 'map.json').read_text(encoding='utf-8'))
             header['connections'] = old.get('connections')
+            # House exits refer to the appended slots, after the original service doors.
+            if src in ('MossdeepCity', 'PacifidlogTown', 'SootopolisCity'):
+                extra = groups.get('gMapGroup_HoennInteriors', [])
+                destinations = {mid(n.removeprefix('Hoenn_')) for n in extra}
+                for index, warp in enumerate(old['warp_events']):
+                    if warp['dest_map'] in destinations:
+                        if index != len(warps):
+                            raise ValueError(f'{src}: reinstall would shift house slot {index}')
+                        warps.append(warp)
+                        report['closed_doors'][src].remove(warp['dest_map'].replace('MAP_HOENN_', 'MAP_', 1))
             for k in ('object_events', 'bg_events', 'coord_events'):
                 header[k] = old.get(k, [])
         write_json(mdir / 'map.json', header)

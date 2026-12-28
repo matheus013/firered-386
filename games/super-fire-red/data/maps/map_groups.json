@@ -44,7 +44,8 @@
     "gMapGroup_IndoorSixIslandRoute",
     "gMapGroup_IndoorSevenIslandRoute",
     "gMapGroup_Hoenn",
-    "gMapGroup_Johto"
+    "gMapGroup_Johto",
+    "gMapGroup_HoennInteriors"
   ],
   "gMapGroup_Link": [
     "BattleColosseum_2P",
@@ -918,5 +919,25 @@
     "Johto_ReceptionGate",
     "Johto_CliffEdgeGate",
     "Johto_CliffEdgeCave"
+  ],
+  "gMapGroup_HoennInteriors": [
+    "Hoenn_PacifidlogTown_House1",
+    "Hoenn_PacifidlogTown_House2",
+    "Hoenn_PacifidlogTown_House3",
+    "Hoenn_PacifidlogTown_House4",
+    "Hoenn_PacifidlogTown_House5",
+    "Hoenn_MossdeepCity_House1",
+    "Hoenn_MossdeepCity_House2",
+    "Hoenn_MossdeepCity_House3",
+    "Hoenn_MossdeepCity_House4",
+    "Hoenn_MossdeepCity_StevensHouse",
+    "Hoenn_SootopolisCity_House1",
+    "Hoenn_SootopolisCity_House2",
+    "Hoenn_SootopolisCity_House3",
+    "Hoenn_SootopolisCity_House4",
+    "Hoenn_SootopolisCity_House5",
+    "Hoenn_SootopolisCity_House6",
+    "Hoenn_SootopolisCity_House7",
+    "Hoenn_SootopolisCity_LotadAndSeedotHouse"
   ]
 }
