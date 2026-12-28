@@ -565,21 +565,25 @@ static u8 FlightHeight(u8 motion, u8 tick, s16 dy, u8 greeting)
 
 // A short pair of hops during a quiet pause, before the existing glances.
 // Use display offsets only. A greeting or a new stride cancels both hops.
-static u8 BirdHopHeight(u16 species, u8 tick)
+static void DrawBirdHop(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 {
     static const u8 sHeight[] = {1, 2, 3, 4, 5, 5, 5, 4, 3, 2, 1,
                                  0, 0, 0, 0, 0, 1, 2, 3, 3, 3, 2, 1};
-    if (tick < 24 || tick >= 24 + ARRAY_COUNT(sHeight))
-        return 0;
-    switch (species)
+    s16 forwardX = *dx;
+    if (tick < 24 || tick >= 24 + ARRAY_COUNT(sHeight) || !sHeight[tick - 24])
+        return;
+    switch (sprite->sIcon)
     {
     case SPECIES_PIDGEY:
     case SPECIES_PIDGEOT:
     case SPECIES_SPEAROW:
     case SPECIES_FEAROW:
-        return sHeight[tick - 24];
+        // Face the opposite side on the second hop. Land facing the trainer.
+        sprite->y -= sHeight[tick - 24];
+        *dx = tick < 40 ? -*dy : *dy;
+        *dy = tick < 40 ? forwardX : -forwardX;
+        break;
     }
-    return 0;
 }
 
 // A single twirl, using four existing views rather than rotating the bitmap.
@@ -1091,6 +1095,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
             dx = tick < 128 ? -dy : dy;
             dy = tick < 128 ? oldX : -oldX;
         }
+        DrawBirdHop(sprite, tick, &dx, &dy);
         DrawIdleTwirl(sprite, tick, &dx, &dy);
         DrawIdlePeek(sprite, tick, &dx, &dy);
         DrawIdleSpar(sprite, tick, &dx, &dy);
@@ -1103,7 +1108,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         size = info->images[frame].size;
         // The field sheets repeat the standing pose for both feet. Lift
         // gradually by two pixels, using distance so running stays in sync.
-        sprite->y += 2 - BirdHopHeight(sprite->sIcon, tick);
+        sprite->y += 2;
         if (remaining >= 2 && remaining <= 14)
             sprite->y--;
         if (remaining >= 6 && remaining <= 10)

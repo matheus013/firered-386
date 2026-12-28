@@ -94,6 +94,7 @@ def bound_probe(x, y, dx, dy):
         '                | (sprite->oam.matrixNum ? 3 : ((sprite->sPose >> 5) & 3));')
 
 
+BIRDS = ["pidgey", "pidgeot", "fearow", "spearow"]
 GLIDE = ["lapras", "omanyte", "kabuto", "voltorb"]
 
 def check_bound(row, out, species, direction, baseline):
@@ -104,7 +105,12 @@ def check_bound(row, out, species, direction, baseline):
     samples = [(((v >> 5) + 4) % 8 - 4, ((v >> 2) & 7) - 5, v & 3) for v in row[24:104]]
     (out / 'motion.json').write_text(json.dumps(samples))
     expected = [(0, 0, pose(dx, dy))] * 80
-    if not baseline and species in GLIDE:
+    if species in BIRDS:
+        for start, sign, heights in [(24, 1, [1,2,3,4,5,5,5,4,3,2,1]), (40, -1, [1,2,3,3,3,2,1])]:
+            facing = pose(dx, dy) if baseline else pose(-dy*sign, dx*sign)
+            for tick, height in enumerate(heights, start):
+                expected[tick] = (0, -height, facing)
+    elif not baseline and species in GLIDE:
         for i, dist in enumerate([0, 1, 1, 2, 2, 2, 1, 1, 0]):
             for start, sign in ((32, 1), (52, -1)):
                 for tick in (start+2*i, start+2*i+1):
@@ -323,7 +329,7 @@ if __name__ == '__main__':
     parser.add_argument('--peek', choices=['meowth', 'nidoran_f', 'nidoran_m', 'nidorino'])
     parser.add_argument('--spar', choices=['machop', 'machoke', 'poliwrath', 'cubone'])
     parser.add_argument('--waddle', choices=['psyduck', 'slowpoke', 'slowbro', 'seel'])
-    parser.add_argument('--bound', choices=['pikachu', 'chansey', 'kangaskhan', 'doduo'] + GLIDE)
+    parser.add_argument('--bound', choices=['pikachu', 'chansey', 'kangaskhan', 'doduo'] + GLIDE + BIRDS)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     args = parser.parse_args()
     if args.bound and any((args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek, args.spar, args.waddle)):
