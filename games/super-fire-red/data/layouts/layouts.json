@@ -5778,6 +5778,18 @@
       "secondary_tileset": "gTileset_JohtoPilotCave",
       "border_filepath": "data/layouts/Johto_CliffEdgeCave/border.bin",
       "blockdata_filepath": "data/layouts/Johto_CliffEdgeCave/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_MOSSDEEP_CITY",
+      "name": "Hoenn_MossdeepCity_Layout",
+      "width": 80,
+      "height": 40,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotMossdeepCity",
+      "border_filepath": "data/layouts/Hoenn_MossdeepCity/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_MossdeepCity/map.bin"
     }
   ]
 }

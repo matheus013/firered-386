@@ -315,3 +315,6 @@ const u32 gMetatileAttributes_HoennPilotPacifidlog[] = INCBIN_U32("data/tilesets
 
 const u16 gMetatiles_JohtoPilotReception[] = INCBIN_U16("data/tilesets/secondary/johto_pilot_reception/metatiles.bin");
 const u32 gMetatileAttributes_JohtoPilotReception[] = INCBIN_U32("data/tilesets/secondary/johto_pilot_reception/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotMossdeepCity[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_mossdeep_city/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotMossdeepCity[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_mossdeep_city/metatile_attributes.bin");

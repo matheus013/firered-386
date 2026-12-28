@@ -586,6 +586,7 @@ gStdScriptsEnd::
 	.include "data/maps/Hoenn_Route133/scripts.inc"
 	.include "data/maps/Hoenn_Route134/scripts.inc"
 	.include "data/maps/Hoenn_PacifidlogTown/scripts.inc"
+	.include "data/maps/Hoenn_MossdeepCity/scripts.inc"
 	.include "data/maps/Johto_NewBarkTown/scripts.inc"
 	.include "data/maps/Johto_Route29/scripts.inc"
 	.include "data/maps/Johto_NewBarkTown_PlayersHouse_1F/scripts.inc"

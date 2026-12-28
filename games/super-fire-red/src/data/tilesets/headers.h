@@ -1219,3 +1219,14 @@ const struct Tileset gTileset_JohtoPilotReception =
     .metatileAttributes = gMetatileAttributes_JohtoPilotReception,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotMossdeepCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotMossdeepCity,
+    .palettes = gTilesetPalettes_HoennPilotMossdeepCity,
+    .metatiles = gMetatiles_HoennPilotMossdeepCity,
+    .metatileAttributes = gMetatileAttributes_HoennPilotMossdeepCity,
+    .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
+};

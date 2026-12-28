@@ -1,0 +1,24 @@
+{
+  "maps": {
+    "Hoenn_MossdeepCity": {
+      "layout": "LAYOUT_HOENN_MOSSDEEP_CITY",
+      "secondary": "gTileset_HoennPilotMossdeepCity",
+      "music": "MUS_VERMILLION",
+      "warps": 0
+    }
+  },
+  "closed_doors": {
+    "MossdeepCity": [
+      "MAP_MOSSDEEP_CITY_HOUSE1",
+      "MAP_MOSSDEEP_CITY_GYM",
+      "MAP_MOSSDEEP_CITY_POKEMON_CENTER_1F",
+      "MAP_MOSSDEEP_CITY_HOUSE2",
+      "MAP_MOSSDEEP_CITY_MART",
+      "MAP_MOSSDEEP_CITY_HOUSE3",
+      "MAP_MOSSDEEP_CITY_STEVENS_HOUSE",
+      "MAP_MOSSDEEP_CITY_HOUSE4",
+      "MAP_MOSSDEEP_CITY_SPACE_CENTER_1F",
+      "MAP_MOSSDEEP_CITY_GAME_CORNER_1F"
+    ]
+  }
+}

@@ -27,6 +27,11 @@
       "map": "MAP_HOENN_ROUTE125",
       "offset": 0,
       "direction": "right"
+    },
+    {
+      "map": "MAP_HOENN_MOSSDEEP_CITY",
+      "offset": 40,
+      "direction": "right"
     }
   ],
   "object_events": [],

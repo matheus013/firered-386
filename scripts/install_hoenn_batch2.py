@@ -106,6 +106,8 @@ BATCHES = {
           'MAPSEC_ROUTE_107': 'ROUTE 107'}),
     15: ({'Route108': ('MUS_ROUTE24', 'gTileset_HoennPilotRoute108', 'route108')}, {},
          {'MAPSEC_ROUTE_108': 'ROUTE 108'}),
+    17: ({'MossdeepCity': ('MUS_VERMILLION', 'gTileset_HoennPilotMossdeepCity', 'mossdeep_city')}, {},
+         {'MAPSEC_MOSSDEEP_CITY': 'MOSSDEEP CITY'}),
     # Route 130 uses General alone (no secondary blocks, including its border).
     # Keep it on the adjacent Pacifidlog pair to avoid loading an unused Cave set.
     16: ({**{f'Route{i}': ('MUS_ROUTE24', 'gTileset_HoennPilotMossdeep', 'mossdeep')
@@ -121,6 +123,7 @@ ALL_EXTERIORS = ['LittlerootTown', 'Route101', 'OldaleTown', 'Route102', 'Route1
                  'Route104', 'PetalburgWoods', 'RustboroCity', 'Route116', 'RusturfTunnel', 'VerdanturfTown',
                  'Route117', 'MauvilleCity', 'Route110', 'SlateportCity', 'Route118', 'Route111', 'Route109', 'Route112', 'LavaridgeTown', 'Route113', 'FallarborTown', 'Route114', 'Route115', 'Route119', 'FortreeCity', 'Route120', 'Route121', 'LilycoveCity', 'Route122', 'Route123', 'Route105', 'Route106', 'DewfordTown', 'Route107', 'Route108']
 ALL_EXTERIORS.extend(BATCHES[16][0])
+ALL_EXTERIORS.extend(BATCHES[17][0])
 DOORS = [  # metatile, symbol in hoenn_pilot_doors.h (already defined for the Petalburg pair)
     (0x061, 'PokeCenter', 'DOOR_SOUND_SLIDING'), (0x041, 'PokeMart', 'DOOR_SOUND_SLIDING')]
 

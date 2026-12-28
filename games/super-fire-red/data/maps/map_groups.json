@@ -703,7 +703,8 @@
     "Hoenn_PacifidlogTown",
     "Johto_Route28",
     "Johto_Route47",
-    "Johto_Route48"
+    "Johto_Route48",
+    "Hoenn_MossdeepCity"
   ],
   "gMapGroup_Hoenn": [
     "Hoenn_LittlerootTown",
@@ -779,7 +780,8 @@
     "Hoenn_Route132",
     "Hoenn_Route133",
     "Hoenn_Route134",
-    "Hoenn_PacifidlogTown"
+    "Hoenn_PacifidlogTown",
+    "Hoenn_MossdeepCity"
   ],
   "gMapGroup_Johto": [
     "Johto_NewBarkTown",
