@@ -198,6 +198,12 @@ def main():
                         caption = EXHIBITS[key].replace('\n', '\\n')
                         content += (f'\n{label}::\n\tmsgbox {label}_Text, MSGBOX_SIGN\n\tend\n'
                                     f'\n{label}_Text::\n\t.string "{caption}$"\n')
+            if secondary == 'shop' and floor == 6:
+                header['bg_events'] = [
+                    dict(event, script='CeladonCity_DepartmentStore_Roof_EventScript_VendingMachine')
+                    for event in h['bg_events'] if event['script'].endswith('_VendingMachine')
+                ]
+                assert len(header['bg_events']) == 2
             if secondary == 'shop' and floor <= 5:
                 header['bg_events'].append(dict(type='sign', x=2, y=1, elevation=0,
                     player_facing_dir='BG_EVENT_PLAYER_FACING_ANY', script='LilycoveLift_Select'))
