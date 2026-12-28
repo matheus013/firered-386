@@ -183,11 +183,34 @@ enum {
     MOTION_NONE,
     MOTION_TROT,
     MOTION_STRETCH,
+    MOTION_LEAP,
+    MOTION_SLITHER,
     FLIGHT_HOVER,
     FLIGHT_GLIDE,
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
+    [SPECIES_SPOINK] = MOTION_LEAP,
+    [SPECIES_AZURILL] = MOTION_LEAP,
+    [SPECIES_MARILL] = MOTION_LEAP,
+    [SPECIES_AZUMARILL] = MOTION_LEAP,
+    [SPECIES_POLIWAG] = MOTION_LEAP,
+    [SPECIES_POLIWHIRL] = MOTION_LEAP,
+    [SPECIES_POLITOED] = MOTION_LEAP,
+    [SPECIES_WOOPER] = MOTION_LEAP,
+    [SPECIES_QUAGSIRE] = MOTION_LEAP,
+    [SPECIES_LOTAD] = MOTION_LEAP,
+    [SPECIES_LOMBRE] = MOTION_LEAP,
+    [SPECIES_LUDICOLO] = MOTION_LEAP,
+    [SPECIES_EKANS] = MOTION_SLITHER,
+    [SPECIES_ARBOK] = MOTION_SLITHER,
+    [SPECIES_SEVIPER] = MOTION_SLITHER,
+    [SPECIES_DRATINI] = MOTION_SLITHER,
+    [SPECIES_DRAGONAIR] = MOTION_SLITHER,
+    [SPECIES_DUNSPARCE] = MOTION_SLITHER,
+    [SPECIES_CATERPIE] = MOTION_SLITHER,
+    [SPECIES_WEEDLE] = MOTION_SLITHER,
+    [SPECIES_WURMPLE] = MOTION_SLITHER,
     [SPECIES_GROWLITHE] = MOTION_TROT,
     [SPECIES_ARCANINE] = MOTION_TROT,
     [SPECIES_HOUNDOUR] = MOTION_TROT,
@@ -483,6 +506,39 @@ static void DrawPawIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
     }
 }
 
+// A larger leap away from the trainer followed by a smaller return.
+// Crawlers instead alternate two low arcs. Never move into the trainer's tile.
+static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
+{
+    static const u8 sLeapHeight[] = {0, 0, 1, 2, 3, 4, 4, 3, 2, 1,
+                                      0, 0, 1, 2, 3, 3, 2, 1, 0, 0};
+    static const u8 sLeapDistance[] = {0, 0, 0, 1, 1, 2, 2, 3, 3, 3,
+                                       3, 3, 3, 2, 2, 1, 1, 0, 0, 0};
+    static const u8 sCoil[] = {0, 1, 2, 3, 3, 3, 3, 2, 1, 0};
+    u8 phase;
+    s16 direction = sprite->oam.matrixNum ? -1 : 1;
+
+    if (tick < 28 || tick >= 68)
+        return;
+    phase = (tick - 28) >> 1;
+    if (motion == MOTION_LEAP)
+    {
+        sprite->x += direction * sLeapDistance[phase];
+        sprite->y -= sLeapHeight[phase];
+        *frame = sLeapHeight[phase] != 0;
+        return;
+    }
+    if (phase >= ARRAY_COUNT(sCoil))
+    {
+        phase -= ARRAY_COUNT(sCoil);
+        if (sprite->sLeaderX == sprite->sTrailX)
+            direction = -direction;
+    }
+    sprite->x += direction * sCoil[phase];
+    sprite->y -= phase >= 2 && phase <= 4;
+    *frame = phase >= 2 && phase <= 6;
+}
+
 static void DrawFollower(struct Sprite *sprite, s16 remaining)
 {
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
@@ -562,6 +618,8 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         {
             if (motion == MOTION_TROT || motion == MOTION_STRETCH)
                 DrawPawIdle(sprite, motion, tick, &frame);
+            else if (motion == MOTION_LEAP || motion == MOTION_SLITHER)
+                DrawGroundIdle(sprite, motion, tick, &frame);
             else
                 DrawStarterIdle(sprite, tick, &frame);
         }

@@ -1,4 +1,4 @@
-"""Probe starter and quadruped icons through a turn, Surf, a map seam and dismount in mGBA."""
+"""Probe ground companions through a turn, Surf, a map seam and dismount in mGBA."""
 import argparse
 import re
 from pathlib import Path
@@ -15,6 +15,11 @@ FAMILIES = {
 PAWS = {
     'trot': 'growlithe arcanine houndour houndoom poochyena mightyena zigzagoon linoone electrike manectric absol',
     'stretch': 'eevee vaporeon jolteon flareon espeon umbreon vulpix ninetales skitty delcatty',
+    'control': 'rattata',
+}
+GROUND = {
+    'leap': 'spoink azurill marill azumarill poliwag poliwhirl politoed wooper quagsire lotad lombre ludicolo',
+    'slither': 'ekans arbok seviper dratini dragonair dunsparce caterpie weedle wurmple',
     'control': 'rattata',
 }
 TOWN = 'MAP_HOENN_DEWFORD_TOWN'
@@ -89,10 +94,18 @@ bool8 StarterIsDrawn(void)
 """
 
 
-def expected(family, tick):
+def expected(family, tick, horizontal=False):
     frame = (tick // 16) % 2
     if not 28 <= tick < 68 or family == 'control':
         return 0, 0, frame, 1
+    if family in ('leap', 'slither'):
+        phase = (tick - 28) // 2
+        if family == 'leap':
+            x = [0,0,0,-1,-1,-2,-2,-3,-3,-3,-3,-3,-3,-2,-2,-1,-1,0,0,0][phase]
+            height = [0,0,1,2,3,4,4,3,2,1,0,0,1,2,3,3,2,1,0,0][phase]
+            return x, height, int(height > 0), 1
+        offset = [0,1,2,3,3,3,3,2,1,0][phase%10]
+        return offset * (-1 if horizontal or phase < 10 else 1), int(phase%10 in (2,3,4)), int(phase%10 in (2,3,4,5,6)), 1
     if family in ('trot', 'stretch'):
         i = (tick - 28) // 2
         x = [0,0,-1,-2,-2,-3,-3,-3,-3,-3,-3,-3,-3,-2,-2,-1,-1,0,0,0][i]
@@ -117,17 +130,22 @@ def main():
     parser.add_argument('out', type=Path)
     parser.add_argument('--baseline', type=Path, help='Path to the old party_follower.c')
     parser.add_argument('--quick', action='store_true')
-    parser.add_argument('--paws', action='store_true', help='Use the trot and stretch groups')
+    motion = parser.add_mutually_exclusive_group()
+    motion.add_argument('--paws', action='store_true', help='Use the trot and stretch groups')
+    motion.add_argument('--ground', action='store_true', help='Use the leap and slither groups')
     parser.add_argument('--portraits', action='store_true', help='Capture icons in the open plaza instead of the beach')
     parser.add_argument('--turn', action='store_true', help='Approach from the east and interrupt the idle by walking')
+    parser.add_argument('--horizontal', action='store_true', help='Check the second arc with the trainer directly east')
     args = parser.parse_args()
-    if args.turn and not (args.paws and args.portraits):
-        parser.error('--turn requires --paws --portraits')
+    if args.turn and not (args.portraits and (args.paws or args.ground)):
+        parser.error('--turn requires --portraits and either --paws or --ground')
+    if args.horizontal and (not args.ground or not args.portraits or args.turn):
+        parser.error('--horizontal requires --ground --portraits without --turn')
     build, out = args.build.resolve(), args.out.resolve()
     if build == journey.GAME or not (build/'pokefirered.elf').exists() or journey.ACTIVE:
         parser.error('Use a disposable build with DEWFORD_ACTIVE unset')
     out.mkdir(parents=True, exist_ok=True)
-    families = PAWS if args.paws else FAMILIES
+    families = GROUND if args.ground else PAWS if args.paws else FAMILIES
     cases = [(species, group) for group, names in families.items()
              for species in names.split()[:1 if args.quick else None]]
     count = len(cases)
@@ -137,12 +155,18 @@ def main():
         route = [('RIGHT','POS',TOWN,5,7,0), ('UP','POS',TOWN,5,6,0)]
         probe = PROBE.replace('MAP_OFFSET + 19','MAP_OFFSET + 5').replace(
             'MAP_OFFSET + 10','MAP_OFFSET + 6').replace('MAP_OFFSET + 11','MAP_OFFSET + 7')
+        if args.horizontal:
+            origin = (TOWN,3,7)
+            route = [('RIGHT','POS',TOWN,4,7,0), ('RIGHT','POS',TOWN,5,7,0)]
+            probe = probe.replace('sLeaderY == MAP_OFFSET + 6', 'sLeaderY == MAP_OFFSET + 7')
         if args.turn:
             origin = (TOWN,6,7)
             route[0] = ('LEFT','POS',TOWN,5,7,0)
             route.append(('RIGHT','POS',TOWN,6,6,0))
             count = 0
             probe += TURN
+    elif args.ground:
+        cases += [('politoed','leap'), ('wurmple','slither')]
     elif args.paws:
         cases += [('absol','trot'), ('delcatty','stretch')]
     else:
@@ -173,14 +197,14 @@ def main():
         if args.turn:
             assert row[4:8] == bytes([6,6,0,0]) and row[15] >= 14, (sp, list(row[:24]))
         elif args.portraits:
-            assert row[4:8] == bytes([5,6,0,0]), (sp, list(row[:24]))
+            assert row[4:8] == bytes([5,7 if args.horizontal else 6,0,0]), (sp, list(row[:24]))
         else:
             assert row[4:9] == bytes([18,11,0,0,3]), (sp, list(row[:24]))
             assert row[11:15] == bytes([1,0,6,0]), (sp, list(row[:24]))
         assert row[23] == (80 if i <= count else 55), (sp, row[23])
         for tick,v in enumerate(row[24:24+row[23]]):
             actual = ((v>>5)+4)%8-4, (v>>2)&7, (v>>1)&1, v&1
-            target = expected('control' if args.baseline else group, tick)
+            target = expected('control' if args.baseline else group, tick, args.horizontal)
             if args.turn:
                 target = -target[0], target[1], target[2], 0
             assert actual == target, (sp, tick, actual, target)

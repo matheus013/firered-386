@@ -310,3 +310,27 @@ Para medir a diferença, repita com outra pasta de saída e a opção
 O teste no mGBA compara as alturas quadro a quadro para Rattata (0, 219, 220
 e 255 com interrupção), Pikachu (255) e Taillow (70 e 255). São 374 quadros
 por versão. Os casos completos gravam os saltos em step20 e step21.
+
+## Saltos e movimentos rasteiros em terra
+
+Quando o personagem para, Spoink e outras 11 espécies fazem um salto de
+até quatro pixels e voltam com um segundo salto menor. Ekans e outras
+oito espécies fazem duas ondulações baixas. Se o treinador estiver
+diretamente a leste ou oeste, as duas ondulações se afastam dele.
+A posição lógica e as colisões ficam intactas. O movimento reutiliza
+as duas poses do ícone e termina ao caminhar, interagir ou usar Surf.
+
+Em uma cópia descartável, com DEWFORD_ACTIVE desativado, rode
+
+~~~sh
+cd games/super-fire-red/scripts
+python3 -B test_starter_motion.py "$BUILD" /tmp/ground --ground
+python3 -B test_starter_motion.py "$BUILD" /tmp/bend --ground --portraits --turn
+python3 -B test_starter_motion.py "$BUILD" /tmp/east --ground --portraits --horizontal --quick
+~~~
+
+Para comparar os quadros, use `--ground --portraits --quick` com e sem
+`--baseline /tmp/antes.c` em pastas de saída diferentes. No mGBA,
+as duas compilações instrumentadas da praça usaram 261.252 bytes de
+EWRAM e 29.824 bytes de IWRAM. A animação acrescentou 268 bytes de ROM.
+Os valores se referem ao teste isolado, antes de outras alterações de memória.
