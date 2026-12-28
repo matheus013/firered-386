@@ -6246,6 +6246,90 @@ void SetWildMonHeldItem(void)
     }
 }
 
+// The high bit of the four unused ribbons travels with the boxed Pokemon.
+// It is excluded from both the ribbon count and the fateful encounter flag.
+#define ALPHA_MARK 8
+
+bool8 IsAlphaMon(struct Pokemon *mon)
+{
+    return (GetMonData(mon, MON_DATA_UNUSED_RIBBONS) & ALPHA_MARK) != 0;
+}
+
+// With SHINY_ODDS == 256 the high byte of the shiny value must be zero.
+// Keep the gender/ability byte, vary only the bits needed for Unown forms,
+// and match the original nature and Wurmple evolution before the battle.
+static u32 AlphaShinyPersonality(u16 species, u32 original, u32 otId)
+{
+    u32 i, j;
+    u8 nature = GetNatureFromPersonality(original);
+
+    for (i = 0; i < 4; i++)
+    {
+        u32 lo = LOHALF(original) ^ (i << 8);
+        u32 hi = (lo ^ LOHALF(otId) ^ HIHALF(otId)) & 0xFF00;
+        for (j = 0; j < 256; j++)
+        {
+            u32 pid = ((hi | j) << 16) | lo;
+            if (GetNatureFromPersonality(pid) != nature)
+                continue;
+            if (species == SPECIES_UNOWN && GET_UNOWN_LETTER(pid) != GET_UNOWN_LETTER(original))
+                continue;
+            if (species == SPECIES_WURMPLE && (HIHALF(pid) % 10 < 5) != (HIHALF(original) % 10 < 5))
+                continue;
+            return pid;
+        }
+    }
+    return original;
+}
+
+static void MakeAlphaShiny(struct Pokemon *mon, u16 species)
+{
+    struct BoxPokemon *box = &mon->box;
+    union PokemonSubstruct parts[4];
+    u32 pid = AlphaShinyPersonality(species, box->personality, box->otId);
+    u8 i;
+
+    // A different PID can change the order of all four data blocks.
+    // Repack them without changing the OT or the sum of their contents.
+    DecryptBoxMon(box);
+    for (i = 0; i < ARRAY_COUNT(parts); i++)
+        parts[i] = *GetSubstruct(box, box->personality, i);
+    box->personality = pid;
+    for (i = 0; i < ARRAY_COUNT(parts); i++)
+        *GetSubstruct(box, pid, i) = parts[i];
+    EncryptBoxMon(box);
+}
+
+void ApplyAlphaTraits(struct Pokemon *mon, u8 stars)
+{
+    static const u8 sDenominator[] = {128, 64, 48, 32};
+    u8 stats[NUM_STATS] = {0, 1, 2, 3, 4, 5};
+    u8 perfect = MAX_PER_STAT_IVS;
+    u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+    u8 mark, i, denominator;
+
+    if (species == SPECIES_NONE || species == SPECIES_EGG || IsAlphaMon(mon))
+        return;
+    if (stars >= ARRAY_COUNT(sDenominator))
+        stars = ARRAY_COUNT(sDenominator) - 1;
+    denominator = sDenominator[stars];
+    // Upgrade only ordinary rolls. The existing 1/256 shiny chance counts
+    // toward the final target, so conditional chance is (256 - d)/(255*d).
+    if (!IsMonShiny(mon) && Random() < 65536u * (256 - denominator) / (255 * denominator))
+        MakeAlphaShiny(mon, species);
+
+    // Sample IVs without replacement; a wild Alpha has no raid stars.
+    for (i = 0; i < (stars ? stars : 1); i++)
+    {
+        u8 slot = Random() % (NUM_STATS - i);
+        SetMonData(mon, MON_DATA_HP_IV + stats[slot], &perfect);
+        stats[slot] = stats[NUM_STATS - i - 1];
+    }
+    mark = GetMonData(mon, MON_DATA_UNUSED_RIBBONS) | ALPHA_MARK;
+    SetMonData(mon, MON_DATA_UNUSED_RIBBONS, &mark);
+    CalculateMonStats(mon);
+}
+
 bool8 IsMonShiny(struct Pokemon *mon)
 {
     u32 otId = GetMonData(mon, MON_DATA_OT_ID, NULL);
