@@ -462,4 +462,5 @@ gSpecials::
 	def_special IsPlayerPartyAndPokemonStorageFull
 	def_special IsJohtoSafariHabitat
 	def_special CreateLakeOfRageGyarados
+	def_special Nuzlocke_IsActive
 gSpecialsEnd::
