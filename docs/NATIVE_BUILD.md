@@ -75,3 +75,16 @@ Link cable, RFU, multiboot e conectividade com GameCube não estão implementado
 ## Origem
 
 A camada de plataforma deriva de [pokefirered-dualscreen](https://github.com/venom13/pokefirered-dualscreen/tree/cd551d2c6ae5536a2599114fed5ed823a9c9678c), revisão `cd551d2c6ae5536a2599114fed5ed823a9c9678c`, adaptada para desktop com janela única. A IA desta hack foi preservada. Licença e atribuições estão em `games/super-fire-red/native/licenses/`; a licença SDL2 acompanha o build Windows.
+
+## Tela cheia em monitor Full HD
+
+Com o jogo fechado e a área de trabalho em 1920 × 1080, execute na raiz
+`python games/super-fire-red/scripts/desktop_fullhd.py`. Para recuperar o
+perfil anterior, repita com `--restore`. A restauração recupera o arquivo
+inteiro salvo na primeira aplicação, inclusive volume e demais opções.
+
+O perfil usa tela cheia na resolução da área de trabalho, escala inteira
+e proporção clássica. Em 1080p, 240 × 160 vira 1440 × 960 em 6× com margens.
+O perfil não muda o monitor, a ROM, os sprites nem o arquivo de progresso.
+O teste automático verificou o arquivo de configuração em pasta temporária.
+A apresentação do port experimental no Windows ainda requer validação visual.
