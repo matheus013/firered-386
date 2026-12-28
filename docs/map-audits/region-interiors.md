@@ -10,8 +10,11 @@ Goldenrod. A campanha completa continua sem validação.
 
 | Local | O que foi verificado | Limite |
 |---|---|---|
-| Ginásios de Johto | `test_johto_gyms.py` verifica entrada, passo adiante, retorno e saída nos oito prédios. | Azalea e Blackthorn precisam de plataformas móveis. Faltam puzzles, líderes e testes de percurso integral. |
-| Estação de Goldenrod | `test_goldenrod_station.py` percorre o saguão, conversa com os dois funcionários e volta à rua em EN e PT-BR. | Usa a planta do portão da Rota 35. Sem conexão ferroviária com Saffron. |
+| Ginásios de Johto | `test_johto_gyms.py` verifica a entrada e saída dos oito prédios. | Faltam líderes e validação integral dos demais ginásios. |
+| Azalea | `test_johto_platforms.py` cobre o percurso da rua ao pedestal e de volta em 48 comandos e verifica seis pares de paradas nos dois sentidos. | Os trilhos seguem trajetos fixos. |
+| Blackthorn | 172 comandos da rua ao pedestal e de volta. `test_blackthorn_save.py` salva na quarta ponte, reinicia o mGBA, carrega e volta à rua. | Quatro pontes se estendem em sequência. Sem rotação de tabuleiro. |
+| Ecruteak | `test_ecruteak_ridge.py` valida uma queda, a recuperação e o trajeto até o pedestal e de volta. A camada escura fica atrás do jogador. | 102 posições de queda configuradas. O teste exercita uma delas. |
+| Trem Goldenrod–Saffron | `test_goldenrod_station.py` verifica ida e volta, cancelamentos e diálogos em EN e PT-BR. Para embarcar no portão norte de Saffron é preciso vencer a Liga e visitar Goldenrod antes. Ambos os bloqueios foram testados. | A viagem gratuita usa efeitos sonoros e escurecimento da tela. Kanto usa o portão da Rota 5. |
 | Granite Cave | `test_granite_cave.py` percorre os quatro mapas em 350 comandos da Rota 106 à sala de Steven e de volta, com 13 capturas. | Sem encontros no teste, evento de Steven ou piso quebrável. Escadas opcionais fora do percurso ainda precisam de testes. |
 | Devon em Rustboro | Cinco funcionários nos três andares. Quatro percursos desde a rua com 509 e 510 EVs nos dois idiomas. A segunda conversa não entrega a fita novamente. | Sem recarregar o save. A missão de entregas ainda falta. |
 | Casa do Sr. Pokémon | Oito visitas desde a Rota 30. Placa, diário e quatro faixas de amizade nos dois idiomas. | Sem missão do ovo. |
