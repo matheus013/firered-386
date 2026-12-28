@@ -68,24 +68,33 @@ def object_script(source_map, index, name, text, local_id):
         if index != 2:
             return None  # Birch and the Zigzagoon only take part in the scene
         birch, zigzagoon, bag = local_id(1), local_id(3), local_id(2)
-        out = [f'{n}_EventScript_Object2::\n\tlock\n\tgoto_if_eq VAR_HOENN_STORY, 2, {n}_EventScript_ZigzagoonBattle\n']
+        out = [f'{n}_EventScript_Object2::\n\tlock\n'
+               f'\tgoto_if_ge VAR_HOENN_STORY, 3, {n}_EventScript_EndBag\n'
+               f'\tgoto_if_eq VAR_HOENN_STORY, 2, {n}_EventScript_ZigzagoonBattle\n'
+               '\tspecialvar VAR_RESULT, IsPlayerPartyAndPokemonStorageFull\n'
+               '\tgoto_if_eq VAR_RESULT, TRUE, EventScript_NoMoreRoomForPokemon\n']
         for i, (starter, _) in enumerate(STARTERS):
             out.append(f'\tbufferspeciesname STR_VAR_1, SPECIES_{starter}\n\tmsgbox {n}_Text_ChooseStarter, MSGBOX_YESNO\n'
                        f'\tgoto_if_eq VAR_RESULT, YES, {n}_EventScript_Take{starter.title()}\n')
         out.append('\trelease\n\tend\n')
         for i, (starter, _) in enumerate(STARTERS):
-            out.append(f'\n{n}_EventScript_Take{starter.title()}::\n\tsetvar VAR_HOENN_STARTER, {i}\n\tsetvar VAR_TEMP_1, SPECIES_{starter}\n'
-                       f'\tgivemon SPECIES_{starter}, 5\n\tgoto {n}_EventScript_ReceivedStarter\n\tend\n')
-        out.append(f'\n{n}_EventScript_ReceivedStarter::\n\tgoto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon\n'
+            out.append(f'\n{n}_EventScript_Take{starter.title()}::\n\tgivemon SPECIES_{starter}, 5\n'
+                       '\tgoto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon\n'
+                       f'\tsetvar VAR_HOENN_STARTER, {i}\n\tsetvar VAR_TEMP_1, SPECIES_{starter}\n'
+                       f'\tgoto {n}_EventScript_ReceivedStarter\n\tend\n')
+        out.append(f'\n{n}_EventScript_ReceivedStarter::\n'
                    f'\tcopyvar VAR_0x8008, VAR_RESULT\n\tbufferspeciesname STR_VAR_1, VAR_TEMP_1\n\tplayfanfare MUS_LEVEL_UP\n'
                    f'\tmessage {n}_Text_ReceivedStarter\n\twaitmessage\n\twaitfanfare\n'
                    f'\tcall_if_eq VAR_0x8008, 1, EventScript_TransferredToPC\n\tsetvar VAR_HOENN_STORY, 2\n'
                    f'\tgoto {n}_EventScript_ZigzagoonBattle\n\tend\n')
         out.append(f'\n{n}_EventScript_ZigzagoonBattle::\n\tclosemessage\n\tsetwildbattle SPECIES_ZIGZAGOON, {ZIGZAGOON_LEVEL}\n'
-                   f'\tdowildbattle\n\tapplymovement {birch}, Common_Movement_FacePlayer\n\twaitmovement 0\n'
+                   '\tdowildbattle\n\tspecialvar VAR_RESULT, GetBattleOutcome\n'
+                   f'\tgoto_if_eq VAR_RESULT, B_OUTCOME_WON, {n}_EventScript_BirchSaved\n'
+                   f'\tgoto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, {n}_EventScript_EndBag\n'
+                   f'\n{n}_EventScript_BirchSaved::\n\tapplymovement {birch}, Common_Movement_FacePlayer\n\twaitmovement 0\n'
                    f'\tmsgbox {text("Route101_Text_YouSavedMe")}, MSGBOX_DEFAULT\n\tclosemessage\n\tfadescreen FADE_TO_BLACK\n'
                    f'\tsetflag FLAG_HIDE_HOENN_ROUTE101_RESCUE\n\tremoveobject {birch}\n\tremoveobject {zigzagoon}\n\tremoveobject {bag}\n'
-                   f'\tsetvar VAR_HOENN_STORY, 3\n\tspecial HealPlayerParty\n\tfadescreen FADE_FROM_BLACK\n\trelease\n\tend\n')
+                   f'\tsetvar VAR_HOENN_STORY, 3\n\tspecial HealPlayerParty\n\tfadescreen FADE_FROM_BLACK\n\n{n}_EventScript_EndBag::\n\trelease\n\tend\n')
         return ''.join(out)
     if source_map == 'LittlerootTown_ProfessorBirchsLab':
         # aide: away on fieldwork until the rescue; Birch (shown from state 3): go see May, then the closing line
@@ -127,8 +136,13 @@ def map_extras(source_map, name, text, add_text):
                    f'\tapplymovement OBJ_EVENT_ID_PLAYER, {n}_Movement_EnterScene\n\twaitmovement 0\n'
                    f'\tmsgbox {text("Route101_Text_PleaseHelp")}, MSGBOX_DEFAULT\n\tclosemessage\n\tsetvar VAR_HOENN_STORY, 1\n\treleaseall\n\tend\n']
         for side, step in (('South', 'walk_up'), ('West', 'walk_right'), ('North', 'walk_down')):
-            scripts.append(f'{n}_EventScript_PreventExit{side}::\n\tlockall\n\tmsgbox {text("Route101_Text_DontLeaveMe")}, MSGBOX_DEFAULT\n'
-                           f'\tclosemessage\n\tapplymovement OBJ_EVENT_ID_PLAYER, {n}_Movement_PreventExit{side}\n\twaitmovement 0\n\treleaseall\n\tend\n')
+            # Keep the southern path to Littleroot open for full saves, even after reloading.
+            check = ('\tspecialvar VAR_RESULT, IsPlayerPartyAndPokemonStorageFull\n'
+                     f'\tgoto_if_eq VAR_RESULT, TRUE, {n}_EventScript_ReleaseExitSouth\n'
+                     if side == 'South' else '')
+            release = f'{n}_EventScript_ReleaseExitSouth::\n' if side == 'South' else ''
+            scripts.append(f'{n}_EventScript_PreventExit{side}::\n\tlockall\n{check}\tmsgbox {text("Route101_Text_DontLeaveMe")}, MSGBOX_DEFAULT\n'
+                           f'\tclosemessage\n\tapplymovement OBJ_EVENT_ID_PLAYER, {n}_Movement_PreventExit{side}\n\twaitmovement 0\n{release}\treleaseall\n\tend\n')
             scripts.append(f'{n}_Movement_PreventExit{side}:\n\t{step}\n\tstep_end\n')
         scripts.append(f'{n}_Movement_EnterScene:\n' + '\twalk_up\n' * 4 + '\twalk_in_place_faster_left\n\tstep_end\n')
         coords = [{'type': 'trigger', 'x': x, 'y': y, 'elevation': 3, 'var': 'VAR_HOENN_STORY', 'var_value': str(v),

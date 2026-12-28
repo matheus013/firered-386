@@ -8,7 +8,10 @@ Hoenn_Route101_EventScript_Object0::
 
 Hoenn_Route101_EventScript_Object2::
 	lock
+	goto_if_ge VAR_HOENN_STORY, 3, Hoenn_Route101_EventScript_EndBag
 	goto_if_eq VAR_HOENN_STORY, 2, Hoenn_Route101_EventScript_ZigzagoonBattle
+	specialvar VAR_RESULT, IsPlayerPartyAndPokemonStorageFull
+	goto_if_eq VAR_RESULT, TRUE, EventScript_NoMoreRoomForPokemon
 	bufferspeciesname STR_VAR_1, SPECIES_TREECKO
 	msgbox Hoenn_Route101_Text_ChooseStarter, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Hoenn_Route101_EventScript_TakeTreecko
@@ -22,28 +25,30 @@ Hoenn_Route101_EventScript_Object2::
 	end
 
 Hoenn_Route101_EventScript_TakeTreecko::
+	givemon SPECIES_TREECKO, 5
+	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
 	setvar VAR_HOENN_STARTER, 0
 	setvar VAR_TEMP_1, SPECIES_TREECKO
-	givemon SPECIES_TREECKO, 5
 	goto Hoenn_Route101_EventScript_ReceivedStarter
 	end
 
 Hoenn_Route101_EventScript_TakeTorchic::
+	givemon SPECIES_TORCHIC, 5
+	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
 	setvar VAR_HOENN_STARTER, 1
 	setvar VAR_TEMP_1, SPECIES_TORCHIC
-	givemon SPECIES_TORCHIC, 5
 	goto Hoenn_Route101_EventScript_ReceivedStarter
 	end
 
 Hoenn_Route101_EventScript_TakeMudkip::
+	givemon SPECIES_MUDKIP, 5
+	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
 	setvar VAR_HOENN_STARTER, 2
 	setvar VAR_TEMP_1, SPECIES_MUDKIP
-	givemon SPECIES_MUDKIP, 5
 	goto Hoenn_Route101_EventScript_ReceivedStarter
 	end
 
 Hoenn_Route101_EventScript_ReceivedStarter::
-	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
 	copyvar VAR_0x8008, VAR_RESULT
 	bufferspeciesname STR_VAR_1, VAR_TEMP_1
 	playfanfare MUS_LEVEL_UP
@@ -59,6 +64,11 @@ Hoenn_Route101_EventScript_ZigzagoonBattle::
 	closemessage
 	setwildbattle SPECIES_ZIGZAGOON, 84
 	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, Hoenn_Route101_EventScript_BirchSaved
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Hoenn_Route101_EventScript_EndBag
+
+Hoenn_Route101_EventScript_BirchSaved::
 	applymovement 2, Common_Movement_FacePlayer
 	waitmovement 0
 	msgbox Hoenn_Route101_Text_YouSavedMe, MSGBOX_DEFAULT
@@ -71,6 +81,8 @@ Hoenn_Route101_EventScript_ZigzagoonBattle::
 	setvar VAR_HOENN_STORY, 3
 	special HealPlayerParty
 	fadescreen FADE_FROM_BLACK
+
+Hoenn_Route101_EventScript_EndBag::
 	release
 	end
 
@@ -96,10 +108,13 @@ Hoenn_Route101_EventScript_StartRescue::
 
 Hoenn_Route101_EventScript_PreventExitSouth::
 	lockall
+	specialvar VAR_RESULT, IsPlayerPartyAndPokemonStorageFull
+	goto_if_eq VAR_RESULT, TRUE, Hoenn_Route101_EventScript_ReleaseExitSouth
 	msgbox Hoenn_Route101_Text_DontLeaveMe, MSGBOX_DEFAULT
 	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, Hoenn_Route101_Movement_PreventExitSouth
 	waitmovement 0
+Hoenn_Route101_EventScript_ReleaseExitSouth::
 	releaseall
 	end
 

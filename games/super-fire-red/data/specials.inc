@@ -459,4 +459,5 @@ gSpecials::
 	def_special Training_UseCenter
 	def_special Randomizer_PrepareStarter
 	def_special BufferMonCategory
+	def_special IsPlayerPartyAndPokemonStorageFull
 gSpecialsEnd::
