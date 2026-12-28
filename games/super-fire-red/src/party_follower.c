@@ -3,6 +3,7 @@
 #include "gflib.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
+#include "field_player_avatar.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
 #include "pokemon.h"
@@ -75,7 +76,7 @@ static const struct SpriteTemplate sFollowerTemplate = {
 #define sTrailY data[4]
 #define sFromX data[5]
 #define sFromY data[6]
-#define sPose data[7] // Low five bits track idle time, high bits cache the uploaded frame.
+#define sPose data[7] // Idle tick (0-4), uploaded frame (5-6), greeting progress (7-10).
 
 static u16 GetWalkingIcon(bool8 gameplay)
 {
@@ -135,6 +136,24 @@ static struct Sprite *NewFollower(u16 icon, s16 x, s16 y)
     return sprite;
 }
 
+// One greeting per turn toward the companion. Saturate at the last sample
+// until the player looks away or resumes walking.
+static u8 UpdateGreeting(struct Sprite *sprite, s16 remaining)
+{
+    static const u8 sHeight[] = {0, 1, 2, 3, 4, 4, 4, 4, 3, 2, 1, 0};
+    s16 x, y;
+    u8 step = sprite->sPose >> 7;
+    if (remaining || sprite->invisible)
+        return 0;
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    if (x != sprite->sTrailX || y != sprite->sTrailY)
+        return 0;
+    if (step < ARRAY_COUNT(sHeight) - 1)
+        step++;
+    sprite->y -= sHeight[step];
+    return step;
+}
+
 static void DrawFollower(struct Sprite *sprite, s16 remaining)
 {
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
@@ -178,9 +197,10 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         tiles = GetMonIconTiles(sprite->sIcon, TRUE) + frame * ICON_BYTES;
         size = ICON_BYTES;
     }
-    if (sprite->invisible || (sprite->sPose >> 5) != frame)
+    if (sprite->invisible || ((sprite->sPose >> 5) & 3) != frame)
         RequestSpriteCopy(tiles, (u8 *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), size);
-    sprite->sPose = (frame << 5) | (remaining ? 0 : ((tick + 1) & 31));
+    sprite->sPose = (UpdateGreeting(sprite, remaining) << 7)
+                  | (frame << 5) | (remaining ? 0 : ((tick + 1) & 31));
     sprite->invisible = FALSE;
 }
 

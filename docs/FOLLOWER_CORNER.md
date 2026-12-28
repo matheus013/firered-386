@@ -65,3 +65,22 @@ git show cdc9d5e:games/super-fire-red/src/party_follower.c > /tmp/old-icon.c
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg22-before --icon --baseline --source /tmp/old-icon.c
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg22-after --icon
 ```
+
+## Saudação ao olhar para o acompanhante
+
+Quando o treinador para e vira para o acompanhante, o Pokémon dá um salto
+de quatro pixels. O salto só se repete após desviar o olhar e voltar a
+encará-lo. O movimento é visual e não ocupa outra célula do mapa.
+
+Em Dewford, o teste do mGBA vira o treinador duas vezes pelo direcional e
+confere a altura em cada atualização, inclusive o repouso entre os saltos.
+Pikachu e Charmander passaram, assim como as duas regressões da curva.
+Compare `corner-case1-step18.png` em cada pasta. Execute em uma cópia de
+compilação descartável.
+
+```sh
+git show 7bb69b3:games/super-fire-red/src/party_follower.c > /tmp/hg23-old.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg23-before --greeting --baseline --source /tmp/hg23-old.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg23-after --greeting
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg23-icon --greeting --icon
+```

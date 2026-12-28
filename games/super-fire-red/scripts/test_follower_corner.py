@@ -26,7 +26,7 @@ PROBE = """
         sample[0] = 1;
         sample[1] = sprite->x - player->x;
         sample[2] = sprite->y - player->y;
-        sample[3] = sprite->sPose >> 5;
+        sample[3] = (sprite->sPose >> 5) & 3;
         sample[4] = sprite->oam.matrixNum;
         if (remaining % 2 == 0)
             gPilotShot = 1 + remaining;
@@ -34,7 +34,23 @@ PROBE = """
 """
 
 
-def run(build, source, out, baseline=False, icon=False):
+GREETING_PROBE = """
+    if (sprite->sLeaderX == MAP_OFFSET + 5 && sprite->sLeaderY == MAP_OFFSET + 6 && !remaining)
+    {
+        extern u8 gPilotResult[];
+        extern volatile u32 gPilotShot;
+        u8 i = gPilotResult[23]++;
+        if (i < 80)
+        {
+            gPilotResult[24 + i] = sprite->y - gSprites[gPlayerAvatar.spriteId].y;
+            if ((i % 2) == 0)
+                gPilotShot = i + 1;
+        }
+    }
+"""
+
+
+def run(build, source, out, baseline=False, icon=False, greeting=False):
     if build.resolve() == journey.GAME.resolve() or not (build / 'Makefile').is_file():
         raise ValueError('Expected a disposable, preconfigured build')
     out.mkdir(exist_ok=True, parents=True)
@@ -45,9 +61,20 @@ def run(build, source, out, baseline=False, icon=False):
     with patch.object(journey, 'SETUP', setup):
         journey.instrument(build, steps, (map_id, 2, 7))
     main = build / 'src/main.c'
-    main.write_text(journey.replace_once(main.read_text(), 'if (step->shot) gPilotShot = step->shot;', ''))
+    code = journey.replace_once(main.read_text(), 'if (step->shot) gPilotShot = step->shot;', '')
+    if greeting:
+        code = journey.replace_once(code, 'if (++sCoastIdle < 30) return;', '''
+        if (sCoastIndex == 4)
+        {
+            if (sCoastIdle == 25 || sCoastIdle == 65) gPilotKeys = DPAD_DOWN;
+            if (sCoastIdle == 55) gPilotKeys = DPAD_UP;
+            if (++sCoastIdle < 90) return;
+        }
+        else if (++sCoastIdle < 30) return;''')
+    main.write_text(code)
     anchor = '    sprite->invisible = FALSE;'
-    (build / 'src/party_follower.c').write_text(journey.replace_once(source.read_text(), anchor, anchor + PROBE))
+    probe = GREETING_PROBE if greeting else PROBE
+    (build / 'src/party_follower.c').write_text(journey.replace_once(source.read_text(), anchor, anchor + probe))
     with (out / 'build.log').open('w') as log:
         subprocess.run(['make', '-j4'], cwd=build, stdout=log, stderr=subprocess.STDOUT, check=True)
     runner = build / 'capture-corner'
@@ -63,6 +90,19 @@ def run(build, source, out, baseline=False, icon=False):
         timeout=60, text=True)
     row = bytes.fromhex(re.search('case=1 stage=3 text=([0-9a-f]+)', result)[1])
     assert row[:2] == bytes([5, 0]) and row[4:8] == bytes([5, 6, 0, 0]), row[:8]
+    if greeting:
+        lifts = [(22 if icon else 24) - v for v in row[24:24 + min(row[23], 80)]]
+        print(lifts)
+        (out / 'motion.json').write_text(json.dumps(lifts))
+        hop = [1, 2, 3, 4, 4, 4, 4, 3, 2, 1]
+        assert len(lifts) >= 70
+        expected = [0] * len(lifts)
+        if not baseline:
+            for start in (12, 52):
+                expected[start:start + len(hop)] = hop
+        assert lifts == expected
+        assert (out / 'corner-case1-step18.png').stat().st_size > 0
+        return
     samples = {}
     for i in range(17):
         seen, dx, dy, pose, flip = row[24 + 5*i:29 + 5*i]
@@ -91,5 +131,6 @@ if __name__ == '__main__':
     parser.add_argument('--source', type=Path, default=journey.GAME / 'src/party_follower.c')
     parser.add_argument('--baseline', action='store_true')
     parser.add_argument('--icon', action='store_true', help='Check the two-frame Charmander icon')
+    parser.add_argument('--greeting', action='store_true', help='Turn toward the follower twice')
     args = parser.parse_args()
-    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon)
+    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting)

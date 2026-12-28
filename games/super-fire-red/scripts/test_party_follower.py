@@ -31,7 +31,7 @@ void CheckPartyFollower(bool8 surfing, bool8 final)
                 s16 dx = p->currentCoords.x - s->sTrailX;
                 s16 dy = p->currentCoords.y - s->sTrailY;
                 if (!FieldGraphics(s->sIcon) || s->oam.size != SPRITE_SIZE(16x16)
-                    || (s->sPose >> 5) != (dx ? 2 : (dy < 0))
+                    || ((s->sPose >> 5) & 3) != (dx ? 2 : (dy < 0))
                     || s->oam.matrixNum != (dx > 0 ? 8 : 0))
                     gPilotResult[20] = 1;
                 gPilotResult[25] |= dx > 0 ? 1 : dx < 0 ? 2 : dy > 0 ? 4 : 8;
