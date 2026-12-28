@@ -24,6 +24,17 @@ def coastal_grid(game, layouts, tilesets, name):
     return header, w, h, water, land
 
 
+def component(cells, starts):
+    reached = cells.intersection(starts)
+    pending = list(reached)
+    while pending:
+        for cell in adjacent(pending.pop()):
+            if cell in cells and cell not in reached:
+                reached.add(cell)
+                pending.append(cell)
+    return reached
+
+
 def check_dewford_corridor(game, layouts, tilesets):
     """Require one connected water path, even when individual edges still work."""
     names = ['DewfordTown', 'Route107', 'Route108', 'Route109']
@@ -31,6 +42,7 @@ def check_dewford_corridor(game, layouts, tilesets):
     reachable = set()
     for index, (header, width, height, water, land) in enumerate(grids):
         if index == 0:
+            land = component(land, {(2, 11)})  # Outside Dewford Pokemon Center
             reachable = {cell for cell in water if any(n in land for n in adjacent(cell))}
         else:
             previous, prev_width = grids[index - 1][:2]
@@ -42,12 +54,15 @@ def check_dewford_corridor(game, layouts, tilesets):
             reachable = {(0, y - offset) for x, y in reachable if x == prev_width - 1} & water
         if not reachable:
             raise ValueError(f"No continuous Surf path to {names[index]}")
-        pending = list(reachable)
-        while pending:
-            for cell in adjacent(pending.pop()):
-                if cell in water and cell not in reachable:
-                    reachable.add(cell)
-                    pending.append(cell)
+        reachable = component(water, reachable)
+    city, _, city_height, _, city_land = coastal_grid(game, layouts, tilesets, 'Hoenn_SlateportCity')
+    offset = next(c['offset'] for c in header['connections']
+                  if c['map'] == city['id'] and c['direction'] == 'up')
+    if not any(c['map'] == header['id'] and c['direction'] == 'down'
+               and c['offset'] == -offset for c in city['connections']):
+        raise ValueError('Missing return connection from Slateport')
+    city_land = component(city_land, {(19, 20)})  # Outside Slateport Pokemon Center
+    land = component(land, {(x + offset, 0) for x, y in city_land if y == city_height - 1})
     if not any(n in land for cell in reachable for n in adjacent(cell)):
         raise ValueError('No reachable landing on Route 109')
 

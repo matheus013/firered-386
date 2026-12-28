@@ -2823,3 +2823,17 @@ O teste passou nos mapas instalados e detectou uma barreira simulada na coluna
 30 da Route 108. Os sete casos anteriores mantiveram as mesmas entradas e saídas.
 A verificação estática foi executada separadamente após os 1.552 cenários.
 Ainda falta navegar pelo trecho inteiro em uma única sessão no emulador.
+
+### Revisão das margens de Dewford e Slateport
+
+A busca anterior aceitava ilhotas desconectadas das cidades. A nova busca exige
+terra conectada à saída do Centro de Dewford (2,11), água contínua pelas Routes
+107–109 e desembarque ligado à saída do Centro de Slateport (19,20), incluindo
+a conexão recíproca ao norte da Route 109. Os 41 testes Python passaram.
+Os controles negativos isolam cada Centro ou interrompem a Route 108.
+
+Percurso candidato para o emulador em 164 passos, ainda sem validação contínua:
+partir de (19,10) em Dewford, ativar Surf para cima, seguir 137 passos à direita
+e 26 para cima até (16,23) na Route 109. O caminho cruza linhas de visão.
+A busca não simula treinadores em movimento, batalhas ou o diálogo de Surf.
+Os 1.552 cenários da rodada anterior continuam sendo a última evidência de ROM.
