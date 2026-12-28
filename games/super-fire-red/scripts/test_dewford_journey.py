@@ -29,13 +29,13 @@ def plan():
     tilesets = {name: tables[re.search(r'\.metatileAttributes = (\w+)', body)[1]]
                 for name, body in re.findall(r'const struct Tileset (\w+) =\s*\{(.*?)\};',
                                              (data / 'headers.h').read_text(), re.S)}
-    steps = dewford_path(GAME, layouts, tilesets)
-    assert steps[0] == ('UP', 'SURF', 'MAP_HOENN_DEWFORD_TOWN', 19, 9, 1)
+    steps = dewford_path(GAME, layouts, tilesets, centers=True)
+    assert next(s for s in steps if s[1] == "SURF") == ('UP', 'SURF', 'MAP_HOENN_DEWFORD_TOWN', 19, 9, 1)
     assert [s[2] for s in steps if s[1] == 'MAP'] == [
         'MAP_HOENN_ROUTE107', 'MAP_HOENN_ROUTE108', 'MAP_HOENN_ROUTE109', 'MAP_HOENN_SLATEPORT_CITY']
     assert steps[-1][2:] == ('MAP_HOENN_SLATEPORT_CITY', 19, 20, 0)
     assert sum(s[1] == 'SURF' for s in steps) == 1
-    assert sum(s[5] != t[5] for s, t in zip(steps, steps[1:])) == 1
+    assert sum(s[5] != t[5] for s, t in zip(steps, steps[1:])) == 2
     return steps
 
 
@@ -114,7 +114,7 @@ void CoastTick(void)
         return;
     }
     sCoastIdle = 0;
-    if (sCoastIndex == 1 && !surf)
+    if (step->surfing && !surf)
         gPilotKeys = sCoastFrames < 16 ? step->keys : ((sCoastFrames & 15) == 0 ? A_BUTTON : 0);
     else if (field && !arrived)
         gPilotKeys = step->keys;
@@ -132,7 +132,7 @@ void CoastSetup(void)
 {
     u16 move = MOVE_SURF;
     u16 trainer;
-    SetWarpDestination(MAP_GROUP(MAP_HOENN_DEWFORD_TOWN), MAP_NUM(MAP_HOENN_DEWFORD_TOWN), -1, 19, 10);
+    SetWarpDestination(MAP_GROUP(MAP_HOENN_DEWFORD_TOWN), MAP_NUM(MAP_HOENN_DEWFORD_TOWN), -1, 2, 11);
     SetLastHealLocationWarp(HEAL_LOCATION_PALLET_TOWN);
     WarpIntoMap();
     CreateMon(&gPlayerParty[0], SPECIES_BLASTOISE, 100, 31, FALSE, 0, OT_ID_PLAYER_ID, 0);
@@ -155,11 +155,11 @@ def replace_once(source, old, new):
 
 
 def instrument(build, steps):
-    rows = ['{0, MAP_GROUP(MAP_HOENN_DEWFORD_TOWN), MAP_NUM(MAP_HOENN_DEWFORD_TOWN), 19, 10, 0, 1}']
+    rows = ['{0, MAP_GROUP(MAP_HOENN_DEWFORD_TOWN), MAP_NUM(MAP_HOENN_DEWFORD_TOWN), 2, 11, 0, 1}']
     shots = [0]
     for i, (key, mode, location, x, y, surf) in enumerate(steps, 1):
         shot = 0
-        if mode in ('MAP', 'SURF') or (i > 1 and steps[i - 2][5] != surf) or i == len(steps):
+        if mode in ('MAP', 'SURF', 'DOOR') or (i > 1 and steps[i - 2][5] != surf) or i == len(steps):
             shots.append(i)
             shot = len(shots)
         rows.append(f'{{DPAD_{key}, MAP_GROUP({location}), MAP_NUM({location}), {x}, {y}, {surf}, {shot}}}')
@@ -227,7 +227,7 @@ def run(build, steps, shots, report):
                                      indent=2) + '\n')
         raise RuntimeError(f'At step {done}: map, xy, surf={list(row[2:7])}, expected {steps[done-1] if done else "start"}')
     screenshots = [OUT / f'coast-case1-step{i}.png' for i in range(len(shots))]
-    if len(shots) != 8 or any(not p.is_file() or not p.stat().st_size for p in screenshots):
+    if len(shots) != 9 or any(not p.is_file() or not p.stat().st_size for p in screenshots):
         raise RuntimeError(f'Missing coastal screenshots for checkpoints {shots}')
     report.write_text(json.dumps({'status': 'passed', 'inputs': len(steps), 'checkpoints': shots,
                                   'steps': steps, 'fixture': 'Badge 5, Surf, Repel, route trainers defeated'},

@@ -31,7 +31,7 @@ def _walk(cells, start, goal):
     return reversed(path)
 
 
-def dewford_path(game, layouts, tilesets):
+def dewford_path(game, layouts, tilesets, *, centers=False):
     """Yield a list of (key, mode, map ID, x, y, surfing) after each input."""
     maps = ['DewfordTown', 'Route107', 'Route108', 'Route109', 'SlateportCity']
     grids = [coastal_grid(game, layouts, tilesets, 'Hoenn_' + name) for name in maps]
@@ -77,6 +77,8 @@ def dewford_path(game, layouts, tilesets):
 
     if (19, 10) not in grids[0][4] or (19, 9) not in grids[0][3]:
         raise ValueError('Dewford shore no longer supports Surf')
+    if centers:
+        traverse(0, (2, 11), (19, 10), 0)
     result.append(('UP', 'SURF', grids[0][0]['id'], 19, 9, 1))
     cross(0, 'right', (19, 9), (0, 9), 1)
     traverse(1, (0, 9), (59, 9), 1)
@@ -91,4 +93,7 @@ def dewford_path(game, layouts, tilesets):
     if not any(w['dest_map'] == 'MAP_HOENN_SLATEPORT_CITY_POKEMON_CENTER_1F'
                and (w['x'], w['y']) == (19, 19) for w in grids[4][0]['warp_events']):
         raise ValueError('Slateport Center entrance moved')
+    if centers:
+        result.append(('UP', 'DOOR', 'MAP_HOENN_SLATEPORT_CITY_POKEMON_CENTER_1F', 7, 8, 0))
+        result.append(('DOWN', 'DOOR', 'MAP_HOENN_SLATEPORT_CITY', 19, 20, 0))
     return result

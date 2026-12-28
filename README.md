@@ -29,7 +29,7 @@ conexões marítimas; as interações locais dos nadadores estão cobertas. A ba
 da Beth de Johto ainda tem uma lacuna de cobertura. Isso **não equivale a concluir as campanhas**.
 
 A [travessia de Dewford a Slateport](docs/DEWFORD_SLATEPORT.md) passou no mGBA
-em 234 passos contínuos, com Repel e treinadores já vencidos. A suíte Python
+em 254 passos contínuos, incluindo entrada e saída do Centro de Slateport, com Repel e treinadores já vencidos. A suíte Python
 agora tem 42 testes aprovados. Veja o [guia de qualidade visual](docs/QUALIDADE_VISUAL.md).
 
 [Pesquisa de fontes e roadmap de mapas](docs/MULTIREGION_ROADMAP.md).
