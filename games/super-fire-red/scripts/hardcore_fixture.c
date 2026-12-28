@@ -1,3 +1,5 @@
+#include "field_poison.h"
+#include "constants/battle.h"
 // Injected ONLY into a temporary test build, never the delivered ROM.
 #include "nuzlocke.h"
 #include "new_game.h"
@@ -113,8 +115,15 @@ static void HardcoreTestBoot(void)
     FlagClear(FLAG_BADGE01_GET);
     CreateMon(&gPlayerParty[2], SPECIES_EEVEE, 25, 15, FALSE, 0, OT_ID_PLAYER_ID, 0);
     CHECK_HC(Nuzlocke_IsOverCap(&gPlayerParty[2]) && !GetMonData(&gPlayerParty[2], MON_DATA_HP), 40);
+    hp = gPlayerParty[2].hp;
+    gPlayerParty[2].status = STATUS1_POISON;
+    CHECK_HC(DoPoisonFieldEffect() == FLDPSN_NONE, 60);
+    CHECK_HC(!Nuzlocke_IsDead(&gPlayerParty[2]) && gPlayerParty[2].hp == hp, 61);
+    CHECK_HC(gPlayerParty[2].status == STATUS1_POISON, 62);
     for (i = 0; i < 8; i++) FlagSet(FLAG_BADGE01_GET + i);
     CHECK_HC(Nuzlocke_GetLevelCap() == 80 && GetMonData(&gPlayerParty[2], MON_DATA_HP) > 0, 41);
+    CHECK_HC(DoPoisonFieldEffect() == FLDPSN_PSN && gPlayerParty[2].hp == hp - 1, 63);
+    gPlayerParty[2].status = STATUS1_NONE;
     FlagSet(FLAG_DEFEATED_LORELEI);
     CHECK_HC(Nuzlocke_GetLevelCap() == 83, 50);
     FlagSet(FLAG_DEFEATED_BRUNO);

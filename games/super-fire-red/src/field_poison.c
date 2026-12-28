@@ -47,7 +47,7 @@ static void FaintFromFieldPoison(u8 partyIdx)
 static bool32 MonFaintedFromPoison(u8 partyIdx)
 {
     struct Pokemon *pokemon = gPlayerParty + partyIdx;
-    if (IsMonValidSpecies(pokemon) && !GetMonData(pokemon, MON_DATA_HP) && GetAilmentFromStatus(GetMonData(pokemon, MON_DATA_STATUS)) == AILMENT_PSN)
+    if (IsMonValidSpecies(pokemon) && pokemon->hp == 0 && !Nuzlocke_IsOverCap(pokemon) && GetAilmentFromStatus(GetMonData(pokemon, MON_DATA_STATUS)) == AILMENT_PSN)
         return TRUE;
     return FALSE;
 }
@@ -114,9 +114,13 @@ s32 DoPoisonFieldEffect(void)
     sPoisonSurvivors = 0;
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        if (GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES) && GetAilmentFromStatus(GetMonData(pokemon, MON_DATA_STATUS)) == AILMENT_PSN)
+        if (IsMonValidSpecies(pokemon)
+            && GetAilmentFromStatus(GetMonData(pokemon, MON_DATA_STATUS)) == AILMENT_PSN
+            && !Nuzlocke_IsOverCap(pokemon)
+            && !Nuzlocke_IsDead(pokemon))
         {
-            hp = GetMonData(pokemon, MON_DATA_HP);
+            // The public HP getter also reports zero for temporarily locked party members.
+            hp = pokemon->hp;
             if (hp == 0)
             {
                 numFainted++;
