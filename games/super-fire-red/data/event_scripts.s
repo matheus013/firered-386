@@ -1675,6 +1675,7 @@ Text_TestMsg::
 	.include "data/maps/Hoenn_SeafloorCavern_Room7/scripts.inc"
 	.include "data/maps/Hoenn_SeafloorCavern_Room8/scripts.inc"
 	.include "data/maps/Hoenn_SeafloorCavern_Room9/scripts.inc"
+	.include "data/maps/Hoenn_MtChimney/scripts.inc"
 	.include "data/maps/Hoenn_EverGrandeCity_SidneysRoom/scripts.inc"
 	.include "data/maps/Hoenn_EverGrandeCity_PokemonLeague_1F/scripts.inc"
 	.include "data/maps/Hoenn_EverGrandeCity_PhoebesRoom/scripts.inc"
@@ -1820,3 +1821,5 @@ Text_TestMsg::
 	.include "data/maps/Hoenn_GraniteCave_B1F/scripts.inc"
 	.include "data/maps/Hoenn_GraniteCave_B2F/scripts.inc"
 	.include "data/maps/Hoenn_GraniteCave_StevensRoom/scripts.inc"
+	.include "data/maps/Hoenn_Route112_CableCarStation/scripts.inc"
+	.include "data/maps/Hoenn_MtChimney_CableCarStation/scripts.inc"

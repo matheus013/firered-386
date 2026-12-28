@@ -1967,3 +1967,25 @@ const struct Tileset gTileset_JohtoPilotBarn =
     .metatileAttributes = gMetatileAttributes_JohtoPilotBarn,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotTram =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotTram,
+    .palettes = gTilesetPalettes_HoennPilotTram,
+    .metatiles = gMetatiles_HoennPilotTram,
+    .metatileAttributes = gMetatileAttributes_HoennPilotTram,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennChimney =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennChimney,
+    .palettes = gTilesetPalettes_HoennChimney,
+    .metatiles = gMetatiles_HoennChimney,
+    .metatileAttributes = gMetatileAttributes_HoennChimney,
+    .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
+};

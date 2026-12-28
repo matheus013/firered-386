@@ -1097,7 +1097,10 @@
     "Hoenn_GraniteCave_1F",
     "Hoenn_GraniteCave_B1F",
     "Hoenn_GraniteCave_B2F",
-    "Hoenn_GraniteCave_StevensRoom"
+    "Hoenn_GraniteCave_StevensRoom",
+    "Hoenn_MtChimney",
+    "Hoenn_Route112_CableCarStation",
+    "Hoenn_MtChimney_CableCarStation"
   ],
   "gMapGroup_JohtoInteriors": [
     "Johto_EcruteakCity_SageOffice2",
