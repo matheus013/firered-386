@@ -125,10 +125,22 @@ def professor_hints(script, source_map, index):
         guard += ('\tgoto_if_lt VAR_HOENN_STORY, 15, Birch_DefaultResearch\n'
                   '\tgoto_if_unset FLAG_0x8F5, BirchOrigin\n'
                   '\tgoto_if_unset FLAG_0x8F6, BirchSea\n'
+                  '\tgoto_if_unset FLAG_0x8F9, BirchSky\n'
+                  '\tgoto_if_unset FLAG_0x8FA, BirchSpace\n'
+                  '\tgoto_if_unset FLAG_0x8FB, BirchLagoon\n'
+                  '\tgoto_if_unset FLAG_0x8FC, BirchSand\n'
+                  '\tgoto_if_unset FLAG_0x8FD, BirchIce\n'
+                  '\tgoto_if_unset FLAG_0x8FE, BirchSteel\n'
                   'Birch_DefaultResearch:\n')
         objectives = (
             ('BirchOrigin', 'Look for GROUDON on B1F\\nof the CAVE OF ORIGIN.'),
             ('BirchSea', 'Look for KYOGRE deep inside\\nSEAFLOOR CAVERN.'),
+            ('BirchSky', 'Climb SKY PILLAR and look for\\nRAYQUAZA at the summit.'),
+            ('BirchSpace', 'Look for LATIOS near the SPACE\\nCENTER in MOSSDEEP.'),
+            ('BirchLagoon', 'Look for LATIAS near the POKéMON\\nCENTER in PACIFIDLOG.'),
+            ('BirchSand', 'Search the DESERT RUINS on\\nROUTE 111 for REGIROCK.'),
+            ('BirchIce', 'Find REGICE inside ISLAND\\nCAVE on ROUTE 105.'),
+            ('BirchSteel', 'Look for REGISTEEL inside the\\nANCIENT TOMB on ROUTE 120.'),
         )
     for label, message in objectives:
         script += (f'\n{label}::\n\tmsgbox {label}_Text_Hint, MSGBOX_DEFAULT\n\trelease\n\tend\n'

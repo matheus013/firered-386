@@ -46,6 +46,12 @@ Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object1_Later::
 	goto_if_lt VAR_HOENN_STORY, 15, Birch_DefaultResearch
 	goto_if_unset FLAG_0x8F5, BirchOrigin
 	goto_if_unset FLAG_0x8F6, BirchSea
+	goto_if_unset FLAG_0x8F9, BirchSky
+	goto_if_unset FLAG_0x8FA, BirchSpace
+	goto_if_unset FLAG_0x8FB, BirchLagoon
+	goto_if_unset FLAG_0x8FC, BirchSand
+	goto_if_unset FLAG_0x8FD, BirchIce
+	goto_if_unset FLAG_0x8FE, BirchSteel
 Birch_DefaultResearch:
 	msgbox Hoenn_LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait, MSGBOX_DEFAULT
 	release
@@ -270,3 +276,51 @@ BirchSea::
 
 BirchSea_Text_Hint::
 	.string "Look for KYOGRE deep inside\nSEAFLOOR CAVERN.$"
+
+BirchSky::
+	msgbox BirchSky_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchSky_Text_Hint::
+	.string "Climb SKY PILLAR and look for\nRAYQUAZA at the summit.$"
+
+BirchSpace::
+	msgbox BirchSpace_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchSpace_Text_Hint::
+	.string "Look for LATIOS near the SPACE\nCENTER in MOSSDEEP.$"
+
+BirchLagoon::
+	msgbox BirchLagoon_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchLagoon_Text_Hint::
+	.string "Look for LATIAS near the POKéMON\nCENTER in PACIFIDLOG.$"
+
+BirchSand::
+	msgbox BirchSand_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchSand_Text_Hint::
+	.string "Search the DESERT RUINS on\nROUTE 111 for REGIROCK.$"
+
+BirchIce::
+	msgbox BirchIce_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchIce_Text_Hint::
+	.string "Find REGICE inside ISLAND\nCAVE on ROUTE 105.$"
+
+BirchSteel::
+	msgbox BirchSteel_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchSteel_Text_Hint::
+	.string "Look for REGISTEEL inside the\nANCIENT TOMB on ROUTE 120.$"
