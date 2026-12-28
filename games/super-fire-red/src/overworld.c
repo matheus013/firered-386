@@ -51,6 +51,7 @@
 #include "constants/cable_club.h"
 #include "constants/event_objects.h"
 #include "constants/maps.h"
+#include "constants/layouts.h"
 #include "constants/region_map_sections.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
@@ -559,6 +560,13 @@ static void LoadCurrentMapData(void)
 static void LoadSaveblockMapHeader(void)
 {
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+    // Old Mahogany saves also cache the floor tiles that covered the new stairs.
+    if (gSaveBlock1Ptr->mapLayoutId == LAYOUT_MART
+        && gMapHeader.mapLayoutId == LAYOUT_JOHTO_MAHOGANY_TOWN_MART)
+    {
+        gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
+        memset(gSaveBlock2Ptr->mapView, 0, sizeof(gSaveBlock2Ptr->mapView));
+    }
     gMapHeader.mapLayout = GetMapLayout();
 }
 
