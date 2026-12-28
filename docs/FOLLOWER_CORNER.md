@@ -142,3 +142,23 @@ git show ee7d6d04:games/super-fire-red/src/party_follower.c > /tmp/hg26-before.c
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg26-before --bird --baseline --source /tmp/hg26-before.c
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg26-after --bird
 ```
+
+## Giro em repouso
+
+Clefairy, Jigglypuff e Wigglytuff dão uma volta no próprio eixo após 32
+atualizações em repouso. O giro ocupa 24 atualizações com um salto de até
+quatro pixels. Usa as poses direcionais existentes e a orientação espelhada
+para leste. O acompanhante mantém a posição no mapa e interrompe o giro
+quando começa a caminhar ou a cumprimentar o jogador.
+
+O teste isolado no mGBA usa uma curva para o norte em Dewford. Foram
+verificadas 80 combinações de pose e altura e 40 capturas por execução,
+com as três espécies e uma referência anterior de Jigglypuff. As capturas
+36, 44 e 52 mostram as vistas leste, sul e oeste. A validação não cobre
+todas as orientações iniciais. Use uma compilação descartável.
+
+```sh
+git show 626afd98:games/super-fire-red/src/party_follower.c > /tmp/hg27-pre.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg27-before --twirl jigglypuff --baseline --source /tmp/hg27-pre.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg27-after --twirl jigglypuff
+```

@@ -205,6 +205,30 @@ static u8 BirdHopHeight(u16 species, u8 tick)
     return 0;
 }
 
+// A single twirl, using four existing views rather than rotating the bitmap.
+// Rotate the local facing only. The trail remains anchored to the same tile.
+static void DrawIdleTwirl(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
+{
+    static const u8 sHeight[] = {1, 2, 3, 3, 4, 4, 4, 4, 3, 3, 2, 1};
+    s16 oldX = *dx;
+    if (tick < 32 || tick >= 56)
+        return;
+    if (sprite->sIcon != SPECIES_CLEFAIRY && sprite->sIcon != SPECIES_JIGGLYPUFF
+        && sprite->sIcon != SPECIES_WIGGLYTUFF)
+        return;
+    sprite->y -= sHeight[(tick - 32) / 2];
+    if (tick >= 40 && tick < 48)
+    {
+        *dx = -oldX;
+        *dy = -*dy;
+    }
+    else
+    {
+        *dx = tick < 40 ? -*dy : *dy;
+        *dy = tick < 40 ? oldX : -oldX;
+    }
+}
+
 static void DrawFollower(struct Sprite *sprite, s16 remaining)
 {
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
@@ -226,7 +250,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     }
     // Two-frame icons have no back view. Keep their last horizontal
     // orientation during vertical travel instead of snapping west.
-    if (info || dx)
+    if (!info && dx)
         sprite->oam.matrixNum = dx > 0 ? 8 : 0;
     if (info)
     {
@@ -239,8 +263,9 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
             s16 oldX = dx;
             dx = tick < 128 ? -dy : dy;
             dy = tick < 128 ? oldX : -oldX;
-            sprite->oam.matrixNum = dx > 0 ? 8 : 0;
         }
+        DrawIdleTwirl(sprite, tick, &dx, &dy);
+        sprite->oam.matrixNum = dx > 0 ? 8 : 0;
         frame = dx ? 2 : (dy < 0);
         tiles = info->images[frame].data;
         size = info->images[frame].size;
