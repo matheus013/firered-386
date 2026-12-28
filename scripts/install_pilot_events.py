@@ -1197,6 +1197,8 @@ def main():
                 raise ValueError(f'{local}: two source texts share a label ({texts[local][2]}, {label})')
             if local not in texts:
                 lines, where = source_text(repo, label)
+                if label == 'Route30_Text_Mailbox':
+                    lines = [r"Mr. Pokémon's House\nClosed to visitors.$"]
                 check_charmap(''.join(lines), charmap, label)
                 texts[local] = (lines, where, label)
             return local

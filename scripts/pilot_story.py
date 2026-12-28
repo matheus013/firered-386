@@ -30,6 +30,7 @@ SUBSTITUTIONS = {'{RIVAL}': 'MAY'}
 # Mother lines adapted for a visiting player: the speaker tag and the pet names for her own child go.
 ADAPTATIONS = {'MOM: ': '', ', honey!': '!'}
 NEW_TEXTS = {
+    'RescueBriefing': [fr'Party full? Lv.5 gift goes to PC.\nYour team faces a Lv.{ZIGZAGOON_LEVEL} foe.$'],
     'ChooseStarter': ['Do you choose {STR_VAR_1}?$'],
     'ReceivedStarter': ['{PLAYER} received the {STR_VAR_1}!$'],
 }
@@ -72,7 +73,8 @@ def object_script(source_map, index, name, text, local_id):
                f'\tgoto_if_ge VAR_HOENN_STORY, 3, {n}_EventScript_EndBag\n'
                f'\tgoto_if_eq VAR_HOENN_STORY, 2, {n}_EventScript_ZigzagoonBattle\n'
                '\tspecialvar VAR_RESULT, IsPlayerPartyAndPokemonStorageFull\n'
-               '\tgoto_if_eq VAR_RESULT, TRUE, EventScript_NoMoreRoomForPokemon\n']
+               '\tgoto_if_eq VAR_RESULT, TRUE, EventScript_NoMoreRoomForPokemon\n'
+               f'\tmsgbox {n}_Text_RescueBriefing, MSGBOX_DEFAULT\n']
         for i, (starter, _) in enumerate(STARTERS):
             out.append(f'\tbufferspeciesname STR_VAR_1, SPECIES_{starter}\n\tmsgbox {n}_Text_ChooseStarter, MSGBOX_YESNO\n'
                        f'\tgoto_if_eq VAR_RESULT, YES, {n}_EventScript_Take{starter.title()}\n')

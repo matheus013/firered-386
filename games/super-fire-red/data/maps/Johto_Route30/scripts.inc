@@ -116,4 +116,4 @@ Johto_Route30_Text_TrainerTips::
 
 @ HNS_modern data/maps/Route30/scripts.inc: Route30_Text_Mailbox
 Johto_Route30_Text_Mailbox::
-	.string "Mr. Pokémon's House$"
+	.string "Mr. Pokémon's House\nClosed to visitors.$"

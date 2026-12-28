@@ -12,6 +12,7 @@ Hoenn_Route101_EventScript_Object2::
 	goto_if_eq VAR_HOENN_STORY, 2, Hoenn_Route101_EventScript_ZigzagoonBattle
 	specialvar VAR_RESULT, IsPlayerPartyAndPokemonStorageFull
 	goto_if_eq VAR_RESULT, TRUE, EventScript_NoMoreRoomForPokemon
+	msgbox Hoenn_Route101_Text_RescueBriefing, MSGBOX_DEFAULT
 	bufferspeciesname STR_VAR_1, SPECIES_TREECKO
 	msgbox Hoenn_Route101_Text_ChooseStarter, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Hoenn_Route101_EventScript_TakeTreecko
@@ -186,6 +187,10 @@ Hoenn_Route101_Text_WildPokemonInTallGrass::
 Hoenn_Route101_Text_RouteSign::
 	.string "ROUTE 101\n"
 	.string "{UP_ARROW} OLDALE TOWN$"
+
+@ new text (no source; pilot_story.py)
+Hoenn_Route101_Text_RescueBriefing::
+	.string "Party full? Lv.5 gift goes to PC.\nYour team faces a Lv.84 foe.$"
 
 @ new text (no source; pilot_story.py)
 Hoenn_Route101_Text_ChooseStarter::
