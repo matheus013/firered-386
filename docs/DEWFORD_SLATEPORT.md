@@ -122,3 +122,21 @@ na viagem de controle e Mewtwo em primeiro na viagem ativa. O mGBA
 completou 506 e 514 movimentos, respectivamente. O teste verificou os
 quadros da montaria após cada movimento concluído na água. A viagem ativa
 terminou com 22 vitórias. Não foi testada uma recarga de save em alto-mar.
+
+## Sprites direcionais em terra
+
+A primeira etapa usa as 27 espécies cujas folhas de campo do projeto
+têm três vistas distintas de 16×16. A vista lateral é espelhada para a
+direita. Nas curvas o acompanhante termina o deslocamento anterior antes
+de olhar para o jogador. Durante o passo o corpo sobe um pixel e depois
+volta à posição de repouso. As outras espécies usam o ícone de dois quadros,
+com orientação lateral e mudança de quadro vinculada ao deslocamento.
+
+O teste com Pikachu e Lapras verifica as quatro direções no mGBA, incluindo
+a escolha do quadro e a inversão horizontal. Foram 506 comandos. A viagem
+com Mewtwo e Blastoise também passou com 514 comandos e 22 vitórias.
+A cobertura não equivale a animações individuais de caminhada para as 386 espécies.
+
+```sh
+FOLLOWER_DIRECTIONS=1 python3 games/super-fire-red/scripts/test_party_follower.py
+```

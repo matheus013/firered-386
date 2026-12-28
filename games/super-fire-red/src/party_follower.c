@@ -9,7 +9,47 @@
 #include "pokemon_icon.h"
 #include "script.h"
 #include "constants/map_types.h"
+#include "constants/event_objects.h"
 #include "constants/species.h"
+
+// FireRed field sheets contain south, north and west. East mirrors west.
+#define TAG_FOLLOWER 0xDA7D
+static const u8 sFieldGraphics[] = {
+    [SPECIES_CHANSEY] = OBJ_EVENT_GFX_CHANSEY,
+    [SPECIES_CLEFAIRY] = OBJ_EVENT_GFX_CLEFAIRY,
+    [SPECIES_CUBONE] = OBJ_EVENT_GFX_CUBONE,
+    [SPECIES_DODUO] = OBJ_EVENT_GFX_DODUO,
+    [SPECIES_FEAROW] = OBJ_EVENT_GFX_FEAROW,
+    [SPECIES_JIGGLYPUFF] = OBJ_EVENT_GFX_JIGGLYPUFF,
+    [SPECIES_KABUTO] = OBJ_EVENT_GFX_KABUTO,
+    [SPECIES_KANGASKHAN] = OBJ_EVENT_GFX_KANGASKHAN,
+    [SPECIES_LAPRAS] = OBJ_EVENT_GFX_LAPRAS,
+    [SPECIES_MACHOKE] = OBJ_EVENT_GFX_MACHOKE,
+    [SPECIES_MACHOP] = OBJ_EVENT_GFX_MACHOP,
+    [SPECIES_MEOWTH] = OBJ_EVENT_GFX_MEOWTH,
+    [SPECIES_NIDORAN_F] = OBJ_EVENT_GFX_NIDORAN_F,
+    [SPECIES_NIDORAN_M] = OBJ_EVENT_GFX_NIDORAN_M,
+    [SPECIES_NIDORINO] = OBJ_EVENT_GFX_NIDORINO,
+    [SPECIES_OMANYTE] = OBJ_EVENT_GFX_OMANYTE,
+    [SPECIES_PIDGEOT] = OBJ_EVENT_GFX_PIDGEOT,
+    [SPECIES_PIDGEY] = OBJ_EVENT_GFX_PIDGEY,
+    [SPECIES_PIKACHU] = OBJ_EVENT_GFX_PIKACHU,
+    [SPECIES_POLIWRATH] = OBJ_EVENT_GFX_POLIWRATH,
+    [SPECIES_PSYDUCK] = OBJ_EVENT_GFX_PSYDUCK,
+    [SPECIES_SEEL] = OBJ_EVENT_GFX_SEEL,
+    [SPECIES_SLOWBRO] = OBJ_EVENT_GFX_SLOWBRO,
+    [SPECIES_SLOWPOKE] = OBJ_EVENT_GFX_SLOWPOKE,
+    [SPECIES_SPEAROW] = OBJ_EVENT_GFX_SPEAROW,
+    [SPECIES_VOLTORB] = OBJ_EVENT_GFX_VOLTORB,
+    [SPECIES_WIGGLYTUFF] = OBJ_EVENT_GFX_WIGGLYTUFF,
+};
+
+static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
+{
+    if (icon >= ARRAY_COUNT(sFieldGraphics) || !sFieldGraphics[icon])
+        return NULL;
+    return GetObjectEventGraphicsInfo(sFieldGraphics[icon]);
+}
 
 #define ICON_BYTES (16 * TILE_SIZE_4BPP)
 static const struct OamData sFollowerOam = {
@@ -35,7 +75,7 @@ static const struct SpriteTemplate sFollowerTemplate = {
 #define sTrailY data[4]
 #define sFromX data[5]
 #define sFromY data[6]
-#define sTick data[7]
+#define sPose data[7] // Low five bits track idle time, high bits cache the uploaded frame.
 
 static u16 GetWalkingIcon(bool8 gameplay)
 {
@@ -62,17 +102,20 @@ static struct Sprite *NewFollower(u16 icon, s16 x, s16 y)
 {
     u8 id, slot;
     struct Sprite *sprite;
-    const struct SpritePalette *palette = &gMonIconPaletteTable[gMonIconPaletteIndices[icon]];
-    // Never borrow a palette that another effect might release.
-    if (IndexOfSpritePaletteTag(palette->tag) != 0xFF)
+    const struct ObjectEventGraphicsInfo *info = FieldGraphics(icon);
+    if (IndexOfSpritePaletteTag(TAG_FOLLOWER) != 0xFF)
         return NULL;
-    slot = LoadSpritePalette(palette);
+    slot = AllocSpritePalette(TAG_FOLLOWER);
     if (slot == 0xFF)
         return NULL;
+    if (info)
+        PatchObjectPalette(info->paletteTag, slot);
+    else
+        LoadPalette(gMonIconPaletteTable[gMonIconPaletteIndices[icon]].data, OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
     id = CreateSpriteAtEnd(&sFollowerTemplate, 0, 0, 0);
     if (id == MAX_SPRITES)
     {
-        FreeSpritePaletteByTag(palette->tag);
+        FreeSpritePaletteByTag(TAG_FOLLOWER);
         return NULL;
     }
     sprite = &gSprites[id];
@@ -81,10 +124,52 @@ static struct Sprite *NewFollower(u16 icon, s16 x, s16 y)
     sprite->animBeginning = FALSE;
     sprite->animPaused = TRUE;
     sprite->oam.paletteNum = slot;
+    if (info)
+    {
+        sprite->oam.size = SPRITE_SIZE(16x16);
+        CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, sprite->oam.affineMode);
+    }
     sprite->sIcon = icon;
     sprite->sLeaderX = sprite->sTrailX = x;
     sprite->sLeaderY = sprite->sTrailY = y;
     return sprite;
+}
+
+static void DrawFollower(struct Sprite *sprite, s16 remaining)
+{
+    const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
+    s16 dx = sprite->sLeaderX - sprite->sTrailX;
+    s16 dy = sprite->sLeaderY - sprite->sTrailY;
+    u8 frame, tick = sprite->sPose & 31;
+    const void *tiles;
+    u16 size;
+
+    // On a bend, finish the previous segment before facing the trainer.
+    if (remaining && (sprite->sFromX || sprite->sFromY))
+    {
+        dx = -sprite->sFromX;
+        dy = -sprite->sFromY;
+    }
+    sprite->oam.matrixNum = dx > 0 ? 8 : 0;
+    if (info)
+    {
+        frame = dx ? 2 : (dy < 0);
+        tiles = info->images[frame].data;
+        size = info->images[frame].size;
+        sprite->y += 2;
+        if (remaining >= 4 && remaining <= 12)
+            sprite->y--;
+    }
+    else
+    {
+        frame = remaining ? (remaining <= 8) : (tick >> 4);
+        tiles = GetMonIconTiles(sprite->sIcon, TRUE) + frame * ICON_BYTES;
+        size = ICON_BYTES;
+    }
+    if (sprite->invisible || (sprite->sPose >> 5) != frame)
+        RequestSpriteCopy(tiles, (u8 *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), size);
+    sprite->sPose = (frame << 5) | (remaining ? 0 : ((tick + 1) & 31));
+    sprite->invisible = FALSE;
 }
 
 void UpdatePartyFollower(bool8 gameplay)
@@ -99,7 +184,7 @@ void UpdatePartyFollower(bool8 gameplay)
             break;
     if (i < MAX_SPRITES && gSprites[i].sIcon != icon)
     {
-        FreeSpritePaletteByTag(gMonIconPaletteTable[gMonIconPaletteIndices[gSprites[i].sIcon]].tag);
+        FreeSpritePaletteByTag(TAG_FOLLOWER);
         DestroySprite(&gSprites[i]);
         i = MAX_SPRITES;
     }
@@ -149,9 +234,5 @@ void UpdatePartyFollower(bool8 gameplay)
     sprite->y = y - 10 + 16 * (sprite->sTrailY - sprite->sLeaderY) + remaining * sprite->sFromY;
     sprite->oam.priority = leader->oam.priority;
     sprite->subpriority = leader->subpriority + 1;
-    if (sprite->invisible || !(sprite->sTick & 15))
-        RequestSpriteCopy(GetMonIconTiles(icon, TRUE) + ((sprite->sTick >> 4) & 1) * ICON_BYTES,
-                          (u8 *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), ICON_BYTES);
-    sprite->sTick = (sprite->sTick + 1) & 31;
-    sprite->invisible = FALSE;
+    DrawFollower(sprite, remaining);
 }

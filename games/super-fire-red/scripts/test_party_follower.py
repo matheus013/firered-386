@@ -26,6 +26,16 @@ void CheckPartyFollower(bool8 surfing, bool8 final)
             if (s->sIcon != GetMonData(&gPlayerParty[0], MON_DATA_SPECIES)
                 || abs(p->currentCoords.x - s->sTrailX) + abs(p->currentCoords.y - s->sTrailY) != 1)
                 gPilotResult[20] = 1;
+            if (s->sIcon == SPECIES_PIKACHU)
+            {
+                s16 dx = p->currentCoords.x - s->sTrailX;
+                s16 dy = p->currentCoords.y - s->sTrailY;
+                if (!FieldGraphics(s->sIcon) || s->oam.size != SPRITE_SIZE(16x16)
+                    || (s->sPose >> 5) != (dx ? 2 : (dy < 0))
+                    || s->oam.matrixNum != (dx > 0 ? 8 : 0))
+                    gPilotResult[20] = 1;
+                gPilotResult[25] |= dx > 0 ? 1 : dx < 0 ? 2 : dy > 0 ? 4 : 8;
+            }
             gPilotResult[21] = 1;
             if (final)
                 gPilotResult[22] = 1;
@@ -37,6 +47,9 @@ void CheckPartyFollower(bool8 surfing, bool8 final)
         gPilotResult[23] = 1;
     if (inside)
         gPilotResult[24] = 1;
+    if (final && GetMonData(&gPlayerParty[0], MON_DATA_SPECIES) == SPECIES_PIKACHU
+        && gPilotResult[25] != 15)
+        gPilotResult[20] = 1;
     if (final && (gPilotResult[20] || !gPilotResult[21] || !gPilotResult[22]
                   || !gPilotResult[23] || !gPilotResult[24]))
         gPilotResult[7] = 4;
@@ -57,6 +70,13 @@ def add_probe(build):
 
 
 def main():
+    import os
+    directional = os.environ.get("FOLLOWER_DIRECTIONS") == "1"
+    if directional:
+        if coast.ACTIVE:
+            raise ValueError("Run FOLLOWER_DIRECTIONS without DEWFORD_ACTIVE")
+        from test_surf_mount import configure
+        configure()
     original = coast.instrument
 
     def instrument(build, steps):
@@ -65,6 +85,8 @@ def main():
         return shots
 
     out = coast.OUT.parent / ('follower-active' if coast.ACTIVE else 'follower')
+    if directional:
+        out = out.parent / 'follower-directions'
     with patch.object(coast, 'OUT', out), patch.object(coast, 'instrument', instrument):
         coast.main()
     report = json.loads((out / 'results.json').read_text())
