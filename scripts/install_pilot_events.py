@@ -717,7 +717,7 @@ EVENTS = {
     'LakeOfRage': (HNS, {
         1: ('trainer', ('TRAINER_JOHTO_ANDRE', 'LakeOfRage_Text_FisherAndreSeen', 'LakeOfRage_Text_FisherAndreBeaten', 'LakeOfRage_Text_FisherAndreAfter'), ''), 4: ('trainer', ('TRAINER_JOHTO_RAYMOND', 'LakeOfRage_Text_FisherRaymondSeen', 'LakeOfRage_Text_FisherRaymondBeaten', 'LakeOfRage_Text_FisherRaymondAfter'), ''),
         6: ('trainer', ('TRAINER_JOHTO_LOIS', 'LakeOfRage_Text_CooltrainerfLoisSeen', 'LakeOfRage_Text_CooltrainerfLoisBeaten', 'LakeOfRage_Text_CooltrainerfLoisAfter'), ''), 8: ('trainer', ('TRAINER_JOHTO_AARON', 'LakeOfRage_Text_CooltrainermAaronSeen', 'LakeOfRage_Text_CooltrainermAaronBeaten', 'LakeOfRage_Text_CooltrainermAaronAfter'), ''),
-        0: ('npc', 'LakeOfRage_Text_CooltrainerF', ''), 3: ('npc', 'LakeOfRage_Text_GrampsCleared', 'text after the hideout'),
+        0: ('npc', 'LakeOfRage_Text_CooltrainerF', ''), 3: ('gyarados', 'LakeOfRage_Text_GrampsCleared', 'one red Gyarados per save'),
         14: ('npc', 'LakeOfRage_Text_SuperNerd', ''),
         9: ('itemflag', None, 'Full Restore'), 10: ('itemflag', None, 'Max Revive'), 11: ('itemflag', None, 'Red Flute')},
         {0: ('sign', 'LakeOfRage_Text_Sign'), 1: ('sign', 'LakeOfRage_Text_FishingGuruSign')}),
@@ -1148,6 +1148,55 @@ def load_charmap(game):
     return {'chars': chars, 'tokens': tokens}
 
 
+def lake_gyarados_script(script, calm_text):
+    return rf"""{script}::
+	goto_if_questlog EventScript_ReleaseEnd
+	goto_if_eq VAR_0x402E, 1, LakeRage_Calm
+	lock
+	faceplayer
+	msgbox LakeRage_Text_Wake, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LakeRage_End
+	specialvar VAR_RESULT, IsPlayerPartyAndPokemonStorageFull
+	goto_if_eq VAR_RESULT, TRUE, LakeRage_Full
+	closemessage
+	playmoncry SPECIES_GYARADOS, CRY_MODE_NORMAL
+	waitmoncry
+	special CreateLakeOfRageGyarados
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, LakeRage_Retry
+	setvar VAR_0x402E, 1
+	msgbox LakeRage_Text_Caught, MSGBOX_DEFAULT
+LakeRage_End:
+	release
+	end
+
+LakeRage_Retry::
+	msgbox LakeRage_Text_Retry, MSGBOX_DEFAULT
+	goto LakeRage_End
+
+LakeRage_Full::
+	msgbox LakeRage_Text_Full, MSGBOX_DEFAULT
+	goto LakeRage_End
+
+LakeRage_Calm::
+	msgbox {calm_text}, MSGBOX_NPC
+	end
+
+LakeRage_Text_Wake::
+	.string "A red GYARADOS is circling!\nCall it to the shore?$"
+
+LakeRage_Text_Caught::
+	.string "You caught the red GYARADOS!\nThe waves are settling.$"
+
+LakeRage_Text_Retry::
+	.string "It slipped under the waves.\nWe can call it back.$"
+
+LakeRage_Text_Full::
+	.string "Your party and PC are full.\nMake room before calling it.$"
+"""
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--references', type=Path, required=True)
@@ -1226,6 +1275,8 @@ def main():
             script, flag = f'{name}_EventScript_Object{index}', '0'
             if kind == 'npc':
                 scripts.append(f'{script}::\n\tmsgbox {text_label(label)}, MSGBOX_NPC\n\tend\n')
+            elif kind == 'gyarados':
+                scripts.append(lake_gyarados_script(script, text_label(label)))
             elif kind == 'silent':
                 script = '0x0'
             elif kind == 'cry':  # Vigoroth: cry, then its line
