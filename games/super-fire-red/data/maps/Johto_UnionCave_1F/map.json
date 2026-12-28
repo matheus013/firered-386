@@ -156,6 +156,20 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_ROUTE33",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_UNION_CAVE_B1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_UNION_CAVE_B1F",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],
