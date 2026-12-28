@@ -537,7 +537,8 @@ EVENTS = {
         3: ('trainer', ('TRAINER_HOENN_MISSY', 'Route108_Text_MissyIntro', 'Route108_Text_MissyDefeated', 'Route108_Text_MissyPostBattle'), ''),
         4: ('trainer', ('TRAINER_HOENN_CAROLINA', 'Route108_Text_CarolinaIntro', 'Route108_Text_CarolinaDefeated', 'Route108_Text_CarolinaPostBattle'), ''),
         5: ('trainer', ('TRAINER_HOENN_CORY', 'Route108_Text_CoryIntro', 'Route108_Text_CoryDefeated', 'Route108_Text_CoryPostBattle'), ''),
-        6: ('itemflag', None, 'Star Piece')}, {}),
+        6: ('itemflag', None, 'Star Piece')},
+        {0: ('hidden_item', 'FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY')}),
     'Route107': (EMERALD, {
         0: ('trainer', ('TRAINER_HOENN_DARRIN', 'Route107_Text_DarrinIntro', 'Route107_Text_DarrinDefeated', 'Route107_Text_DarrinPostBattle'), ''),
         1: ('trainer', ('TRAINER_HOENN_TONY', 'Route107_Text_TonyIntro', 'Route107_Text_TonyDefeated', 'Route107_Text_TonyPostBattle'), ''),
@@ -1146,6 +1147,14 @@ def main():
         flags.write_text(text, encoding='utf-8', newline='\n')
     pilot_story.install_constants(g)
     text = flags.read_text(encoding='utf-8')
+    # FireRed stores an eight-bit offset from FLAG_HIDDEN_ITEMS_START in each bg event.
+    candy_flag = 'FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY'
+    if f'#define {candy_flag} ' not in text:
+        unused = '#define FLAG_UNUSED_0x4A7               0x4A7 // Unused Flag'
+        if text.count(unused) != 1:
+            raise ValueError('Hidden item slot 191 is no longer available')
+        text = text.replace(unused, f'#define {candy_flag} (FLAG_HIDDEN_ITEMS_START + 191)')
+        flags.write_text(text, encoding='utf-8', newline='\n')
     added = ''.join(f'#define {alias} {real} // Region item (scripts/install_pilot_events.py)\n'
                     for _item, alias, real in ITEM_FLAGS.values() if f'#define {alias} ' not in text)
     if added:
@@ -1261,6 +1270,13 @@ def main():
                          'note': f'new: SEAGALLOP back to Vermilion City ({port})'})
         for index, (kind, label) in sorted(signs.items()):
             b = source_bgs[index]
+            if kind == 'hidden_item':
+                if b['type'] != kind or b['item'] != 'ITEM_RARE_CANDY' or b['flag'] != 'FLAG_HIDDEN_ITEM_ROUTE_108_RARE_CANDY':
+                    raise ValueError(f'Unexpected hidden item in {source_map} at index {index}')
+                event = dict(b, flag=label, quantity=1, underfoot=False)
+                bg_events.append(event)
+                rows.append({'kind': kind, 'source_index': index, 'source_flag': b['flag'], **event})
+                continue
             script = f'{name}_EventScript_Sign{index}'
             if kind == 'heal':
                 scripts.append(f'{script}::\n\tlockall\n\tgoto_if_set FLAG_SYS_POKEMON_GET, {script}_Heal\n'

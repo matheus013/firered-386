@@ -237,6 +237,7 @@ for _m,_x,_y,_key,_page,_start,_end in ((HOENN+'LITTLEROOT_TOWN',10,8,'RIGHT','h
 import struct as _struct
 LAYOUTS={l['id']:l for l in json.loads((game/'data/layouts/layouts.json').read_text())['layouts'] if 'id' in l}
 TALKS={}
+CANDY_CASES={}
 # Story state per case: (VAR_HOENN_STORY, VAR_HOENN_STARTER); default (0, 0). See scripts/pilot_story.py.
 STORY={11:(3,0)}
 JOHTO_STORY={}
@@ -289,6 +290,16 @@ for folder in sorted(list((game/'data/maps').glob('Hoenn_*'))+list((game/'data/m
  shown=_pilot_texts(folder)
  targets=[('object',i,o) for i,o in enumerate(objs)]+[('sign',i,b) for i,b in enumerate(bgs)]
  for kind,i,e in targets:
+  if e.get('type')=='hidden_item':
+   assert e['flag']=='FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY', (folder.name,e)
+   spot=_spot(objs,cells,behavior,layout['width'],layout['height'],e['x'],e['y'],False,elevs,e['elevation'])
+   assert spot, (folder.name,'unreachable hidden item',i)
+   sx,sy,key=spot
+   for state in ('available','collected'):
+    CASES.append((header['id'],sx,sy,0,0,[(key,'TALK')],0))
+    CANDY_CASES[state]=len(CASES)
+    TALKS[len(CASES)]={'map':folder.name,'kind':'hidden_item','index':i,'script':'EventScript_HiddenItemScript','what':state,'setup':0,'expected':None}
+   continue
   spot=_spot(objs,cells,behavior,layout['width'],layout['height'],e['x'],e['y'],kind=='sign' and e.get('player_facing_dir')=='BG_EVENT_PLAYER_FACING_NORTH',elevs,(int(e.get('elevation',0)) or elevs[e['y']*layout['width']+e['x']]) if kind=='object' else 0)  # elevation 0 = the tile's
   assert spot,(folder.name,kind,i,'no free cell next to this event')
   sx,sy,key=spot
@@ -779,6 +790,11 @@ static void PilotWalkCase(void)
                 t[5] = GetMonData(&gPlayerParty[0], MON_DATA_HP) == GetMonData(&gPlayerParty[0], MON_DATA_MAX_HP);
                 t[6] = CheckBagHasItem(ITEM_POTION, 1);
                 t[7] = FlagGet(FLAG_HIDE_JOHTO_ROUTE29_POTION) | FlagGet(FLAG_HIDE_HOENN_ROUTE102_POTION) << 1 | FlagGet(FLAG_HIDE_JOHTO_ROUTE32_POTION) << 2;  // any region Potion ball
+                if (gPilotCase == CANDY_AVAILABLE_CASE || gPilotCase == CANDY_COLLECTED_CASE)
+                {
+                    t[6] = CheckBagHasItem(ITEM_RARE_CANDY, 1) + CheckBagHasItem(ITEM_RARE_CANDY, 2);
+                    t[7] = FlagGet(FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY);
+                }
                 gPilotStage = 3;
             }
         }
@@ -1213,6 +1229,7 @@ static void PilotBoot(void)
     SetMainCallback2(CB2_NewGame);
 }
 '''.replace('SPAWNS',spawns).replace('STEPS',steps).replace('COUNTS',counts).replace('ANSWERS',answers).replace('JOURNEY_OPS',journey).replace('JOURNEY_LEN',str(len(JOURNEY))).replace('STOP_PROMPTS',stop_prompts).replace('FRESH_TRAINERS',fresh_trainers).replace('SLOT_TRAINERS',slot_trainers).replace('FRESH_MOVES',fresh_moves).replace('FRESH_GENGAR',fresh_gengar)
+hook=hook.replace('CANDY_AVAILABLE_CASE',str(CANDY_CASES['available'])).replace('CANDY_COLLECTED_CASE',str(CANDY_CASES['collected']))
 main=(game/'src/main.c').read_text()
 main=main.replace('static void InitMainCallbacks(void)\n{',hook+'\nstatic void InitMainCallbacks(void)\n{').replace('SetMainCallback2(CB2_InitCopyrightScreenAfterBootup);','SetMainCallback2(PilotBoot);')
 main=main.replace('#include "global.h"','#include "global.h"\nvoid PilotCheck(void);',1).replace('    ReadKeys();','    PilotCheck();\n    ReadKeys();')
@@ -1241,6 +1258,8 @@ void PilotSetup(void)
     SetWarpDestination(spawn[0], spawn[1], -1, spawn[2], spawn[3]);
     SetLastHealLocationWarp(HEAL_LOCATION_PALLET_TOWN);  // New Game's respawn; a blackout read past the heal table without it
     WarpIntoMap();
+    if (gPilotCase == CANDY_COLLECTED_CASE)
+        FlagSet(FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY);
     CreateMon(&gPlayerParty[0], SPECIES_BULBASAUR, spawn[6], 31, FALSE, 0, OT_ID_PLAYER_ID, 0);
     CalculatePlayerPartyCount();
     if (spawn[6] >= 100)
@@ -1371,6 +1390,7 @@ void PilotSetup(void)
     }
 }
 '''
+setup=setup.replace('CANDY_COLLECTED_CASE',str(CANDY_CASES['collected']))
 world=(game/'src/overworld.c').read_text()
 anchor='    NewGameInitData();\n    ResetInitialPlayerAvatarState();'
 assert anchor in world
@@ -1559,6 +1579,11 @@ talked={'text':0,'item':0,'cuttree':0,'heal':0,'ptbr':0}
 for case,info in TALKS.items():
  row=rows[case];got=shown_text(row[8:128]).replace('’',"'")  # the apostrophe byte has two charmap names
  where=(info['map'],info['kind'],info['index'],info['setup'])
+ if info['kind']=='hidden_item':
+  available=int(info['what']=='available')
+  assert (row[4],row[6],row[7])==(available,available,1),(where,'wrong script, quantity or flag',info['what'],list(row[:8]))
+  talked['hidden_item']=talked.get('hidden_item',0)+1
+  continue
  if info['what']=='silent':
   # Characters with no neutral source line stand there; A starts nothing.
   assert row[4]==0,(where,'a silent character started a script');talked['silent']=talked.get('silent',0)+1;continue

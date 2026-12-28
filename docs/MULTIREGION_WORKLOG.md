@@ -2847,3 +2847,11 @@ após desembarcar. A segunda tentativa chegou a (19,20) em Slateport.
 A posição inicial é preparada em Dewford. A viagem usa Repel e treinadores
 já derrotados. Passaram também 42 testes Python. A suíte de 1.552 cenários
 é de uma execução anterior. Veja a [revisão visual](QUALIDADE_VISUAL.md).
+
+## Route 108 e renderização do PC
+
+Rare Candy oculto em (38,14), flag 0x4A7. Os casos 404 e 405 no mGBA
+confirmaram coleta de uma unidade e nenhuma duplicação com a flag ativa.
+A persistência após recarregar o save ainda precisa de teste. Passaram
+48 testes regionais. O port Linux passou em cinco cenários em cada modo
+de imagem, incluindo carregamento da mesma cópia de um save de campanha.

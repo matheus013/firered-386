@@ -7213,6 +7213,19 @@
           "note": "Star Piece",
           "x": 42,
           "y": 4
+        },
+        {
+          "kind": "hidden_item",
+          "source_index": 0,
+          "source_flag": "FLAG_HIDDEN_ITEM_ROUTE_108_RARE_CANDY",
+          "type": "hidden_item",
+          "x": 38,
+          "y": 14,
+          "elevation": 3,
+          "item": "ITEM_RARE_CANDY",
+          "flag": "FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY",
+          "quantity": 1,
+          "underfoot": false
         }
       ]
     },
