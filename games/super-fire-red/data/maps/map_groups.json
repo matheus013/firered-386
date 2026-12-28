@@ -46,7 +46,8 @@
     "gMapGroup_Hoenn",
     "gMapGroup_Johto",
     "gMapGroup_HoennInteriors",
-    "gMapGroup_JohtoInteriors"
+    "gMapGroup_JohtoInteriors",
+    "gMapGroup_HoennInteriors_2"
   ],
   "gMapGroup_Link": [
     "BattleColosseum_2P",
@@ -1196,5 +1197,16 @@
     "Johto_Gate_Route40_TrainerHill_Courtyard",
     "Johto_EmbeddedTower",
     "Johto_TohjoFalls_GiovanniRoom"
+  ],
+  "gMapGroup_HoennInteriors_2": [
+    "Hoenn_MagmaHideout_2F_1R",
+    "Hoenn_MagmaHideout_2F_2R",
+    "Hoenn_MagmaHideout_2F_3R",
+    "Hoenn_MagmaHideout_3F_1R",
+    "Hoenn_MagmaHideout_3F_2R",
+    "Hoenn_MagmaHideout_3F_3R",
+    "Hoenn_MagmaHideout_4F",
+    "Hoenn_AquaHideout_B1F",
+    "Hoenn_AquaHideout_B2F"
   ]
 }

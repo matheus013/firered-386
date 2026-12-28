@@ -22,6 +22,18 @@ CASES = [
     (LOG, 13, 13),
 ]
 
+VALVE = ('MAP_HOENN_MAGMA_HIDEOUT_4F', 12, 22)
+DOCK = ('MAP_HOENN_AQUA_HIDEOUT_B2F', 25, 20)
+DEPTHS = [
+    (VALVE, 12, 12),
+    (VALVE, 13, 14),
+    (VALVE, 14, 14),
+    (DOCK, 13, 13),
+    (DOCK, 14, 15),
+    (DOCK, 15, 15),  # continue on the second basement floor
+    (VALVE, 15, 15),
+]
+
 CHECK = """
             static const u8 expected[] = {STATES};
             gPilotResult[8] = VarGet(VAR_HOENN_STORY);
@@ -40,22 +52,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
     parser.add_argument('--ptbr', action='store_true')
+    parser.add_argument('--depths', action='store_true')
     args = parser.parse_args()
+    cases = DEPTHS if args.depths else CASES
     build = args.build.resolve()
     if build == driver.GAME or not (build/'pokefirered.elf').exists() or driver.ACTIVE:
         parser.error('Use a disposable compiled copy with DEWFORD_ACTIVE unset')
-    out = build/('logs-pt' if args.ptbr else 'logs')
+    out = build / (('depths' if args.depths else 'logs') + ('-pt' if args.ptbr else ''))
     out.mkdir(exist_ok=True)
-    paths = [[start, ('UP', *start)] for start, _, _ in CASES]
+    paths = [[start, ('UP', *start)] for start, _, _ in cases]
     hook = '#include "event_data.h"\n#include "save.h"\n'
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook += driver.replace_once(driver.HOOK, anchor, INPUT+anchor)
     hook = driver.replace_once(hook, '    SetMainCallback2(CB2_NewGame);', BOOT)
     anchor = '            gPilotResult[0] = sCoastIndex;'
-    check = CHECK.replace('STATES', ', '.join(str(end) for _, _, end in CASES))
+    check = CHECK.replace('STATES', ', '.join(str(end) for _, _, end in cases))
     hook = driver.replace_once(hook, anchor, check+anchor)
     setup = '#include "game_settings.h"\n' + driver.SETUP
-    states = ', '.join(str(start) for _, start, _ in CASES)
+    states = ', '.join(str(start) for _, start, _ in cases)
     config = '    static const u8 starts[] = {' + states + '};\n'
     config += '    VarSet(VAR_HOENN_STORY, starts[gPilotCase-1]);\n'
     config += '    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;\n'

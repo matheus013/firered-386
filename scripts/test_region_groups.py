@@ -13,10 +13,10 @@ class RegionGroups(unittest.TestCase):
 
     def test_three_groups_at_signed_boundary(self):
         groups = {'group_order': []}
-        for i in range(257):
-            self.assertEqual(register_map(groups, JOHTO_ROOMS, str(i)), divmod(i, 128))
-        self.assertEqual(register_map(groups, JOHTO_ROOMS, '128'), (1, 0))
-        self.assertEqual([len(groups[k]) for k in group_family(groups, JOHTO_ROOMS)], [128,128,1])
+        for i in range(255):
+            self.assertEqual(register_map(groups, JOHTO_ROOMS, str(i)), divmod(i, 127))
+        self.assertEqual(register_map(groups, JOHTO_ROOMS, '127'), (1, 0))
+        self.assertEqual([len(groups[k]) for k in group_family(groups, JOHTO_ROOMS)], [127,127,1])
 
     def test_group_overflow_is_atomic(self):
         order = [str(i) for i in range(128)]
@@ -28,7 +28,7 @@ class RegionGroups(unittest.TestCase):
 
     def test_preserve_door_to_overflow_group(self):
         base = 'gMapGroup_HoennInteriors'
-        groups = {'group_order':[base],base:[f'Hoenn_House{i}' for i in range(128)]}
+        groups = {'group_order':[base],base:[f'Hoenn_House{i}' for i in range(127)]}
         register_map(groups, base, 'Hoenn_NewRoom')
         event = {'dest_map':'MAP_HOENN_NEW_ROOM'}
         exits, closed = [], ['MAP_NEW_ROOM']

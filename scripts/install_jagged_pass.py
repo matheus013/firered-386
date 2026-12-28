@@ -28,9 +28,12 @@ def convert(secondary, target, names):
     for i in order:
         a = struct.unpack_from('<H',attrs,2*i)[0]
         b = a & 255
-        if b == 0x6D:
+        # Stair pairs face each other in both bases. Do not auto-walk on arrival.
+        if (target == 'aquabase' and i + 512 in (700, 716)) or (target == 'jagged' and i + 512 == 606):
+            b = 0x61
+        elif b == 0x6D:
             b = 0x1A  # MB_UNUSED_WATER with a warp event retains Surf
-        elif b not in (2,0x15,0x38,0x39,0x3B,0x60,0x64,0x65):
+        elif b not in (2,0x15,0x38,0x39,0x3B,0x60,0x64,0x65,0x67):
             b = 0
         converted.append((a>>12)<<29 | b)
     # The south exit on Jagged Pass shares its primary tile with non-warp maps.
@@ -112,6 +115,11 @@ def install():
     p.write_bytes(text.encode())
     write(LAYOUTS/'layouts.json',layouts)
     write(MAPS/'map_groups.json',groups)
+    # The entrance floors and their interiors share compacted tileset IDs.
+    # Rebuild them together so rerunning the pass installer preserves stairs.
+    if (MAPS/'Hoenn_AquaHideout_B1F/map.json').exists():
+        from install_hideout_floors import install as install_floors
+        install_floors()
 
 
 if __name__ == '__main__':

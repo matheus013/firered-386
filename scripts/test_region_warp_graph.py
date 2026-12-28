@@ -10,6 +10,8 @@ PREFIXES = ('Johto_', 'Hoenn_')
 # Two cavern shortcuts return to the entrance. The upstairs bedroom also
 # inherits a same-room destination from the supplied New Bark map.
 ASYMMETRIC = {
+    # The Aqua dock pad is a one-way shortcut back to the entrance maze.
+    ('Hoenn_AquaHideout_B2F', 32, 20, 'Hoenn_AquaHideout_B1F', 4),
     ('Hoenn_SeafloorCavern_Room4', 10, 15, 'Hoenn_SeafloorCavern_Entrance', 0),
     ('Hoenn_SeafloorCavern_Room6', 14, 8, 'Hoenn_SeafloorCavern_Entrance', 0),
     ('Johto_NewBarkTown_PlayersHouse_2F', 1, 6, 'Johto_NewBarkTown_PlayersHouse_2F', 0),
@@ -72,7 +74,7 @@ class RegionWarps(unittest.TestCase):
         check_slot_count('group_order', groups['group_order'])
         for group in groups['group_order']:
             if any(name.startswith(PREFIXES) for name in groups[group]):
-                check_slot_count(group, groups[group])
+                self.assertLessEqual(len(groups[group]), 127, f"{group}: slot 127 aliases MAP_DYNAMIC")
         for name, header in self.maps.items():
             check_slot_count(name, header['warp_events'])
 
