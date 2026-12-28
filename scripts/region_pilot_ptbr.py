@@ -13,6 +13,19 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'ShipLog_Text_Celio': 'Vimos um meteoro! Ajude CELIO em ONE ISLAND para obter o RAINBOW PASS.',
+    'ShipLog_Text_Mossdeep': 'Enviei o diário de bordo ao CENTRO ESPACIAL de MOSSDEEP.\\pPergunte sobre o meteoro à equipe do 1F.',
+    'ShipLog_Text_Ferry': 'Embarque em VERMILION para BIRTH ISLAND.\\pSiga a pedra com o menor número de passos possível!',
+    'ShipLog_Text_Final': 'Era DEOXYS! Vou registrar sua descoberta no diário de bordo.',
+    'BeaconCare_Text_Request': 'AMPHAROS está doente! A luz do farol está fraca.\\pVá à casa a leste do GINÁSIO de CIANWOOD, um pouco ao norte.',
+    'BeaconCare_Text_Mix': 'O AMPHAROS do farol? Preparei um remédio de ervas!\\pLeve o frasco ao 3F do farol de OLIVINE.',
+    'BeaconCare_Text_Carry': 'O frasco está bem fechado. Vá ao 3F do farol de OLIVINE!',
+    'BeaconCare_Text_Light': 'AMPHAROS bebeu o remédio!\\pA luz voltou! Os navios já podem entrar no porto.',
+    'BeaconCare_Text_Thanks': 'Vi a luz daqui de CIANWOOD. Que bom que AMPHAROS melhorou!',
+    'TrickHost_Text_Hint': 'Uma parede pode enganar! Entre no pergaminho atrás da mesa.\\pO MESTRE aguarda no nordeste do labirinto.',
+    'TrickHost_Text_Clear': 'Achou o MESTRE! Explore o labirinto à vontade.',
+    'TrickReward_Text_Prize': 'Venceu meu labirinto! Aqui vai um PP MAX pela sua esperteza.',
+    'TrickReward_Text_Return': 'Lembra o caminho? A saída fica a sudoeste!',
     'ElmField_Text_Hint': 'BIRCH ligou de HOENN! Busque a bolsa dele na ROTA 101.',
     'ElmNotes_Text_Hint': 'BIRCH pediu suas anotações. Vá ao lab. em LITTLEROOT.',
     'BirchField_Text_Hint': 'ELM precisa de ajuda em JOHTO! Vá ao lab. em NEW BARK.',
