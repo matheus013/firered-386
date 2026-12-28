@@ -90,6 +90,20 @@ def main():
             dest = data/f'maps/{name}/map.json'
             dest.parent.mkdir(exist_ok=True)
             content = f'{name}_MapScripts::\n\t.byte 0\n'
+            if secondary == 'shop' and floor <= 5:
+                header['bg_events'].append(dict(type='sign', x=2, y=1, elevation=0,
+                    player_facing_dir='BG_EVENT_PLAYER_FACING_ANY', script='LilycoveLift_Select'))
+                if floor == 1:
+                    content += ('\nLilycoveLift_Select::\n\tlockall\n'
+                                '\tmultichoice 0, 0, MULTICHOICE_DEPT_STORE_ELEVATOR, FALSE\n'
+                                '\tswitch VAR_RESULT\n')
+                    for dest_floor in range(5, 0, -1):
+                        content += f'\tcase {5-dest_floor}, LilycoveLift_To{dest_floor}F\n'
+                    content += '\treleaseall\n\tend\n'
+                    for dest_floor in range(1, 6):
+                        content += (f'\nLilycoveLift_To{dest_floor}F::\n'
+                                    f'\twarp MAP_HOENN_LILYCOVE_CITY_DEPARTMENT_STORE_{dest_floor}F, 2, 2\n'
+                                    '\twaitstate\n\treleaseall\n\tend\n')
             if secondary=='shop' and 2<=floor<=4:
                 template = read(data/'maps/Hoenn_MossdeepCity_Mart/map.json')['object_events'][0]
                 source = (src/f"data/maps/{h['name']}/scripts.inc").read_text(encoding='utf8')

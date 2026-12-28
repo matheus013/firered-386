@@ -9,7 +9,19 @@ Cinco revisores analisaram código, mapas, dados e textos. A classificação con
 | P2 | 21 | Orientação, coerência ou sistema incompleto com alternativa |
 | P3 | 6 | Conveniência, apresentação ou refinamento tático |
 
-## P1 · Prioridade alta
+## Situação após as correções P1
+
+Os totais acima preservam o diagnóstico inicial. Os seis P1 receberam correções. Os cenários de campo ainda pendentes estão identificados abaixo.
+
+| Item | Mudança e validação | Limite |
+|---|---|---|
+| HC01 · 1b18676d | Contadores independentes nos 44 Centros, com os índices antigos preservados. mGBA verificou a quarta cura recusada e a persistência em nova instância. | Teste das APIs com dados legados simulados. Falta interagir com cada enfermeira. |
+| HC02 · 956b3537 | O veneno ignora membros acima do teto. No mGBA, Eevee nível 25 com teto 18 preservou HP, status e elegibilidade futura. Após liberar o teto perdeu 1 HP. | Teste da rotina de campo com estado preparado. |
+| UX01 · fa4817f0 | A tela de confirmação informa a cota em EN e PT-BR. Capturas conferidas no mGBA. | A aparência pode variar com filtros externos. |
+| GEO-01 e GEO-02 · d6a8bcbe | Saída sul liberada com armazenamento cheio. Vitória ou captura concluem o resgate. Quatro testes de fluxo com resultados controlados cobrem a nova tentativa sem repetir a entrega. | Falta executar o resgate completo no mGBA. |
+| CO01 · 6edf9bc6 | A busca usa o limite da tabela de pesca em todos os builds. Teste C com duas entradas sentinela passou com e sem BUGFIX. | A localização de espécies no randomizer continua em CO02. |
+
+## P1 · Diagnóstico original
 
 | ID | Ponto de melhoria | Evidência |
 |---|---|---|
@@ -41,7 +53,7 @@ Cinco revisores analisaram código, mapas, dados e textos. A classificação con
 | [CO06](review-collection.md) | Alinhar os sons de campo aos encontros possíveis. |
 | [C6](review-combat.md) | Considerar dano ao parceiro no desempate da IA. |
 
-## Ordem sugerida
+## Ordem sugerida na auditoria inicial
 
 1. Reproduzir HC02 e GEO-01 com cópias de saves. Elevar a P0 se houver perda irreversível indevida ou bloqueio sem saída.
 2. Corrigir CO01, testar migração de HC01 e comunicar a regra em UX01 antes de distribuir um build. Validar GEO-02 com vitória, captura, derrota e fuga.
