@@ -440,9 +440,9 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
 | Johto | 216 | 94 conexões direcionadas e 582 saídas. Trio da Burned Tower, Ho-Oh e Lugia. [Invasão e confrontos](map-audits/region-interiors.md#invasão-e-confrontos). [Missões e fazenda](map-audits/region-interiors.md#missões-e-fazenda). [Safari, Mt. Silver e Equipe Rocket](map-audits/region-interiors.md#safari-mt-silver-e-equipe-rocket) com percursos de ida e volta. [Cavernas e ilhas](map-audits/region-interiors.md#cavernas-e-ilhas) com quatro acessos pela Rota 41. [Ruínas de Alph e torres](map-audits/region-interiors.md#ruínas-de-alph-e-torres-de-ecruteak) validadas por percursos locais. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
-| Hoenn | 253 | 114 conexões de borda, 12 de mergulho e 724 saídas. Jagged Pass e a investigação nos dois esconderijos. [Teleférico e válvulas](map-audits/region-interiors.md#lago-teleférico-e-válvulas). [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
+| Hoenn | 262 | 114 conexões de borda, 12 de mergulho e 778 saídas. Jagged Pass, os dois esconderijos, Groudon e Kyogre. [Teleférico e válvulas](map-audits/region-interiors.md#lago-teleférico-e-válvulas). [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 469 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+Os 478 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
 (26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
@@ -549,20 +549,21 @@ O porto de Vermilion mostra os dois destinos após a Liga. Na Rota 30, a casa do
 ## Capacidade para os próximos interiores
 
 O save usa três campos de oito bits com sinal em `struct WarpData`.
-Os IDs não negativos vão de 0 a 127. O teste `scripts/test_region_warp_graph.py`
+Os números de mapa utilizáveis vão de 0 a 126. O motor interpreta o número 127 como MAP_DYNAMIC e pode enviar o jogador ao destino errado, como ocorreu na primeira escada da base Magma. O teste `scripts/test_region_warp_graph.py`
 rejeita o primeiro índice fora da faixa. O grupo 46 recebeu a segunda sala dos sábios de
 Ecruteak, o salão de jogos e a estação de Goldenrod e os oito ginásios. Os instaladores usam
 `scripts/region_groups.py` para criar um grupo ao fim de `group_order`
-quando os 128 IDs de uma família se esgotam. Os mapas existentes mantêm
-seus números. O teste sintético registra 257 mapas e confere as duas
+quando os 127 IDs de um grupo se esgotam. Os mapas existentes mantêm
+seus números. O teste sintético registra 255 mapas e confere as duas
 mudanças de grupo, a reinstalação e a recusa quando faltam IDs de grupo.
 
 | Grupo | Mapas usados | Posições restantes |
 |---|---:|---:|
-| 43 · Hoenn | 125 | 3 |
-| 44 · Johto | 127 | 1 |
-| 45 · Interiores de Hoenn | 125 | 3 |
-| 46 · Interiores de Johto | 86 | 42 |
+| 43 · Hoenn | 126 | 1 |
+| 44 · Johto | 127 | 0 |
+| 45 · Interiores de Hoenn | 127 | 0 |
+| 46 · Interiores de Johto | 89 | 38 |
+| 47 · Interiores de Hoenn 2 | 9 | 118 |
 
 ### Memória e restauração da tela
 

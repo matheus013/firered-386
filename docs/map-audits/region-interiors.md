@@ -10,7 +10,11 @@ Goldenrod. A campanha completa continua sem validação.
 
 Na Burned Tower B1F, Raikou, Entei e Suicune aparecem em posições fixas no nível 65. No Normal, capture os três. No Hardcore ativo, vencer cada batalha também conta para liberar os próximos encontros, pois o trio divide uma única área de captura. A fuga não conclui o evento. Depois procure Ho-Oh no telhado da Bell Tower e Lugia nas Whirl Islands, ambos no nível 70.
 
-Depois da válvula na Seafloor Cavern, desça o Mt. Chimney por Jagged Pass e procure o registro de carga no primeiro andar da base Magma. Vá de Surf até a caverna a nordeste de Lilycove e procure o cientista na base Aqua. Os andares internos restantes e a campanha completa seguem pendentes.
+Depois da válvula na Seafloor Cavern, desça o Mt. Chimney por Jagged Pass e procure o registro de carga no primeiro andar da base Magma. Vá de Surf até a caverna a nordeste de Lilycove e procure o cientista na base Aqua. Volte à base Magma e fale com o cientista no 4F. Encontre o marinheiro no B2F da base Aqua. A missão libera duas pedras, uma no B1F da Cave of Origin para Groudon e outra na sala 9 da Seafloor Cavern para Kyogre. Ambos aparecem no nível 70, em qualquer ordem. O nocaute conclui o encontro no Hardcore. O Normal permite tentar novamente.
+
+Em Johto, após a missão da Radio Tower, ouça o rádio com o cientista na sala de Giovanni em Tohjo Falls. Examine o santuário de Ilex Forest para chamar Celebi no nível 70. A missão do rádio é o requisito. As pistas de Elm sobre Celebi aparecem depois das pistas dos demais lendários.
+
+A geografia dos esconderijos cobre oito mapas Magma e três Aqua. A missão se concentra nas válvulas e na carga. A validação não cobre uma campanha inteira com todos os confrontos e itens.
 
 | Teste local no mGBA | Cobertura |
 |---|---|
@@ -19,10 +23,16 @@ Depois da válvula na Seafloor Cavern, desça o Mt. Chimney por Jagged Pass e pr
 | test_jagged_pass.py | Oito percursos, incluindo cume → base Magma → Rota 112 e costa de Lilycove → cientista Aqua. |
 | test_hideout_logs.py | Sete casos por idioma, incluindo ordem, repetições, avanço de 11 para 12 e 13 e retomada após salvar na base Aqua. |
 | test_johto_retreats.py | Entrada, interação e saída no portão da Rota 40, Embedded Tower e sala de Giovanni em Tohjo Falls. O caminho ao norte para Trainer Hill segue fechado. |
-| test_story_hints.py | Dez estados por professor e idioma, com comparação das telas de diálogo. |
+| test_story_hints.py | Doze estados de Elm e quatorze de Birch por idioma, com comparação das telas de diálogo. |
 | test_follower_corner.py | Lapras, Kabuto, Omanyte e Voltorb deslizam para os lados quando param. Cada um foi testado em uma orientação diferente. O teste confere 80 amostras por espécie e inclui Pikachu como controle. Continuam disponíveis 27 espécies com vistas direcionais. |
+| test_hideout_floors.py | 54 transições internas verificadas separadamente. O painel do cais Aqua oferece um atalho de mão única. |
+| test_hideout_walk.py | Do contato no primeiro andar ao contato final e de volta, com partida preparada por sentido. Magma exigiu 300 e 297 comandos. Aqua exigiu 127 e 34. |
+| test_hideout_logs.py --depths | Sete casos por idioma para as etapas 13 a 15. Inclui bloqueio, repetição e recarga no B2F. |
+| test_hoenn_legends.py | Doze casos por idioma, incluindo captura, fuga e nocaute em ambos os modos. |
+| test_celebi.py | Oito casos por idioma, incluindo rádio, altar, fuga e captura. Não cobre a caminhada entre Tohjo Falls e Ilex Forest. |
+| test_follower_corner.py --bound | Pidgey, Pidgeot, Spearow e Fearow viram em saltos alternados. Foram conferidos 80 quadros por espécie e um controle com Lapras. |
 
-A auditoria de IDs sobre `064ac5f0` não encontrou mapas antigos deslocados. A compilação sem os controles de teste iniciou por 900 quadros no mGBA. O uso estático foi de 249.652 bytes de EWRAM e 29.824 bytes de IWRAM.
+A auditoria de IDs sobre `014c9576` não encontrou mapas antigos deslocados. A compilação sem os controles de teste iniciou por 900 quadros no mGBA. O uso estático foi de 249.652 bytes de EWRAM e 29.824 bytes de IWRAM.
 
 ## Cavernas de Johto
 
