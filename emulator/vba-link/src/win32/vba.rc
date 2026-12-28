@@ -1512,6 +1512,14 @@ BEGIN
                 MENUITEM SEPARATOR
                 MENUITEM "GL Nearest",                  ID_OPTIONS_VIDEO_RENDEROPTIONS_GLNEAREST
                 MENUITEM "GL Bilinear",                 ID_OPTIONS_VIDEO_RENDEROPTIONS_GLBILINEAR
+                MENUITEM "GL Integer (pixel perfect)", ID_GL_OUTPUT_INTEGER
+                POPUP "GL Output"
+                BEGIN
+                    MENUITEM "1280 x 720", ID_GL_OUTPUT_720P
+                    MENUITEM "1920 x 1080", ID_GL_OUTPUT_1080P
+                    MENUITEM "2560 x 1440", ID_GL_OUTPUT_1440P
+                    MENUITEM "3840 x 2160", ID_GL_OUTPUT_2160P
+                END
                 MENUITEM "GL Triangle",                 ID_OPTIONS_VIDEO_RENDEROPTIONS_GLTRIANGLE
                 MENUITEM "GL Quads",                    ID_OPTIONS_VIDEO_RENDEROPTIONS_GLQUADS
                 MENUITEM SEPARATOR

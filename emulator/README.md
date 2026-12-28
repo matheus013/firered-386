@@ -47,3 +47,5 @@ O teste de integração descarta seções não utilizadas para exercitar os mét
 ## Windows
 
 Ainda falta uma base Windows 1.8 com a interface e o suporte RFU desejados para integrar estas correções e gerar um `.exe`. Este fork é um port Linux de terceiros e não foi demonstrado que reproduz exatamente o binário Windows 1.8.
+
+O frontend Win32 legado recebeu [perfis de saída OpenGL](../docs/VBA_GPU.md) de 720p a 2160p. A geometria foi testada em C++. A interface MFC ainda precisa de compilação e captura em Windows.

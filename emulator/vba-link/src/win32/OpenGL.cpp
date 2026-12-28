@@ -20,6 +20,7 @@
 #include "stdafx.h"
 
 #include "MainWnd.h"
+#include "GpuOutput.h"
 
 #include "../System.h"
 #include "../GBA.h"
@@ -228,6 +229,10 @@ bool OpenGLDisplay::initialize()
 	} else {
 		winSizeX = theApp.fsWidth;
 		winSizeY = theApp.fsHeight;
+        if (theApp.videoOption == VIDEO_OTHER) {
+            x = (GetSystemMetrics(SM_CXSCREEN) - winSizeX) / 2;
+            y = (GetSystemMetrics(SM_CYSCREEN) - winSizeY) / 2;
+        }
 	}
 
 	// Create a window
@@ -409,35 +414,41 @@ void OpenGLDisplay::render()
 		GL_UNSIGNED_BYTE,
 		data );
 
+    // Bilinear filtering must not sample the unused power-of-two padding.
+    const float inset = theApp.glFilter == 1 ? 0.5f : 0.0f;
+    const float low = inset / size;
+    const float highX = (mult * theApp.sizeX - inset) / size;
+    const float highY = (mult * theApp.sizeY - inset) / size;
+
 	if( theApp.glType == 0 ) {
 		glBegin( GL_TRIANGLE_STRIP );
 
-		glTexCoord2f( 0.0f, 0.0f );
+		glTexCoord2f( low, low );
 		glVertex3i( 0, 0, 0 );
 
-		glTexCoord2f( (float)(mult * theApp.sizeX) / size, 0.0f );
+		glTexCoord2f( highX, low );
 		glVertex3i( theApp.surfaceSizeX, 0, 0 );
 
-		glTexCoord2f( 0.0f, (float)(mult * theApp.sizeY) / size );
+		glTexCoord2f( low, highY );
 		glVertex3i( 0, theApp.surfaceSizeY, 0 );
 
-		glTexCoord2f( (float)(mult * theApp.sizeX) / size, (float)(mult * theApp.sizeY) / size );
+		glTexCoord2f( highX, highY );
 		glVertex3i( theApp.surfaceSizeX, theApp.surfaceSizeY, 0 );
 
 		glEnd();
 	} else {
 		glBegin( GL_QUADS );
 
-		glTexCoord2f( 0.0f, 0.0f );
+		glTexCoord2f( low, low );
 		glVertex3i( 0, 0, 0 );
 
-		glTexCoord2f( (float)(mult * theApp.sizeX) / size, 0.0f );
+		glTexCoord2f( highX, low );
 		glVertex3i( theApp.surfaceSizeX, 0, 0 );
 
-		glTexCoord2f( (float)(mult * theApp.sizeX) / size, (float)(mult * theApp.sizeY) / size );
+		glTexCoord2f( highX, highY );
 		glVertex3i( theApp.surfaceSizeX, theApp.surfaceSizeY, 0 );
 
-		glTexCoord2f( 0.0f, (float)(mult * theApp.sizeY) / size );
+		glTexCoord2f( low, highY );
 		glVertex3i( 0, theApp.surfaceSizeY, 0 );
 
 		glEnd();
@@ -485,6 +496,7 @@ void OpenGLDisplay::updateFiltering( int value )
 	switch( value )
 	{
 	case 0:
+	case 2:
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 		break;
@@ -501,8 +513,15 @@ void OpenGLDisplay::updateFiltering( int value )
 
 void OpenGLDisplay::initializeMatrices( int w, int h )
 {
-	if( theApp.fullScreenStretch ) {
-		glViewport( 0, 0, w, h );
+    // During initialization no texture exists yet. Use the actual window
+    // and native source size, not the size of a CPU-filtered texture.
+    if (theApp.videoOption > VIDEO_4X) {
+        w = theApp.fsWidth;
+        h = theApp.fsHeight;
+    }
+    if (w <= 0 || h <= 0) return;
+    if (theApp.fullScreenStretch && theApp.glFilter != 2) {
+        glViewport( 0, 0, w, h );
 	} else {
 		calculateDestRect( w, h );
 		glViewport(
@@ -514,13 +533,7 @@ void OpenGLDisplay::initializeMatrices( int w, int h )
 
 	glMatrixMode( GL_PROJECTION );
 	glLoadIdentity();
-	glOrtho(
-		/* left   */ 1.0f,
-		/* right  */ (GLdouble)(w - 1),
-		/* bottom */ (GLdouble)(h - 1),
-		/* top    */ 1.0f,
-		0.0f,
-		1.0f );
+    glOrtho(0.0, theApp.surfaceSizeX, theApp.surfaceSizeY, 0.0, 0.0, 1.0);
 
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();
@@ -606,26 +619,12 @@ bool OpenGLDisplay::changeRenderSize( int w, int h )
 
 void OpenGLDisplay::calculateDestRect( int w, int h )
 {
-	float scaleX = (float)w / (float)width;
-	float scaleY = (float)h / (float)height;
-	float min = (scaleX < scaleY) ? scaleX : scaleY;
-	if( theApp.fsMaxScale && (min > theApp.fsMaxScale) ) {
-		min = (float)theApp.fsMaxScale;
-	}
-	destRect.left = 0;
-	destRect.top = 0;
-	destRect.right = (LONG)(width * min);
-	destRect.bottom = (LONG)(height * min);
-	if( destRect.right != w ) {
-		LONG diff = (w - destRect.right) / 2;
-		destRect.left += diff;
-		destRect.right += diff;
-	}
-	if( destRect.bottom != h ) {
-		LONG diff = (h - destRect.bottom) / 2;
-		destRect.top += diff;
-		destRect.bottom += diff;
-	}
+    GpuOutputSize fit = GpuFit(w, h, theApp.sizeX, theApp.sizeY,
+                               theApp.fsMaxScale, theApp.glFilter == 2);
+    destRect.left = (w - fit.w) / 2;
+    destRect.top = (h - fit.h) / 2;
+    destRect.right = destRect.left + fit.w;
+    destRect.bottom = destRect.top + fit.h;
 }
 
 
@@ -637,6 +636,7 @@ void OpenGLDisplay::setOption( const char *option, int value )
 
 	if( !_tcscmp( option, _T("glFilter") ) ) {
 		updateFiltering( value );
+		initializeMatrices(theApp.surfaceSizeX, theApp.surfaceSizeY);
 	}
 
 	if( !_tcscmp( option, _T("maxScale") ) ) {

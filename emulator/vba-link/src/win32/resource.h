@@ -751,12 +751,18 @@
 #define ID_OPTIONS_EMULATOR_GENERICFLASHCARD 40279
 #define ID_OPTIONS_SOUND_HARDWAREACCELERATION 40281
 
+#define ID_GL_OUTPUT_720P                40282
+#define ID_GL_OUTPUT_1080P               40283
+#define ID_GL_OUTPUT_1440P               40284
+#define ID_GL_OUTPUT_2160P               40285
+#define ID_GL_OUTPUT_INTEGER             40286
+
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        158
-#define _APS_NEXT_COMMAND_VALUE         40282
+#define _APS_NEXT_COMMAND_VALUE         40287
 #define _APS_NEXT_CONTROL_VALUE         1256
 #define _APS_NEXT_SYMED_VALUE           108
 #endif

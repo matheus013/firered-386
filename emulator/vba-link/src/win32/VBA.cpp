@@ -1276,7 +1276,7 @@ void VBA::loadSettings()
     d3dFilter = 1;
 
   glFilter = regQueryDwordValue("glFilter", 1);
-  if(glFilter < 0 || glFilter > 1)
+  if(glFilter < 0 || glFilter > 2)
     glFilter = 1;
 
   glType = regQueryDwordValue("glType", 0);
