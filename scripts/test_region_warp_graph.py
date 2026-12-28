@@ -19,6 +19,13 @@ def read(path):
     return json.loads((DATA / path).read_bytes())
 
 
+def check_slot_count(label, entries):
+    # WarpData stores mapGroup, mapNum and warpId as s8. Negative IDs are
+    # reserved, so a group can use IDs 0 through 127, inclusive.
+    if len(entries) > 128:
+        raise ValueError(f'{label}: ID {len(entries)-1} cannot be stored in WarpData')
+
+
 class RegionWarps(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -28,6 +35,20 @@ class RegionWarps(unittest.TestCase):
         cls.maps = {m['id']: m for name in cls.names
                     for m in [read(f'maps/{name}/map.json')]}
         cls.layouts = {row['id']: row for row in read('layouts/layouts.json')['layouts'] if 'id' in row}
+
+    def test_saved_ids_fit_signed_bytes(self):
+        groups = read('maps/map_groups.json')
+        check_slot_count('group_order', groups['group_order'])
+        for group in groups['group_order']:
+            if any(name.startswith(PREFIXES) for name in groups[group]):
+                check_slot_count(group, groups[group])
+        for name, header in self.maps.items():
+            check_slot_count(name, header['warp_events'])
+
+    def test_first_invalid_slot(self):
+        check_slot_count('last valid ID', range(128))
+        with self.assertRaisesRegex(ValueError, 'ID 128'):
+            check_slot_count('overflow', range(129))
 
     def test_registration(self):
         installed = {p.parent.name for p in (DATA/'maps').glob('*/map.json')

@@ -545,3 +545,26 @@ Os instaladores de 15 lotes externos preservaram a ordem das passagens. A [revis
 Os museus de Slateport e Lilycove oferecem 34 interações em 62 pontos com 33 textos distintos. O mGBA validou um ponto de cada interação em inglês e PT-BR, incluindo as instruções de mergulho. Os 25 Centros das duas regiões têm um cientista que abre o editor de atributos. Os testes de cada Centro começaram no próprio interior.
 
 O porto de Vermilion mostra os dois destinos após a Liga. Na Rota 30, a casa do Sr. Pokémon oferece uma avaliação de amizade e um diário de viagem. A bolsa de Birch avisa sobre o PC e o combate antes da escolha. O guia do Sky Pillar registra a chegada. O percurso de Surf desde a Rota 131, subida e volta passou com 298 comandos e 23 capturas no mGBA. O [relatório de design](GAME_DESIGN_REVIEW.md) detalha cobertura e pendências.
+
+## Capacidade para os próximos interiores
+
+O save usa três campos de oito bits com sinal em `struct WarpData`.
+Os IDs não negativos vão de 0 a 127. O teste `scripts/test_region_warp_graph.py`
+rejeita o primeiro índice fora da faixa. Para ampliar Johto, reserve um grupo
+novo ao fim de `group_order` e preserve os índices que já aparecem em saves.
+
+| Grupo | Mapas usados | Posições restantes |
+|---|---:|---:|
+| 43 · Hoenn | 125 | 3 |
+| 44 · Johto | 127 | 1 |
+| 45 · Interiores de Hoenn | 110 | 18 |
+
+Na compilação de GBA de `58e73a71`, o linker registrou 261.104 bytes
+de EWRAM em 262.144, com 1.040 bytes sem alocação estática. A IWRAM
+ocupou 29.824 bytes em 32.768. A folga estática não mede o espaço
+livre no heap durante as batalhas. Para novas animações, priorize tabelas
+constantes em ROM e meça o impacto antes de reservar buffers permanentes.
+
+O mGBA executou 900 quadros da compilação sem instrumentação até a escolha
+do modo. A [auditoria de interiores](map-audits/region-interiors.md) registra
+separadamente as viagens com entradas programadas e os testes de save.
