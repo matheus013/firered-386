@@ -808,6 +808,12 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_MtSilver_Outside_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/Johto_Route39_FarmHouse/scripts.inc"
 	.include "data/maps/Johto_Route39_Barn/scripts.inc"
+	.include "data/maps/Johto_Route26_House1/scripts.inc"
+	.include "data/maps/Johto_Route26_House2/scripts.inc"
+	.include "data/maps/Johto_Route27_House/scripts.inc"
+	.include "data/maps/Johto_Route28_House/scripts.inc"
+	.include "data/maps/Johto_LakeOfRage_House1/scripts.inc"
+	.include "data/maps/Johto_LakeOfRage_House2/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"

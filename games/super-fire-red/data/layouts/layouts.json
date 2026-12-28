@@ -8358,6 +8358,78 @@
       "secondary_tileset": "gTileset_JohtoPilotBarn",
       "border_filepath": "data/layouts/Johto_Route39_Barn/border.bin",
       "blockdata_filepath": "data/layouts/Johto_Route39_Barn/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_ROUTE26_HOUSE1",
+      "name": "Johto_Route26_House1_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotHouseLab",
+      "border_filepath": "data/layouts/Johto_Route26_House1/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_Route26_House1/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_ROUTE26_HOUSE2",
+      "name": "Johto_Route26_House2_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotHouseLab",
+      "border_filepath": "data/layouts/Johto_Route26_House2/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_Route26_House2/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_ROUTE27_HOUSE",
+      "name": "Johto_Route27_House_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotHouseLab",
+      "border_filepath": "data/layouts/Johto_Route27_House/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_Route27_House/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_ROUTE28_HOUSE",
+      "name": "Johto_Route28_House_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotHouseLab",
+      "border_filepath": "data/layouts/Johto_Route28_House/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_Route28_House/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_LAKE_OF_RAGE_HOUSE1",
+      "name": "Johto_LakeOfRage_House1_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotHouseLab",
+      "border_filepath": "data/layouts/Johto_LakeOfRage_House1/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_LakeOfRage_House1/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_LAKE_OF_RAGE_HOUSE2",
+      "name": "Johto_LakeOfRage_House2_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotHouseLab",
+      "border_filepath": "data/layouts/Johto_LakeOfRage_House2/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_LakeOfRage_House2/map.bin"
     }
   ]
 }
