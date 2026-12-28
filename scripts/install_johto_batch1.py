@@ -15,6 +15,11 @@ import json
 from pathlib import Path
 import re
 
+if __package__:
+    from .region_staff import staff_for_interior
+else:
+    from region_staff import staff_for_interior
+
 TOWNS = [
     {'town': 'CherrygroveCity', 'doors': [((47, 7), 'PokemonCenter_1F'), ((41, 7), 'Mart')],
      'mart': ['ITEM_POKE_BALL', 'ITEM_POTION', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL', 'ITEM_AWAKENING'],
@@ -127,9 +132,7 @@ def install_town(g, cfg, groups, report):
                   'requires_flash': False, 'weather': 'WEATHER_NONE', 'map_type': 'MAP_TYPE_INDOOR', 'allow_cycling': False,
                   'allow_escaping': False, 'allow_running': False, 'show_map_name': False, 'floor_number': 0,
                   'battle_scene': 'MAP_BATTLE_SCENE_NORMAL', 'connections': None,
-                  'object_events': [{'type': 'object', 'graphics_id': npc[0], 'x': npc[1], 'y': npc[2], 'elevation': 3,
-                                     'movement_type': 'MOVEMENT_TYPE_FACE_DOWN', 'movement_range_x': 0, 'movement_range_y': 0,
-                                     'trainer_type': 'TRAINER_TYPE_NONE', 'trainer_sight_or_berry_tree_id': '0', 'script': npc[3], 'flag': '0'}],
+                  'object_events': staff_for_interior(layout, npc),
                   'warp_events': [{'x': x, 'y': y, 'elevation': 3, 'dest_map': town_id, 'dest_warp_id': str(door_index[kind])} for x, y in cells],
                   'coord_events': [], 'bg_events': []}
         folder = g / 'data/maps' / name

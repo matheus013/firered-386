@@ -17,8 +17,10 @@ import shutil
 from PIL import Image
 
 if __package__:
+    from .region_staff import staff_for_interior
     from .hoenn_doors import preserve_interior_warps
 else:
+    from region_staff import staff_for_interior
     from hoenn_doors import preserve_interior_warps
 
 EXTERIORS = {
@@ -160,9 +162,7 @@ def main():
                       'requires_flash': False, 'weather': 'WEATHER_NONE', 'map_type': 'MAP_TYPE_INDOOR', 'allow_cycling': False,
                       'allow_escaping': False, 'allow_running': False, 'show_map_name': False, 'floor_number': 0,
                       'battle_scene': 'MAP_BATTLE_SCENE_NORMAL', 'connections': None,
-                      'object_events': [{'type': 'object', 'graphics_id': npc[0], 'x': npc[1], 'y': npc[2], 'elevation': 3,
-                                         'movement_type': 'MOVEMENT_TYPE_FACE_DOWN', 'movement_range_x': 0, 'movement_range_y': 0,
-                                         'trainer_type': 'TRAINER_TYPE_NONE', 'trainer_sight_or_berry_tree_id': '0', 'script': npc[3], 'flag': '0'}],
+                      'object_events': staff_for_interior(layout, npc),
                       'warp_events': [{'x': x, 'y': y, 'elevation': 3, 'dest_map': ext_id, 'dest_warp_id': str(door_index)} for x, y in warp_cells],
                       'coord_events': [], 'bg_events': []}
             mdir = g / 'data/maps' / name
