@@ -13,6 +13,17 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'GoldenrodLift_Text_Directory': '2F Batalha   3F Vitaminas\n4F Pedras   5F Bebidas',
+    'Johto_GoldenrodCity_DepartmentStore_2F_Text_Welcome': '2F: Itens de batalha\nO que deseja?',
+    'Johto_GoldenrodCity_DepartmentStore_3F_Text_Welcome': '3F: Vitaminas\nO que deseja?',
+    'Johto_GoldenrodCity_DepartmentStore_4F_Text_Welcome': '4F: Pedras de evolução\nO que deseja?',
+    'Johto_GoldenrodCity_DepartmentStore_5F_Text_Welcome': '5F: Bebidas\nO que deseja beber?',
+    'Hoenn_MauvilleCity_BikeShop_Text_Guide': 'Traga um vale-bicicleta do\nfã-clube de VERMILION.',
+    'Hoenn_Route110_SeasideCyclingRoadNorthEntrance_Text_Guide': 'MAUVILLE fica ao norte. A loja\nde bikes fica a nordeste do MART.',
+    'Hoenn_Route110_SeasideCyclingRoadSouthEntrance_Text_Guide': 'Ao sul fica SLATEPORT.\nO porto fica no nordeste da cidade.',
+    'Hoenn_Route111_OldLadysRestStop_Text_Guide': 'Precisa de cura? Vá a oeste ao\nCentro de LAVARIDGE.',
+    'Hoenn_Route111_WinstrateFamilysHouse_Text_Guide': 'Treinamos juntos. Após a vitória,\nconfira sua equipe no Centro.',
+    'Hoenn_LilycoveCity_ContestLobby_Text_Guide': 'Sem concursos hoje. Ambas as\nportas levam à sala de ensaio.',
     'Johto_SproutTower_1F_Text_Hint': 'Bem-vindo à TORRE BELLSPROUT!\nObserve os pilares na subida.',
     'Johto_SproutTower_2F_Text_Hint': 'BELLSPROUT se curva ao vento.\nAs raízes o mantêm de pé.',
     'Johto_SproutTower_3F_Text_Question': 'Um golpe VOADOR causa dano\nextra a BELLSPROUT?',

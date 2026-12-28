@@ -956,7 +956,11 @@
     "Johto_GoldenrodCity_RadioTower_3F",
     "Johto_OlivineCity_Lighthouse_1F",
     "Johto_OlivineCity_Lighthouse_2F",
-    "Johto_OlivineCity_Lighthouse_3F"
+    "Johto_OlivineCity_Lighthouse_3F",
+    "Johto_GoldenrodCity_DepartmentStore_2F",
+    "Johto_GoldenrodCity_DepartmentStore_3F",
+    "Johto_GoldenrodCity_DepartmentStore_4F",
+    "Johto_GoldenrodCity_DepartmentStore_5F"
   ],
   "gMapGroup_HoennInteriors": [
     "Hoenn_PacifidlogTown_House1",
@@ -1059,6 +1063,15 @@
     "Hoenn_Route114_LanettesHouse",
     "Hoenn_Route116_TunnelersRestHouse",
     "Hoenn_Route124_DivingTreasureHuntersHouse",
-    "Hoenn_Route123_BerryMastersHouse"
+    "Hoenn_Route123_BerryMastersHouse",
+    "Hoenn_MauvilleCity_BikeShop",
+    "Hoenn_Route110_SeasideCyclingRoadNorthEntrance",
+    "Hoenn_Route110_SeasideCyclingRoadSouthEntrance",
+    "Hoenn_Route109_SeashoreHouse",
+    "Hoenn_LilycoveCity_ContestLobby",
+    "Hoenn_LilycoveCity_ContestHall",
+    "Hoenn_Route111_OldLadysRestStop",
+    "Hoenn_Route111_WinstrateFamilysHouse",
+    "Hoenn_Route113_GlassWorkshop"
   ]
 }

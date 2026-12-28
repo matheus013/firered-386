@@ -40,10 +40,15 @@ def install_buildings(game, source, city, buildings, activities):
         fields = ('blockdata_filepath','border_filepath')
         used = {v&1023 for h in rooms.values() for k in fields
                 for v in words((source/ref[h['layout']][k]).read_bytes())}
-        general = target == 'harbor'
+        primary, = {ref[h['layout']]['primary_tileset'] for h in rooms.values()}
+        if primary not in ('gTileset_General','gTileset_Building'):
+            raise ValueError(f'{city} {target}: unsupported primary tileset {primary}')
+        general = primary == 'gTileset_General'
         remap = install_tiles(game,source,used,secondary=secondary,target_name=target,general=general,
                               behaviors=dict(BEHAVIORS, MB_NON_ANIMATED_DOOR=0x60, MB_SHOP_SHELF=0x82,
-                                             MB_TRASH_CAN=0x9A, MB_BLUEPRINT=0x93))
+                                             MB_TRASH_CAN=0x9A, MB_BLUEPRINT=0x93,
+                                             MB_IMPASSABLE_EAST=0x30, MB_IMPASSABLE_WEST=0x31,
+                                             MB_INDOOR_ENCOUNTER=0))
         symbol = register(game,target)
         for key,h in rooms.items():
             l = ref[h['layout']]

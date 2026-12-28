@@ -10,7 +10,7 @@
       "layout": "LAYOUT_HOENN_MAUVILLE_CITY",
       "secondary": "gTileset_HoennPilotMauville",
       "music": "MUS_CELADON",
-      "warps": 5
+      "warps": 6
     },
     "Hoenn_MauvilleCity_PokemonCenter_1F": {
       "layout": "LAYOUT_POKEMON_CENTER_1F",
@@ -39,7 +39,6 @@
       "MAP_ROUTE117_POKEMON_DAY_CARE"
     ],
     "MauvilleCity": [
-      "MAP_MAUVILLE_CITY_BIKE_SHOP",
       "MAP_MAUVILLE_CITY_GAME_CORNER"
     ]
   }

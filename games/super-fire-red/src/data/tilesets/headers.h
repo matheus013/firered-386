@@ -1648,3 +1648,47 @@ const struct Tileset gTileset_HoennPilotPetal =
     .metatileAttributes = gMetatileAttributes_HoennPilotPetal,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotCycles =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotCycles,
+    .palettes = gTilesetPalettes_HoennPilotCycles,
+    .metatiles = gMetatiles_HoennPilotCycles,
+    .metatileAttributes = gMetatileAttributes_HoennPilotCycles,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotCycling =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotCycling,
+    .palettes = gTilesetPalettes_HoennPilotCycling,
+    .metatiles = gMetatiles_HoennPilotCycling,
+    .metatileAttributes = gMetatileAttributes_HoennPilotCycling,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotSeashore =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotSeashore,
+    .palettes = gTilesetPalettes_HoennPilotSeashore,
+    .metatiles = gMetatiles_HoennPilotSeashore,
+    .metatileAttributes = gMetatileAttributes_HoennPilotSeashore,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotContest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotContest,
+    .palettes = gTilesetPalettes_HoennPilotContest,
+    .metatiles = gMetatiles_HoennPilotContest,
+    .metatileAttributes = gMetatileAttributes_HoennPilotContest,
+    .callback = NULL,
+};

@@ -4,7 +4,7 @@
       "layout": "LAYOUT_HOENN_ROUTE113",
       "secondary": "gTileset_HoennPilotFallarbor",
       "music": "MUS_ROUTE3",
-      "warps": 0
+      "warps": 1
     },
     "Hoenn_FallarborTown": {
       "layout": "LAYOUT_HOENN_FALLARBOR_TOWN",
@@ -36,7 +36,6 @@
   },
   "closed_doors": {
     "Route113": [
-      "MAP_ROUTE113_GLASS_WORKSHOP",
       "MAP_TERRA_CAVE_ENTRANCE",
       "MAP_TERRA_CAVE_ENTRANCE"
     ],

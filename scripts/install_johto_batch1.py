@@ -39,8 +39,7 @@ TOWNS = [
               'ITEM_PARALYZE_HEAL'],
      'heal': (31, 16), 'flag': 'FLAG_0x8C9',
      'closed': ['SlowpokeWell_B1F', 'Gate_AzaleaTown_IlexForest', 'AzaleaTown_Gym', 'UnionCave_1F']},
-    # Batch 6: Goldenrod City. The Dept. Store door leads to FireRed's Mart layout with the HGSS 2F list
-    # (a one-floor stand-in for the five-floor store).
+    # Batch 6: Goldenrod keeps its original Mart ID and stock on the department store ground floor.
     {'town': 'GoldenrodCity', 'doors': [((28, 36), 'PokemonCenter_1F'), ((39, 36), 'Mart')],
      'mart': ['ITEM_POKE_BALL', 'ITEM_GREAT_BALL', 'ITEM_ULTRA_BALL', 'ITEM_POTION', 'ITEM_SUPER_POTION', 'ITEM_HYPER_POTION',
               'ITEM_REVIVE', 'ITEM_ANTIDOTE', 'ITEM_PARALYZE_HEAL', 'ITEM_AWAKENING', 'ITEM_BURN_HEAL', 'ITEM_ICE_HEAL',
@@ -131,6 +130,13 @@ def install_town(g, cfg, groups, report):
                   'object_events': staff_for_interior(layout, npc),
                   'warp_events': [{'x': x, 'y': y, 'elevation': 3, 'dest_map': town_id, 'dest_warp_id': str(door_index[kind])} for x, y in cells],
                   'coord_events': [], 'bg_events': []}
+        if name == 'Johto_GoldenrodCity_Mart':
+            layout = header['layout'] = 'LAYOUT_JOHTO_GOLDENROD_CITY_MART'
+            header['floor_number'] = 1
+            header['warp_events'].append(dict(x=7, y=2, elevation=3,
+                dest_map='MAP_JOHTO_GOLDENROD_CITY_DEPARTMENT_STORE_2F', dest_warp_id='0'))
+            header['object_events'].append(dict(header['object_events'][0],
+                graphics_id='OBJ_EVENT_GFX_WOMAN_1', x=5, y=2, script='GoldenrodLift_Select'))
         folder = g / 'data/maps' / name
         folder.mkdir(parents=True, exist_ok=True)
         write_json(folder / 'map.json', header)
