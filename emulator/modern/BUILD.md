@@ -23,14 +23,14 @@ emite avisos no código histórico e usa `-fpermissive`.
 
 Alt+F6 alterna o filtro e Alt+F8 alterna a resolução. F6 e F8 sem Alt
 continuam disponíveis para estados. Os filtros aceitos são `nearest`,
-`smooth` e `integer`. O console informa o backend escolhido pelo SDL2.
+`smooth`, `integer` e `sharp`. O console informa o backend escolhido pelo SDL2.
 Se a aceleração falhar, o emulador tenta o renderizador por software.
 
 ## Escopo dos testes
 
 `make test` verifica o módulo de vídeo em memória. O teste de integração
 copia uma ROM fornecida localmente para uma pasta temporária e executa o
-emulador duas vezes. Verifica imagens distintas dos dois filtros, conteúdo
+emulador três vezes. Verifica imagens distintas dos três filtros, conteúdo
 visível e barras laterais em 1920×1080. Se a ROM estiver em tela preta no
 quadro 120, use `--frames` para selecionar outro quadro.
 
@@ -70,3 +70,22 @@ Pillow e binutils ARM instalados, use
 O teste monta uma ROM de diagnóstico e verifica 16 pares de palavras
 seriais em duas instâncias locais. Trocas no jogo, rede entre PCs,
 RFU e sessões com três ou quatro jogadores ainda precisam de validação.
+
+## Ampliação com contornos preservados
+
+No Windows, selecione `d3d11` e `sharp` no launcher. O primeiro passe replica
+cada pixel do GBA em um bloco 3×3, em uma textura de 720×480 na GPU.
+O segundo usa interpolação linear até o tamanho final. O filtro mantém
+o centro de cada pixel uniforme e suaviza as transições. Se a textura de
+destino falhar, o emulador indica a falha e volta a `nearest`.
+
+Na RTX 4070 Ti com Direct3D 11 e VSync, os três filtros passaram em
+2560×1440 e 3840×2160. A imagem útil mede 2160×1440 e 3240×2160,
+respectivamente. As barras laterais preservam a proporção 3:2.
+O teste lê o buffer de saída da GPU. A resolução física do monitor e a
+taxa de quadros sustentada precisam ser medidas separadamente.
+
+```powershell
+python test_emulator.py .\vba-modern.exe jogo.gba --gpu --resolution 1440 --screenshots prints
+python test_emulator.py .\vba-modern.exe jogo.gba --gpu --resolution 2160 --screenshots prints
+```

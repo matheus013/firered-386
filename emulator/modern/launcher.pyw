@@ -117,7 +117,7 @@ for label,action in [('Adicionar',add),('Subir',lambda:move(-1)),('Descer',lambd
     ttk.Button(buttons,text=label,command=action).pack(fill='x',pady=2)
 bar=ttk.Frame(panel)
 bar.grid(row=6,column=0,columnspan=3,sticky='ew',pady=12)
-for label,var,values in [('Vídeo',video,['auto','d3d11','software'] if os.name=='nt' else ['auto','software']),('Saída (p)',resolution,['720','1080','1440','2160']),('Filtro',mode,['nearest','smooth','integer'])]:
+for label,var,values in [('Vídeo',video,['auto','d3d11','software'] if os.name=='nt' else ['auto','software']),('Saída (p)',resolution,['720','1080','1440','2160']),('Filtro',mode,['nearest','smooth','integer','sharp'])]:
     ttk.Label(bar,text=label).pack(side='left')
     ttk.Combobox(bar,textvariable=var,values=values,width=9,state='readonly').pack(side='left',padx=6)
 launch=ttk.Button(bar,text='Jogar',command=play)

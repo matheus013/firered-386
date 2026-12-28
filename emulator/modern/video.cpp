@@ -12,11 +12,11 @@
 namespace {
 SDL_Window *window;
 SDL_Renderer *renderer;
-SDL_Texture *texture;
+SDL_Texture *texture, *intermediate;
 SDL_Surface *screen;
 std::string caption = "VBA Link Modern";
 int preset = 0;
-enum Filter { Nearest, Smooth, Integer };
+enum Filter { Nearest, Smooth, Integer, Sharp, FilterCount };
 Filter filter = Nearest;
 unsigned frames, stopAt;
 
@@ -58,6 +58,22 @@ void updateFilter()
         SDL_SetTextureScaleMode(texture, filter == Smooth ? SDL_ScaleModeLinear : SDL_ScaleModeNearest);
 }
 
+// Preserve flat pixel centers and interpolate only over a third of each edge.
+SDL_Texture *sharpPass()
+{
+    if (!intermediate) {
+        intermediate = SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ARGB8888,
+                                         SDL_TEXTUREACCESS_TARGET,screen->w*3,screen->h*3);
+        if (!intermediate || SDL_SetTextureScaleMode(intermediate,SDL_ScaleModeLinear)
+            || SDL_SetTextureBlendMode(intermediate,SDL_BLENDMODE_NONE)) return nullptr;
+        std::fprintf(stderr,"VBA_SHARP target=%dx%d\n",screen->w*3,screen->h*3);
+    }
+    if (SDL_SetRenderTarget(renderer,intermediate)) return nullptr;
+    int result = SDL_RenderCopy(renderer,texture,nullptr,nullptr);
+    if (SDL_SetRenderTarget(renderer,nullptr) || result) return nullptr;
+    return intermediate;
+}
+
 void capture()
 {
     const char *file = SDL_getenv("VBA_CAPTURE");
@@ -73,7 +89,7 @@ void capture()
 
 void announce()
 {
-    const char *names[] = {"Nearest", "Smooth", "Integer"};
+    const char *names[] = {"Nearest", "Smooth", "Integer", "Sharp"};
     int w=0, h=0;
     SDL_GetRendererOutputSize(renderer, &w, &h);
     std::string message = caption + " | " + std::to_string(w) + "x" + std::to_string(h) + " | " + names[filter];
@@ -93,6 +109,7 @@ SDL_Surface *modernVideoMode(int width, int height, int, Uint32 flags)
         const char *mode = SDL_getenv("VBA_FILTER");
         if (mode && !std::strcmp(mode,"smooth")) filter=Smooth;
         if (mode && !std::strcmp(mode,"integer")) filter=Integer;
+        if (mode && !std::strcmp(mode,"sharp")) filter=Sharp;
         const char *limit = SDL_getenv("VBA_FRAMES");
         stopAt = limit ? std::strtoul(limit,nullptr,10) : 0;
         auto size = GpuPreset(preset);
@@ -130,6 +147,8 @@ SDL_Surface *modernVideoMode(int width, int height, int, Uint32 flags)
         if (upload) SDL_DestroyTexture(upload);
         return nullptr;
     }
+    if (intermediate) SDL_DestroyTexture(intermediate);
+    intermediate=nullptr;
     if (texture) SDL_DestroyTexture(texture);
     SDL_FreeSurface(screen);
     texture=upload;
@@ -147,8 +166,19 @@ int modernPresent(SDL_Surface *surface)
     const auto fit = GpuFit(w,h,surface->w,surface->h,0,filter==Integer);
     SDL_Rect rect{(w-fit.w)/2,(h-fit.h)/2,fit.w,fit.h};
     SDL_SetRenderDrawColor(renderer,0,0,0,255);
-    if (SDL_UpdateTexture(texture,nullptr,surface->pixels,surface->pitch)
-        || SDL_RenderClear(renderer) || SDL_RenderCopy(renderer,texture,nullptr,&rect)) return -1;
+    if (SDL_UpdateTexture(texture,nullptr,surface->pixels,surface->pitch)) return -1;
+    SDL_Texture *source = texture;
+    if (filter==Sharp && fit.h>surface->h) {
+        source = sharpPass();
+        if (!source) {
+            SDL_Log("Sharp unavailable, switching to nearest: %s",SDL_GetError());
+            if (SDL_SetRenderTarget(renderer,nullptr)) return -1;
+            filter=Nearest;
+            source=texture;
+            announce();
+        }
+    }
+    if (SDL_RenderClear(renderer) || SDL_RenderCopy(renderer,source,nullptr,&rect)) return -1;
     const bool end = ++frames == stopAt && stopAt;
     if (end) capture();
     SDL_RenderPresent(renderer);
@@ -185,7 +215,7 @@ bool modernVideoEvent(const SDL_Event &event)
     active = true;
     if (event.key.repeat) return true;
     if (key==SDLK_F6) {
-        filter=static_cast<Filter>((filter+1)%3);
+        filter=static_cast<Filter>((filter+1)%FilterCount);
         updateFilter();
     } else {
         preset=(preset+1)%4;
@@ -201,6 +231,8 @@ bool modernVideoEvent(const SDL_Event &event)
 
 void modernVideoQuit()
 {
+    if (intermediate) SDL_DestroyTexture(intermediate);
+    intermediate=nullptr;
     if (texture) SDL_DestroyTexture(texture);
     SDL_FreeSurface(screen);
     if (renderer) SDL_DestroyRenderer(renderer);
