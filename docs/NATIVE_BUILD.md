@@ -88,3 +88,29 @@ e proporção clássica. Em 1080p, 240 × 160 vira 1440 × 960 em 6× com margen
 O perfil não muda o monitor, a ROM, os sprites nem o arquivo de progresso.
 O teste automático verificou o arquivo de configuração em pasta temporária.
 A apresentação do port experimental no Windows ainda requer validação visual.
+
+## Suavização opcional do port 2D
+
+Para ativar na sessão atual do PowerShell, execute antes de abrir o port
+compilado com o filtro.
+
+```powershell
+$env:FIRERED_HD = '1'
+& '.\games\super-fire-red\output\pc\windows\firered-386.exe'
+```
+
+No Linux, use `FIRERED_HD=1 games/super-fire-red/output/pc/linux/firered-386`.
+Com a variável ausente ou em 0, o port usa a apresentação clássica.
+
+O filtro trata a imagem após a composição dos sprites, fundos e textos. A CPU
+gera quatro amostras por pixel, mantendo as linhas retas e misturando a cor
+das diagonais com a do centro. O SDL2 usa interpolação linear na escala final.
+O uso da GPU depende do backend SDL ativo. Na resolução clássica a textura
+intermediária é 480 × 320. A saída segue a janela ou o monitor. A arte original
+permanece intacta. A suavização também pode deixar letras pequenas menos nítidas.
+
+Para testar a implementação sem abrir a campanha, na pasta games/super-fire-red
+execute `cc scripts/test_pixel_hd.c -o /tmp/test_hd && /tmp/test_hd`.
+Para comparar uma captura de 240 × 160 nas duas escalas, compile
+`cc -I native/runtime/src/platform scripts/preview_desktop_hd.c -lSDL2 -lpng -o /tmp/preview_hd`
+e execute `/tmp/preview_hd entrada.png original.png suave.png`.

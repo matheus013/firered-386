@@ -56,6 +56,10 @@ SDL_Thread *mainLoopThread;
 SDL_Window *sdlWindow;
 SDL_Renderer *sdlRenderer;
 SDL_Texture *sdlTexture;
+#ifdef FIRERED_DESKTOP
+#include "pixel_hd.h"
+static int sFrameScale = 1;
+#endif
 #if defined(FIRERED_DESKTOP)
 #define MAX_BORDER_BACKGROUNDS 15
 SDL_Texture *sdlBackgroundTextures[MAX_BORDER_BACKGROUNDS];
@@ -414,6 +418,21 @@ int main(int argc, char **argv)
         // Allocated at the widest supported geometry; only the leftmost
         // gRenderWidth columns are uploaded and drawn, so widescreen can be
         // toggled at runtime without recreating the texture.
+#ifdef FIRERED_DESKTOP
+        const char *hd = SDL_getenv("FIRERED_HD");
+        if (hd && SDL_strcmp(hd, "1") == 0)
+        {
+            sdlTexture = SDL_CreateTexture(sdlRenderer, SDL_PIXELFORMAT_ARGB8888,
+                                            SDL_TEXTUREACCESS_STREAMING,
+                                            MAX_RENDER_WIDTH * 2, DISPLAY_HEIGHT * 2);
+            if (sdlTexture)
+            {
+                sFrameScale = 2;
+                SDL_SetTextureScaleMode(sdlTexture, SDL_ScaleModeLinear);
+            }
+        }
+        if (!sdlTexture)
+#endif
         sdlTexture = SDL_CreateTexture(sdlRenderer,
                                        SDL_PIXELFORMAT_ARGB8888,
                                        SDL_TEXTUREACCESS_STREAMING,
@@ -570,7 +589,7 @@ int main(int argc, char **argv)
                         SDL_Rect gameViewport = {(outputWidth - gameWidth) / 2,
                                                  (outputHeight - gameHeight) / 2,
                                                  gameWidth, gameHeight};
-                        SDL_Rect frameSrc = {0, 0, gRenderWidth, DISPLAY_HEIGHT};
+                        SDL_Rect frameSrc = {0, 0, gRenderWidth * sFrameScale, DISPLAY_HEIGHT * sFrameScale};
                         SDL_RenderCopy(sdlRenderer, sdlTexture, &frameSrc, &gameViewport);
                         if (sPlatformSettings[PLATFORM_SETTING_BORDER] && sdlBorderTexture != NULL)
                         {
@@ -1835,7 +1854,18 @@ void VDraw(SDL_Texture *texture)
     // DrawFrame packs its rows at gRenderWidth, so upload that sub-rectangle
     // of the (wider) texture rather than the whole thing.
     SDL_Rect frameRect = {0, 0, gRenderWidth, DISPLAY_HEIGHT};
-    SDL_UpdateTexture(texture, &frameRect, image, gRenderWidth * sizeof(Uint32));
+#ifdef FIRERED_DESKTOP
+    if (sFrameScale == 2)
+    {
+        static uint32_t enlarged[MAX_RENDER_WIDTH * DISPLAY_HEIGHT * 4];
+        HdFrame(image, enlarged, gRenderWidth, DISPLAY_HEIGHT);
+        frameRect.w *= 2;
+        frameRect.h *= 2;
+        SDL_UpdateTexture(texture, &frameRect, enlarged, frameRect.w * sizeof(Uint32));
+    }
+    else
+#endif
+        SDL_UpdateTexture(texture, &frameRect, image, gRenderWidth * sizeof(Uint32));
     REG_VCOUNT = 161; // prep for being in VBlank period
 }
 
