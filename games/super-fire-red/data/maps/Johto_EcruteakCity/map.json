@@ -186,6 +186,20 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_ECRUTEAK_CITY_MART",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 19,
+      "y": 40,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ECRUTEAK_CITY_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 28,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ECRUTEAK_CITY_HOUSE2",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

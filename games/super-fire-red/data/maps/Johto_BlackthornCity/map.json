@@ -104,6 +104,27 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_BLACKTHORN_CITY_MART",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 21,
+      "y": 39,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_BLACKTHORN_CITY_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 36,
+      "y": 41,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_BLACKTHORN_CITY_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 49,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_BLACKTHORN_CITY_HOUSE3",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

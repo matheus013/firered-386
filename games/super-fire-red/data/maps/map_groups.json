@@ -923,7 +923,25 @@
     "Johto_CherrygroveCity_House1",
     "Johto_CherrygroveCity_House2",
     "Johto_CherrygroveCity_House3",
-    "Johto_Route30_House"
+    "Johto_Route30_House",
+    "Johto_VioletCity_House1",
+    "Johto_VioletCity_House2",
+    "Johto_AzaleaTown_House1",
+    "Johto_EcruteakCity_House1",
+    "Johto_EcruteakCity_House2",
+    "Johto_OlivineCity_House1",
+    "Johto_OlivineCity_House2",
+    "Johto_OlivineCity_House3",
+    "Johto_GoldenrodCity_House1",
+    "Johto_GoldenrodCity_House2",
+    "Johto_GoldenrodCity_House3",
+    "Johto_MahoganyTown_House1",
+    "Johto_BlackthornCity_House1",
+    "Johto_BlackthornCity_House2",
+    "Johto_BlackthornCity_House3",
+    "Johto_CianwoodCity_House1",
+    "Johto_CianwoodCity_House2",
+    "Johto_CianwoodCity_House3"
   ],
   "gMapGroup_HoennInteriors": [
     "Hoenn_PacifidlogTown_House1",
@@ -1002,6 +1020,12 @@
     "Hoenn_LilycoveCity_DepartmentStore_3F",
     "Hoenn_LilycoveCity_DepartmentStore_4F",
     "Hoenn_LilycoveCity_DepartmentStore_5F",
-    "Hoenn_LilycoveCity_DepartmentStoreRooftop"
+    "Hoenn_LilycoveCity_DepartmentStoreRooftop",
+    "Hoenn_RustboroCity_Flat1_1F",
+    "Hoenn_RustboroCity_Flat1_2F",
+    "Hoenn_RustboroCity_Flat2_1F",
+    "Hoenn_RustboroCity_Flat2_2F",
+    "Hoenn_RustboroCity_Flat2_3F",
+    "Hoenn_RustboroCity_PokemonSchool"
   ]
 }

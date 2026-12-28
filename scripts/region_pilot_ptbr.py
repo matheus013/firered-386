@@ -13,6 +13,53 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Hoenn_RustboroCity_Flat1_1F_Text_Tip': 'O laboratório da DEVON mede\na amizade do seu parceiro.',
+    'Hoenn_RustboroCity_Flat1_2F_Text_Tip': 'Em VERDANTURF também dá para\navaliar a amizade.',
+    'Hoenn_RustboroCity_Flat2_1F_Text_Tip': 'Para relembrar um golpe, leve\num BIG MUSHROOM a FALLARBOR.',
+    'Hoenn_RustboroCity_Flat2_2F_Text_Tip': 'Quer um novo apelido? Vá ao\navaliador de SLATEPORT.',
+    'Hoenn_RustboroCity_Flat2_3F_Text_Tip': 'Com 510 EVs, seu parceiro ganha\na Fita de Esforço na DEVON.',
+    'Hoenn_RustboroCity_PokemonSchool_Text_Quiz': 'Em dupla, EARTHQUAKE pode\natingir seu parceiro?',
+    'Hoenn_RustboroCity_PokemonSchool_Text_Yes': 'Isso! Seu parceiro pode usar\nPROTECT para evitar o golpe.',
+    'Hoenn_RustboroCity_PokemonSchool_Text_No': 'Pode sim! Com LEVITATE, seu\nparceiro evita EARTHQUAKE.',
+    'Hoenn_RustboroCity_PokemonSchool_Text_Board': 'Golpes físicos usam Ataque.\nEspeciais usam Ataque Especial.',
+    'Hoenn_RustboroCity_PokemonSchool_Text_Notes': 'Um Pokémon pode ter até 252 EVs\npor atributo e 510 no total.',
+    'Hoenn_RustboroCity_PokemonSchool_Text_Student': 'Em LILYCOVE, um senhor ajuda a\nesquecer golpes.',
+    'Johto_VioletCity_House1_Text_Tip': 'Descanso na ROTA 32. Há um\nCENTRO POKéMON ao sul daqui.',
+    'Johto_VioletCity_House1_Text_Note': 'Esboço de placa.\nROTA 36 a oeste e 31 a leste.',
+    'Johto_VioletCity_House2_Text_Tip': 'Entrei na DARK CAVE pela ROTA 31.\nFoi minha primeira parada.',
+    'Johto_VioletCity_House2_Text_Note': 'Notas de campo.\nREPEL afasta os mais fracos.',
+    'Johto_AzaleaTown_House1_Text_Tip': 'O portão oeste leva à floresta\nILEX. Levo antídotos comigo.',
+    'Johto_AzaleaTown_House1_Text_Note': 'Guia de trilhas.\nVá a leste até UNION CAVE.',
+    'Johto_EcruteakCity_House1_Text_Tip': 'Fui até OLIVINE pela ROTA 38 a\noeste e depois pela 39 ao sul.',
+    'Johto_EcruteakCity_House1_Text_Note': 'Diário de viagem.\nA ROTA 42 leva a MAHOGANY.',
+    'Johto_EcruteakCity_House2_Text_Tip': 'Siga ao sul pela ROTA 37 e vire\na leste na 36 para ir a VIOLET.',
+    'Johto_EcruteakCity_House2_Text_Note': 'Tabela antiga.\nGolpes Normais erram Fantasmas.',
+    'Johto_OlivineCity_House1_Text_Tip': 'Vai a CIANWOOD? Navegue ao sul\nna ROTA 40 e a oeste na 41.',
+    'Johto_OlivineCity_House1_Text_Note': 'Carta náutica.\nA costa fica a oeste de OLIVINE.',
+    'Johto_OlivineCity_House2_Text_Tip': 'Levo SUPER REPEL na travessia.\nCompro no mercado local.',
+    'Johto_OlivineCity_House2_Text_Note': 'Lista de compras.\nSUPER REPEL e FULL HEAL.',
+    'Johto_OlivineCity_House3_Text_Tip': 'Sonho em voltar a KANTO por mar.\nA balsa sai de NEW BARK.',
+    'Johto_OlivineCity_House3_Text_Note': 'Cartão de KANTO.\nPôr do sol em VERMILION.',
+    'Johto_GoldenrodCity_House1_Text_Tip': 'Vai a AZALEA? Siga a ROTA 34 ao\nsul e cruze a floresta ILEX.',
+    'Johto_GoldenrodCity_House1_Text_Note': 'Guia da cidade.\nO portão norte leva à ROTA 35.',
+    'Johto_GoldenrodCity_House2_Text_Tip': 'Consulto o instrutor antes de\ntreinar. Verde indica aumento.',
+    'Johto_GoldenrodCity_House2_Text_Note': 'Tabela de treino.\nVermelho indica redução.',
+    'Johto_GoldenrodCity_House3_Text_Tip': 'Meu parceiro usa PROTECT.\nAjuda nas batalhas em dupla!',
+    'Johto_GoldenrodCity_House3_Text_Note': 'Lição de batalha.\nPROTECT bloqueia golpes aliados.',
+    'Johto_MahoganyTown_House1_Text_Tip': 'O lago fica ao norte na ROTA 43.\nVou lá para ver as ondas.',
+    'Johto_MahoganyTown_House1_Text_Note': 'Atlas.\nA ROTA 44 leva a leste até ICE PATH.',
+    'Johto_BlackthornCity_House1_Text_Tip': 'Sigo ao sul pela ROTA 45 e viro\na oeste para a ROTA 46.',
+    'Johto_BlackthornCity_House1_Text_Note': 'Mapa de trilhas.\nA ROTA 46 termina na ROTA 29.',
+    'Johto_BlackthornCity_House2_Text_Tip': 'Uso golpes de Fada contra Dragão.\nMeu irmão prefere Gelo.',
+    'Johto_BlackthornCity_House2_Text_Note': 'Tipos.\nDragões resistem a Fogo e Água.',
+    'Johto_BlackthornCity_House3_Text_Tip': 'ICE PATH fica a oeste da cidade.\nAntes vou ao mercado local.',
+    'Johto_BlackthornCity_House3_Text_Note': 'Lista para a viagem.\nFULL HEAL, POTION e REPEL.',
+    'Johto_CianwoodCity_House1_Text_Tip': 'Para chegar a OLIVINE, siga a\nleste na ROTA 41 e ao norte na 40.',
+    'Johto_CianwoodCity_House1_Text_Note': 'Mapa da travessia.\nA ROTA 40 segue o litoral.',
+    'Johto_CianwoodCity_House2_Text_Tip': 'A loja vende FULL HEAL.\nCura veneno, mas não devolve HP.',
+    'Johto_CianwoodCity_House2_Text_Note': 'Rótulo antigo.\nPOTION restaura HP.',
+    'Johto_CianwoodCity_House3_Text_Tip': 'O instrutor do CENTRO POKéMON\najuda a treinar sua equipe.',
+    'Johto_CianwoodCity_House3_Text_Note': 'Guia de treino.\nL para zerar e R para o máximo.',
     'Johto_CherrygroveCity_House1_Text_Tip': 'No cais de NEW BARK TOWN há uma\nbalsa para VERMILION CITY.',
     'Johto_CherrygroveCity_House1_Text_Note': 'Mapa antigo.\nA ROTA 29 leva a NEW BARK, a leste.',
     'Johto_CherrygroveCity_House2_Text_Tip': 'Nosso CENTRO POKéMON tem um\ninstrutor. Pergunte sobre EVs!',
@@ -1554,6 +1601,14 @@ PT = {
 }
 SAME_IN_PT = {'Hoenn_Route101_Text_RouteSign', 'Johto_Route29_Text_Sign1', 'Johto_Route31_Text_DarkCaveSign',  # names only
               'Hoenn_LittlerootTown_BrendansHouse_1F_Text_Vigoroth1', 'Hoenn_LittlerootTown_BrendansHouse_1F_Text_Vigoroth2'}  # Vigoroth cries
+
+
+if __package__:
+    from .hoenn_residents import RESIDENTS
+else:
+    from hoenn_residents import RESIDENTS
+
+PT.update({f'Hoenn_{name}_Text_Resident': row[-1] for name,row in RESIDENTS.items()})
 
 
 def english(game=GAME):

@@ -390,3 +390,9 @@ const u32 gMetatileAttributes_HoennPilotLilycoveMuseum[] = INCBIN_U32("data/tile
 
 const u16 gMetatiles_HoennPilotDepartmentStore[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_department_store/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotDepartmentStore[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_department_store/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotApartments[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_apartments/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotApartments[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_apartments/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotSchool[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_school/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotSchool[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_school/metatile_attributes.bin");

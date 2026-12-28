@@ -199,8 +199,6 @@
       "world_map_flag": "FLAG_WORLD_MAP_VIOLET_CITY",
       "closed_doors": [
         "SproutTower_1F",
-        "VioletCity_House1",
-        "VioletCity_House2",
         "VioletCity_TrainerSchool",
         "VioletCity_Gym"
       ]
@@ -228,7 +226,6 @@
         "SlowpokeWell_B1F",
         "Gate_AzaleaTown_IlexForest",
         "AzaleaTown_KurtsHouse",
-        "AzaleaTown_House1",
         "AzaleaTown_Gym",
         "UnionCave_1F"
       ]
@@ -243,13 +240,10 @@
       "closed_doors": [
         "Gate_GoldenrodCity_Route35",
         "GoldenrodCity_UndergroundEntrance",
-        "GoldenrodCity_House1",
         "GoldenrodCity_Gym",
         "GoldenrodCity_FlowerShop",
-        "GoldenrodCity_House2",
         "GoldenrodCity_RadioTower_1F",
         "GoldenrodCity_TrainStation",
-        "GoldenrodCity_House3",
         "GoldenrodCity_GameCorner",
         "GoldenrodCity_BillsHouse",
         "GoldenrodCity_BikeShop"
@@ -270,8 +264,6 @@
         "EcruteakCity_SageOffice2",
         "TinTower_1F",
         "EcruteakCity_Theater",
-        "EcruteakCity_House1",
-        "EcruteakCity_House2",
         "EcruteakCity_Gym",
         "BattleFrontier_BattleTowerLobby"
       ]
@@ -287,9 +279,6 @@
         "OlivineCity_Lighthouse",
         "OlivineCity_Gym",
         "OlivineCity_Cafe",
-        "OlivineCity_House1",
-        "OlivineCity_House2",
-        "OlivineCity_House3",
         "Route39_FarmHouse",
         "Route39_Barn",
         "Route40",
@@ -305,7 +294,6 @@
       "world_map_flag": "FLAG_WORLD_MAP_MAHOGANY_TOWN",
       "closed_doors": [
         "Gate_MahoganyTown_Route43",
-        "MahoganyTown_House1",
         "MahoganyTown_Gym",
         "Route43",
         "Route44",
@@ -322,10 +310,7 @@
       "closed_doors": [
         "IcePath_1F",
         "DragonsDenEntrance",
-        "BlackthornCity_Gym",
-        "BlackthornCity_House1",
-        "BlackthornCity_House2",
-        "BlackthornCity_House3"
+        "BlackthornCity_Gym"
       ]
     },
     "CianwoodCity": {
@@ -336,10 +321,7 @@
       },
       "world_map_flag": "FLAG_WORLD_MAP_CIANWOOD_CITY",
       "closed_doors": [
-        "CianwoodHouse1",
         "CliffEdgeGate",
-        "CianwoodHouse2",
-        "CianwoodHouse3",
         "CianwoodGym",
         "WhirlIslands_1F",
         "Gate_Route40_TrainerHillCourtyard",

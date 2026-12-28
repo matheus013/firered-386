@@ -1,4 +1,4 @@
-"""Exercise the four homes, dialogue, shelf, exit and post-gift reply via mGBA."""
+"""Exercise Johto homes, dialogue, shelf, exit and post-gift reply via mGBA."""
 import argparse
 from pathlib import Path
 from unittest.mock import patch
@@ -8,7 +8,26 @@ from test_victory_road import run_paths
 TOWN = 'MAP_JOHTO_CHERRYGROVE_CITY'
 ROUTE = 'MAP_JOHTO_ROUTE30'
 DOORS = [(TOWN,34,14,'HOUSE1',4,9), (TOWN,42,15,'HOUSE2',4,1),
-         (TOWN,50,18,'HOUSE3',5,2), (ROUTE,26,40,'HOUSE',4,9)]
+         (TOWN,50,18,'HOUSE3',5,2), (ROUTE,26,40,'HOUSE',4,9),
+    ('MAP_JOHTO_VIOLET_CITY',29,48,'HOUSE1',4,9),
+    ('MAP_JOHTO_VIOLET_CITY',6,33,'HOUSE2',4,1),
+    ('MAP_JOHTO_AZALEA_TOWN',38,24,'HOUSE1',5,2),
+    ('MAP_JOHTO_ECRUTEAK_CITY',19,41,'HOUSE1',5,2),
+    ('MAP_JOHTO_ECRUTEAK_CITY',28,48,'HOUSE2',4,1),
+    ('MAP_JOHTO_OLIVINE_CITY',27,25,'HOUSE1',4,1),
+    ('MAP_JOHTO_OLIVINE_CITY',31,25,'HOUSE2',4,9),
+    ('MAP_JOHTO_OLIVINE_CITY',19,37,'HOUSE3',5,2),
+    ('MAP_JOHTO_GOLDENROD_CITY',29,14,'HOUSE1',5,2),
+    ('MAP_JOHTO_GOLDENROD_CITY',48,16,'HOUSE2',4,9),
+    ('MAP_JOHTO_GOLDENROD_CITY',46,29,'HOUSE3',4,1),
+    ('MAP_JOHTO_MAHOGANY_TOWN',27,11,'HOUSE1',4,9),
+    ('MAP_JOHTO_BLACKTHORN_CITY',21,40,'HOUSE1',4,1),
+    ('MAP_JOHTO_BLACKTHORN_CITY',36,42,'HOUSE2',5,2),
+    ('MAP_JOHTO_BLACKTHORN_CITY',10,50,'HOUSE3',4,9),
+    ('MAP_JOHTO_CIANWOOD_CITY',11,26,'HOUSE1',5,2),
+    ('MAP_JOHTO_CIANWOOD_CITY',23,40,'HOUSE2',4,1),
+    ('MAP_JOHTO_CIANWOOD_CITY',24,46,'HOUSE3',4,9),
+]
 
 
 def visit(town,x,y,suffix,mat,shelf):
@@ -63,14 +82,15 @@ def main():
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook = driver.replace_once(driver.HOOK,anchor,DIALOGUE+anchor)
     setup = '#include "game_settings.h"\n' + driver.replace_once(driver.SETUP,'    WarpIntoMap();','''
-    if (gPilotCase == 5) FlagSet(FLAG_GOT_JOHTO_MYSTIC_WATER);
+    if (gPilotCase == POST_GIFT) FlagSet(FLAG_GOT_JOHTO_MYSTIC_WATER);
     WarpIntoMap();
     GameSettings_SetLanguage(LANGUAGE_TEST);
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;''')
+    setup = setup.replace('POST_GIFT', str(len(paths)+1))
     setup = setup.replace('LANGUAGE_TEST', 'GAME_LANGUAGE_PTBR' if args.ptbr else 'GAME_LANGUAGE_EN')
     with patch.object(driver,'HOOK',hook), patch.object(driver,'SETUP',setup):
         run_paths(build,out,paths+[paths[2]])
-    assert (out/'sea-case3-step40.png').read_bytes() != (out/'sea-case5-step40.png').read_bytes()
+    assert (out/'sea-case3-step40.png').read_bytes() != (out/f'sea-case{len(paths)+1}-step40.png').read_bytes()
 
 
 if __name__ == '__main__':

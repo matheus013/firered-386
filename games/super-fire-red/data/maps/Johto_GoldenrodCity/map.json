@@ -181,6 +181,27 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_GOLDENROD_CITY_MART",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 29,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_GOLDENROD_CITY_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 48,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_GOLDENROD_CITY_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 46,
+      "y": 28,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_GOLDENROD_CITY_HOUSE3",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

@@ -6858,6 +6858,78 @@
       "secondary_tileset": "gTileset_JohtoPilotHouseLab",
       "border_filepath": "data/layouts/Johto_Route30_MrPokemonsHouse/border.bin",
       "blockdata_filepath": "data/layouts/Johto_Route30_MrPokemonsHouse/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_RUSTBORO_CITY_FLAT1_1F",
+      "name": "Hoenn_RustboroCity_Flat1_1F_Layout",
+      "width": 14,
+      "height": 8,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotApartments",
+      "blockdata_filepath": "data/layouts/Hoenn_RustboroCity_Flat1_1F/map.bin",
+      "border_filepath": "data/layouts/Hoenn_RustboroCity_Flat1_1F/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_RUSTBORO_CITY_FLAT1_2F",
+      "name": "Hoenn_RustboroCity_Flat1_2F_Layout",
+      "width": 14,
+      "height": 8,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotApartments",
+      "blockdata_filepath": "data/layouts/Hoenn_RustboroCity_Flat1_2F/map.bin",
+      "border_filepath": "data/layouts/Hoenn_RustboroCity_Flat1_2F/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_RUSTBORO_CITY_FLAT2_1F",
+      "name": "Hoenn_RustboroCity_Flat2_1F_Layout",
+      "width": 14,
+      "height": 9,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotApartments",
+      "blockdata_filepath": "data/layouts/Hoenn_RustboroCity_Flat2_1F/map.bin",
+      "border_filepath": "data/layouts/Hoenn_RustboroCity_Flat2_1F/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_RUSTBORO_CITY_FLAT2_2F",
+      "name": "Hoenn_RustboroCity_Flat2_2F_Layout",
+      "width": 14,
+      "height": 9,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotApartments",
+      "blockdata_filepath": "data/layouts/Hoenn_RustboroCity_Flat2_2F/map.bin",
+      "border_filepath": "data/layouts/Hoenn_RustboroCity_Flat2_2F/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_RUSTBORO_CITY_FLAT2_3F",
+      "name": "Hoenn_RustboroCity_Flat2_3F_Layout",
+      "width": 14,
+      "height": 9,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotApartments",
+      "blockdata_filepath": "data/layouts/Hoenn_RustboroCity_Flat2_3F/map.bin",
+      "border_filepath": "data/layouts/Hoenn_RustboroCity_Flat2_3F/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_RUSTBORO_CITY_POKEMON_SCHOOL",
+      "name": "Hoenn_RustboroCity_PokemonSchool_Layout",
+      "width": 12,
+      "height": 11,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotSchool",
+      "blockdata_filepath": "data/layouts/Hoenn_RustboroCity_PokemonSchool/map.bin",
+      "border_filepath": "data/layouts/Hoenn_RustboroCity_PokemonSchool/border.bin"
     }
   ]
 }

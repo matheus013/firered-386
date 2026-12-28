@@ -99,6 +99,27 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_CLIFF_EDGE_GATE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_CIANWOOD_CITY_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 23,
+      "y": 39,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_CIANWOOD_CITY_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 24,
+      "y": 45,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_CIANWOOD_CITY_HOUSE3",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

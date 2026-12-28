@@ -5,6 +5,7 @@ import struct
 from pathlib import Path
 
 from PIL import Image
+from hoenn_residents import install_resident
 from convert_hoenn_interiors import packed_sheet, palettes, write_palettes, rendered_entry
 from region_tilesets import behavior_names, convert_attributes, convert_entries, words
 
@@ -161,10 +162,12 @@ def main():
             for w in header['warp_events']:
                 if w['dest_map']==city['id']:
                     w['dest_warp_id']=str(index)
+        dest.parent.mkdir(parents=True, exist_ok=True)
         script = dest.with_name('scripts.inc')
         if not script.exists():
             script.write_bytes(f'{name}_MapScripts::\n\t.byte 0\n'.encode())
         install_service(header)
+        install_resident(header, script)
         write(dest, header)
         if name not in groups[GROUP]:
             groups[GROUP].append(name)

@@ -380,9 +380,11 @@ def main():
         # Events come from install_pilot_events.py; a rerun of this installer keeps them.
         if (g / f'data/maps/{name}/map.json').exists():
             previous = json.loads((g / f'data/maps/{name}/map.json').read_text(encoding='utf-8'))
-            # These two maps only have doors registered by local interior installers.
-            # Keep their slot order, including the Center and Mart before the houses.
-            if m in ('Route30', 'CherrygroveCity'):
+            # Residential doors are installed after the base towns. Keep the local
+            # door order, including any Center, Mart and side gate before a house.
+            if any(w['dest_map'].startswith(map_constant[m] + '_HOUSE')
+                   or w['dest_map'] == 'MAP_JOHTO_ROUTE30_MR_POKEMONS_HOUSE'
+                   for w in previous['warp_events']):
                 active = {w['dest_map'] for w in out['warp_events']}
                 for slot, door in enumerate(previous['warp_events']):
                     if door['dest_map'] not in active:

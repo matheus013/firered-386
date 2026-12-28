@@ -165,6 +165,20 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_VIOLET_CITY_MART",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 29,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_VIOLET_CITY_HOUSE1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 32,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_VIOLET_CITY_HOUSE2",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
