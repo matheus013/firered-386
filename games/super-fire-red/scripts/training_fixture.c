@@ -62,7 +62,7 @@ static void TrainingTestBoot(void)
     StringCopy(gSaveBlock1Ptr->rivalName, name);
     NewGameInitData();
     Nuzlocke_ChooseMode(GAME_MODE_NORMAL);
-    CHECK(ARRAY_COUNT(sTrainingCenters) == 44, 49);
+    CHECK(ARRAY_COUNT(sTrainingCenters) == 46, 49);
     for (i = 0; i < ARRAY_COUNT(sTrainingCenters); i++)
     {
         Center(sTrainingCenters[i]);
