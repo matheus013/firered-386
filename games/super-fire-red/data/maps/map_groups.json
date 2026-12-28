@@ -1033,6 +1033,10 @@
     "Hoenn_LavaridgeTown_HerbShop",
     "Hoenn_SlateportCity_PokemonFanClub",
     "Hoenn_SlateportCity_SternsShipyard_1F",
-    "Hoenn_SlateportCity_SternsShipyard_2F"
+    "Hoenn_SlateportCity_SternsShipyard_2F",
+    "Hoenn_SlateportCity_Harbor",
+    "Hoenn_LilycoveCity_Harbor",
+    "Hoenn_LilycoveCity_CoveLilyMotel_1F",
+    "Hoenn_LilycoveCity_CoveLilyMotel_2F"
   ]
 }

@@ -13,6 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Hoenn_LilycoveCity_Harbor_Text_Board': 'Quer navegar até SLATEPORT?\nA viagem é gratuita.',
+    'Hoenn_LilycoveCity_Harbor_Text_Closed': 'Esta linha abre após sua\nprimeira vitória na Liga Pokémon.',
+    'Hoenn_SlateportCity_Harbor_Text_Board': 'Quer navegar até LILYCOVE?\nA viagem é gratuita.',
+    'Hoenn_SlateportCity_Harbor_Text_Closed': 'Esta linha abre após sua\nprimeira vitória na Liga Pokémon.',
+    'Hoenn_LilycoveCity_CoveLilyMotel_1F_Text_Guide': 'Estamos lotados. O Centro\nPokémon fica a noroeste.',
+    'Hoenn_LilycoveCity_CoveLilyMotel_2F_Text_Guide': 'O porto fica a sudoeste.\nLá sai o barco para SLATEPORT!',
     'Johto_VioletCity_TrainerSchool_Text_Quiz': 'Em duplas, EARTHQUAKE pode\natingir seu próprio parceiro?',
     'Johto_VioletCity_TrainerSchool_Text_Right': 'Isso! Combine com um parceiro\nVoador ou com LEVITATE.',
     'Johto_VioletCity_TrainerSchool_Text_Wrong': 'Pode sim! Use PROTECT no parceiro\npara bloquear o golpe.',

@@ -15,6 +15,8 @@
 // Region pilots, reached from Vermilion City after the first Hall of Fame.
 #define SEAGALLOP_LITTLEROOT      11
 #define SEAGALLOP_NEW_BARK        12
+#define SEAGALLOP_SLATEPORT       13
+#define SEAGALLOP_LILYCOVE        14
 
 #define SEAGALLOP_MORE           254
 

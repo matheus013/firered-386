@@ -1680,3 +1680,7 @@ Text_TestMsg::
 	.include "data/maps/Hoenn_SlateportCity_PokemonFanClub/scripts.inc"
 	.include "data/maps/Hoenn_SlateportCity_SternsShipyard_1F/scripts.inc"
 	.include "data/maps/Hoenn_SlateportCity_SternsShipyard_2F/scripts.inc"
+	.include "data/maps/Hoenn_SlateportCity_Harbor/scripts.inc"
+	.include "data/maps/Hoenn_LilycoveCity_Harbor/scripts.inc"
+	.include "data/maps/Hoenn_LilycoveCity_CoveLilyMotel_1F/scripts.inc"
+	.include "data/maps/Hoenn_LilycoveCity_CoveLilyMotel_2F/scripts.inc"

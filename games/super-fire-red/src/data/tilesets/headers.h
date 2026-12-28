@@ -1549,3 +1549,25 @@ const struct Tileset gTileset_HoennPilotShipyard =
     .metatileAttributes = gMetatileAttributes_HoennPilotShipyard,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotHarbor =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotHarbor,
+    .palettes = gTilesetPalettes_HoennPilotHarbor,
+    .metatiles = gMetatiles_HoennPilotHarbor,
+    .metatileAttributes = gMetatileAttributes_HoennPilotHarbor,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotMotel =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotMotel,
+    .palettes = gTilesetPalettes_HoennPilotMotel,
+    .metatiles = gMetatiles_HoennPilotMotel,
+    .metatileAttributes = gMetatileAttributes_HoennPilotMotel,
+    .callback = NULL,
+};

@@ -405,3 +405,9 @@ const u32 gMetatileAttributes_HoennPilotFanclub[] = INCBIN_U32("data/tilesets/se
 
 const u16 gMetatiles_HoennPilotShipyard[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_shipyard/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotShipyard[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_shipyard/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotHarbor[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_harbor/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotHarbor[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_harbor/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotMotel[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_motel/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotMotel[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_motel/metatile_attributes.bin");

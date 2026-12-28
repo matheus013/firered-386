@@ -236,6 +236,20 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_LILYCOVE_CITY_DEPARTMENT_STORE_1F",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 32,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_LILYCOVE_CITY_HARBOR",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 37,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_LILYCOVE_CITY_COVE_LILY_MOTEL_1F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
