@@ -43,6 +43,24 @@ class UnderwaterTests(unittest.TestCase):
                 self.assertEqual(dive, emerge)
                 self.assertLessEqual({attr for _, attr in seabed.values()}, {0, 0x19, 0x60})
 
+    def test_seafloor_passage(self):
+        route, outer = grid('Underwater_Route128')
+        chamber, floor = grid('Underwater_SeafloorCavern')
+        entrance, shore = grid('SeafloorCavern_Entrance')
+        self.assertEqual(outer[38, 27], (3, 0))
+        self.assertEqual(outer[38, 26], (3, 0x60))
+        self.assertEqual(floor[6, 7][1], 0x65)
+        self.assertEqual(floor[6, 5][1], 0)
+        self.assertEqual(shore[10, 17], (1, 0x12))
+        self.assertEqual(route['warp_events'][0]['dest_map'], chamber['id'])
+        self.assertEqual(chamber['warp_events'][0]['dest_map'], route['id'])
+        self.assertIn(('emerge', entrance['id']), {(c['direction'], c['map']) for c in chamber['connections']})
+        rooms = [grid(f'SeafloorCavern_Room{i}') for i in range(1, 10)]
+        for header, cells in [(entrance, shore), *rooms]:
+            self.assertTrue(header['warp_events'])
+            for warp in header['warp_events']:
+                self.assertIn(cells[warp['x'], warp['y']][1], (0x60, 0x65), header['id'])
+
     def test_sootopolis_passage(self):
         route, outer = grid('Underwater_Route126')
         cave, inner = grid('Underwater_SootopolisCity')

@@ -37,6 +37,13 @@ def main():
     build = args.build.resolve()
     origin, steps = journey(args.seafloor)
     route, x, y = origin
+    if args.seafloor:
+        entrance = 'MAP_HOENN_SEAFLOOR_CAVERN_ENTRANCE'
+        walk = [('UP', 'POS', entrance, 10, j, int(j >= 11)) for j in range(16, 1, -1)]
+        walk += [('UP', 'MAP', 'MAP_HOENN_SEAFLOOR_CAVERN_ROOM1', 5, 18, 0),
+                 ('DOWN', 'MAP', entrance, 10, 2, 0)]
+        walk += [('DOWN', 'POS', entrance, 10, j, int(j >= 11)) for j in range(3, 18)]
+        steps[5:5] = walk
     if build == driver.GAME or not (build / 'pokefirered.elf').exists() or driver.ACTIVE:
         parser.error('Provide a disposable GBA build with DEWFORD_ACTIVE unset')
     out = build / ('seafloor' if args.seafloor else 'dive')
