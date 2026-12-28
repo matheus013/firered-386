@@ -144,8 +144,10 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     const void *tiles;
     u16 size;
 
-    // On a bend, finish the previous segment before facing the trainer.
-    if (remaining && (sprite->sFromX || sprite->sFromY))
+    // On a right-angle bend turn during the last quarter of the stride.
+    // Keep moving along the tile path, without cutting across an obstacle.
+    if (remaining && (sprite->sFromX || sprite->sFromY)
+        && (remaining > 4 || sprite->sFromX * dx + sprite->sFromY * dy != 0))
     {
         dx = -sprite->sFromX;
         dy = -sprite->sFromY;
@@ -156,8 +158,12 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         frame = dx ? 2 : (dy < 0);
         tiles = info->images[frame].data;
         size = info->images[frame].size;
+        // The field sheets repeat the standing pose for both feet. Lift
+        // gradually by two pixels, using distance so running stays in sync.
         sprite->y += 2;
-        if (remaining >= 4 && remaining <= 12)
+        if (remaining >= 2 && remaining <= 14)
+            sprite->y--;
+        if (remaining >= 6 && remaining <= 10)
             sprite->y--;
     }
     else

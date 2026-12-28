@@ -1,0 +1,47 @@
+# Passos e curvas do acompanhante em terra
+
+O acompanhante segue as casas por onde o jogador passou. Em uma curva de
+90 graus, começa a olhar na nova direção quando faltam quatro pixels para
+o fim da passada. As coordenadas seguem o trajeto ortogonal. Os sprites de
+campo disponíveis repetem a pose parada para os dois pés. A animação usa
+a distância percorrida para subir um pixel, depois dois e voltar ao solo.
+A altura máxima anterior era de um pixel. As folhas e paletas permanecem
+inalteradas.
+
+## Comparação no mGBA
+
+Em Dewford, o teste prepara Pikachu junto ao jogador em (2, 7), caminha
+três casas para a direita e uma para cima, até (5, 6). A instrumentação
+registra 16 distâncias durante a curva e solicita oito capturas. O número
+em cada arquivo indica quantos pixels faltam para terminar a passada.
+Em `motion.json`, cada amostra registra os deslocamentos X e Y relativos
+ao treinador, o índice da pose e o espelhamento horizontal.
+
+| Pixels restantes | Antes | Depois |
+|---:|---|---|
+| 8 | Lateral, altura 1 | Lateral, altura 2 |
+| 2 | Lateral, altura 0 | Norte, altura 1 |
+| 0 | Norte, no solo | Norte, no solo |
+
+Para repetir, use Linux com agbcc, gcc, libmgba e libpng. O parâmetro
+`BUILD` deve apontar para uma cópia **descartável** já configurada para
+compilar o jogo. O script altera os arquivos C de teste apenas nessa cópia.
+
+```sh
+git show 56ce7b4:games/super-fire-red/src/party_follower.c > /tmp/old-follower.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/coast-before --baseline --source /tmp/old-follower.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/coast-after
+```
+
+As duas execuções passaram. Compare `corner-case1-step2.png` nas duas
+pastas. A curva cobre uma esquina andando com Pikachu. Corrida, outras
+espécies e todas as direções de curva exigem validação visual própria.
+
+A regressão de Dewford a Slateport e volta com Pikachu e Lapras também
+passou em 506 comandos, com 16 capturas. O teste registrou as quatro
+direções em terra e confirmou a retirada do acompanhante em Surf e
+no Centro Pokémon. Para repetir em um ambiente de build com agbcc em cache:
+
+```sh
+FOLLOWER_DIRECTIONS=1 python3 games/super-fire-red/scripts/test_party_follower.py
+```
