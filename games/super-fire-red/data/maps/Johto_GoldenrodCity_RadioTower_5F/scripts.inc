@@ -1,5 +1,17 @@
 Johto_GoldenrodCity_RadioTower_5F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, JohtoInvasion_Refresh
 	.byte 0
+
+JohtoInvasion_Refresh::
+	setflag FLAG_TEMP_1
+	setflag FLAG_TEMP_2
+	goto_if_lt VAR_0x402D, 3, JohtoInvasion_End
+	goto_if_defeated TRAINER_JOHTO_ROCKET_ADMIN, JohtoInvasion_End
+	clearflag FLAG_TEMP_2
+	goto_if_defeated TRAINER_JOHTO_ROCKET_SCOUT, JohtoInvasion_End
+	clearflag FLAG_TEMP_1
+JohtoInvasion_End:
+	end
 
 JohtoRelay_Host::
 	goto_if_questlog EventScript_ReleaseEnd
@@ -11,6 +23,7 @@ JohtoRelay_Host::
 	giveitem ITEM_NUGGET
 	goto_if_eq VAR_RESULT, FALSE, JohtoRelay_Full
 	setvar VAR_0x402D, 3
+	call JohtoInvasion_Alert
 	release
 	end
 
@@ -25,6 +38,16 @@ JohtoRelay_Full::
 	end
 
 JohtoRelay_Air::
+	goto_if_defeated TRAINER_JOHTO_ROCKET_ADMIN, JohtoInvasion_Safe
+	call JohtoInvasion_Alert
+	release
+	end
+
+JohtoInvasion_Alert::
+	msgbox JohtoInvasion_Text_Alert, MSGBOX_DEFAULT
+	return
+
+JohtoInvasion_Safe::
 	msgbox JohtoRelay_Text_Air, MSGBOX_DEFAULT
 	release
 	end
@@ -40,3 +63,65 @@ JohtoRelay_Text_Full::
 
 JohtoRelay_Text_Air::
 	.string "Live from GOLDENROD, this\nsong is for MAHOGANY!$"
+
+JohtoInvasion_Scout::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_lt VAR_0x402D, 3, JohtoInvasion_Done
+	goto_if_defeated TRAINER_JOHTO_ROCKET_SCOUT, JohtoInvasion_Done
+	trainerbattle_double TRAINER_JOHTO_ROCKET_SCOUT, JohtoInvasion_Text_Scout, JohtoInvasion_Text_ScoutLost, JohtoInvasion_Text_Pair, JohtoInvasion_ScoutWon
+	end
+
+JohtoInvasion_ScoutWon::
+	setflag FLAG_TEMP_1
+	removeobject 2
+	release
+	end
+
+JohtoInvasion_Admin::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_lt VAR_0x402D, 3, JohtoInvasion_Done
+	goto_if_defeated TRAINER_JOHTO_ROCKET_ADMIN, JohtoInvasion_Done
+	goto_if_defeated TRAINER_JOHTO_ROCKET_SCOUT, JohtoInvasion_Challenge
+	msgbox JohtoInvasion_Text_Busy, MSGBOX_DEFAULT
+JohtoInvasion_Done:
+	release
+	end
+
+JohtoInvasion_Challenge::
+	trainerbattle_double TRAINER_JOHTO_ROCKET_ADMIN, JohtoInvasion_Text_Admin, JohtoInvasion_Text_AdminLost, JohtoInvasion_Text_Pair, JohtoInvasion_AdminWon
+	end
+
+JohtoInvasion_AdminWon::
+	setflag FLAG_TEMP_2
+	removeobject 3
+	msgbox JohtoInvasion_Text_Clear, MSGBOX_DEFAULT
+	release
+	end
+
+JohtoInvasion_Text_Alert::
+	.string "ROCKET took the east studio!\nUse the south stairs on 3F.$"
+
+JohtoInvasion_Text_Scout::
+	.string "No entry! Our boss is taking\nover the airwaves!$"
+
+JohtoInvasion_Text_ScoutLost::
+	.string "The boss is in the back!$"
+
+JohtoInvasion_Text_Busy::
+	.string "My lookout is by the stairs.\nGet past him first!$"
+
+JohtoInvasion_Text_Admin::
+	.string "You cut our relay. Now every\nradio will carry my orders!$"
+
+JohtoInvasion_Text_AdminLost::
+	.string "My microphone went dead!$"
+
+JohtoInvasion_Text_Clear::
+	.string "The east studio is secure.\nThe DJ is back on the air!$"
+
+JohtoInvasion_Text_Pair::
+	.string "Come back with two POKéMON\nready to fight!$"
