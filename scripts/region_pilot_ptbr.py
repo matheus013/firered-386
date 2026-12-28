@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Johto_EcruteakCity_SageOffice2_Text_Tip': 'Olhe para seu parceiro lá fora.\nApós o salto, aperte A para saudar!',
+    'Johto_EcruteakCity_SageOffice2_Text_Max': 'Amizade máxima! Olhe para seu\nparceiro e aperte A após o salto.\\pEle vai pular duas vezes!',
     'Johto_EcruteakCity_Theater_Text_Watch': 'Observe a dança! Conte os saltos\nda dançarina do meio.',
     'Johto_EcruteakCity_Theater_Text_Question': 'A dançarina do meio saltou\nduas vezes?',
     'Johto_EcruteakCity_Theater_Text_Hint': 'Olhe para o meio depois que as\noutras duas voltarem ao chão.',

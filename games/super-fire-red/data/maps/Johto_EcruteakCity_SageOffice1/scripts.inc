@@ -1,5 +1,10 @@
 Johto_EcruteakCity_SageOffice1_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, Johto_EcruteakCity_SageOffice1_RearDoor
 	.byte 0
+
+Johto_EcruteakCity_SageOffice1_RearDoor::
+	setmetatile 1, 1, 0x60, FALSE
+	end
 
 Johto_EcruteakCity_SageOffice1_Guide::
 	lock

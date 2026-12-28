@@ -65,6 +65,13 @@
       "elevation": 3,
       "dest_map": "MAP_JOHTO_ECRUTEAK_CITY",
       "dest_warp_id": "9"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_ECRUTEAK_CITY_SAGE_OFFICE_2",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

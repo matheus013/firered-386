@@ -45,7 +45,8 @@
     "gMapGroup_IndoorSevenIslandRoute",
     "gMapGroup_Hoenn",
     "gMapGroup_Johto",
-    "gMapGroup_HoennInteriors"
+    "gMapGroup_HoennInteriors",
+    "gMapGroup_JohtoInteriors"
   ],
   "gMapGroup_Link": [
     "BattleColosseum_2P",
@@ -1078,5 +1079,8 @@
     "Hoenn_Route111_OldLadysRestStop",
     "Hoenn_Route111_WinstrateFamilysHouse",
     "Hoenn_Route113_GlassWorkshop"
+  ],
+  "gMapGroup_JohtoInteriors": [
+    "Johto_EcruteakCity_SageOffice2"
   ]
 }
