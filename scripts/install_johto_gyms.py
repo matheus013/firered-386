@@ -9,6 +9,7 @@ import json
 import shutil
 import struct
 
+from install_johto_platforms import install as install_platforms
 from region_groups import JOHTO_ROOMS, register_map
 from region_tilesets import behavior_names, convert_attributes, words
 
@@ -149,6 +150,7 @@ def install(game, hns):
     write(data/'maps/map_groups.json', groups)
     write(data/'layouts/layouts.json', layouts)
     (data/'event_scripts.s').write_bytes(scripts.encode())
+    install_platforms(game)
 
 
 if __name__ == '__main__':
