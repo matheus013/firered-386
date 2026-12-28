@@ -6,6 +6,24 @@ Quando o ponto de partida é a rua, o teste atravessa portas e escadas
 pelos controles do jogo. A validação de saves antigos cobre um caso em
 Goldenrod. A campanha completa continua sem validação.
 
+## Lendários e esconderijos
+
+Na Burned Tower B1F, Raikou, Entei e Suicune aparecem em posições fixas no nível 65. No Normal, capture os três. No Hardcore ativo, vencer cada batalha também conta para liberar os próximos encontros, pois o trio divide uma única área de captura. A fuga não conclui o evento. Depois procure Ho-Oh no telhado da Bell Tower e Lugia nas Whirl Islands, ambos no nível 70.
+
+Depois da válvula na Seafloor Cavern, desça o Mt. Chimney por Jagged Pass e procure o registro de carga no primeiro andar da base Magma. Vá de Surf até a caverna a nordeste de Lilycove e procure o cientista na base Aqua. Os andares internos restantes e a campanha completa seguem pendentes.
+
+| Teste local no mGBA | Cobertura |
+|---|---|
+| test_johto_legends.py | Nove casos por idioma. Cinco capturas com Master Ball, duas condições de bloqueio, ausência após captura e fuga. Seleção de ações instrumentada. |
+| test_johto_legend_ko.py | Raikou derrotado nos dois modos, sem captura. Só o Hardcore registra a vitória na missão. |
+| test_jagged_pass.py | Oito percursos, incluindo cume → base Magma → Rota 112 e costa de Lilycove → cientista Aqua. |
+| test_hideout_logs.py | Sete casos por idioma, incluindo ordem, repetições, avanço de 11 para 12 e 13 e retomada após salvar na base Aqua. |
+| test_johto_retreats.py | Entrada, interação e saída no portão da Rota 40, Embedded Tower e sala de Giovanni em Tohjo Falls. O caminho ao norte para Trainer Hill segue fechado. |
+| test_story_hints.py | Dez estados por professor e idioma, com comparação das telas de diálogo. |
+| test_follower_corner.py | Lapras, Kabuto, Omanyte e Voltorb deslizam para os lados quando param. Cada um foi testado em uma orientação diferente. O teste confere 80 amostras por espécie e inclui Pikachu como controle. Continuam disponíveis 27 espécies com vistas direcionais. |
+
+A auditoria de IDs sobre `064ac5f0` não encontrou mapas antigos deslocados. A compilação sem os controles de teste iniciou por 900 quadros no mGBA. O uso estático foi de 249.652 bytes de EWRAM e 29.824 bytes de IWRAM.
+
 ## Cavernas de Johto
 
 Os três percursos começam em um ponto externo preparado pelo teste. O mGBA
@@ -31,7 +49,7 @@ Os novos andares cobrem a geografia. Ainda faltam eventos e encontros.
 
 Em Lake of Rage, fale com o senhor na margem sul para chamar o Gyarados vermelho de nível 65. A conversa é opcional, inclusive antes de concluir a missão da rádio. A captura encerra o evento. Fugir ou nocautear permite chamar novamente no modo normal. As regras de captura do Hardcore continuam valendo.
 
-Em Hoenn, depois dos confrontos no estaleiro, use a plataforma da estação na Rota 112. A viagem usa uma transição direta entre os dois interiores. No cume do Mt. Chimney, procure o pesquisador. A pista orienta a escolha no painel da sala 9 da Seafloor Cavern, sob a Rota 128. A solução rende um Shell Bell uma única vez. A ligação com Jagged Pass e as animações do vagão e da lava continuam pendentes.
+Em Hoenn, depois dos confrontos no estaleiro, use a plataforma da estação na Rota 112. A viagem usa uma transição direta entre os dois interiores. No cume do Mt. Chimney, procure o pesquisador. A pista orienta a escolha no painel da sala 9 da Seafloor Cavern, sob a Rota 128. A solução rende um Shell Bell uma única vez. O caminho ao sul leva a Jagged Pass. As animações do vagão e da lava continuam pendentes.
 
 As creches das Rotas 34 e 117 usam o serviço da Rota 5 de Kanto. A retirada imediata custa 100. O teste de transação selecionou Eevee pelo menu, verificou a retirada e confirmou o saldo final de 900 a partir de 1.000 em cada filial. Não foi testado deixar em uma região e retirar em outra.
 
@@ -132,7 +150,7 @@ O lote acrescenta 11 mapas e 54 saídas. Os scripts em `games/super-fire-red/scr
 
 `test_johto_island_save.py` gravou e recarregou em Slowpoke Well B2F, Mt. Mortar 2F e durante o Surf na Rota 41. Cada ponto teve uma etapa de gravação e uma de retomada após reiniciar.
 
-Os testes cobrem circulação. Faltam rotas alternativas entre escadas, eventos de história, NPCs, itens, encontros e a batalha de Lugia. A campanha completa segue sem validação.
+Os testes cobrem circulação. Faltam rotas alternativas entre escadas, eventos de história, NPCs, itens e encontros comuns. O teste de Lugia começa na câmara. A campanha completa segue sem validação.
 
 Os acompanhantes receberam 14 animações de nado e 13 de pulsação suave com duas poses. Os 64 casos de movimento no mGBA incluem curvas, interrupções e Surf na Rota 107.
 
