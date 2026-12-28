@@ -440,9 +440,9 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
 | Johto | 80 | 70 conexões direcionadas e 214 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
-| Hoenn | 96 | 114 conexões de borda, 12 de mergulho e 159 saídas. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
+| Hoenn | 108 | 114 conexões de borda, 12 de mergulho e 193 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 176 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+Os 188 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
 (26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
@@ -456,7 +456,7 @@ apenas em uma cópia descartável compilada, pois ele instrumenta o código.
 Falta percorrer as correntes até Slateport em uma sessão contínua.
 As novas áreas ainda precisam de encontros, treinadores e eventos.
 Faltam os edifícios de Sootopolis, Ever Grande, Mossdeep e Pacifidlog.
-A [Seafloor Cavern](map-audits/hoenn-seafloor.md) foi percorrida até a primeira sala e de volta.
+A [Seafloor Cavern](map-audits/hoenn-seafloor.md) foi percorrida da Rota 128 pelas nove salas e de volta em 396 comandos com Repel. Faltam os quebra-cabeças de pedras, eventos e encontros.
 
 ### Ever Grande e Victory Road
 
