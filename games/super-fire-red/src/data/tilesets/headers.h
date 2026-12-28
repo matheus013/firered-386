@@ -1934,3 +1934,25 @@ const struct Tileset gTileset_JohtoRadioRocket =
     .metatileAttributes = gMetatileAttributes_JohtoRadioRocket,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_JohtoPilotSafari =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoPilotSafari,
+    .palettes = gTilesetPalettes_JohtoPilotSafari,
+    .metatiles = gMetatiles_JohtoPilotSafari,
+    .metatileAttributes = gMetatileAttributes_JohtoPilotSafari,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoPilotSafariGate =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoPilotSafariGate,
+    .palettes = gTilesetPalettes_JohtoPilotSafariGate,
+    .metatiles = gMetatiles_JohtoPilotSafariGate,
+    .metatileAttributes = gMetatileAttributes_JohtoPilotSafariGate,
+    .callback = NULL,
+};

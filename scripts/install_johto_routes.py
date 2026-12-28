@@ -33,8 +33,8 @@ def append(path, symbol, code):
         write(path, text.rstrip() + '\n\n' + code + '\n')
 
 
-def reception_tiles(hns, game):
-    name, src, dst, _ = RECEPTION
+def reception_tiles(hns, game, spec=RECEPTION):
+    name, src, dst, _ = spec
     source, target = hns / 'data/tilesets' / src, game / 'data/tilesets' / dst
     (target / 'palettes').mkdir(parents=True, exist_ok=True)
     palettes = [f'palettes/{i:02}.pal' for i in range(13)]
@@ -61,7 +61,7 @@ def reception_tiles(hns, game):
 }};''')
 
 
-def extend_attributes(hns, game, layouts):
+def extend_attributes(hns, game, layouts, sets=SETS, rules=RULES):
     names = behavior_names(hns / 'include/constants/metatile_behaviors.h')
     used = {}
     for layout in layouts.values():
@@ -73,14 +73,14 @@ def extend_attributes(hns, game, layouts):
                 symbol = layout['primary_tileset' if tile < 640 else 'secondary_tileset']
                 used.setdefault(symbol, set()).add(tile if tile < 640 else tile - 640)
     for symbol, ids in used.items():
-        name, src, dst, _ = SETS[symbol]
+        name, src, dst, _ = sets[symbol]
         raw = (hns / 'data/tilesets' / src / 'metatile_attributes.bin').read_bytes()
         path = game / 'data/tilesets' / dst / 'metatile_attributes.bin'
         attrs = bytearray(path.read_bytes()) if path.exists() else bytearray(len(raw) * 2)
         for i in ids:
             value = struct.unpack_from('<H', raw, 2 * i)[0]
             behavior = value & 255
-            converted = convert_attributes(struct.pack('<H', value), {behavior: RULES[names[behavior]][0]})
+            converted = convert_attributes(struct.pack('<H', value), {behavior: rules[names[behavior]][0]})
             old = attrs[i * 4:i * 4 + 4]
             if any(old) and old != converted:
                 raise ValueError(f'Conflicting metatile {name} {i}')
@@ -106,9 +106,15 @@ def bind_doors(game):
 
 
 def install(hns, game):
-    source = {n: json.loads((hns / 'data/maps' / n / 'map.json').read_text(encoding='utf8')) for n in ROUTES + ANCHORS}
+    reception_tiles(hns, game)
+    bind_doors(game)
+    install_maps(hns, game, ROUTES, ANCHORS, SETS, 'gMapGroup_Johto')
+
+
+def install_maps(hns, game, routes, anchors, sets, group, section=None, rules=RULES):
+    source = {n: json.loads((hns / 'data/maps' / n / 'map.json').read_text(encoding='utf8')) for n in routes + anchors}
     layouts = {l['id']: l for l in json.loads((hns / 'data/layouts/layouts.json').read_text(encoding='utf8'))['layouts'] if 'id' in l}
-    incoming = {n: layouts[source[n]['layout']] for n in ROUTES}
+    incoming = {n: layouts[source[n]['layout']] for n in routes}
     groups_path = game / 'data/maps/map_groups.json'
     layouts_path = game / 'data/layouts/layouts.json'
     scripts_path = game / 'data/event_scripts.s'
@@ -117,10 +123,8 @@ def install(hns, game):
     paths = {n: game / f'data/maps/Johto_{n}/map.json' for n in source}
     maps = {n: json.loads(p.read_text(encoding='utf8')) for n, p in paths.items() if p.is_file()}
     ids = {m['id']: n for n, m in source.items()}
-    reception_tiles(hns, game)
-    extend_attributes(hns, game, incoming)
-    bind_doors(game)
-    for n in ROUTES:
+    extend_attributes(hns, game, incoming, sets, rules)
+    for n in routes:
         name, layout = 'Johto_' + n, incoming[n]
         layout_id = layout['id'].replace('LAYOUT_', 'LAYOUT_JOHTO_', 1)
         dest = game / 'data/layouts' / name
@@ -128,18 +132,20 @@ def install(hns, game):
         row = dict(id=layout_id, name=name + '_Layout', width=layout['width'], height=layout['height'],
                    border_width=2, border_height=2)
         for key in ('primary_tileset', 'secondary_tileset'):
-            row[key] = 'gTileset_' + SETS[layout[key]][0]
+            row[key] = 'gTileset_' + sets[layout[key]][0]
         for key, file in [('border_filepath', 'border.bin'), ('blockdata_filepath', 'map.bin')]:
             row[key] = f'data/layouts/{name}/{file}'
             shutil.copyfile(hns / layout[key], dest / file)
         if not any(l.get('id') == layout_id for l in installed['layouts']):
             installed['layouts'].append(row)
-        register_map(groups, 'gMapGroup_Johto', name)
+        register_map(groups, group, name)
         if n not in maps:
             m = dict(source[n], id=source[n]['id'].replace('MAP_', 'MAP_JOHTO_', 1),
                      name=name, layout=layout_id, music='MUS_ROUTE24' if n in ('Route28', 'ReceptionGate') else 'MUS_ROUTE11',
                      connections=None, object_events=[], warp_events=[], coord_events=[], bg_events=[], floor_number=0)
-            if n not in ('Route28', 'Route47', 'Route48'):
+            if section:
+                m.update(region_map_section=section, show_map_name=False)
+            elif n not in ('Route28', 'Route47', 'Route48'):
                 m['region_map_section'] = 'MAPSEC_ROUTE_28' if n == 'ReceptionGate' else 'MAPSEC_ROUTE_47'
             maps[n] = m
         paths[n].parent.mkdir(parents=True, exist_ok=True)

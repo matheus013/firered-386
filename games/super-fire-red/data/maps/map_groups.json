@@ -710,7 +710,15 @@
     "Hoenn_EverGrandeCity",
     "Hoenn_Underwater_SeafloorCavern",
     "Hoenn_SeafloorCavern_Entrance",
-    "Hoenn_SootopolisCity"
+    "Hoenn_SootopolisCity",
+    "Johto_SafariZoneGate",
+    "Johto_SafariZone_Enterance",
+    "Johto_SafariZone_Low_Mid",
+    "Johto_SafariZone_Low_Left",
+    "Johto_SafariZone_Low_Right",
+    "Johto_SafariZone_Top_Mid",
+    "Johto_SafariZone_Top_Left",
+    "Johto_SafariZone_Top_Right"
   ],
   "gMapGroup_Hoenn": [
     "Hoenn_LittlerootTown",
@@ -1150,6 +1158,15 @@
     "Johto_RocketHideout_B2F",
     "Johto_RocketHideout_B3F",
     "Johto_GoldenrodCity_RadioTower_4F",
-    "Johto_GoldenrodCity_RadioTower_5F"
+    "Johto_GoldenrodCity_RadioTower_5F",
+    "Johto_SafariZoneGate",
+    "Johto_SafariZoneGate_SafariZoneEntrance",
+    "Johto_SafariZone_Enterance",
+    "Johto_SafariZone_Low_Mid",
+    "Johto_SafariZone_Low_Left",
+    "Johto_SafariZone_Low_Right",
+    "Johto_SafariZone_Top_Mid",
+    "Johto_SafariZone_Top_Left",
+    "Johto_SafariZone_Top_Right"
   ]
 }

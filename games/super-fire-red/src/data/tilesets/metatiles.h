@@ -510,3 +510,9 @@ const u32 gMetatileAttributes_JohtoWhirlIslands[] = INCBIN_U32("data/tilesets/se
 
 const u16 gMetatiles_JohtoRadioRocket[] = INCBIN_U16("data/tilesets/secondary/johto_goldenrod_underground_rocket/metatiles.bin");
 const u32 gMetatileAttributes_JohtoRadioRocket[] = INCBIN_U32("data/tilesets/secondary/johto_goldenrod_underground_rocket/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoPilotSafari[] = INCBIN_U16("data/tilesets/secondary/johto_pilot_safari/metatiles.bin");
+const u32 gMetatileAttributes_JohtoPilotSafari[] = INCBIN_U32("data/tilesets/secondary/johto_pilot_safari/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoPilotSafariGate[] = INCBIN_U16("data/tilesets/secondary/johto_pilot_safari_gate/metatiles.bin");
+const u32 gMetatileAttributes_JohtoPilotSafariGate[] = INCBIN_U32("data/tilesets/secondary/johto_pilot_safari_gate/metatile_attributes.bin");
