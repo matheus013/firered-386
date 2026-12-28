@@ -16,7 +16,7 @@
       "layout": "LAYOUT_HOENN_RUSTBORO_CITY",
       "secondary": "gTileset_HoennPilotRustboro",
       "music": "MUS_VERMILLION",
-      "warps": 6
+      "warps": 9
     },
     "Hoenn_RustboroCity_PokemonCenter_1F": {
       "layout": "LAYOUT_POKEMON_CENTER_1F",
@@ -47,11 +47,8 @@
     ],
     "PetalburgWoods": [],
     "RustboroCity": [
-      "MAP_RUSTBORO_CITY_GYM",
       "MAP_RUSTBORO_CITY_FLAT1_1F",
       "MAP_RUSTBORO_CITY_POKEMON_SCHOOL",
-      "MAP_RUSTBORO_CITY_DEVON_CORP_1F",
-      "MAP_RUSTBORO_CITY_DEVON_CORP_1F",
       "MAP_RUSTBORO_CITY_FLAT2_1F"
     ]
   }

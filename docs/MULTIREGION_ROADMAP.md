@@ -440,9 +440,9 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
 | Johto | 80 | 70 conexões direcionadas e 214 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
-| Hoenn | 182 | 114 conexões de borda, 12 de mergulho e 423 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
+| Hoenn | 202 | 114 conexões de borda, 12 de mergulho e 558 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 262 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+Os 282 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
 (26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
@@ -495,7 +495,7 @@ em 298 comandos. Os testes usam início preparado e Repel. O [relatório de
 pixels](map-audits/hoenn-sky-pillar-pixels.json) inclui a nova praia.
 Faltam os encontros de história e a mecânica da bicicleta Mach.
 
-O grupo 43 permanece com 125 mapas e o grupo 45 tem 57 interiores.
+O grupo 43 permanece com 125 mapas e o grupo 45 tem 77 interiores.
 Os índices anteriores foram preservados. Não houve carregamento de save
 antigo. O script scripts/install_hoenn_houses.py converte 22 layouts com
 324 tiles secundários da referência local. A reinstalação dos lotes em
@@ -531,3 +531,12 @@ de uma posição inicial preparada. A corrida de controle passou com 506
 movimentos e Repel. A corrida com encontros ativos passou com 514 movimentos,
 9 batalhas de treinador e 13 selvagens. O teste usa uma equipe de nível 100
 e não mede o equilíbrio da campanha. Veja a [revisão visual](QUALIDADE_VISUAL.md).
+
+
+## Ginásios e prédios públicos de Hoenn
+
+Os oito ginásios têm interiores. Os seis desta etapa incluem dois andares em Lavaridge. No mGBA, test_early_gyms.py e test_western_gyms.py percorreram a entrada, a posição prevista para o líder e a saída em Rustboro, Dewford, Mauville, Petalburg, Fortree e Lavaridge. Os quatro interruptores de Mauville foram acionados. Faltam a escuridão de Dewford, as barreiras giratórias de Fortree, os efeitos de vapor e os bloqueios por batalha. Treinadores, líderes e balanceamento permanecem pendentes.
+
+A Devon tem três pisos. Os museus de Slateport e Lilycove têm dois cada. A loja de Lilycove tem cinco andares e terraço. O teste test_hoenn_landmarks.py passou em sete portas externas e nove pares de escadas com retorno no mGBA. Cada teste começa diante da passagem. Falta testar a caminhada contínua pelos prédios, as compras nos seis balcões do segundo ao quarto andar e implementar elevador, decorações, exposições e eventos da Devon.
+
+Os instaladores de 15 lotes externos preservaram a ordem das passagens. A [revisão de design](GAME_DESIGN_REVIEW.md) registra riscos das novas regiões, incluindo a cota de curas no Hardcore.

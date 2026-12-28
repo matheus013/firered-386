@@ -215,6 +215,27 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_LILYCOVE_CITY_POKEMON_TRAINER_FAN_CLUB",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_LILYCOVE_CITY_LILYCOVE_MUSEUM_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_LILYCOVE_CITY_LILYCOVE_MUSEUM_1F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 27,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_LILYCOVE_CITY_DEPARTMENT_STORE_1F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

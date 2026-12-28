@@ -1,0 +1,73 @@
+{
+  "id": "MAP_HOENN_MAUVILLE_CITY_GYM",
+  "name": "Hoenn_MauvilleCity_Gym",
+  "layout": "LAYOUT_HOENN_MAUVILLE_CITY_GYM",
+  "music": "MUS_GYM",
+  "region_map_section": "MAPSEC_MAUVILLE_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_MAUVILLE_CITY",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 5,
+      "y": 20,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_MAUVILLE_CITY",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "Hoenn_MauvilleCity_Gym_Switch1"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 12,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "Hoenn_MauvilleCity_Gym_Switch2"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "Hoenn_MauvilleCity_Gym_Switch3"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "Hoenn_MauvilleCity_Gym_Switch4"
+    }
+  ],
+  "bg_events": [],
+  "floor_number": 0
+}

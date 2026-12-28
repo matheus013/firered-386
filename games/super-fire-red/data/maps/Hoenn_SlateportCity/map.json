@@ -255,6 +255,20 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_SLATEPORT_CITY_NAME_RATERS_HOUSE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 30,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_SLATEPORT_CITY_OCEANIC_MUSEUM_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 31,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_SLATEPORT_CITY_OCEANIC_MUSEUM_1F",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

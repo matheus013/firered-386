@@ -27,10 +27,10 @@ def write(path, data):
     path.write_bytes((json.dumps(data, indent=2, ensure_ascii=False) + '\n').encode())
 
 
-def install_tiles(game, source, used):
+def install_tiles(game, source, used, *, secondary='generic_building', target_name='house', behaviors=BEHAVIORS):
     root = source / 'data/tilesets'
-    folder = root / 'secondary/generic_building'
-    target = game / 'data/tilesets/secondary/hoenn_pilot_house'
+    folder = root / 'secondary' / secondary
+    target = game / 'data/tilesets/secondary' / ('hoenn_pilot_' + target_name)
     old = (folder / 'metatiles.bin').read_bytes()
     attrs = words((folder / 'metatile_attributes.bin').read_bytes())
     names = behavior_names(source / 'include/constants/metatile_behaviors.h')
@@ -58,7 +58,7 @@ def install_tiles(game, source, used):
         pairs.append((part, packed))
         meta.extend(packed)
         kind = attrs[i] & 255
-        attributes.extend(convert_attributes(struct.pack('<H', attrs[i]), {kind: BEHAVIORS[names[kind]]}))
+        attributes.extend(convert_attributes(struct.pack('<H', attrs[i]), {kind: behaviors[names[kind]]}))
     for before, after in pairs:
         for a,b in zip(words(before), words(after), strict=True):
             if rendered_entry(a, primary, src, 512, old_pal) != rendered_entry(b, dst_primary, sheet, 640, new_pal):

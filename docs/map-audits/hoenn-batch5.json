@@ -10,7 +10,7 @@
       "layout": "LAYOUT_HOENN_SLATEPORT_CITY",
       "secondary": "gTileset_HoennPilotSlateport",
       "music": "MUS_VERMILLION",
-      "warps": 4
+      "warps": 6
     },
     "Hoenn_SlateportCity_PokemonCenter_1F": {
       "layout": "LAYOUT_POKEMON_CENTER_1F",
@@ -44,8 +44,6 @@
       "MAP_SLATEPORT_CITY_STERNS_SHIPYARD_1F",
       "MAP_SLATEPORT_CITY_BATTLE_TENT_LOBBY",
       "MAP_SLATEPORT_CITY_POKEMON_FAN_CLUB",
-      "MAP_SLATEPORT_CITY_OCEANIC_MUSEUM_1F",
-      "MAP_SLATEPORT_CITY_OCEANIC_MUSEUM_1F",
       "MAP_SLATEPORT_CITY_HARBOR",
       "MAP_SLATEPORT_CITY_HARBOR"
     ]

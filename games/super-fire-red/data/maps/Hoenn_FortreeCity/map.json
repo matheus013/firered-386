@@ -166,6 +166,13 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_FORTREE_CITY_HOUSE5",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_FORTREE_CITY_GYM",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

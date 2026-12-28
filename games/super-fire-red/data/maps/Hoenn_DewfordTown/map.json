@@ -82,6 +82,13 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_DEWFORD_TOWN_HOUSE2",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_DEWFORD_TOWN_GYM",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

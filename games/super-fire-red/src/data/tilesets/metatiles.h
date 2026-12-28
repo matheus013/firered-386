@@ -360,3 +360,33 @@ const u32 gMetatileAttributes_HoennPilotMossdeepGym[] = INCBIN_U32("data/tileset
 
 const u16 gMetatiles_HoennPilotSootopolisGym[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sootopolis_gym/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotSootopolisGym[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_sootopolis_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotRustboroGym[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_rustboro_gym/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotRustboroGym[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_rustboro_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotDewfordGym[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_dewford_gym/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotDewfordGym[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_dewford_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotMauvilleGym[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_mauville_gym/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotMauvilleGym[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_mauville_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotPetalburgGym[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_petalburg_gym/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotPetalburgGym[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_petalburg_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotLavaridgeGym[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_lavaridge_gym/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotLavaridgeGym[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_lavaridge_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotFortreeGym[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_fortree_gym/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotFortreeGym[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_fortree_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotDevon[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_devon/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotDevon[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_devon/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotOceanicMuseum[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_oceanic_museum/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotOceanicMuseum[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_oceanic_museum/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotLilycoveMuseum[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_lilycove_museum/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotLilycoveMuseum[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_lilycove_museum/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotDepartmentStore[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_department_store/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotDepartmentStore[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_department_store/metatile_attributes.bin");

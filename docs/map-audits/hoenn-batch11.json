@@ -10,7 +10,7 @@
       "layout": "LAYOUT_HOENN_FORTREE_CITY",
       "secondary": "gTileset_HoennPilotFortree",
       "music": "MUS_PALLET",
-      "warps": 8
+      "warps": 9
     },
     "Hoenn_FortreeCity_PokemonCenter_1F": {
       "layout": "LAYOUT_POKEMON_CENTER_1F",
@@ -37,8 +37,6 @@
       "MAP_ROUTE119_WEATHER_INSTITUTE_1F",
       "MAP_ROUTE119_HOUSE"
     ],
-    "FortreeCity": [
-      "MAP_FORTREE_CITY_GYM"
-    ]
+    "FortreeCity": []
   }
 }

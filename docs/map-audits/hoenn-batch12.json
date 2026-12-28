@@ -16,7 +16,7 @@
       "layout": "LAYOUT_HOENN_LILYCOVE_CITY",
       "secondary": "gTileset_HoennPilotLilycove",
       "music": "MUS_VERMILLION",
-      "warps": 7
+      "warps": 10
     },
     "Hoenn_LilycoveCity_PokemonCenter_1F": {
       "layout": "LAYOUT_POKEMON_CENTER_1F",
@@ -32,13 +32,10 @@
       "MAP_ROUTE121_SAFARI_ZONE_ENTRANCE"
     ],
     "LilycoveCity": [
-      "MAP_LILYCOVE_CITY_DEPARTMENT_STORE_1F",
       "MAP_LILYCOVE_CITY_COVE_LILY_MOTEL_1F",
-      "MAP_LILYCOVE_CITY_LILYCOVE_MUSEUM_1F",
       "MAP_LILYCOVE_CITY_CONTEST_LOBBY",
       "MAP_AQUA_HIDEOUT_1F",
-      "MAP_LILYCOVE_CITY_HARBOR",
-      "MAP_LILYCOVE_CITY_LILYCOVE_MUSEUM_1F"
+      "MAP_LILYCOVE_CITY_HARBOR"
     ]
   }
 }
