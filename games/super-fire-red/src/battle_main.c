@@ -1,4 +1,5 @@
 #include "global.h"
+#include "alpha_battle.h"
 #include "game_settings.h"
 #include "nuzlocke.h"
 #include "gflib.h"
@@ -2214,9 +2215,48 @@ void BeginBattleIntroDummy(void)
 
 }
 
+static EWRAM_DATA u16 sAlphaBaseHp = 0;
+
+bool8 IsHordeGuardActive(void)
+{
+    return gAlphaEncounter == ALPHA_HORDE
+        && gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)] != HORDE_LEADER_SLOT;
+}
+
+// The enemy controller reads party data on entry and again at each switch.
+static void ApplyAlphaHp(void)
+{
+    struct Pokemon *mon = &gEnemyParty[gAlphaEncounter == ALPHA_HORDE ? HORDE_LEADER_SLOT : 0];
+    u32 quarters = 5;
+
+    sAlphaBaseHp = 0;
+    if (gAlphaEncounter == ALPHA_NONE || mon->maxHP <= 1 || !mon->hp)
+        return;
+
+    if (gAlphaEncounter == ALPHA_RAID || gAlphaEncounter == ALPHA_LEGENDARY_RAID)
+        quarters = gAlphaStars >= 3 ? 12 : gAlphaStars == 2 ? 10 : 8;
+    sAlphaBaseHp = mon->maxHP;
+    mon->maxHP = mon->maxHP * quarters / 4;
+    mon->hp = mon->hp * quarters / 4;
+}
+
+// Preserve the remaining fraction and never revive a defeated enemy.
+void RestoreAlphaHp(void)
+{
+    struct Pokemon *mon;
+    if (!sAlphaBaseHp)
+        return;
+    mon = &gEnemyParty[gAlphaEncounter == ALPHA_HORDE ? HORDE_LEADER_SLOT : 0];
+    if (mon->maxHP)
+        mon->hp = ((u32)mon->hp * sAlphaBaseHp + mon->maxHP - 1) / mon->maxHP;
+    mon->maxHP = sAlphaBaseHp;
+    sAlphaBaseHp = 0;
+}
+
 void BeginBattleIntro(void)
 {
     BattleStartClearSetData();
+    ApplyAlphaHp();
     Nuzlocke_OnBattleStart();
     // A missing second usable party member leaves an empty player flank.
     // Keep the opponent's double format without duplicating the player's only mon.
@@ -3978,6 +4018,7 @@ static void ReturnFromBattleToOverworld(void)
     }
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK) || !gReceivedRemoteLinkPlayers)
     {
+        RestoreAlphaHp();
         gSpecialVar_Result = gBattleOutcome;
         gMain.inBattle = FALSE;
         gMain.callback1 = gPreBattleCallback1;

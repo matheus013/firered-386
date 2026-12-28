@@ -1,4 +1,9 @@
 #include "global.h"
+#include "alpha.h"
+#include "game_settings.h"
+
+extern const u8 EventScript_RaidOffer[];
+#include "random.h"
 #include "task.h"
 #include "help_system.h"
 #include "overworld.h"
@@ -244,6 +249,28 @@ void StartWildBattle(void)
         DoStandardWildBattle();
 }
 
+void StartLandWildBattle(void)
+{
+    if (!GetSafariZoneFlag()
+        && !CheckSilphScopeInPokemonTower(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
+        AlphaPrepareEncounter(Random() & 511);
+    if (gAlphaEncounter >= ALPHA_RAID)
+    {
+        gSpecialVar_0x8004 = gAlphaEncounter == ALPHA_LEGENDARY_RAID ? 4 : gAlphaStars;
+        gSpecialVar_0x8005 = GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR;
+        ScriptContext_SetupScript(EventScript_RaidOffer);
+        return;
+    }
+    StartWildBattle();
+}
+
+void DeclineRaid(void)
+{
+    gAlphaEncounter = ALPHA_NONE;
+    gAlphaStars = 0;
+    ZeroEnemyPartyMons();
+}
+
 static void DoStandardWildBattle(void)
 {
     LockPlayerFieldControls();
@@ -421,6 +448,8 @@ static void StartPokedudeBattle(void)
 
 static void CB2_EndWildBattle(void)
 {
+    gAlphaEncounter = ALPHA_NONE;
+    gAlphaStars = 0;
     CpuFill16(0, (void *)BG_PLTT, BG_PLTT_SIZE);
     ResetOamRange(0, 128);
     if (IsPlayerDefeated(gBattleOutcome) == TRUE)

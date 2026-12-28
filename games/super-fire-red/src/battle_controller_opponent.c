@@ -1,4 +1,5 @@
 #include "global.h"
+#include "alpha_battle.h"
 #include "gflib.h"
 #include "data.h"
 #include "m4a.h"
@@ -1411,7 +1412,14 @@ static void OpponentHandleChoosePokemon(void)
 {
     s32 chosenMonId;
 
-    if (*(gBattleStruct->AI_monToSwitchIntoId + (GetBattlerPosition(gActiveBattler) >> 1)) == PARTY_SIZE)
+    if (gAlphaEncounter == ALPHA_HORDE)
+    {
+        // Wild hordes use party order, not trainer matchup selection.
+        for (chosenMonId = 0; chosenMonId <= HORDE_LEADER_SLOT; chosenMonId++)
+            if (chosenMonId != gBattlerPartyIndexes[gActiveBattler] && gEnemyParty[chosenMonId].hp)
+                break;
+    }
+    else if (*(gBattleStruct->AI_monToSwitchIntoId + (GetBattlerPosition(gActiveBattler) >> 1)) == PARTY_SIZE)
     {
         chosenMonId = GetMostSuitableMonToSwitchInto();
 

@@ -1,4 +1,6 @@
 #include "global.h"
+#include "alpha.h"
+#include "game_settings.h"
 #include "localization.h"
 #include "gflib.h"
 #include "battle.h"
@@ -378,6 +380,16 @@ static const u8 sText_PkmnWatchingCarefully[] = _("{B_OPPONENT_MON1_NAME} is wat
 static const u8 sText_PkmnIsAngry[] = _("{B_OPPONENT_MON1_NAME} is angry!");
 static const u8 sText_PkmnIsEating[] = _("{B_OPPONENT_MON1_NAME} is eating!");
 static const u8 sText_OutOfSafariBalls[] = _("{PLAY_SE SE_DING_DONG}ANNOUNCER: You're out of\nSAFARI BALLS! Game over!\p");
+static const u8 sAlphaIntro[] = _("ALPHA {B_OPPONENT_MON1_NAME}!\p");
+static const u8 sHordeIntro[] = _("A horde appeared!\nCatch only the ALPHA.\p");
+static const u8 sHordeIntroPt[] = _("Uma horda apareceu!\nCapture apenas o ALPHA.\p");
+static const u8 sRaidOne[] = _("RAID 1 - {B_OPPONENT_MON1_NAME}!\p");
+static const u8 sRaidTwo[] = _("RAID 2 - {B_OPPONENT_MON1_NAME}!\p");
+static const u8 sRaidThree[] = _("RAID 3 - {B_OPPONENT_MON1_NAME}!\p");
+static const u8 sLegendRaid[] = _("LEGENDARY RAID!\n{B_OPPONENT_MON1_NAME}!\p");
+static const u8 sLegendRaidPt[] = _("RAID LENDÁRIA!\n{B_OPPONENT_MON1_NAME}!\p");
+static const u8 sHordeNext[] = _("HORDE - {B_OPPONENT_MON1_NAME}!\p");
+static const u8 sHordeNextPt[] = _("HORDA - {B_OPPONENT_MON1_NAME}!\p");
 static const u8 sText_WildPkmnAppeared[] = _("Wild {B_OPPONENT_MON1_NAME} appeared!\p");
 static const u8 sText_WildPkmnAppeared2[] = _("Wild {B_OPPONENT_MON1_NAME} appeared!\p");
 static const u8 sText_WildPkmnAppearedPause[] = _("Wild {B_OPPONENT_MON1_NAME} appeared!{PAUSE 127}");
@@ -1710,6 +1722,14 @@ void BufferStringBattle(u16 stringId)
                 stringPtr = sText_TwoWildPkmnAppeared;
             else if (gBattleTypeFlags & BATTLE_TYPE_OLD_MAN_TUTORIAL)
                 stringPtr = sText_WildPkmnAppearedPause;
+            else if (gAlphaEncounter == ALPHA_LEGENDARY_RAID)
+                stringPtr = GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sLegendRaidPt : sLegendRaid;
+            else if (gAlphaEncounter == ALPHA_RAID)
+                stringPtr = gAlphaStars == 3 ? sRaidThree : gAlphaStars == 2 ? sRaidTwo : sRaidOne;
+            else if (gAlphaEncounter == ALPHA_HORDE)
+                stringPtr = GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sHordeIntroPt : sHordeIntro;
+            else if (gAlphaEncounter == ALPHA_SOLO)
+                stringPtr = sAlphaIntro;
             else
                 stringPtr = sText_WildPkmnAppeared;
         }
@@ -1780,7 +1800,14 @@ void BufferStringBattle(u16 stringId)
         }
         break;
     case STRINGID_SWITCHINMON: // switch-in msg
-        if (GetBattlerSide(gBattleScripting.battler) == B_SIDE_PLAYER)
+        if (gAlphaEncounter == ALPHA_HORDE && GetBattlerSide(gBattleScripting.battler) == B_SIDE_OPPONENT)
+        {
+            if (gBattlerPartyIndexes[gBattleScripting.battler] == 2)
+                stringPtr = sAlphaIntro;
+            else
+                stringPtr = GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sHordeNextPt : sHordeNext;
+        }
+        else if (GetBattlerSide(gBattleScripting.battler) == B_SIDE_PLAYER)
         {
             if (*(&gBattleStruct->hpScale) == 0 || gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
                 stringPtr = sText_GoPkmn2;

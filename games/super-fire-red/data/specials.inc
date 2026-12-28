@@ -463,4 +463,6 @@ gSpecials::
 	def_special IsJohtoSafariHabitat
 	def_special CreateLakeOfRageGyarados
 	def_special Nuzlocke_IsActive
+	def_special StartWildBattle
+	def_special DeclineRaid
 gSpecialsEnd::
