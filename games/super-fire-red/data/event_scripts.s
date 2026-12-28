@@ -1843,6 +1843,8 @@ Text_TestMsg::
 	.include "data/maps/Hoenn_DesertRuins/scripts.inc"
 	.include "data/maps/Hoenn_IslandCave/scripts.inc"
 	.include "data/maps/Hoenn_AncientTomb/scripts.inc"
+	.include "data/maps/Hoenn_AlteringCave/scripts.inc"
+	.include "data/maps/Hoenn_ScorchedSlab/scripts.inc"
 	.include "data/maps/Hoenn_GraniteCave_1F/scripts.inc"
 	.include "data/maps/Hoenn_GraniteCave_B1F/scripts.inc"
 	.include "data/maps/Hoenn_GraniteCave_B2F/scripts.inc"

@@ -1,0 +1,29 @@
+{
+  "id": "MAP_HOENN_ALTERING_CAVE",
+  "name": "Hoenn_AlteringCave",
+  "layout": "LAYOUT_HOENN_ALTERING_CAVE",
+  "music": "MUS_VICTORY_ROAD",
+  "region_map_section": "MAPSEC_METEOR_FALLS2",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 18,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_ROUTE103",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "floor_number": 0
+}

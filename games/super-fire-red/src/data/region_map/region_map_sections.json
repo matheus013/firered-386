@@ -471,7 +471,12 @@
       "id": "MAPSEC_METEOR_FALLS"
     },
     {
-      "id": "MAPSEC_METEOR_FALLS2"
+      "id": "MAPSEC_METEOR_FALLS2",
+      "hoenn_name": "ALTERING CAVE",
+      "hoenn_x": 6,
+      "hoenn_y": 8,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
       "id": "MAPSEC_MT_PYRE"
@@ -553,7 +558,12 @@
       "id": "MAPSEC_UNDERWATER_SEALED_CHAMBER"
     },
     {
-      "id": "MAPSEC_SCORCHED_SLAB"
+      "id": "MAPSEC_SCORCHED_SLAB",
+      "hoenn_name": "SCORCHED SLAB",
+      "hoenn_x": 13,
+      "hoenn_y": 0,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
       "id": "MAPSEC_ISLAND_CAVE",

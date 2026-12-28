@@ -540,3 +540,6 @@ const u32 gMetatileAttributes_JohtoHall[] = INCBIN_U32("data/tilesets/primary/jo
 
 const u16 gMetatiles_JohtoHill[] = INCBIN_U16("data/tilesets/secondary/johto_hill/metatiles.bin");
 const u32 gMetatileAttributes_JohtoHill[] = INCBIN_U32("data/tilesets/secondary/johto_hill/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotSlab[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_slab/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotSlab[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_slab/metatile_attributes.bin");

@@ -2044,3 +2044,14 @@ const struct Tileset gTileset_JohtoHill =
     .metatileAttributes = gMetatileAttributes_JohtoHill,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotSlab =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotSlab,
+    .palettes = gTilesetPalettes_HoennPilotSlab,
+    .metatiles = gMetatiles_HoennPilotSlab,
+    .metatileAttributes = gMetatileAttributes_HoennPilotSlab,
+    .callback = NULL,
+};
