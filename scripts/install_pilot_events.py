@@ -15,6 +15,17 @@ import re
 
 import pilot_story
 
+# Persistent FireRed hidden-item offsets; all three Heart Scales need separate flags.
+COASTAL_HIDDEN = {
+    'FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY': (191, 'ITEM_RARE_CANDY'),
+    'FLAG_HIDDEN_ITEM_HOENN_ROUTE109_REVIVE': (192, 'ITEM_REVIVE'),
+    'FLAG_HIDDEN_ITEM_HOENN_ROUTE109_HEART_SCALE_1': (193, 'ITEM_HEART_SCALE'),
+    'FLAG_HIDDEN_ITEM_HOENN_ROUTE109_GREAT_BALL': (194, 'ITEM_GREAT_BALL'),
+    'FLAG_HIDDEN_ITEM_HOENN_ROUTE109_ETHER': (195, 'ITEM_ETHER'),
+    'FLAG_HIDDEN_ITEM_HOENN_ROUTE109_HEART_SCALE_2': (196, 'ITEM_HEART_SCALE'),
+    'FLAG_HIDDEN_ITEM_HOENN_ROUTE109_HEART_SCALE_3': (197, 'ITEM_HEART_SCALE'),
+}
+
 EMERALD, HNS = 'pokeemerald', 'HNS_modern'
 FLAG_POTION = 'FLAG_HIDE_JOHTO_ROUTE29_POTION'
 # FireRed sprite for each source sprite. Imported ones come from import_npc_sprite.py.
@@ -321,7 +332,13 @@ EVENTS = {
         14: ('gift', ('ITEM_SOFT_SAND', 'Route109_Text_YouCanHaveThis', 'Route109_Text_WereGoingToMakeBigCastle', False), 'Soft Sand'),
         15: ('npc', 'Route109_Text_LittleKidsDartAround', ''), 18: ('npc', 'Route109_Text_ZigzagoonPicksUpLitter', ''),
         9: ('itemflag', None, 'PP Up'), 22: ('itemflag', None, 'Potion')},
-        {0: ('sign', 'Route109_Text_SeashoreHouseSign'), 1: ('sign', 'Route109_Text_TrainerTipsSign')}),
+        {0: ('sign', 'Route109_Text_SeashoreHouseSign'), 1: ('sign', 'Route109_Text_TrainerTipsSign'),
+         2: ('hidden_item', 'FLAG_HIDDEN_ITEM_HOENN_ROUTE109_REVIVE'),
+         3: ('hidden_item', 'FLAG_HIDDEN_ITEM_HOENN_ROUTE109_HEART_SCALE_1'),
+         4: ('hidden_item', 'FLAG_HIDDEN_ITEM_HOENN_ROUTE109_GREAT_BALL'),
+         5: ('hidden_item', 'FLAG_HIDDEN_ITEM_HOENN_ROUTE109_ETHER'),
+         6: ('hidden_item', 'FLAG_HIDDEN_ITEM_HOENN_ROUTE109_HEART_SCALE_2'),
+         7: ('hidden_item', 'FLAG_HIDDEN_ITEM_HOENN_ROUTE109_HEART_SCALE_3')}),
     # Hoenn batch 8. Left out: the Magma grunts, berry trees, Lavaridge's rival, the Egg woman (gift with a story
     # flag), the hidden item and the closed buildings (cable car, Fiery Path, Jagged Pass, Gym, herb shop, house).
     'Route112': (EMERALD, {
@@ -1148,13 +1165,16 @@ def main():
     pilot_story.install_constants(g)
     text = flags.read_text(encoding='utf-8')
     # FireRed stores an eight-bit offset from FLAG_HIDDEN_ITEMS_START in each bg event.
-    candy_flag = 'FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY'
-    if f'#define {candy_flag} ' not in text:
-        unused = '#define FLAG_UNUSED_0x4A7               0x4A7 // Unused Flag'
-        if text.count(unused) != 1:
-            raise ValueError('Hidden item slot 191 is no longer available')
-        text = text.replace(unused, f'#define {candy_flag} (FLAG_HIDDEN_ITEMS_START + 191)')
-        flags.write_text(text, encoding='utf-8', newline='\n')
+    for alias, (slot, _) in COASTAL_HIDDEN.items():
+        definition = f'#define {alias} (FLAG_HIDDEN_ITEMS_START + {slot})'
+        if definition in text:
+            continue
+        value = f'0x{1000 + slot:X}'
+        unused = f'#define FLAG_UNUSED_{value}               {value} // Unused Flag'
+        if text.count(unused) != 1 or f'#define {alias} ' in text:
+            raise ValueError(f'Hidden item slot {slot} is no longer available')
+        text = text.replace(unused, definition)
+    flags.write_text(text, encoding='utf-8', newline='\n')
     added = ''.join(f'#define {alias} {real} // Region item (scripts/install_pilot_events.py)\n'
                     for _item, alias, real in ITEM_FLAGS.values() if f'#define {alias} ' not in text)
     if added:
@@ -1271,7 +1291,8 @@ def main():
         for index, (kind, label) in sorted(signs.items()):
             b = source_bgs[index]
             if kind == 'hidden_item':
-                if b['type'] != kind or b['item'] != 'ITEM_RARE_CANDY' or b['flag'] != 'FLAG_HIDDEN_ITEM_ROUTE_108_RARE_CANDY':
+                source_flag = label.replace('HOENN_ROUTE', 'ROUTE_')
+                if b['type'] != kind or b['item'] != COASTAL_HIDDEN[label][1] or b['flag'] != source_flag:
                     raise ValueError(f'Unexpected hidden item in {source_map} at index {index}')
                 event = dict(b, flag=label, quantity=1, underfoot=False)
                 bg_events.append(event)

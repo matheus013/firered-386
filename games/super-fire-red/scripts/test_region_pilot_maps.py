@@ -239,6 +239,7 @@ import struct as _struct
 LAYOUTS={l['id']:l for l in json.loads((game/'data/layouts/layouts.json').read_text())['layouts'] if 'id' in l}
 TALKS={}
 CANDY_CASES={}
+BEACH_CASES={}
 # Story state per case: (VAR_HOENN_STORY, VAR_HOENN_STARTER); default (0, 0). See scripts/pilot_story.py.
 STORY={11:(3,0)}
 JOHTO_STORY={}
@@ -292,10 +293,19 @@ for folder in sorted(list((game/'data/maps').glob('Hoenn_*'))+list((game/'data/m
  targets=[('object',i,o) for i,o in enumerate(objs)]+[('sign',i,b) for i,b in enumerate(bgs)]
  for kind,i,e in targets:
   if e.get('type')=='hidden_item':
-   assert e['flag']=='FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY', (folder.name,e)
-   spot=_spot(objs,cells,behavior,layout['width'],layout['height'],e['x'],e['y'],False,elevs,e['elevation'])
+   assert folder.name in ('Hoenn_Route108','Hoenn_Route109'), (folder.name,e)
+   # Background events require the actual elevation, unlike mobile objects.
+   exact=[blocked or z!=e['elevation'] for blocked,z in zip(cells,elevs)]
+   spot=_spot(objs,exact,behavior,layout['width'],layout['height'],e['x'],e['y'],False)
    assert spot, (folder.name,'unreachable hidden item',i)
    sx,sy,key=spot
+   if folder.name=='Hoenn_Route109':
+    # TALK does not use the two map-probe columns. Keep item and flag here.
+    # The player initially faces south. Pressing DOWN again walks onto the sand.
+    CASES.append((header['id'],sx,sy,e['item'],e['flag'],[('NONE' if key=='DOWN' else key,'TALK')],0))
+    BEACH_CASES[e['flag']]=len(CASES)
+    TALKS[len(CASES)]={'map':folder.name,'kind':'beach_item','index':i,'script':'EventScript_HiddenItemScript','what':'available','setup':0,'expected':None}
+    continue
    for state in ('available','collected'):
     CASES.append((header['id'],sx,sy,0,0,[(key,'TALK')],0))
     CANDY_CASES[state]=len(CASES)
@@ -782,6 +792,10 @@ static void PilotWalkCase(void)
     if (step->mode == 5 && sPilotPhase >= 5)
     {
         u8 *t = gPilotResult;
+        bool8 beach = gPilotSpawn[gPilotCase - 1][5] >= FLAG_HIDDEN_ITEM_HOENN_ROUTE109_REVIVE
+                   && gPilotSpawn[gPilotCase - 1][5] <= FLAG_HIDDEN_ITEM_HOENN_ROUTE109_HEART_SCALE_3;
+        if (beach && sPilotPhase == 5 && sPilotStepFrames == 1) gPilotKeys = 0;
+        if (beach && sPilotPhase == 5 && sPilotStepFrames == 3) gPilotShot = 2;
         if (sPilotPhase == 5 && sPilotStepFrames >= 4) { gPilotKeys = A_BUTTON; sPilotPhase = 6; sPilotStepFrames = 0; }
         else if (sPilotPhase == 6 && sPilotStepFrames >= 4) { gPilotKeys = 0; sPilotPhase = 7; sPilotStepFrames = 0; }
         else if (sPilotPhase == 7 && sPilotStepFrames == 60)
@@ -793,19 +807,26 @@ static void PilotWalkCase(void)
         }
         else if (sPilotPhase == 7 && sPilotStepFrames > 60)
         {
-            if (gPilotCase == CANDY_AVAILABLE_CASE && sPilotStepFrames < 180)
+            if ((gPilotCase == CANDY_AVAILABLE_CASE || beach) && sPilotStepFrames < 260)
             {
                 // Retake the same shot once the full pickup message is drawn.
-                if (sPilotStepFrames == 170) gPilotShot = 1;
+                if (sPilotStepFrames == 215) gPilotShot = 1;
                 return;
             }
             gPilotKeys = (sPilotStepFrames % 20) < 3 ? A_BUTTON : 0;
-            if (sPilotStepFrames >= ((gPilotSpawn[gPilotCase - 1][7] & 1) || gPilotCase == CANDY_AVAILABLE_CASE ? 900 : 420))  // wait for text and fanfare
+            if (sPilotStepFrames >= ((gPilotSpawn[gPilotCase - 1][7] & 1) || gPilotCase == CANDY_AVAILABLE_CASE || beach ? 900 : 420))  // wait for text and fanfare
             {
                 gPilotKeys = 0;
                 t[5] = GetMonData(&gPlayerParty[0], MON_DATA_HP) == GetMonData(&gPlayerParty[0], MON_DATA_MAX_HP);
                 t[6] = CheckBagHasItem(ITEM_POTION, 1);
                 t[7] = FlagGet(FLAG_HIDE_JOHTO_ROUTE29_POTION) | FlagGet(FLAG_HIDE_HOENN_ROUTE102_POTION) << 1 | FlagGet(FLAG_HIDE_JOHTO_ROUTE32_POTION) << 2;  // any region Potion ball
+                if (beach)
+                {
+                    u16 item = gPilotSpawn[gPilotCase - 1][4];
+                    t[6] = CheckBagHasItem(item, 1) + CheckBagHasItem(item, 2);
+                    t[7] = FlagGet(gPilotSpawn[gPilotCase - 1][5]);
+                    gPilotShot = 3;
+                }
                 if (gPilotCase == CANDY_AVAILABLE_CASE || gPilotCase == CANDY_COLLECTED_CASE)
                 {
                     t[6] = CheckBagHasItem(ITEM_RARE_CANDY, 1) + CheckBagHasItem(ITEM_RARE_CANDY, 2);
@@ -1474,6 +1495,9 @@ symbols={p[2]:p[0] for line in subprocess.check_output(['arm-none-eabi-nm','poke
 constants=dict(re.findall(r'#define (MAP_\w+|LAYOUT_\w+) +\(?(\d+[^)\n]*)',(test/'include/constants/maps.h').read_text()+(test/'include/constants/layouts.h').read_text()))
 runner=test/'region-pilot-smoke'
 subprocess.run(['gcc','-O2','-Wall','-Wextra',str(game/'scripts/region_pilot_smoke.c'),'-o',str(runner),'-lmgba','-lpng'],check=True)
+def verify_beach_item(row):
+ assert (row[4],row[6],row[7])==(1,1,1),('wrong beach pickup, quantity or flag',list(row[:8]))
+
 def verify_candy(state,row):
  available=int(state=='available')
  assert (row[4],row[6],row[7])==(available,available,1),(state,'wrong script, quantity or flag',list(row[:8]))
@@ -1485,16 +1509,17 @@ def verify_candy(state,row):
 
 if candy_only:
  observations={}
- for state,case in CANDY_CASES.items():
+ for state,case in {**CANDY_CASES,**BEACH_CASES}.items():
   cmd=[str(runner),str(test/'pokefirered.gba'),str(out/'map'),str(case),
        *['0x'+symbols[s] for s in ('gPilotCase','gPilotStage','gPilotResult','gPilotKeys','gPilotShot')],str(case),'1']
   log=subprocess.check_output(cmd,text=True,timeout=180)
   (out/f'{state}.log').write_text(log)
   row=bytes.fromhex(re.search(rf'case={case} stage=3 text=([0-9a-f]+)',log)[1])
-  verify_candy(state,row)
+  if state in BEACH_CASES: verify_beach_item(row)
+  else: verify_candy(state,row)
   observations[state]={'case':case,'result':row.hex()}
- (out/'results.json').write_text(json.dumps({'status':'passed','scope':'Route 108 hidden Rare Candy only','observations':observations},indent=2)+'\n')
- print('PASS: Route 108 Rare Candy saved and restored, repeat pickup blocked')
+ (out/'results.json').write_text(json.dumps({'status':'passed','scope':'Route 108 Rare Candy and Route 109 hidden items','observations':observations},indent=2)+'\n')
+ print('PASS: Route 108 Rare Candy saved and restored, repeat pickup blocked, Route 109 hidden items collected')
  raise SystemExit(0)
 emulator_output=run_cases([str(runner),str(test/'pokefirered.gba'),str(out/'map'),str(len(CASES)),
                        *['0x'+symbols[s] for s in ('gPilotCase','gPilotStage','gPilotResult','gPilotKeys','gPilotShot')]],
@@ -1664,6 +1689,10 @@ talked={'text':0,'item':0,'cuttree':0,'heal':0,'ptbr':0}
 for case,info in TALKS.items():
  row=rows[case];got=shown_text(row[8:128]).replace('’',"'")  # the apostrophe byte has two charmap names
  where=(info['map'],info['kind'],info['index'],info['setup'])
+ if info['kind']=='beach_item':
+  verify_beach_item(row)
+  talked['beach_item']=talked.get('beach_item',0)+1
+  continue
  if info['kind']=='hidden_item':
   verify_candy(info['what'],row)
   talked['hidden_item']=talked.get('hidden_item',0)+1

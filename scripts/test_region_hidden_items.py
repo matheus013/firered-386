@@ -11,6 +11,19 @@ FLAG = 'FLAG_HIDDEN_ITEM_HOENN_ROUTE108_RARE_CANDY'
 
 
 class HiddenItemTests(unittest.TestCase):
+    def test_route109_hidden_items_have_distinct_flags(self):
+        header = json.loads((GAME / 'data/maps/Hoenn_Route109/map.json').read_text())
+        items = [e for e in header['bg_events'] if e['type'] == 'hidden_item']
+        self.assertEqual([(e['x'], e['y'], e['item']) for e in items], [
+            (16, 23, 'ITEM_REVIVE'), (33, 5, 'ITEM_HEART_SCALE'), (9, 10, 'ITEM_GREAT_BALL'),
+            (28, 20, 'ITEM_ETHER'), (13, 16, 'ITEM_HEART_SCALE'), (8, 42, 'ITEM_HEART_SCALE')])
+        flags = (GAME / 'include/constants/flags.h').read_text(encoding='utf-8')
+        slots = re.findall(r'#define (\w+)\s+\(FLAG_HIDDEN_ITEMS_START \+\s*(\d+)\)', flags)
+        for index, event in enumerate(items, 192):
+            self.assertEqual([name for name, slot in slots if int(slot) == index], [event['flag']])
+            self.assertEqual((event['quantity'], event['underfoot']), (1, False))
+        self.assertEqual(len({event['flag'] for event in items}), 6)
+
     def test_candy_has_a_unique_persistent_flag(self):
         text = (GAME / 'include/constants/flags.h').read_text(encoding='utf-8')
         start = int(re.search(r'#define FLAG_HIDDEN_ITEMS_START\s+(\d+)', text)[1])

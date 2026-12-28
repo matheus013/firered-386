@@ -16,7 +16,7 @@ python3 scripts/test_region_hidden_items.py
 REGION_CANDY_ONLY=1 python3 -u games/super-fire-red/scripts/test_region_pilot_maps.py
 ```
 
-A opção executa somente os dois cenários do item, em uma cópia isolada. A
+A opção executa dois cenários da Route 108 e seis da Route 109 em uma cópia isolada. A
 saída fica em `games/super-fire-red/output/tests/region-candy/`. O arquivo
 `results.json` identifica os casos por nome, mesmo que a numeração mude.
 
@@ -44,3 +44,27 @@ de recuperar a mochila corretamente. A instrumentação passou a preparar a
 O teste usa as rotinas de gravação e carregamento no mesmo processo do mGBA.
 Ele não cobre reinicialização do emulador, transferência de arquivo entre
 dispositivos, navegação pelos menus ou viagem até a ilha.
+
+## Itens ocultos da Route 109
+
+O gerador reproduz os seis pontos do
+[mapa de referência de Emerald](https://github.com/pret/pokeemerald/blob/731ad5bfd6e6f265508d0efcca0ba42f9dcf5881/data/maps/Route109/map.json).
+Cada ponto possui uma flag própria, inclusive as três Heart Scales.
+
+| Caso | Item | Local | Flag |
+|---|---|---|---|
+| 429 | Revive | 16,23 | 0x4A8 |
+| 430 | Heart Scale | 33,5 | 0x4A9 |
+| 431 | Great Ball | 9,10 | 0x4AA |
+| 432 | Ether | 28,20 | 0x4AB |
+| 433 | Heart Scale | 13,16 | 0x4AC |
+| 434 | Heart Scale | 8,42 | 0x4AD |
+
+Os seis casos passaram no mGBA. Cada um começa em uma célula adjacente
+na mesma elevação, aciona o evento com A e confirma uma unidade do item e a
+flag de coleta. O teste de salvar e continuar permanece restrito à Route 108.
+As capturas do caso 430 mostram a praia antes da interação em
+`map-case430-step1.png`, a descoberta em `map-case430-step0.png` e o
+retorno à praia em `map-case430-step2.png`. Os arquivos ficam no diretório
+local de resultados indicado acima. A etapa 0 conserva a convenção da suíte
+para a captura de diálogo.
