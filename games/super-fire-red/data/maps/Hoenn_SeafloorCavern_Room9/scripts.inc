@@ -54,3 +54,31 @@ Seafloor_Text_Full::
 
 Seafloor_Text_Clear::
 	.string "The vent is clear. MT. CHIMNEY\nis safe again!$"
+
+HoennStone_KYOGRE::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	goto_if_lt VAR_HOENN_STORY, 15, HoennStone_Quiet
+	msgbox HoennStone_Text_KYOGRE, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, HoennStone_End
+	specialvar VAR_RESULT, IsPlayerPartyAndPokemonStorageFull
+	goto_if_eq VAR_RESULT, TRUE, HoennStone_Full
+	closemessage
+	special QuestLog_CutRecording
+	playmoncry SPECIES_KYOGRE, CRY_MODE_ENCOUNTER
+	waitmoncry
+	setwildbattle SPECIES_KYOGRE, 70
+	special StartLegendaryBattle
+	waitstate
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, HoennStone_KYOGRE_Done
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, HoennStone_Retry
+	specialvar VAR_RESULT, Nuzlocke_IsActive
+	goto_if_eq VAR_RESULT, FALSE, HoennStone_Retry
+HoennStone_KYOGRE_Done:
+	setflag FLAG_0x8F6
+	removeobject VAR_LAST_TALKED
+	goto HoennStone_End
+
+HoennStone_Text_KYOGRE::
+	.string "The stone hums like the tide.\nAwaken KYOGRE?$"
