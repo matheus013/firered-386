@@ -13,6 +13,40 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Hoenn_LilycoveCity_LilycoveMuseum_1F_FantasyPainting_Text': 'Uma torre surge do mar.\nUma fita verde gira ao redor.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_1F_BerryPainting_Text': 'Uma tigela de frutas. Uma\ndelas tem uma mordidinha.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_1F_OldPainting_Text': 'O porto ao amanhecer. Dois\nbarcos esperam a maré.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_1F_WomanPainting_Text': 'Uma pintora observa as ondas.\nSua tela ainda está em branco.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_1F_BirdSculpture_Text': 'As asas de latão polido\nrefletem a galeria.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_1F_GrassPokemonPainting_Text': 'Um par de olhos espreita\npor entre a grama pintada.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_1F_StoneTablet_Text': 'Na pedra há um mapa. A ROTA\n131 leva ao SKY PILLAR.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_1F_LegendaryPokemonPainting_Text': 'Duas sombras se encontram\nonde a terra toca o mar.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_1F_PokeBallSculpture_Text': 'Duas metades de pedra formam\num círculo perfeito.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_2F_CutePainting_Text': 'Um desenho em tons pastel de\npegadas miúdas na areia.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_2F_ToughPainting_Text': 'Um único soco rachou uma\nplaca de granito.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_2F_CoolPainting_Text': 'Um risco vermelho corta\no céu da noite.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_2F_BeautyPainting_Text': 'Uma cauda prateada brilha\nsob um véu de chuva.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_2F_SmartPainting_Text': 'Um labirinto de tinta. A saída\nse esconde na moldura.',
+    'Hoenn_LilycoveCity_LilycoveMuseum_2F_BirdSculpture_Text': 'As asas de latão polido\nrefletem a galeria.',
+    'Hoenn_SlateportCity_OceanicMuseum_1F_WhirlpoolExperiment_Text': 'Um redemoinho de espuma revela\na corrente em volta do recife.',
+    'Hoenn_SlateportCity_OceanicMuseum_1F_WaterfallExperiment_Text': 'Uma cachoeira em miniatura.\nA subida leva a EVER GRANDE.',
+    'Hoenn_SlateportCity_OceanicMuseum_1F_OceanSoilDisplay_Text': 'Esta faixa de rocha vulcânica\nveio da ROTA 126.',
+    'Hoenn_SlateportCity_OceanicMuseum_1F_BeachSandDisplay_Text': 'Pela lente, os grãos brancos\nparecem pedaços de conchas.',
+    'Hoenn_SlateportCity_OceanicMuseum_1F_OceanicMinifact1_Text': 'No mar, busque água escura.\nAlgumas áreas levam ao fundo.',
+    'Hoenn_SlateportCity_OceanicMuseum_1F_OceanicMinifact2_Text': 'Ao usar SURF em um ponto de\nmergulho, aperte A para descer.',
+    'Hoenn_SlateportCity_OceanicMuseum_1F_OceanicMinifact3_Text': 'Debaixo da água, aperte B para\nsubir onde houver uma abertura.',
+    'Hoenn_SlateportCity_OceanicMuseum_1F_FossilDisplay_Text': 'Um fóssil numa pedra cinza.\nA espiral gira para a esquerda.',
+    'Hoenn_SlateportCity_OceanicMuseum_1F_DepthMeasuringMachine_Text': 'O medidor cai de repente perto\ndo anel na ROTA 126.',
+    'Hoenn_SlateportCity_OceanicMuseum_2F_WaterQualitySample1_Text': 'Uma amostra de DEWFORD.\nGrãos de areia vão ao fundo.',
+    'Hoenn_SlateportCity_OceanicMuseum_2F_WaterQualitySample2_Text': 'Uma amostra de SLATEPORT.\nAlgas grudam no vidro.',
+    'Hoenn_SlateportCity_OceanicMuseum_2F_SubmersibleReplica_Text': 'Uma luzinha ilumina o caminho\naté uma caverna submersa.',
+    'Hoenn_SlateportCity_OceanicMuseum_2F_SubmarineReplica_Text': 'O modelo desce na ROTA 128\nperto de SEAFLOOR CAVERN.',
+    'Hoenn_SlateportCity_OceanicMuseum_2F_SSTidalReplica_Text': 'Um fio vermelho une DEWFORD\ne SLATEPORT pelo mar.',
+    'Hoenn_SlateportCity_OceanicMuseum_2F_SSAnneReplica_Text': 'Um navio em miniatura de KANTO.\nSeu porto fica em VERMILION.',
+    'Hoenn_SlateportCity_OceanicMuseum_2F_SurfaceSeawaterDisplay_Text': 'O tanque de cima brilha em\nazul. A luz ondula na tampa.',
+    'Hoenn_SlateportCity_OceanicMuseum_2F_DeepSeawaterDisplay_Text': 'Um desenho ensina a subir.\nAperte B numa abertura.',
+    'Hoenn_SlateportCity_OceanicMuseum_2F_HoennModel_Text': 'Encontre SOOTOPOLIS dentro\ndo anel na ROTA 126.',
+    'Hoenn_SlateportCity_OceanicMuseum_2F_PressureExperiment_Text': 'Um sino de vidro afunda.\nA bolha de ar nele encolhe.',
     'Johto_NewBarkTown_Text_RivalSeen': '… … … … … … … …' + P + 'Você ganhou um Pokémon no LABORATÓRIO.' + P + 'Que desperdício. Alguém tão fraco como você.' + P + '… … … … … … … …' + P + 'Não entende o que estou dizendo?' + P + 'Pois eu também tenho um bom Pokémon.' + P + 'Vou mostrar o que quero dizer!',
     'Johto_NewBarkTown_Text_SilverWin': 'Humph. Feliz por ter vencido?',
     'Johto_NewBarkTown_Text_RivalAfter': '… … … … … … … …' + P + 'Quer saber quem eu sou?' + P + 'Vou ser o maior Treinador Pokémon do mundo.',
@@ -1503,7 +1537,7 @@ def english(game=GAME):
     paths.append(game / 'data/maps/VermilionCity/text.inc')  # the SEAGALLOP sailor to the pilots
     for path in paths:
         text = path.read_text(encoding='utf-8')
-        for label, body in re.findall(r'^(\w+_Text_\w+)::\n((?:[ \t]*\.string "[^"]*"\n?)+)', text, re.M):
+        for label, body in re.findall(r'^(\w+_Text_\w+|\w+Museum_\dF_\w+_Text)::\n((?:[ \t]*\.string "[^"]*"\n?)+)', text, re.M):
             if path.parent.name == 'VermilionCity' and not label.startswith('VermilionCity_Text_RegionSailor'):
                 continue
             en = ''.join(re.findall(r'\.string "([^"]*)"', body)).replace('\\n', '\n')

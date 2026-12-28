@@ -15,6 +15,43 @@ RULES = dict(BEHAVIORS, MB_NON_ANIMATED_DOOR=0x60, MB_BLUEPRINT=0x93,
              MB_TRASH_CAN=0x9A, MB_SHOP_SHELF=0x82, MB_ANIMATED_DOOR=0)
 
 
+EXHIBITS = {
+    "WhirlpoolExperiment": "A swirl of foam traces the\ncurrent around a reef.",
+    "WaterfallExperiment": "A tiny waterfall. A label marks\nthe climb to EVER GRANDE.",
+    "OceanSoilDisplay": "This strip of volcanic rock\ncame from ROUTE 126.",
+    "BeachSandDisplay": "Under a lens, the white grains\nlook like broken shells.",
+    "OceanicMinifact1": "At sea, look for dark water.\nSome patches lead below.",
+    "OceanicMinifact2": "While surfing on a dive spot,\npress A to go underwater.",
+    "OceanicMinifact3": "Underwater, press B to rise\nat a surface opening.",
+    "FossilDisplay": "A fossil rests in gray stone.\nIts spiral winds to the left.",
+    "DepthMeasuringMachine": "The gauge drops sharply near\nthe ring on ROUTE 126.",
+    "WaterQualitySample1": "A sample from DEWFORD.\nTiny flecks of sand settle.",
+    "WaterQualitySample2": "A sample from SLATEPORT.\nSeaweed clings to the glass.",
+    "SubmersibleReplica": "A tiny lamp lights the path\nto a submerged cave.",
+    "SubmarineReplica": "The model dives at ROUTE 128\nnear SEAFLOOR CAVERN.",
+    "SSTidalReplica": "Red thread links DEWFORD\nand SLATEPORT by sea.",
+    "SSAnneReplica": "A model ship from KANTO.\nIts home port is VERMILION.",
+    "SurfaceSeawaterDisplay": "The top tank glows blue.\nLight ripples across the lid.",
+    "DeepSeawaterDisplay": "A diagram shows how to rise.\nPress B at an opening.",
+    "HoennModel": "Find SOOTOPOLIS inside\nthe ring on ROUTE 126.",
+    "PressureExperiment": "A glass bell sinks. The air\nbubble inside shrinks.",
+    "FantasyPainting": "A tower rises from the sea.\nA green ribbon circles it.",
+    "BerryPainting": "A bowl of berries. One has\na tiny bite missing.",
+    "OldPainting": "The harbor at dawn. Two\nboats wait for the tide.",
+    "WomanPainting": "A painter studies the waves.\nHer canvas is still blank.",
+    "BirdSculpture": "The wings are polished brass.\nThey mirror the gallery.",
+    "GrassPokemonPainting": "A pair of eyes peeks out\nfrom the painted grass.",
+    "StoneTablet": "The stone bears a map.\nROUTE 131 leads to SKY PILLAR.",
+    "LegendaryPokemonPainting": "Two shadows meet where\nthe land touches the sea.",
+    "PokeBallSculpture": "Two halves of carved stone\nmeet in a perfect circle.",
+    "CutePainting": "A pastel sketch of tiny\nfootprints in wet sand.",
+    "ToughPainting": "A single fist has cracked\na slab of granite.",
+    "CoolPainting": "A streak of red cuts across\nthe night sky.",
+    "BeautyPainting": "A silver tail glitters\nunder a veil of rain.",
+    "SmartPainting": "A maze of ink. The way out\nis hidden in the border."
+}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
@@ -90,6 +127,18 @@ def main():
             dest = data/f'maps/{name}/map.json'
             dest.parent.mkdir(exist_ok=True)
             content = f'{name}_MapScripts::\n\t.byte 0\n'
+            if secondary.endswith('_museum'):
+                printed = set()
+                for spot in h['bg_events']:
+                    key = spot['script'].rsplit('_', 1)[1]
+                    label = name+'_'+key
+                    header['bg_events'].append(dict(type='sign', x=spot['x'], y=spot['y'], elevation=0,
+                        player_facing_dir='BG_EVENT_PLAYER_FACING_ANY', script=label))
+                    if key not in printed:
+                        printed.add(key)
+                        caption = EXHIBITS[key].replace('\n', '\\n')
+                        content += (f'\n{label}::\n\tmsgbox {label}_Text, MSGBOX_SIGN\n\tend\n'
+                                    f'\n{label}_Text::\n\t.string "{caption}$"\n')
             if secondary == 'shop' and floor <= 5:
                 header['bg_events'].append(dict(type='sign', x=2, y=1, elevation=0,
                     player_facing_dir='BG_EVENT_PLAYER_FACING_ANY', script='LilycoveLift_Select'))
