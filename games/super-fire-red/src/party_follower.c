@@ -185,11 +185,36 @@ enum {
     MOTION_STRETCH,
     MOTION_LEAP,
     MOTION_SLITHER,
+    MOTION_SPLASH,
+    MOTION_SIDESTEP,
     FLIGHT_HOVER,
     FLIGHT_GLIDE,
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
+    [SPECIES_MAGIKARP] = MOTION_SPLASH,
+    [SPECIES_FEEBAS] = MOTION_SPLASH,
+    [SPECIES_GOLDEEN] = MOTION_SPLASH,
+    [SPECIES_SEAKING] = MOTION_SPLASH,
+    [SPECIES_REMORAID] = MOTION_SPLASH,
+    [SPECIES_CARVANHA] = MOTION_SPLASH,
+    [SPECIES_SHARPEDO] = MOTION_SPLASH,
+    [SPECIES_BARBOACH] = MOTION_SPLASH,
+    [SPECIES_WHISCASH] = MOTION_SPLASH,
+    [SPECIES_RELICANTH] = MOTION_SPLASH,
+    [SPECIES_LUVDISC] = MOTION_SPLASH,
+    [SPECIES_CHINCHOU] = MOTION_SPLASH,
+    [SPECIES_LANTURN] = MOTION_SPLASH,
+    [SPECIES_QWILFISH] = MOTION_SPLASH,
+    [SPECIES_KRABBY] = MOTION_SIDESTEP,
+    [SPECIES_KINGLER] = MOTION_SIDESTEP,
+    [SPECIES_CORPHISH] = MOTION_SIDESTEP,
+    [SPECIES_CRAWDAUNT] = MOTION_SIDESTEP,
+    [SPECIES_PARAS] = MOTION_SIDESTEP,
+    [SPECIES_PARASECT] = MOTION_SIDESTEP,
+    [SPECIES_SHUCKLE] = MOTION_SIDESTEP,
+    [SPECIES_SPINARAK] = MOTION_SIDESTEP,
+    [SPECIES_ARIADOS] = MOTION_SIDESTEP,
     [SPECIES_SPOINK] = MOTION_LEAP,
     [SPECIES_AZURILL] = MOTION_LEAP,
     [SPECIES_MARILL] = MOTION_LEAP,
@@ -514,6 +539,8 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
                                       0, 0, 1, 2, 3, 3, 2, 1, 0, 0};
     static const u8 sLeapDistance[] = {0, 0, 0, 1, 1, 2, 2, 3, 3, 3,
                                        3, 3, 3, 2, 2, 1, 1, 0, 0, 0};
+    static const u8 sSplash[] = {0, 0, 1, 2, 2, 3, 3, 2, 2, 1,
+                                 0, 0, 0, 1, 2, 2, 2, 1, 0, 0};
     static const u8 sCoil[] = {0, 1, 2, 3, 3, 3, 3, 2, 1, 0};
     u8 phase;
     s16 direction = sprite->oam.matrixNum ? -1 : 1;
@@ -528,6 +555,15 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
         *frame = sLeapHeight[phase] != 0;
         return;
     }
+    // Fish flick their tails at the peak of each splash.
+    if (motion == MOTION_SPLASH)
+    {
+        sprite->y -= sSplash[phase];
+        if (sSplash[phase] >= 2)
+            sprite->x += direction * (sSplash[phase] - 1);
+        *frame = sSplash[phase] != 0;
+        return;
+    }
     if (phase >= ARRAY_COUNT(sCoil))
     {
         phase -= ARRAY_COUNT(sCoil);
@@ -535,6 +571,12 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
             direction = -direction;
     }
     sprite->x += direction * sCoil[phase];
+    if (motion == MOTION_SIDESTEP)
+    {
+        // Alternate feet while the body stays close to the sand.
+        *frame = (phase >= 1 && phase <= 2) || (phase >= 5 && phase <= 6);
+        return;
+    }
     sprite->y -= phase >= 2 && phase <= 4;
     *frame = phase >= 2 && phase <= 6;
 }
@@ -618,7 +660,8 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         {
             if (motion == MOTION_TROT || motion == MOTION_STRETCH)
                 DrawPawIdle(sprite, motion, tick, &frame);
-            else if (motion == MOTION_LEAP || motion == MOTION_SLITHER)
+            else if (motion == MOTION_LEAP || motion == MOTION_SLITHER
+                     || motion == MOTION_SPLASH || motion == MOTION_SIDESTEP)
                 DrawGroundIdle(sprite, motion, tick, &frame);
             else
                 DrawStarterIdle(sprite, tick, &frame);

@@ -22,6 +22,11 @@ GROUND = {
     'slither': 'ekans arbok seviper dratini dragonair dunsparce caterpie weedle wurmple',
     'control': 'rattata',
 }
+SHORE = {
+    'splash': 'magikarp feebas goldeen seaking remoraid carvanha sharpedo barboach whiscash relicanth luvdisc chinchou lanturn qwilfish',
+    'sidestep': 'krabby kingler corphish crawdaunt paras parasect shuckle spinarak ariados',
+    'control': 'rattata',
+}
 TOWN = 'MAP_HOENN_DEWFORD_TOWN'
 ROUTE = 'MAP_HOENN_ROUTE107'
 PATH = [('RIGHT', 'POS', TOWN, 19, 11, 0), ('UP', 'POS', TOWN, 19, 10, 0),
@@ -98,6 +103,14 @@ def expected(family, tick, horizontal=False):
     frame = (tick // 16) % 2
     if not 28 <= tick < 68 or family == 'control':
         return 0, 0, frame, 1
+    if family == 'splash':
+        phase = (tick - 28) // 2
+        height = [0,0,1,2,2,3,3,2,2,1,0,0,0,1,2,2,2,1,0,0][phase]
+        return -max(0, height - 1), height, int(height > 0), 1
+    if family == 'sidestep':
+        phase = (tick - 28) // 2
+        distance = min(3, phase % 10, 9 - phase % 10)
+        return distance * (-1 if phase < 10 or horizontal else 1), 0, int(phase%10 in (1,2,5,6)), 1
     if family in ('leap', 'slither'):
         phase = (tick - 28) // 2
         if family == 'leap':
@@ -132,20 +145,21 @@ def main():
     parser.add_argument('--quick', action='store_true')
     motion = parser.add_mutually_exclusive_group()
     motion.add_argument('--paws', action='store_true', help='Use the trot and stretch groups')
+    motion.add_argument('--shore', action='store_true', help='Use the splash and sidestep groups')
     motion.add_argument('--ground', action='store_true', help='Use the leap and slither groups')
     parser.add_argument('--portraits', action='store_true', help='Capture icons in the open plaza instead of the beach')
     parser.add_argument('--turn', action='store_true', help='Approach from the east and interrupt the idle by walking')
     parser.add_argument('--horizontal', action='store_true', help='Check the second arc with the trainer directly east')
     args = parser.parse_args()
-    if args.turn and not (args.portraits and (args.paws or args.ground)):
-        parser.error('--turn requires --portraits and either --paws or --ground')
-    if args.horizontal and (not args.ground or not args.portraits or args.turn):
-        parser.error('--horizontal requires --ground --portraits without --turn')
+    if args.turn and not (args.portraits and (args.paws or args.ground or args.shore)):
+        parser.error('--turn requires --portraits and --paws, --shore or --ground')
+    if args.horizontal and (not (args.ground or args.shore) or not args.portraits or args.turn):
+        parser.error('--horizontal requires --ground or --shore with --portraits without --turn')
     build, out = args.build.resolve(), args.out.resolve()
     if build == journey.GAME or not (build/'pokefirered.elf').exists() or journey.ACTIVE:
         parser.error('Use a disposable build with DEWFORD_ACTIVE unset')
     out.mkdir(parents=True, exist_ok=True)
-    families = GROUND if args.ground else PAWS if args.paws else FAMILIES
+    families = SHORE if args.shore else GROUND if args.ground else PAWS if args.paws else FAMILIES
     cases = [(species, group) for group, names in families.items()
              for species in names.split()[:1 if args.quick else None]]
     count = len(cases)
@@ -165,6 +179,8 @@ def main():
             route.append(('RIGHT','POS',TOWN,6,6,0))
             count = 0
             probe += TURN
+    elif args.shore:
+        cases += [('feebas','splash'), ('paras','sidestep')]
     elif args.ground:
         cases += [('politoed','leap'), ('wurmple','slither')]
     elif args.paws:
