@@ -35,6 +35,7 @@ class RegionMarkers(unittest.TestCase):
     def test_section_positions(self):
         overlays = {
             'MAPSEC_PETALBURG_WOODS': ([0, 8, 1, 1], 'MAPSEC_ROUTE_104'),
+            'MAPSEC_GRANITE_CAVE': ([1, 13, 1, 1], 'MAPSEC_ROUTE_106'),
             'MAPSEC_RUSTURF_TUNNEL': ([2, 5, 1, 1], 'MAPSEC_ROUTE_116'),
             'MAPSEC_SKY_PILLAR': ([19, 10, 1, 1], 'MAPSEC_ROUTE_131'),
             'MAPSEC_CAVE_OF_ORIGIN': ([21, 7, 1, 1], 'MAPSEC_SOOTOPOLIS_CITY'),
@@ -120,6 +121,7 @@ static void check(int region,int section,int left,int top,int w,int h,int width,
         }
         int tile=GetPageMapSection(region,LAYER_MAP,cursor.y,cursor.x+scroll);
         if(section==MAPSEC_PETALBURG_WOODS) assert(tile==MAPSEC_ROUTE_104);
+        else if(section==MAPSEC_GRANITE_CAVE) assert(tile==MAPSEC_ROUTE_106);
         else if(section==MAPSEC_RUSTURF_TUNNEL) assert(tile==MAPSEC_ROUTE_116);
         else if(section==MAPSEC_SKY_PILLAR) assert(tile==MAPSEC_ROUTE_131);
         else if(section==MAPSEC_CAVE_OF_ORIGIN) assert(tile==MAPSEC_SOOTOPOLIS_CITY);

@@ -2,8 +2,8 @@
 
 ## Expansão de Super FireRed para Johto e Hoenn
 
-A branch `codex/firered-johto-hoenn` tem **371 mapas registrados**, incluindo
-129 em Johto e 242 em Hoenn. A contagem inclui interiores e as 57 rotas
+A branch `codex/firered-johto-hoenn` tem **384 mapas registrados**, incluindo
+138 em Johto e 246 em Hoenn. A contagem inclui interiores e as 57 rotas
 numeradas das duas regiões. As campanhas regionais continuam em desenvolvimento.
 Os testes usam cópias locais e a versão publicada permanece em separado.
 
@@ -11,16 +11,16 @@ Os testes usam cópias locais e a versão publicada permanece em separado.
 |---|---|---|
 | [Memória e mapas](docs/MULTIREGION_ROADMAP.md#capacidade-para-os-próximos-interiores) | 12.492 bytes de EWRAM estática livres. Os novos interiores de Johto usam o grupo 46. | A Ajuda requer um bloco temporário de 16 KiB no heap. Quatro casos de restauração no mGBA. |
 | [Serviços e interiores](docs/map-audits/region-interiors.md) | Devon, casa do Sr. Pokémon, lojas de Lilycove e Goldenrod, subterrâneo e teatro de Ecruteak | Compras, retornos e saves em locais específicos no mGBA. Faltam eventos de história. |
-| [Acompanhantes](docs/FOLLOWER_CORNER.md) | Movimentos por família, curvas, telhados e reação à amizade com A | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
-| [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.016 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
+| [Acompanhantes](docs/FOLLOWER_CORNER.md) | Saltos de peixes, passos laterais, curvas, telhados e reação à amizade com A | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
+| [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.052 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
 
 | Marco | Estado | Critério de conclusão |
 |---|---|---|
 | Fontes de mapas | Pesquisadas; arquivos reais conferidos | Selecionar origem, registrar créditos e dependências |
 | Inventário técnico | 518/957 mapas auditados; 13/100 IDs coincidentes | Classificar regiões e resolver dependências antes da importação |
 | Importação piloto | Pilotos e percurso contínuo inicial validados | Ampliar os testes à geografia e campanha completas |
-| Johto completa | 129 mapas, três torres compactas, subterrâneo de Goldenrod e interiores de cidades | Completar interiores, andares restantes, eventos e percurso |
-| Hoenn completa | 242 mapas, oito ginásios, Liga, portos e áreas subaquáticas | Completar áreas restantes, interiores, eventos e travessias aquáticas |
+| Johto completa | 138 mapas, oito ginásios com entrada e saída, saguão da estação, subterrâneo de Goldenrod e interiores de cidades | Completar interiores, andares restantes, eventos e percurso |
+| Hoenn completa | 246 mapas, Granite Cave, oito ginásios, Liga, portos e áreas subaquáticas | Completar áreas restantes, interiores, eventos e travessias aquáticas |
 | Integração multirregional | Balsa, mapas regionais, Fly, cura e save/Continue implementados | Ampliar cobertura das cidades, quest log e saves antigos |
 | Eventos e progressão | Histórias iniciais de Hoenn e Johto implementadas; May e Silver em duplas | Desafios completos e percurso de campanha sem bloqueios |
 

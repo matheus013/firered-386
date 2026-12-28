@@ -439,10 +439,10 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
-| Johto | 129 | 70 conexões direcionadas e 334 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
-| Hoenn | 242 | 114 conexões de borda, 12 de mergulho e 682 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
+| Johto | 138 | 70 conexões direcionadas e 352 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
+| Hoenn | 246 | 114 conexões de borda, 12 de mergulho e 700 saídas. [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 371 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+Os 384 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
 (26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
@@ -494,7 +494,7 @@ em 298 comandos. Os testes usam início preparado e Repel. O [relatório de
 pixels](map-audits/hoenn-sky-pillar-pixels.json) inclui a nova praia.
 Faltam os encontros de história e a mecânica da bicicleta Mach.
 
-O grupo 43 permanece com 125 mapas e o grupo 45 tem 117 interiores.
+O grupo 43 permanece com 125 mapas e o grupo 45 tem 121 interiores.
 Os índices anteriores foram preservados. Não houve carregamento de save
 antigo. O script scripts/install_hoenn_houses.py converte 22 layouts com
 324 tiles secundários da referência local. A reinstalação dos lotes em
@@ -551,7 +551,7 @@ O porto de Vermilion mostra os dois destinos após a Liga. Na Rota 30, a casa do
 O save usa três campos de oito bits com sinal em `struct WarpData`.
 Os IDs não negativos vão de 0 a 127. O teste `scripts/test_region_warp_graph.py`
 rejeita o primeiro índice fora da faixa. O grupo 46 recebeu a segunda sala dos sábios de
-Ecruteak e o salão de jogos de Goldenrod. Os instaladores usam
+Ecruteak, o salão de jogos e a estação de Goldenrod e os oito ginásios. Os instaladores usam
 `scripts/region_groups.py` para criar um grupo ao fim de `group_order`
 quando os 128 IDs de uma família se esgotam. Os mapas existentes mantêm
 seus números. O teste sintético registra 257 mapas e confere as duas
@@ -561,8 +561,8 @@ mudanças de grupo, a reinstalação e a recusa quando faltam IDs de grupo.
 |---|---:|---:|
 | 43 · Hoenn | 125 | 3 |
 | 44 · Johto | 127 | 1 |
-| 45 · Interiores de Hoenn | 117 | 11 |
-| 46 · Interiores de Johto | 2 | 126 |
+| 45 · Interiores de Hoenn | 121 | 7 |
+| 46 · Interiores de Johto | 11 | 117 |
 
 ### Memória e restauração da tela
 

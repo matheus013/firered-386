@@ -10,6 +10,9 @@ Goldenrod. A campanha completa continua sem validação.
 
 | Local | O que foi verificado | Limite |
 |---|---|---|
+| Ginásios de Johto | `test_johto_gyms.py` verifica entrada, passo adiante, retorno e saída nos oito prédios. | Azalea e Blackthorn precisam de plataformas móveis. Faltam puzzles, líderes e testes de percurso integral. |
+| Estação de Goldenrod | `test_goldenrod_station.py` percorre o saguão, conversa com os dois funcionários e volta à rua em EN e PT-BR. | Usa a planta do portão da Rota 35. Sem conexão ferroviária com Saffron. |
+| Granite Cave | `test_granite_cave.py` percorre os quatro mapas em 350 comandos da Rota 106 à sala de Steven e de volta, com 13 capturas. | Sem encontros no teste, evento de Steven ou piso quebrável. Escadas opcionais fora do percurso ainda precisam de testes. |
 | Devon em Rustboro | Cinco funcionários nos três andares. Quatro percursos desde a rua com 509 e 510 EVs nos dois idiomas. A segunda conversa não entrega a fita novamente. | Sem recarregar o save. A missão de entregas ainda falta. |
 | Casa do Sr. Pokémon | Oito visitas desde a Rota 30. Placa, diário e quatro faixas de amizade nos dois idiomas. | Sem missão do ovo. |
 | Loja de Lilycove | Dez balcões, diretório, elevador e duas máquinas de bebidas. 236 compras com retorno à rua. Cada idioma cobriu as 54 posições da lista nos dois modos e dez ofertas adicionais de Rare Candy no Hardcore. | O quinto andar vende doze tipos de papel de carta. As bases secretas e decorações estão pendentes. |
