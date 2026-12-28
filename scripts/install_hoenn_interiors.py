@@ -4,6 +4,10 @@ Inputs: staged tilesets from convert_hoenn_interiors.py, staged blocks from prep
 (.build/region-pilots/hoenn-interiors/<map>/) and the pokeemerald map headers. Terrain and warps
 only: Emerald object events, scripts and coord events are not imported.
 """
+if __package__:
+    from .region_groups import register_map
+else:
+    from region_groups import register_map
 import argparse
 import json
 from pathlib import Path
@@ -115,8 +119,7 @@ def main():
         if not (map_path.parent / 'scripts.inc').exists(): (map_path.parent / 'scripts.inc').write_text(
             f'@ Terrain-only pilot. Emerald story events are not imported.\n{name}_MapScripts::\n\t.byte 0\n',
             encoding='utf-8', newline='\n')
-        if name not in groups['gMapGroup_Hoenn']:
-            groups['gMapGroup_Hoenn'].append(name)
+        register_map(groups, 'gMapGroup_Hoenn', name)
         line = f'\t.include "data/maps/{name}/scripts.inc"\n'
         if line not in scripts:
             anchor = '\t.include "data/maps/Hoenn_Route101/scripts.inc"\n'

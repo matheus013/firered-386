@@ -1,6 +1,10 @@
 """Install Johto's optional homes, reusing the project's furnished interiors."""
 import argparse
 import json
+if __package__:
+    from .region_groups import register_map, JOHTO_ROOMS
+else:
+    from region_groups import register_map, JOHTO_ROOMS
 from pathlib import Path
 
 # Town, door, house, existing room, resident, dialogue and book text.
@@ -123,7 +127,6 @@ def main():
     parser.add_argument('--game', type=Path, default=Path('games/super-fire-red'))
     maps = parser.parse_args().game/'data/maps'
     groups = read(maps/'map_groups.json')
-    group = groups['gMapGroup_Johto']
     scripts = (maps.parent/'event_scripts.s').read_text(encoding='utf8')
     for town,x,y,suffix,room,resident,tip,note in HOMES:
         exterior = maps/f'Johto_{town}/map.json'
@@ -150,8 +153,7 @@ def main():
         (maps/name).mkdir(exist_ok=True)
         write(maps/name/'map.json',template)
         (maps/name/'scripts.inc').write_bytes(dialogue(name,tip,note).encode())
-        if name not in group:
-            group.append(name)
+        register_map(groups, JOHTO_ROOMS, name)
         include = f'\t.include "data/maps/{name}/scripts.inc"\n'
         if include not in scripts:
             anchor = [line for line in scripts.splitlines(True) if 'data/maps/Johto_' in line][-1]

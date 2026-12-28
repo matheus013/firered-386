@@ -9,6 +9,10 @@ warp indices renumbered everywhere. Terrain, warps, doors and tile animation onl
 
 Art by the HNS team and the tileset artists credited in docs/CREDITS.md. HNS_modern has no license file.
 """
+if __package__:
+    from .region_groups import register_map
+else:
+    from region_groups import register_map
 import argparse
 import hashlib
 import json
@@ -344,9 +348,8 @@ def main():
     known = {l.get('id') for l in fr_layouts['layouts']}
     groups_path = g / 'data/maps/map_groups.json'
     groups = json.loads(groups_path.read_text(encoding='utf-8'))
-    if 'gMapGroup_Johto' not in groups['group_order']:
-        groups['group_order'].append('gMapGroup_Johto')
-    groups['gMapGroup_Johto'] = groups.get('gMapGroup_Johto', []) + [target_map(m) for m in MAPS if target_map(m) not in groups.get('gMapGroup_Johto', [])]  # map numbers stay stable across batches
+    for m in MAPS:
+        register_map(groups, 'gMapGroup_Johto', target_map(m))
     scripts_path = g / 'data/event_scripts.s'
     scripts = scripts_path.read_text(encoding='utf-8')
     for m in MAPS:

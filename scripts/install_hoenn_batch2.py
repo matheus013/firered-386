@@ -12,6 +12,10 @@ Petalburg City gains its west link to Route 104.
 """
 import argparse
 import json
+if __package__:
+    from .region_groups import register_map, group_family
+else:
+    from region_groups import register_map, group_family
 from pathlib import Path
 import re
 import shutil
@@ -259,8 +263,7 @@ def main():
         write_json(mdir / 'map.json', header)
         if not (mdir / 'scripts.inc').exists():
             (mdir / 'scripts.inc').write_text(f'@ Hoenn batch {a.batch} (scripts/install_hoenn_batch2.py).\n{name}_MapScripts::\n\t.byte 0\n', encoding='utf-8', newline='\n')
-        if name not in groups[GROUP]:
-            groups[GROUP].append(name)
+        register_map(groups, GROUP, name)
         report['maps'][name] = {'layout': lid, 'secondary': secondary, 'music': music, 'warps': len(warps)}
 
     # Connections of every installed exterior, both directions from the Emerald headers.
@@ -324,8 +327,7 @@ def main():
                                         f'\tmap_script MAP_SCRIPT_ON_LOAD, {name}_OnLoad\n\tmap_script MAP_SCRIPT_ON_TRANSITION')
                 script += f'\n{name}_OnLoad::\n\tsetmetatile 1, 1, 0x2DE, FALSE\n\tend\n'
             (mdir / 'scripts.inc').write_text(script, encoding='utf-8', newline='\n')
-            if name not in groups[GROUP]:
-                groups[GROUP].append(name)
+            register_map(groups, GROUP, name)
             report['maps'][name] = {'layout': layout, **({'heal_location': heal_id} if center else {'items': items})}
         if heal_id not in {h['id'] for h in heals['heal_locations']}:
             heals['heal_locations'].append({'id': heal_id, 'map': ext_id, 'x': heal[0], 'y': heal[1],
@@ -376,7 +378,7 @@ def main():
     write_json(g / 'data/maps/map_groups.json', groups)
     es = g / 'data/event_scripts.s'
     t = es.read_text(encoding='utf-8')
-    for name in groups[GROUP]:
+    for name in (m for key in group_family(groups, GROUP) for m in groups[key]):
         line = f'\t.include "data/maps/{name}/scripts.inc"\n'
         if line not in t:
             last = max((l for l in t.splitlines(True) if l.startswith('\t.include "data/maps/Hoenn_')), key=t.index)

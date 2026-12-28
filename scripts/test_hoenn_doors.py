@@ -1,4 +1,8 @@
 """Ensure the secondary Hoenn group can be reattached without moving any exterior door."""
+if __package__:
+    from .region_groups import group_family
+else:
+    from region_groups import group_family
 import json
 from pathlib import Path
 import unittest
@@ -16,9 +20,9 @@ class InteriorDoors(unittest.TestCase):
         groups = json.loads((MAPS/'map_groups.json').read_text())
         self.assertEqual(groups['group_order'][45], 'gMapGroup_HoennInteriors')
         interiors = {json.loads((MAPS/name/'map.json').read_text())['id']
-                     for name in groups['gMapGroup_HoennInteriors']}
+                     for key in group_family(groups, 'gMapGroup_HoennInteriors') for name in groups[key]}
         doors = 0
-        for town in groups['gMapGroup_Hoenn']:
+        for town in (m for key in group_family(groups, 'gMapGroup_Hoenn') for m in groups[key]):
             original = json.loads((MAPS/town/'map.json').read_text())
             exits = original['warp_events']
             # The rear spring entrance also follows the original batch doors.

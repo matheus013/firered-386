@@ -12,6 +12,10 @@ Route 30 retains the separate entrance to Mr. Pokemon's house.
 """
 import argparse
 import json
+if __package__:
+    from .region_groups import register_map, group_family
+else:
+    from region_groups import register_map, group_family
 from pathlib import Path
 import re
 
@@ -151,8 +155,7 @@ def install_town(g, cfg, groups, report):
                       f'{name}_EventScript_Clerk::\n\tgoto_if_questlog EventScript_ReleaseEnd\n\tlock\n\tfaceplayer\n\tmessage Text_MayIHelpYou\n\twaitmessage\n'
                       f'\tpokemart {name}_Items\n\tmsgbox Text_PleaseComeAgain\n\trelease\n\tend\n\n\t.align 2\n{name}_Items::\n{items}\t.2byte ITEM_NONE\n\trelease\n\tend\n')
         (folder / 'scripts.inc').write_text(script, encoding='utf-8', newline='\n')
-        if name not in groups['gMapGroup_Johto']:
-            groups['gMapGroup_Johto'].append(name)
+        register_map(groups, 'gMapGroup_Johto', name)
         report['maps'][name] = {'layout': layout, 'npc': npc[0], **({'heal_location': heal_id} if center else {'items': cfg['mart']})}
 
     # Heal location in front of the Pokemon Center; respawn by the nurse.
@@ -206,7 +209,7 @@ def main():
     # event_scripts.s includes, after the last Johto map.
     es = g / 'data/event_scripts.s'
     t = es.read_text(encoding='utf-8')
-    for name in groups['gMapGroup_Johto']:
+    for name in (m for key in group_family(groups, 'gMapGroup_Johto') for m in groups[key]):
         line = f'\t.include "data/maps/{name}/scripts.inc"\n'
         if line not in t:
             last = max((l for l in t.splitlines(True) if l.startswith('\t.include "data/maps/Johto_')), key=t.index)

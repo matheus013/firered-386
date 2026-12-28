@@ -1,4 +1,8 @@
 """Shared installer for Hoenn public buildings with independent secondary tilesets."""
+if __package__:
+    from .region_groups import register_map
+else:
+    from region_groups import register_map
 from pathlib import Path
 import struct
 import re
@@ -27,7 +31,7 @@ def register(game, target):
     return 'gTileset_'+symbol
 
 
-def install_buildings(game, source, city, buildings, activities):
+def install_buildings(game, source, city, buildings, activities, *, layout_overrides=None):
     data = game/'data'
     groups = read(data/'maps/map_groups.json')
     layouts = read(data/'layouts/layouts.json')
@@ -37,6 +41,9 @@ def install_buildings(game, source, city, buildings, activities):
     old = read(source/f'data/maps/{city}/map.json')
     for secondary,target,keys in buildings:
         rooms = {key:read(source/f'data/maps/{city}_{key}/map.json') for key in keys}
+        for key, h in rooms.items():
+            if layout_overrides and key in layout_overrides:
+                h['layout'] = layout_overrides[key]
         fields = ('blockdata_filepath','border_filepath')
         used = {v&1023 for h in rooms.values() for k in fields
                 for v in words((source/ref[h['layout']][k]).read_bytes())}
@@ -48,7 +55,8 @@ def install_buildings(game, source, city, buildings, activities):
                               behaviors=dict(BEHAVIORS, MB_NON_ANIMATED_DOOR=0x60, MB_SHOP_SHELF=0x82,
                                              MB_TRASH_CAN=0x9A, MB_BLUEPRINT=0x93,
                                              MB_IMPASSABLE_EAST=0x30, MB_IMPASSABLE_WEST=0x31,
-                                             MB_INDOOR_ENCOUNTER=0))
+                                             MB_INDOOR_ENCOUNTER=0, MB_SLOT_MACHINE=0, MB_ROULETTE=0,
+                                             MB_PC=0x83, MB_ANIMATED_DOOR=0x69))
         symbol = register(game,target)
         for key,h in rooms.items():
             l = ref[h['layout']]
@@ -95,8 +103,7 @@ def install_buildings(game, source, city, buildings, activities):
             content = activities(key,area)
             write(folder/'map.json',area)
             (folder/'scripts.inc').write_bytes(content.encode())
-            if name not in groups[GROUP]:
-                groups[GROUP].append(name)
+            register_map(groups, GROUP, name)
             include = f'\t.include "data/maps/{name}/scripts.inc"\n'
             if include not in scripts:
                 anchor = [line for line in scripts.splitlines(True) if 'data/maps/Hoenn_' in line][-1]
@@ -133,9 +140,8 @@ def connect_shared_house(game,source,city,key,activities):
     (folder/'scripts.inc').write_bytes(content.encode())
     write(data/f'maps/Hoenn_{city}/map.json',town)
     groups = read(data/'maps/map_groups.json')
-    if name not in groups[GROUP]:
-        groups[GROUP].append(name)
-        write(data/'maps/map_groups.json',groups)
+    register_map(groups, GROUP, name)
+    write(data/'maps/map_groups.json',groups)
     p = data/'event_scripts.s'
     scripts = p.read_text(encoding='utf8')
     include = f'\t.include "data/maps/{name}/scripts.inc"\n'

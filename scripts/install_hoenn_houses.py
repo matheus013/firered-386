@@ -2,6 +2,10 @@
 import argparse
 import json
 import struct
+if __package__:
+    from .region_groups import register_map
+else:
+    from region_groups import register_map
 from pathlib import Path
 
 from PIL import Image
@@ -129,9 +133,6 @@ def main():
     if len(homes) != 52:
         raise ValueError('Unexpected number of houses')
     remap = install_tiles(game, source, used)
-    if GROUP not in groups['group_order']:
-        groups['group_order'].append(GROUP)
-        groups[GROUP] = []
     scripts = (data/'event_scripts.s').read_text(encoding='utf8')
     for town, h, l, door in homes:
         name = 'Hoenn_'+h['name']
@@ -172,8 +173,7 @@ def main():
         install_service(header)
         install_resident(header, script)
         write(dest, header)
-        if name not in groups[GROUP]:
-            groups[GROUP].append(name)
+        register_map(groups, GROUP, name)
         include = f'\t.include "data/maps/{name}/scripts.inc"\n'
         if include not in scripts:
             anchor = [line for line in scripts.splitlines(True) if 'data/maps/Hoenn_' in line][-1]

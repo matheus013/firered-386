@@ -1,5 +1,9 @@
 """Install public buildings from a local Emerald tree, preserving existing map indices."""
 import argparse
+if __package__:
+    from .region_groups import register_map
+else:
+    from region_groups import register_map
 from pathlib import Path
 import re
 import struct
@@ -269,8 +273,7 @@ def main():
             write(dest,header)
             script = dest.with_name('scripts.inc')
             script.write_bytes(content.encode())
-            if name not in groups[GROUP]:
-                groups[GROUP].append(name)
+            register_map(groups, GROUP, name)
             include = f'\t.include "data/maps/{name}/scripts.inc"\n'
             if include not in scripts:
                 anchor = [line for line in scripts.splitlines(True) if 'data/maps/Hoenn_' in line][-1]

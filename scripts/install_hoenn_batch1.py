@@ -8,6 +8,10 @@ interior doors keep their slots. The
 Route 103 warp to Altering Cave is dropped (FireRed's Altering Cave is on Six Island). Connections to
 maps outside the installed set are left out. Idempotent.
 """
+if __package__:
+    from .region_groups import group_family, register_map
+else:
+    from region_groups import group_family, register_map
 import argparse
 import json
 from pathlib import Path
@@ -82,8 +86,7 @@ def main():
             layouts['layouts'].append(entry)
 
     def add_to_group(name):
-        if name not in groups['gMapGroup_Hoenn']:
-            groups['gMapGroup_Hoenn'].append(name)
+        register_map(groups, 'gMapGroup_Hoenn', name)
 
     new_maps = []
     for src, (name, music, kept) in EXTERIORS.items():
@@ -205,7 +208,7 @@ def main():
     t = es.read_text(encoding='utf-8')
     anchor = '\t.include "data/maps/Hoenn_LittlerootTown_ProfessorBirchsLab/scripts.inc"\n'
     assert anchor in t
-    add = ''.join(f'\t.include "data/maps/{n}/scripts.inc"\n' for n in groups['gMapGroup_Hoenn'] if f'data/maps/{n}/scripts.inc' not in t)
+    add = ''.join(f'\t.include "data/maps/{n}/scripts.inc"\n' for key in group_family(groups, 'gMapGroup_Hoenn') for n in groups[key] if f'data/maps/{n}/scripts.inc' not in t)
     t = t.replace(anchor, anchor + add)
     es.write_text(t, encoding='utf-8', newline='\n')
     a.report.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')

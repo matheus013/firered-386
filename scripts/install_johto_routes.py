@@ -1,6 +1,10 @@
 """Append HNS Routes 28, 47, 48 and their entrances to an existing Johto pilot."""
 import argparse
 import json
+if __package__:
+    from .region_groups import register_map
+else:
+    from region_groups import register_map
 from pathlib import Path
 import shutil
 import struct
@@ -130,8 +134,7 @@ def install(hns, game):
             shutil.copyfile(hns / layout[key], dest / file)
         if not any(l.get('id') == layout_id for l in installed['layouts']):
             installed['layouts'].append(row)
-        if name not in groups['gMapGroup_Johto']:
-            groups['gMapGroup_Johto'].append(name)
+        register_map(groups, 'gMapGroup_Johto', name)
         if n not in maps:
             m = dict(source[n], id=source[n]['id'].replace('MAP_', 'MAP_JOHTO_', 1),
                      name=name, layout=layout_id, music='MUS_ROUTE24' if n in ('Route28', 'ReceptionGate') else 'MUS_ROUTE11',

@@ -1,4 +1,8 @@
 """Preserve the numeric door slots referenced by maps in the second Hoenn group."""
+if __package__:
+    from .region_groups import group_family
+else:
+    from region_groups import group_family
 import re
 
 
@@ -9,7 +13,7 @@ def is_spring_door(warp):
 
 def preserve_interior_warps(old, groups, warps, closed):
     destinations = {'MAP_' + re.sub(r'(?<=[a-z])(?=[A-Z])', '_', name).upper()
-                    for name in groups.get('gMapGroup_HoennInteriors', [])}
+                    for key in group_family(groups, 'gMapGroup_HoennInteriors') for name in groups[key]}
     for index, warp in enumerate(old['warp_events']):
         target = warp['dest_map']
         if target not in destinations and not is_spring_door(warp):
