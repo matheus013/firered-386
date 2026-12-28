@@ -3363,3 +3363,37 @@ const u16 gTilesetPalettes_JohtoBurnedTower[][16] = {
     INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/11.gbapal"),
     INCBIN_U16("data/tilesets/secondary/johto_burned_tower/palettes/12.gbapal"),
 };
+
+const u32 gTilesetTiles_JohtoPilotAlphOutside[] = INCBIN_U32("data/tilesets/secondary/johto_ruins_of_alph_outside/tiles.4bpp.lz");
+const u16 gTilesetPalettes_JohtoPilotAlphOutside[][16] = {
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_outside/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_outside/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_outside/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_outside/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_outside/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_outside/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_outside/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_outside/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_outside/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_outside/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_outside/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_outside/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_outside/palettes/12.gbapal"),
+};
+
+const u32 gTilesetTiles_JohtoPilotAlphBasement[] = INCBIN_U32("data/tilesets/secondary/johto_ruins_of_alph_b1_f/tiles.4bpp.lz");
+const u16 gTilesetPalettes_JohtoPilotAlphBasement[][16] = {
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/12.gbapal"),
+};

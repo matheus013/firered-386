@@ -1857,3 +1857,25 @@ const struct Tileset gTileset_JohtoBurnedTower =
     .metatileAttributes = gMetatileAttributes_JohtoBurnedTower,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_JohtoPilotAlphOutside =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoPilotAlphOutside,
+    .palettes = gTilesetPalettes_JohtoPilotAlphOutside,
+    .metatiles = gMetatiles_JohtoPilotAlphOutside,
+    .metatileAttributes = gMetatileAttributes_JohtoPilotAlphOutside,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoPilotAlphBasement =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoPilotAlphBasement,
+    .palettes = gTilesetPalettes_JohtoPilotAlphBasement,
+    .metatiles = gMetatiles_JohtoPilotAlphBasement,
+    .metatileAttributes = gMetatileAttributes_JohtoPilotAlphBasement,
+    .callback = NULL,
+};

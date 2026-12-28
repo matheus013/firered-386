@@ -28,6 +28,11 @@
       "map": "MAP_JOHTO_ROUTE37",
       "offset": 22,
       "direction": "up"
+    },
+    {
+      "map": "MAP_JOHTO_RUINS_OF_ALPH_OUTSIDE",
+      "offset": 36,
+      "direction": "down"
     }
   ],
   "object_events": [
@@ -95,6 +100,27 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_GATE_NATIONAL_PARK",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 56,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_GATE_RUINS_OF_ALPH_ROUTE36",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 55,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_GATE_RUINS_OF_ALPH_ROUTE36",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 57,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_GATE_RUINS_OF_ALPH_ROUTE36",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

@@ -7686,6 +7686,66 @@
       "blockdata_filepath": "data/layouts/Johto_BurnedTower_B1F/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_RUINS_OF_ALPH_OUTSIDE",
+      "name": "Johto_RuinsOfAlph_Outside_Layout",
+      "width": 46,
+      "height": 48,
+      "primary_tileset": "gTileset_JohtoPilotNorthEast",
+      "secondary_tileset": "gTileset_JohtoPilotAlphOutside",
+      "border_filepath": "data/layouts/Johto_RuinsOfAlph_Outside/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_RuinsOfAlph_Outside/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_GATE_RUINS_OF_ALPH_ROUTE32",
+      "name": "Johto_Gate_RuinsOfAlph_Route32_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotGateStandard",
+      "border_filepath": "data/layouts/Johto_Gate_RuinsOfAlph_Route32/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_Gate_RuinsOfAlph_Route32/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_GATE_RUINS_OF_ALPH_ROUTE36",
+      "name": "Johto_Gate_RuinsOfAlph_Route36_Layout",
+      "width": 15,
+      "height": 12,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotGateStandard",
+      "border_filepath": "data/layouts/Johto_Gate_RuinsOfAlph_Route36/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_Gate_RuinsOfAlph_Route36/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_RUINS_OF_ALPH_LAB",
+      "name": "Johto_RuinsOfAlph_Lab_Layout",
+      "width": 10,
+      "height": 9,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotHouseLab",
+      "border_filepath": "data/layouts/Johto_RuinsOfAlph_Lab/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_RuinsOfAlph_Lab/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_RUINS_OF_ALPH_B1F",
+      "name": "Johto_RuinsOfAlph_B1F_Layout",
+      "width": 29,
+      "height": 32,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotAlphBasement",
+      "border_filepath": "data/layouts/Johto_RuinsOfAlph_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_RuinsOfAlph_B1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }

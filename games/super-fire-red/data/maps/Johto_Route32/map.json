@@ -23,6 +23,11 @@
       "map": "MAP_JOHTO_ROUTE33",
       "offset": -1,
       "direction": "down"
+    },
+    {
+      "map": "MAP_JOHTO_RUINS_OF_ALPH_OUTSIDE",
+      "offset": -24,
+      "direction": "left"
     }
   ],
   "object_events": [
@@ -279,6 +284,13 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_ROUTE32_POKEMON_CENTER_1F",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_GATE_RUINS_OF_ALPH_ROUTE32",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

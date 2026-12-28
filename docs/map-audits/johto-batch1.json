@@ -206,9 +206,7 @@
         "y": 85
       },
       "world_map_flag": null,
-      "closed_doors": [
-        "Gate_RuinsOfAlph_Route32"
-      ]
+      "closed_doors": []
     },
     "AzaleaTown": {
       "heal_location": {

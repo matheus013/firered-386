@@ -751,6 +751,11 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_UnionCave_B2F/scripts.inc"
 	.include "data/maps/Johto_BurnedTower_1F/scripts.inc"
 	.include "data/maps/Johto_BurnedTower_B1F/scripts.inc"
+	.include "data/maps/Johto_RuinsOfAlph_Outside/scripts.inc"
+	.include "data/maps/Johto_Gate_RuinsOfAlph_Route32/scripts.inc"
+	.include "data/maps/Johto_Gate_RuinsOfAlph_Route36/scripts.inc"
+	.include "data/maps/Johto_RuinsOfAlph_Lab/scripts.inc"
+	.include "data/maps/Johto_RuinsOfAlph_B1F/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"
