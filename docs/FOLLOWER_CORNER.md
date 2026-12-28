@@ -257,3 +257,17 @@ python3 games/super-fire-red/scripts/test_follower_flight.py "$BUILD" /tmp/roof-
 python3 games/super-fire-red/scripts/test_follower_flight.py "$BUILD" /tmp/roof-after --reference /tmp/roof-before/emulator.log
 python3 games/super-fire-red/scripts/test_follower_flight.py "$BUILD" /tmp/roof-clear --plaza
 ~~~
+
+## Trote e alongamento dos quadrúpedes
+
+Onze espécies, entre elas Growlithe, Houndour e Absol, recuam com dois impulsos curtos. Outras dez, incluindo Eevee e suas cinco evoluções destas gerações, têm um alongamento mais demorado. Os dois gestos usam as poses do ícone sem trocar sua orientação e recuam até três pixels. O movimento ao retomar a caminhada descarta o deslocamento da pausa.
+
+Em Dewford, a opção --paws cobre 21 espécies e um controle com Rattata. Há 24 testes de Surf contando as interrupções de Absol e Delcatty. A combinação --paws --portraits --turn cobre as 21 espécies e o controle chegando pela direita. O jogador interrompe a animação após 55 amostras, e o teste mede o alinhamento do acompanhante durante a curva. Os passos 38 e 54 mostram o alongamento e o trote. O passo 80 mostra a caminhada retomada.
+
+~~~sh
+git show aa775f03:games/super-fire-red/src/party_follower.c > /tmp/paws-pre.c
+python3 games/super-fire-red/scripts/test_starter_motion.py "$BUILD" /tmp/paws-before --paws --quick --portraits --baseline /tmp/paws-pre.c
+python3 games/super-fire-red/scripts/test_starter_motion.py "$BUILD" /tmp/paws-after --paws --quick --portraits
+python3 games/super-fire-red/scripts/test_starter_motion.py "$BUILD" /tmp/paws-turn --paws --portraits --turn
+python3 games/super-fire-red/scripts/test_starter_motion.py "$BUILD" /tmp/paws-surf --paws
+~~~

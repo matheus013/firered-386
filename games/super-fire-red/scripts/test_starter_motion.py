@@ -1,4 +1,4 @@
-"""Probe starter icons through a turn, Surf, a map seam and dismount in mGBA."""
+"""Probe starter and quadruped icons through a turn, Surf, a map seam and dismount in mGBA."""
 import argparse
 import re
 from pathlib import Path
@@ -10,6 +10,11 @@ FAMILIES = {
     'grass': 'bulbasaur ivysaur venusaur chikorita bayleef meganium treecko grovyle sceptile',
     'fire': 'charmander charmeleon charizard cyndaquil quilava typhlosion torchic combusken blaziken',
     'water': 'squirtle wartortle blastoise totodile croconaw feraligatr mudkip marshtomp swampert',
+    'control': 'rattata',
+}
+PAWS = {
+    'trot': 'growlithe arcanine houndour houndoom poochyena mightyena zigzagoon linoone electrike manectric absol',
+    'stretch': 'eevee vaporeon jolteon flareon espeon umbreon vulpix ninetales skitty delcatty',
     'control': 'rattata',
 }
 TOWN = 'MAP_HOENN_DEWFORD_TOWN'
@@ -33,7 +38,7 @@ PROBE = """
             gPilotResult[24+i] = (((sprite->x - leader->x) & 7) << 5)
                                | (((22 - (sprite->y - leader->y)) & 7) << 2)
                                | (frame << 1) | (sprite->oam.matrixNum != 0);
-            if (i == 38 || i == 58 || i == 74)
+            if (i == 38 || i == 54 || i == 58 || i == 74)
                 gPilotShot = i + 1;
         }
         if (sprite->sLeaderX == MAP_OFFSET + 19 && sprite->sLeaderY == MAP_OFFSET + 11
@@ -44,6 +49,22 @@ PROBE = """
             gPilotResult[13] = sprite->y - leader->y + 16;
             gPilotResult[14] = frame;
         }
+    }
+"""
+
+TURN = """
+    if (remaining && sprite->sLeaderX == MAP_OFFSET + 6 && sprite->sLeaderY == MAP_OFFSET + 6)
+    {
+        extern u8 gPilotResult[];
+        extern volatile u32 gPilotShot;
+        struct Sprite *player = &gSprites[gPlayerAvatar.spriteId];
+        s16 lift = (remaining >= 9 && remaining <= 14);
+        // The first frame of the new stride must discard the unfinished pose.
+        if (sprite->x - player->x != remaining - 16 || sprite->y - player->y != 6 + remaining - lift
+            || sprite->x2 || sprite->y2)
+            gPilotResult[7] = 3;
+        gPilotResult[15]++;
+        if (remaining == 8) gPilotShot = 81;
     }
 """
 
@@ -72,6 +93,14 @@ def expected(family, tick):
     frame = (tick // 16) % 2
     if not 28 <= tick < 68 or family == 'control':
         return 0, 0, frame, 1
+    if family in ('trot', 'stretch'):
+        i = (tick - 28) // 2
+        x = [0,0,-1,-2,-2,-3,-3,-3,-3,-3,-3,-3,-3,-2,-2,-1,-1,0,0,0][i]
+        if family == 'trot':
+            y = [0,1,2,2,1,0,0,0,0,0,0,1,2,3,3,2,1,0,0,0][i]
+            return x, y, int(y > 0), 1
+        y = [0,0,0,1,1,2,2,2,2,1,1,0,0,0,1,1,1,0,0,0][i]
+        return x, y, int(3 <= i <= 10), 1
     phase = ((tick - 28) % 20) // 2
     sway = [0,1,2,2,2,2,2,1,1,0][phase] * (1 if tick < 48 else -1)
     if family == 'grass':
@@ -88,13 +117,18 @@ def main():
     parser.add_argument('out', type=Path)
     parser.add_argument('--baseline', type=Path, help='Path to the old party_follower.c')
     parser.add_argument('--quick', action='store_true')
+    parser.add_argument('--paws', action='store_true', help='Use the trot and stretch groups')
     parser.add_argument('--portraits', action='store_true', help='Capture icons in the open plaza instead of the beach')
+    parser.add_argument('--turn', action='store_true', help='Approach from the east and interrupt the idle by walking')
     args = parser.parse_args()
+    if args.turn and not (args.paws and args.portraits):
+        parser.error('--turn requires --paws --portraits')
     build, out = args.build.resolve(), args.out.resolve()
     if build == journey.GAME or not (build/'pokefirered.elf').exists() or journey.ACTIVE:
         parser.error('Use a disposable build with DEWFORD_ACTIVE unset')
     out.mkdir(parents=True, exist_ok=True)
-    cases = [(species, group) for group, names in FAMILIES.items()
+    families = PAWS if args.paws else FAMILIES
+    cases = [(species, group) for group, names in families.items()
              for species in names.split()[:1 if args.quick else None]]
     count = len(cases)
     route, origin, probe = PATH, (TOWN,18,11), PROBE
@@ -103,6 +137,14 @@ def main():
         route = [('RIGHT','POS',TOWN,5,7,0), ('UP','POS',TOWN,5,6,0)]
         probe = PROBE.replace('MAP_OFFSET + 19','MAP_OFFSET + 5').replace(
             'MAP_OFFSET + 10','MAP_OFFSET + 6').replace('MAP_OFFSET + 11','MAP_OFFSET + 7')
+        if args.turn:
+            origin = (TOWN,6,7)
+            route[0] = ('LEFT','POS',TOWN,5,7,0)
+            route.append(('RIGHT','POS',TOWN,6,6,0))
+            count = 0
+            probe += TURN
+    elif args.paws:
+        cases += [('absol','trot'), ('delcatty','stretch')]
     else:
         cases += [('treecko','grass'), ('torchic','fire'), ('mudkip','water')]
     party = ', '.join('SPECIES_'+sp.upper() for sp, _ in cases)
@@ -116,7 +158,7 @@ def main():
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook = journey.replace_once(journey.HOOK, anchor, CHECK_WATER + anchor)
     hook = journey.replace_once(hook, 'if (++sCoastIdle < 30) return;',
-        f'if (++sCoastIdle < (sCoastIndex == 2 ? (gPilotCase <= {count} ? 105 : 53) : 30)) return;')
+        f'if (++sCoastIdle < (sCoastIndex == 2 ? (gPilotCase <= {count} ? 105 : {60 if args.turn else 53}) : 30)) return;')
     with patch.object(journey,'HOOK',hook), patch.object(journey,'SETUP',setup):
         journey.instrument(build, route, origin)
     source = args.baseline or journey.GAME/'src/party_follower.c'
@@ -128,7 +170,9 @@ def main():
     for i, ((num, raw),(sp, group)) in enumerate(zip(records,cases),1):
         row = bytes.fromhex(raw)
         assert int(num) == i and row[:2] == bytes([len(route)+1,0]), (sp, list(row[:24]))
-        if args.portraits:
+        if args.turn:
+            assert row[4:8] == bytes([6,6,0,0]) and row[15] >= 14, (sp, list(row[:24]))
+        elif args.portraits:
             assert row[4:8] == bytes([5,6,0,0]), (sp, list(row[:24]))
         else:
             assert row[4:9] == bytes([18,11,0,0,3]), (sp, list(row[:24]))
@@ -137,6 +181,8 @@ def main():
         for tick,v in enumerate(row[24:24+row[23]]):
             actual = ((v>>5)+4)%8-4, (v>>2)&7, (v>>1)&1, v&1
             target = expected('control' if args.baseline else group, tick)
+            if args.turn:
+                target = -target[0], target[1], target[2], 0
             assert actual == target, (sp, tick, actual, target)
         print('PASS', i, sp, row[23], 'plaza samples' if args.portraits else 'samples, Surf, Route 107, return')
 

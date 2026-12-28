@@ -163,8 +163,36 @@ static u8 UpdateGreeting(struct Sprite *sprite, s16 remaining)
 
 // Select by sprite, not type. Grounded birds and two-legged runners keep
 // their walking animation. No extra palette, sprite or per-frame type lookup.
-enum { FLIGHT_NONE, FLIGHT_HOVER, FLIGHT_GLIDE, FLIGHT_FLUTTER };
-static const u8 sFlightMotion[] = {
+enum {
+    MOTION_NONE,
+    MOTION_TROT,
+    MOTION_STRETCH,
+    FLIGHT_HOVER,
+    FLIGHT_GLIDE,
+    FLIGHT_FLUTTER,
+};
+static const u8 sIconMotion[] = {
+    [SPECIES_GROWLITHE] = MOTION_TROT,
+    [SPECIES_ARCANINE] = MOTION_TROT,
+    [SPECIES_HOUNDOUR] = MOTION_TROT,
+    [SPECIES_HOUNDOOM] = MOTION_TROT,
+    [SPECIES_POOCHYENA] = MOTION_TROT,
+    [SPECIES_MIGHTYENA] = MOTION_TROT,
+    [SPECIES_ZIGZAGOON] = MOTION_TROT,
+    [SPECIES_LINOONE] = MOTION_TROT,
+    [SPECIES_ELECTRIKE] = MOTION_TROT,
+    [SPECIES_MANECTRIC] = MOTION_TROT,
+    [SPECIES_ABSOL] = MOTION_TROT,
+    [SPECIES_EEVEE] = MOTION_STRETCH,
+    [SPECIES_VAPOREON] = MOTION_STRETCH,
+    [SPECIES_JOLTEON] = MOTION_STRETCH,
+    [SPECIES_FLAREON] = MOTION_STRETCH,
+    [SPECIES_ESPEON] = MOTION_STRETCH,
+    [SPECIES_UMBREON] = MOTION_STRETCH,
+    [SPECIES_VULPIX] = MOTION_STRETCH,
+    [SPECIES_NINETALES] = MOTION_STRETCH,
+    [SPECIES_SKITTY] = MOTION_STRETCH,
+    [SPECIES_DELCATTY] = MOTION_STRETCH,
     [SPECIES_MAGNEMITE] = FLIGHT_HOVER,
     [SPECIES_MAGNETON] = FLIGHT_HOVER,
     [SPECIES_GASTLY] = FLIGHT_HOVER,
@@ -411,6 +439,34 @@ static void DrawStarterIdle(struct Sprite *sprite, u8 tick, u8 *frame)
     }
 }
 
+// Step away from the last horizontal facing to leave room around the player.
+// Use the two original icon poses. Do not flip the icon while backing up.
+static void DrawPawIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
+{
+    static const u8 sTrotLift[] = {0, 1, 2, 2, 1, 0, 0, 0, 0, 0,
+                                   0, 1, 2, 3, 3, 2, 1, 0, 0, 0};
+    static const u8 sStretchLift[] = {0, 0, 0, 1, 1, 2, 2, 2, 2, 1,
+                                      1, 0, 0, 0, 1, 1, 1, 0, 0, 0};
+    static const u8 sRetreat[] = {0, 0, 1, 2, 2, 3, 3, 3, 3, 3,
+                                  3, 3, 3, 2, 2, 1, 1, 0, 0, 0};
+    u8 phase;
+
+    if (tick < 28 || tick >= 68)
+        return;
+    phase = (tick - 28) >> 1;
+    sprite->x += sprite->oam.matrixNum ? -sRetreat[phase] : sRetreat[phase];
+    if (motion == MOTION_TROT)
+    {
+        sprite->y -= sTrotLift[phase];
+        *frame = sTrotLift[phase] != 0;
+    }
+    else
+    {
+        sprite->y -= sStretchLift[phase];
+        *frame = phase >= 3 && phase <= 10;
+    }
+}
+
 static void DrawFollower(struct Sprite *sprite, s16 remaining)
 {
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
@@ -418,8 +474,9 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     s16 dy = sprite->sLeaderY - sprite->sTrailY;
     u8 frame, tick = IdleTick(sprite);
     u8 greeting = UpdateGreeting(sprite, remaining);
-    u8 flight = !info && sprite->sIcon < ARRAY_COUNT(sFlightMotion)
-        ? sFlightMotion[sprite->sIcon] : FLIGHT_NONE;
+    u8 motion = !info && sprite->sIcon < ARRAY_COUNT(sIconMotion)
+        ? sIconMotion[sprite->sIcon] : MOTION_NONE;
+    u8 flight = motion >= FLIGHT_HOVER ? motion : MOTION_NONE;
     const void *tiles;
     u16 size;
 
@@ -487,7 +544,10 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         }
         else if (!greeting && !sprite->invisible)
         {
-            DrawStarterIdle(sprite, tick, &frame);
+            if (motion == MOTION_TROT || motion == MOTION_STRETCH)
+                DrawPawIdle(sprite, motion, tick, &frame);
+            else
+                DrawStarterIdle(sprite, tick, &frame);
         }
         tiles = GetMonIconTiles(sprite->sIcon, TRUE) + frame * ICON_BYTES;
         size = ICON_BYTES;
