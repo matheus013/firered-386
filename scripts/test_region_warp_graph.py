@@ -40,6 +40,9 @@ class RegionWarps(unittest.TestCase):
                 area = self.maps[key]
                 edges.update(w['dest_map'] for w in area['warp_events'])
                 edges.update(c['map'] for c in area['connections'] or [])
+                if key in ('MAP_HOENN_SLATEPORT_CITY_HARBOR', 'MAP_HOENN_FARAWAY_ISLAND_ENTRANCE'):
+                    ferry = (DATA/'maps'/area['name']/'scripts.inc').read_text(encoding='utf-8')
+                    edges.update(re.findall(r'^\s*warp (MAP_HOENN_\w+),', ferry, re.M))
                 # Alph drops are coordinate triggers, not warp events.
                 if key.startswith('MAP_JOHTO_RUINS_OF_ALPH_'):
                     scripts = (DATA / 'maps' / area['name'] / 'scripts.inc').read_text(encoding='utf-8')

@@ -543,3 +543,9 @@ const u32 gMetatileAttributes_JohtoHill[] = INCBIN_U32("data/tilesets/secondary/
 
 const u16 gMetatiles_HoennPilotSlab[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_slab/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotSlab[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_slab/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotFarawayentrance[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_farawayentrance/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotFarawayentrance[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_farawayentrance/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotFarawayinterior[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_farawayinterior/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotFarawayinterior[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_farawayinterior/metatile_attributes.bin");
