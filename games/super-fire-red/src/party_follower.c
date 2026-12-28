@@ -213,6 +213,8 @@ enum {
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
+    [SPECIES_RATTATA] = MOTION_SHUFFLE,
+    [SPECIES_UNOWN] = MOTION_SCAN,
     [SPECIES_LUGIA] = MOTION_SOAR,
     [SPECIES_HO_OH] = MOTION_SOAR,
     [SPECIES_AERODACTYL] = MOTION_SOAR,
@@ -1035,8 +1037,11 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     s16 dy = sprite->sLeaderY - sprite->sTrailY;
     u8 frame, tick = IdleTick(sprite);
     u8 greeting = UpdateGreeting(sprite, remaining);
-    u8 motion = !info && sprite->sIcon < ARRAY_COUNT(sIconMotion)
-        ? sIconMotion[sprite->sIcon] : MOTION_NONE;
+    // All letters share the motion, but keep the original icon for drawing.
+    u16 motionIcon = (sprite->sIcon >= SPECIES_UNOWN_B && sprite->sIcon <= SPECIES_UNOWN_QMARK)
+        ? SPECIES_UNOWN : sprite->sIcon;
+    u8 motion = !info && motionIcon < ARRAY_COUNT(sIconMotion)
+        ? sIconMotion[motionIcon] : MOTION_NONE;
     u8 flight = motion >= FLIGHT_HOVER ? motion : MOTION_NONE;
     const void *tiles;
     u16 size;

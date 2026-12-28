@@ -1,0 +1,26 @@
+"""Check motion routing, not the visual quality of each in-game frame."""
+from pathlib import Path
+import re
+import unittest
+
+GAME = Path(__file__).resolve().parents[1] / 'games/super-fire-red'
+
+
+class Followers(unittest.TestCase):
+    def test_every_species_has_one_motion_source(self):
+        constants = (GAME/'include/constants/species.h').read_text(encoding='utf-8')
+        ids = {key: int(value) for key, value in re.findall(
+            r'^#define SPECIES_(\w+)\s+(\d+)', constants, re.M)}
+        roster = {key for key, number in ids.items()
+                  if 0 < number < ids['EGG'] and not key.startswith('OLD_UNOWN')}
+        self.assertEqual(len(roster), 386)
+        source = (GAME/'src/party_follower.c').read_text(encoding='utf-8')
+        assigned = re.findall(r'\[SPECIES_(\w+)\]\s*=\s*(?:MOTION_|FLIGHT_|OBJ_EVENT_GFX_)', source)
+        families = re.findall(r'species >= SPECIES_(\w+) && species <= SPECIES_(\w+)', source)
+        for first, last in families:
+            assigned.extend(name for name in roster if ids[first] <= ids[name] <= ids[last])
+        self.assertCountEqual(assigned, roster)
+
+
+if __name__ == '__main__':
+    unittest.main()

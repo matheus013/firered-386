@@ -268,6 +268,8 @@ def main():
         'shore': (SHORE, [('feebas','splash'), ('paras','sidestep')]),
         'grove': (GROVE, [('roselia','sway'), ('mankey','jab')]),
         'hills': (HILLS, [('minun','scurry'), ('rhydon','stomp')]),
+        'alphabet': ({'scan': ' '.join(['unown'] * 28)}, []),
+        'glyphs': ({'scan': 'unown', 'shuffle': 'rattata'}, [('unown','scan'), ('rattata','shuffle')]),
         'summit': (SUMMIT, [('articuno','soar'), ('regice','heave'), ('bagon','shuffle')]),
         'sky': (SKY, [('flygon','breeze'), ('beldum','scan')]),
         'woodland': (WOODLAND, [('natu','perch'), ('scyther','feint')]),
@@ -294,7 +296,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     families, interrupts = profiles.get(args.profile, (FAMILIES, [
         ('treecko','grass'), ('torchic','fire'), ('mudkip','water')]))
-    cases = [(species, group) for group, names in families.items()
+    # Rattata, the recurring reference, now has a short two-step idle.
+    cases = [(species, 'shuffle' if group == 'control' else group) for group, names in families.items()
              for species in names.split()[:1 if args.quick else None]]
     count = len(cases)
     route, origin, probe = PATH, (TOWN,18,11), PROBE
@@ -323,6 +326,14 @@ def main():
     setup = setup.replace('    CalculatePlayerPartyCount();', '''
     CreateMon(&gPlayerParty[1], SPECIES_BLASTOISE, 100, 31, FALSE, 0, OT_ID_PLAYER_ID, 0);
     CalculatePlayerPartyCount();''').replace('SetMonData(&gPlayerParty[0], MON_DATA_MOVE1', 'SetMonData(&gPlayerParty[1], MON_DATA_MOVE1')
+    if args.profile == 'alphabet':
+        # Personality bits 0:1, 8:9 and 16:17 encode the first 28 icon variants.
+        setup = journey.replace_once(setup, '    u16 move = MOVE_SURF;', '''
+    u32 form = gPilotCase - 1;
+    u32 personality = (form & 3) | ((form & 12) << 6) | ((form & 48) << 12);
+    u16 move = MOVE_SURF;''')
+        setup = journey.replace_once(setup, 'species[gPilotCase-1], 100, 31, FALSE, 0',
+                                     'species[gPilotCase-1], 100, 31, TRUE, personality')
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook = journey.replace_once(journey.HOOK, anchor, CHECK_WATER + anchor)
     hook = journey.replace_once(hook, 'if (++sCoastIdle < 30) return;',
