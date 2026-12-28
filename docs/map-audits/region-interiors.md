@@ -27,6 +27,26 @@ Após o piloto de Johto, aplique `scripts/install_dragons_den.py`,
 a partir da raiz. A repetição dos três instaladores não alterou arquivos.
 Os novos andares cobrem a geografia. Ainda faltam eventos e encontros.
 
+## Safari, Mt. Silver e Equipe Rocket
+
+O lote acrescenta 21 mapas, 36 saídas e 20 conexões direcionadas. Os testes de percurso no mGBA usaram partidas preparadas e comandos de movimento. Cada linha representa uma ida e volta independente.
+
+| Script em games/super-fire-red/scripts | Trajeto | Comandos |
+| --- | --- | ---: |
+| test_johto_safari.py | Rota 48, portão, recepção, pátio e seis habitats | 388 |
+| test_silver.py | Rota 28, exterior, três pisos e cume com neve | 386 |
+| test_rocket_radio.py | Rua de Mahogany, loja e seis pares de escadas pelos três subsolos | 318 |
+| test_rocket_radio.py | Goldenrod até o estúdio oeste do quinto andar | 86 |
+| test_rocket_radio.py | Goldenrod até o estúdio leste do quinto andar | 78 |
+
+O caminho do Mt. Silver dispensa Rock Climb. Faltam testar duas salas laterais. Os Centros dessas novas áreas, o minijogo de captura, os encontros próprios, Red e os eventos e batalhas da Equipe Rocket continuam pendentes. O quiz da torre passou em seis casos em português.
+
+O único mapa já registrado que mudou de layout em relação a c047792d foi a loja de Mahogany. O teste `test_mahogany_save.py` reproduz o piso e a área visível salvos na versão anterior e compara com um save atual. Após reiniciar, ambos permitem descer ao esconderijo e voltar à rua. A migração descarta a cópia antiga do piso apenas nessa loja. A leitura da área visível agora respeita o limite do vetor em todo o jogo. Após a correção, os testes de retomada também passaram em Slowpoke Well, Mt. Mortar, Rota 41 durante o Surf, Dragon’s Den, Ice Path e Union Cave.
+
+O teste `scripts/test_region_warp_graph.py` verifica caminhos de ida e volta entre as cidades iniciais e os mapas registrados, incluindo quedas por script em Alph. Essa análise não verifica colisões nem requisitos de história.
+
+O perfil `--caves` de `test_starter_motion.py` cobre 15 acompanhantes em duas animações de espera. Passaram 66 casos com controle, interrupções, mudanças de direção e Surf.
+
 ## Cavernas e ilhas
 
 O lote acrescenta 11 mapas e 54 saídas. Os scripts em `games/super-fire-red/scripts` passaram no mGBA em percursos separados com posição inicial preparada, HMs, repelente e treinadores já vencidos.
