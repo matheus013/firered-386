@@ -1,5 +1,6 @@
 """Check installed Johto/Hoenn warp IDs across all map groups, including shared layouts."""
 import json
+import re
 from pathlib import Path
 import unittest
 
@@ -27,6 +28,36 @@ def check_slot_count(label, entries):
 
 
 class RegionWarps(unittest.TestCase):
+    def test_regional_round_trips(self):
+        """Check topology only. Terrain, flags and obstacles still need gameplay tests."""
+        for prefix, start in [('MAP_JOHTO_', 'MAP_JOHTO_NEW_BARK_TOWN'),
+                              ('MAP_HOENN_', 'MAP_HOENN_LITTLEROOT_TOWN')]:
+            graph = {key: set() for key in self.maps if key.startswith(prefix)}
+            reverse = {key: set() for key in graph}
+            for key, edges in graph.items():
+                area = self.maps[key]
+                edges.update(w['dest_map'] for w in area['warp_events'])
+                edges.update(c['map'] for c in area['connections'] or [])
+                # Alph drops are coordinate triggers, not warp events.
+                if key.startswith('MAP_JOHTO_RUINS_OF_ALPH_'):
+                    scripts = (DATA / 'maps' / area['name'] / 'scripts.inc').read_text(encoding='utf-8')
+                    for event in area['coord_events']:
+                        label = event['script']
+                        if '_Drop' in label:
+                            body = scripts.split(label + '::', 1)[1].split('\n\n', 1)[0]
+                            edges.update(re.findall(r'^\s*warp (MAP_\w+),', body, re.M))
+                for target in edges:
+                    reverse[target].add(key)
+            for direction, links in [('outbound', graph), ('return', reverse)]:
+                with self.subTest(start=start, direction=direction):
+                    reached = {start}
+                    pending = [start]
+                    while pending:
+                        new = links[pending.pop()] - reached
+                        pending.extend(new)
+                        reached.update(new)
+                    self.assertSetEqual(set(graph), reached)
+
     @classmethod
     def setUpClass(cls):
         groups = read('maps/map_groups.json')
