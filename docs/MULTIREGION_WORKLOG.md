@@ -2922,3 +2922,7 @@ No mGBA, os relatórios dos professores passaram em 14 situações por idioma. O
 ## Após a prévia v0.6.0-preview.1
 
 A [missão do farol, o diário de bordo e a Trick House](map-audits/region-interiors.md#farol-diário-de-bordo-e-trick-house) ampliaram os eventos de Johto e Hoenn. A Rota 110 ganhou dois interiores e seis saídas registradas. Quatro acompanhantes receberam ajustes nas curvas. O mGBA iniciou a compilação integrada por 900 quadros. A suíte regional local executou 58 testes, com 56 aprovados e dois ignorados. As campanhas completas continuam pendentes.
+
+## Poço Slowpoke, Rota 121 e encontros especiais
+
+O percurso de Ampharos passou em 590 comandos contínuos após a correção das Rotas 40 e 41. A expansão chegou a 496 mapas. Consulte [interiores](map-audits/region-interiors.md), [seguidores](FOLLOWER_CORNER.md) e [testes de Alpha, hordas e raids](RAIDS_HORDAS_ALPHA.md). A prévia v0.6.0-preview.1 permanece inalterada.

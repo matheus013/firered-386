@@ -121,20 +121,9 @@ A primeira luta contra o rival permanece simples, nas três variantes de inicial
 
 ## Direção técnica
 
-### Alphas e raids aleatórias — escopo aprovado
+### Alphas, hordas e raids
 
-Inclusão de Alphas e raids aleatórias aprovada pelo usuário. Os detalhes abaixo são os parâmetros iniciais propostos, ainda ajustáveis e sem implementação. Adaptar o conceito de Alpha como encontro especial; não implica habilitar Mega Evolução, Dynamax ou as demais mecânicas excluídas.
-
-- Alphas raros das espécies disponíveis na área, identificados por marca e apresentação visual própria.
-- Raids opcionais em pontos dos mapas existentes; espécies e dificuldade limitadas por insígnias e acesso à área.
-- Propor desbloqueio após a segunda insígnia e eventos de dificuldade superior no pós-jogo.
-- Propor renovação por passos ou batalhas, sem depender de relógio em tempo real; persistir o evento no save para evitar rerrolagem a cada entrada no mapa.
-- Formato proposto: dois Pokémon do jogador contra um chefe Alpha; exige implementação e teste próprios do fluxo assimétrico, seleção de alvos, IA, interface e captura. O suporte a duplas comum não confirma esse formato.
-- Bônus de chefe, como HP aumentado, limitados ao encontro; após captura, usar atributos normais da espécie e manter a marca Alpha, evitando desequilíbrio permanente.
-- Avaliar captura em fase posterior à vitória, garantindo que a derrota do chefe não finalize o evento antes da oportunidade de captura.
-- Recompensas renováveis e espécies fortes condicionadas à progressão; não criar rota precoce para lendários.
-- Tamanho de sprite maior é opcional e depende de validação visual; não está prometido suporte a escala arbitrária.
-- Sem promessa de multiplayer; proposta inicial inteiramente solo.
+A branch da expansão inclui Alphas, hordas sequenciais e convites de raid comum ou lendária. As raids são individuais. O [guia de encontros especiais](RAIDS_HORDAS_ALPHA.md) separa a implementação das propostas futuras.
 
 A base escolhida e configurada é pret/pokefirered, na revisão fixada abaixo. Este documento registra o escopo aprovado; o estado detalhado e atualizado de cada funcionalidade está no README.md.
 

@@ -1,6 +1,40 @@
 # Raids, hordas e Pokémon Alpha
 
-Estudo de design para o Super FireRed. As taxas e regras a seguir são propostas para teste. O [README](../README.md) e o [escopo aprovado](DESIGN.md) registram essas mecânicas como pendentes. A versão atual usa **1/256** para shiny comum em `include/constants/pokemon.h`. A proposta preserva as 386 espécies, o teto 100 e as restrições de cada modo.
+## Implementação na branch de expansão
+
+As mudanças são posteriores à prévia v0.6.0-preview.1. Em encontros terrestres aleatórios elegíveis, o jogo sorteia uma modalidade depois de aplicar o Repel e o Randomizer. Pesca, Surf, Safari, fantasmas, encontros fixos, errantes e espécies originalmente sorteadas como lendárias ou míticas ficam fora. Os números abaixo são por encontro elegível, não por passo.
+
+| Modalidade | Liberação | Frequência | Shiny alvo | IVs 31 mínimos | HP na luta |
+|---|---|---:|---:|---:|---:|
+| Alpha | 2 insígnias | 24/512 com duas, depois 16/512 | 1/128 | 1 | 1,25× |
+| Horda | 3 insígnias | 8/512 | 1/128 no líder | 1 no líder | 1,25× no líder |
+| Raid 1 | 2 a 4 insígnias | 4/512 | 1/64 | 1 | 2× |
+| Raid 2 | 5 a 8 insígnias antes da Liga | 4/512 | 1/48 | 2 | 2,5× |
+| Raid 3 | Após a Liga | 3/512 | 1/32 | 3 | 3× |
+| Raid lendária | Após a Liga | 1/512 | 1/32 | 3 | 3× |
+
+- **Horda.** Enfrente dois guardas comuns e o líder Alpha da mesma espécie em sequência. Só o líder aceita bolas. A regra de captura do Hardcore considera o líder e a área uma vez.
+- **Raids.** O convite aparece antes da batalha. Recusar preserva a tentativa da área. A luta é individual e a captura usa as regras normais durante o combate. Derrotar o chefe encerra a oportunidade. A raid comum usa a espécie local sorteada e aumenta o nível em até 3, 5 ou 8, respeitando o teto ao aplicar o bônus.
+- **Raid lendária.** O chefe tem nível 85. A lista exclusiva contém Articuno, Zapdos, Moltres, Mewtwo, Raikou, Entei, Suicune, Lugia, Ho-Oh, Regirock, Regice, Registeel, Latias, Latios, Kyogre, Groudon e Rayquaza. A seleção ocorre depois do Randomizer. Os quatro míticos seguem disponíveis pelos seus outros encontros.
+- **Captura.** O HP extra é temporário e preserva a proporção restante na captura. Pokémon com 1 HP máximo não recebem aumento. A marca ALPHA aparece ao lado do número da Pokédex e pode coexistir com a estrela shiny. As chances de brilho incluem o sorteio comum de 1/256 e são alvos aproximados.
+
+### Evidências no mGBA
+
+Testes em `games/super-fire-red/scripts` usam cópias descartáveis compiladas e cenários instrumentados.
+
+| Teste | Resultado |
+|---|---|
+| `test_alpha_generation.py` | 11 casos de progressão e 512 sorteios lendários por modo do Randomizer. Todas as 17 espécies apareceram em cada modo. Verificadas duplicatas e tentativa de captura no Hardcore. |
+| `test_alpha_traits.py` | 12 cenários de atributos, brilho e entrega à equipe. |
+| `test_alpha_battle.py` | 6 cenários preparados com captura por Master Ball. Os guardas foram vencidos em sequência e o HP dos chefes voltou ao normal. |
+| `test_raid_invite.py` | 8 cenários em português e inglês, com aceitação e recusa no Hardcore. |
+| `test_summary_alpha.py` | 10 telas comparadas, incluindo Alpha shiny. |
+
+Os sorteios forçados validam regras de geração. Ainda falta medir frequências em uma campanha longa e verificar a marca após salvar, recarregar, depositar e evoluir.
+
+## Estudo original de design
+
+O restante registra propostas anteriores. Os números e comportamentos implementados estão na tabela acima. Pontos fixos renováveis, dois aliados contra um chefe, captura após vitória e multiplayer permanecem fora desta entrega.
 
 ## Encontros e progressão
 

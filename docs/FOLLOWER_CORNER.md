@@ -342,3 +342,7 @@ Pikachu, Chansey, Kangaskhan e Doduo iniciam a virada a seis pixels do destino e
 ## Deslizamento nas curvas
 
 Lapras, Kabuto, Omanyte e Voltorb viram a oito pixels do destino e sobem um pixel ao deslizar pela curva. O mGBA verificou 16 amostras de movimento por espécie, com Pikachu como controle. A mudança usa as folhas direcionais existentes.
+
+## Bote nas curvas
+
+Meowth, Nidoran♀, Nidoran♂ e Nidorino começam a virar a nove pixels do destino e ganham até dois pixels de altura. Foram verificadas 16 amostras por espécie e Pikachu serviu de controle. As 27 folhas direcionais já existentes foram mantidas.

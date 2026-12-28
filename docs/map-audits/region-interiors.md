@@ -340,6 +340,12 @@ O mGBA cobriu três transições preparadas em `test_fossil_dig.py` e cinco cen�
 
 ## Farol, diário de bordo e Trick House
 
-- **Johto.** No 3F do farol de Olivine, descubra por que a luz enfraqueceu. Procure a herbalista na casa a nordeste do ginásio de Cianwood e retorne ao farol. A missão registra o remédio sem ocupar a mochila. O quiz fica disponível após a entrega. O mGBA cobriu oito cenários por idioma em posições preparadas, sem testar a travessia marítima.
+- **Johto.** No 3F do farol de Olivine, descubra por que a luz enfraqueceu. Procure a herbalista na casa a nordeste do ginásio de Cianwood e retorne ao farol. A missão registra o remédio sem ocupar a mochila. O quiz fica disponível após a entrega. Além dos oito cenários por idioma, o teste contínuo abaixo cobre a travessia marítima.
 - **Hoenn.** Após o resgate, fale com o navegador no 2F do estaleiro de Slateport. As quatro pistas acompanham a situação do passe, a pesquisa em Mossdeep, o embarque para Birth Island e o registro de Deoxys. O teste compara quatro telas de diálogo por idioma.
 - **Rota 110.** Na Trick House, entre pelo pergaminho atrás da mesa e procure o mestre no nordeste do labirinto. O PP Max é único. O teste `test_trick_walk.py` começa diante da entrada, chega ao mestre no passo 50 e retorna à rua no passo 100 sem reposicionar o jogador. Os diálogos e a recompensa foram testados à parte em cinco cenários, incluindo mochila cheia e revisita.
+
+## Olivine, Azalea e Rota 121
+
+- `test_ampharos_walk.py` saiu da rua do farol, subiu ao 3F, atravessou as Rotas 40 e 41 por Surf, encontrou a herbalista em Cianwood e retornou pelo mar para entregar o remédio e sair do farol. O mGBA confirmou os estados 1, 2 e 3 da missão em 590 comandos direcionais, sem teleporte após o posicionamento inicial. Repel ativo e treinadores de rota já vencidos. Corrigidas as barreiras de colisão que sobraram dos antigos pontos de transição marítima.
+- Em Azalea, fale com o montanhista em casa, escute o Slowpoke no B1F do poço e volte para receber três Net Balls. Nove cenas por idioma, incluindo bolsa cheia e revisita.
+- Na Rota 121, o posto Safari recebe mantimentos após o resgate de Slateport. O pesquisador entrega um Full Restore uma vez. Duas saídas e cinco cenas de atendimento testadas. A reserva de Hoenn permanece fechada.
