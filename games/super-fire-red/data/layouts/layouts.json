@@ -7878,6 +7878,66 @@
       "blockdata_filepath": "data/layouts/Johto_TinTower_RoofDay/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_RUINS_OF_ALPH_PUZZLE_AND_REWARD_CHAMBERS",
+      "name": "Johto_RuinsOfAlph_PuzzleAndRewardChambers_Layout",
+      "width": 26,
+      "height": 68,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoAlphWriting",
+      "border_filepath": "data/layouts/Johto_RuinsOfAlph_PuzzleAndRewardChambers/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_RuinsOfAlph_PuzzleAndRewardChambers/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_RUINS_OF_ALPH_WORDS_ROOM1",
+      "name": "Johto_RuinsOfAlph_WordsRoom1_Layout",
+      "width": 20,
+      "height": 17,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoAlphWriting",
+      "border_filepath": "data/layouts/Johto_RuinsOfAlph_WordsRoom1/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_RuinsOfAlph_WordsRoom1/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_RUINS_OF_ALPH_WORDS_ROOM2",
+      "name": "Johto_RuinsOfAlph_WordsRoom2_Layout",
+      "width": 20,
+      "height": 13,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoAlphWriting",
+      "border_filepath": "data/layouts/Johto_RuinsOfAlph_WordsRoom2/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_RuinsOfAlph_WordsRoom2/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_RUINS_OF_ALPH_WORDS_ROOM3",
+      "name": "Johto_RuinsOfAlph_WordsRoom3_Layout",
+      "width": 20,
+      "height": 13,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoAlphWriting",
+      "border_filepath": "data/layouts/Johto_RuinsOfAlph_WordsRoom3/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_RuinsOfAlph_WordsRoom3/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_RUINS_OF_ALPH_WORDS_ROOM4",
+      "name": "Johto_RuinsOfAlph_WordsRoom4_Layout",
+      "width": 20,
+      "height": 13,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoAlphWriting",
+      "border_filepath": "data/layouts/Johto_RuinsOfAlph_WordsRoom4/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_RuinsOfAlph_WordsRoom4/map.bin",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }

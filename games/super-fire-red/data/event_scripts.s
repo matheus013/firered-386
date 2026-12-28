@@ -767,6 +767,11 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_TinTower_8F/scripts.inc"
 	.include "data/maps/Johto_TinTower_9F/scripts.inc"
 	.include "data/maps/Johto_TinTower_RoofDay/scripts.inc"
+	.include "data/maps/Johto_RuinsOfAlph_PuzzleAndRewardChambers/scripts.inc"
+	.include "data/maps/Johto_RuinsOfAlph_WordsRoom1/scripts.inc"
+	.include "data/maps/Johto_RuinsOfAlph_WordsRoom2/scripts.inc"
+	.include "data/maps/Johto_RuinsOfAlph_WordsRoom3/scripts.inc"
+	.include "data/maps/Johto_RuinsOfAlph_WordsRoom4/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"
