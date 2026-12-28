@@ -720,12 +720,30 @@ static const struct MapConnection * GetMapConnection(u8 dir)
     return NULL;
 }
 
+bool8 HasDiveConnection(void)
+{
+    return gMapHeader.connections != NULL && GetMapConnection(CONNECTION_DIVE) != NULL;
+}
+
 static bool8 SetDiveWarp(u8 dir, u16 x, u16 y)
 {
     const struct MapConnection *connection = GetMapConnection(dir);
 
     if (connection != NULL)
     {
+        // The caldera and its underwater entrance use different coordinate grids.
+        if (connection->mapGroup == MAP_GROUP(MAP_HOENN_SOOTOPOLIS_CITY)
+            && connection->mapNum == MAP_NUM(MAP_HOENN_SOOTOPOLIS_CITY))
+        {
+            x = 29;
+            y = 53;
+        }
+        else if (connection->mapGroup == MAP_GROUP(MAP_HOENN_UNDERWATER_SOOTOPOLIS_CITY)
+                 && connection->mapNum == MAP_NUM(MAP_HOENN_UNDERWATER_SOOTOPOLIS_CITY))
+        {
+            x = 9;
+            y = 6;
+        }
         SetWarpDestination(connection->mapGroup, connection->mapNum, -1, x, y);
     }
     else

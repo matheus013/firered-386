@@ -255,6 +255,16 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         }
     }
 
+    if (((input->pressedAButton && metatileBehavior == MB_DEEP_WATER
+          && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) && HasDiveConnection())
+         || (input->pressedBButton && gMapHeader.mapType == MAP_TYPE_UNDERWATER))
+        && dive_warp(&position, metatileBehavior))
+    {
+        gFieldInputRecord.pressedAButton = input->pressedAButton;
+        gFieldInputRecord.pressedBButton = input->pressedBButton;
+        return TRUE;
+    }
+
     GetInFrontOfPlayerPosition(&position);
     metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
     if (input->heldDirection && input->dpadDirection == playerDirection)
