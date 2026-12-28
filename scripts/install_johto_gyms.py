@@ -135,6 +135,13 @@ def install(game, hns):
         folder = data/'maps'/name
         register_map(groups, JOHTO_ROOMS, name)
         events = f'{name}_MapScripts::\n\t.byte 0\n'
+        if city == 'GoldenrodCity':
+            # The local switches and guide are authored separately from the source layout.
+            authored = Path(__file__).resolve().parents[1]/'games/super-fire-red/data/maps'/name
+            local = read(authored/'map.json')
+            for field in ('object_events', 'coord_events'):
+                header[field] = local[field]
+            events = (authored/'scripts.inc').read_text(encoding='utf8')
         if city == 'EcruteakCity':
             events += ridge(header, gym, words((game/new['blockdata_filepath']).read_bytes()))
         write(folder/'map.json', header)
