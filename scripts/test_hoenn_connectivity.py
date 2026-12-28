@@ -83,10 +83,14 @@ class HoennConnectivity(unittest.TestCase):
                 if direction == 'dive':
                     self.assertEqual(offset, 0)
                     self.assertEqual(maps[dest]['map_type'], 'MAP_TYPE_UNDERWATER')
-                    if key == 'MAP_HOENN_SOOTOPOLIS_CITY':
-                        # The caldera maps to a small chamber via a fixed landing.
-                        self.assertEqual(dest, 'MAP_HOENN_UNDERWATER_SOOTOPOLIS_CITY')
-                        for mid, x, y in ((key, 29, 53), (dest, 9, 6)):
+                    chambers = {
+                        'MAP_HOENN_SOOTOPOLIS_CITY': ('MAP_HOENN_UNDERWATER_SOOTOPOLIS_CITY', (29, 53), (9, 6)),
+                        'MAP_HOENN_SEAFLOOR_CAVERN_ENTRANCE': ('MAP_HOENN_UNDERWATER_SEAFLOOR_CAVERN', (10, 17), (6, 5)),
+                    }
+                    if key in chambers:
+                        chamber, surface, floor = chambers[key]
+                        self.assertEqual(dest, chamber)
+                        for mid, x, y in ((key, *surface), (dest, *floor)):
                             width, height, cells = grids[mid]
                             self.assertTrue(0 <= x < width and 0 <= y < height)
                             self.assertFalse(cells[y * width + x] & 0xC00)
@@ -113,7 +117,15 @@ class HoennConnectivity(unittest.TestCase):
                 self.assertIn(dest, maps)
                 target = maps[dest]['warp_events']
                 self.assertTrue(0 <= index < len(target), (key, warp))
-                self.assertEqual(target[index]['dest_map'], key, (key, warp))
+                # Two intentional shortcuts take the player back to the entrance.
+                if (key, warp['x'], warp['y']) in {
+                    ('MAP_HOENN_SEAFLOOR_CAVERN_ROOM4', 10, 15),
+                    ('MAP_HOENN_SEAFLOOR_CAVERN_ROOM6', 14, 8),
+                }:
+                    self.assertEqual((dest, index), ('MAP_HOENN_SEAFLOOR_CAVERN_ENTRANCE', 0))
+                    self.assertEqual(target[index]['dest_map'], 'MAP_HOENN_SEAFLOOR_CAVERN_ROOM1')
+                else:
+                    self.assertEqual(target[index]['dest_map'], key, (key, warp))
                 graph[key].add(dest)
 
         self.assertEqual(blocked, SCENERY)

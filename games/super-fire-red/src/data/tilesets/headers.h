@@ -1263,3 +1263,25 @@ const struct Tileset gTileset_HoennPilotUnderwater =
     .metatileAttributes = gMetatileAttributes_HoennPilotUnderwater,
     .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
 };
+
+const struct Tileset gTileset_HoennPilotCave =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotCave,
+    .palettes = gTilesetPalettes_HoennPilotCave,
+    .metatiles = gMetatiles_HoennPilotCave,
+    .metatileAttributes = gMetatileAttributes_HoennPilotCave,
+    .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
+};
+
+const struct Tileset gTileset_HoennPilotSeafloor =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotSeafloor,
+    .palettes = gTilesetPalettes_HoennPilotSeafloor,
+    .metatiles = gMetatiles_HoennPilotSeafloor,
+    .metatileAttributes = gMetatileAttributes_HoennPilotSeafloor,
+    .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
+};

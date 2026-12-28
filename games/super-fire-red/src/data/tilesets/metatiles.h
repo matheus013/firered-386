@@ -327,3 +327,9 @@ const u32 gMetatileAttributes_HoennPilotEverGrande[] = INCBIN_U32("data/tilesets
 
 const u16 gMetatiles_HoennPilotUnderwater[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_underwater/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotUnderwater[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_underwater/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotCave[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_cave/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotCave[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_cave/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotSeafloor[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_seafloor/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotSeafloor[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_seafloor/metatile_attributes.bin");

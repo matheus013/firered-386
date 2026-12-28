@@ -1,0 +1,73 @@
+"""Exercise both Victory Road doors and all seven ladder pairs in isolated mGBA runs."""
+import argparse
+import json
+from pathlib import Path
+import re
+import test_dewford_journey as driver
+from test_sea_routes import run_cases
+
+CITY = 'MAP_HOENN_EVER_GRANDE_CITY'
+F1, B1, B2 = ('MAP_HOENN_VICTORY_ROAD_' + name for name in ('1F', 'B1F', 'B2F'))
+DOORS = [
+    [(CITY, 18, 42), ('UP', F1, 15, 40), ('DOWN', CITY, 18, 42)],
+    [(CITY, 18, 28), ('UP', F1, 39, 5), ('DOWN', CITY, 18, 28)],
+]
+LADDERS = [
+    [(F1, 21, 31), ('DOWN', B1, 20, 21), ('RIGHT', B1, 21, 21), ('LEFT', F1, 21, 32)],
+    [(F1, 42, 37), ('DOWN', B1, 42, 25), ('DOWN', B1, 42, 26), ('UP', F1, 42, 38)],
+    [(F1, 9, 13), ('DOWN', B1, 8, 3), ('DOWN', B1, 8, 4), ('UP', F1, 9, 14)],
+    [(B1, 30, 26), ('UP', B2, 30, 25), ('DOWN', B2, 30, 26), ('UP', B1, 30, 25)],
+    [(B1, 17, 17), ('UP', B2, 19, 12), ('DOWN', B2, 19, 13), ('UP', B1, 17, 16)],
+    [(B1, 42, 3), ('UP', B2, 43, 2), ('DOWN', B2, 43, 3), ('UP', B1, 42, 2)],
+    [(B1, 5, 25), ('DOWN', B2, 5, 26), ('RIGHT', B2, 6, 26), ('LEFT', B1, 5, 26)],
+]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('build', type=Path)
+    args = parser.parse_args()
+    build = args.build.resolve()
+    if build == driver.GAME or not (build / 'pokefirered.elf').exists() or driver.ACTIVE:
+        parser.error('Provide a disposable GBA build with DEWFORD_ACTIVE unset')
+    out = build / 'victory'
+    out.mkdir(exist_ok=True)
+    starts, steps, ends = [], [], []
+    for path in DOORS + LADDERS:
+        name, x, y = path[0]
+        starts.append(f'case {len(starts)+1}: SetWarpDestination(MAP_GROUP({name}), MAP_NUM({name}), -1, {x}, {y}); break;')
+        for i, (key, name, x, y) in enumerate([('', *path[0]), *path[1:]], 1):
+            button = 'DPAD_' + key if key else '0'
+            steps.append(f'{{{button}, MAP_GROUP({name}), MAP_NUM({name}), {x}, {y}, 0, {i}}}')
+        ends.append(len(steps))
+    driver.instrument(build, [])
+    p = build / 'src/main.c'
+    source = p.read_text()
+    anchor = 'static const struct CoastStep sCoastSteps[] = {'
+    a = source.index(anchor)
+    b = source.index('};', a)
+    source = (source[:a] + 'static const u16 sStops[] = {0, ' + ', '.join(map(str, ends)) + '};\n'
+              + anchor + ',\n'.join(steps) + source[b:])
+    source = driver.replace_once(source, '    gPilotStage = 1;', '    sCoastIndex = sStops[gPilotCase-1];\n    gPilotStage = 1;')
+    source = driver.replace_once(source, '++sCoastIndex == ARRAY_COUNT(sCoastSteps)', '++sCoastIndex == sStops[gPilotCase]')
+    p.write_text(source)
+    p = build / 'src/overworld.c'
+    source = p.read_text()
+    a = source.index('    SetWarpDestination(', source.index('void CoastSetup(void)\n{'))
+    b = source.index(';', a) + 1
+    p.write_text(source[:a] + '    extern volatile u32 gPilotCase;\n    switch (gPilotCase) {\n'
+                 + '\n'.join(starts) + '\n    }' + source[b:])
+    run_cases(build, out, len(ends))
+    records = re.findall(r'case=(\d+) stage=3 text=([0-9a-f]+)', (out/'emulator.log').read_text())
+    failures = []
+    for i, (number, data) in enumerate(records):
+        row = bytes.fromhex(data)
+        if int(number) != i+1 or int.from_bytes(row[:2], 'little') != ends[i] or row[7] or row[6]:
+            failures.append((number, list(row[:8])))
+    if len(records) != len(ends) or failures:
+        raise RuntimeError((len(records), failures))
+    print('PASS', len(ends), 'independent round trips')
+
+
+if __name__ == '__main__':
+    main()

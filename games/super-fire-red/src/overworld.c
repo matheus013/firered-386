@@ -731,7 +731,7 @@ static bool8 SetDiveWarp(u8 dir, u16 x, u16 y)
 
     if (connection != NULL)
     {
-        // The caldera and its underwater entrance use different coordinate grids.
+        // The caldera and Seafloor Cavern each have a smaller underwater chamber.
         if (connection->mapGroup == MAP_GROUP(MAP_HOENN_SOOTOPOLIS_CITY)
             && connection->mapNum == MAP_NUM(MAP_HOENN_SOOTOPOLIS_CITY))
         {
@@ -743,6 +743,18 @@ static bool8 SetDiveWarp(u8 dir, u16 x, u16 y)
         {
             x = 9;
             y = 6;
+        }
+        else if (connection->mapGroup == MAP_GROUP(MAP_HOENN_SEAFLOOR_CAVERN_ENTRANCE)
+                 && connection->mapNum == MAP_NUM(MAP_HOENN_SEAFLOOR_CAVERN_ENTRANCE))
+        {
+            x = 10;
+            y = 17;
+        }
+        else if (connection->mapGroup == MAP_GROUP(MAP_HOENN_UNDERWATER_SEAFLOOR_CAVERN)
+                 && connection->mapNum == MAP_NUM(MAP_HOENN_UNDERWATER_SEAFLOOR_CAVERN))
+        {
+            x = 6;
+            y = 5;
         }
         SetWarpDestination(connection->mapGroup, connection->mapNum, -1, x, y);
     }

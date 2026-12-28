@@ -705,7 +705,9 @@
     "Johto_Route47",
     "Johto_Route48",
     "Hoenn_MossdeepCity",
-    "Hoenn_EverGrandeCity"
+    "Hoenn_EverGrandeCity",
+    "Hoenn_Underwater_SeafloorCavern",
+    "Hoenn_SeafloorCavern_Entrance"
   ],
   "gMapGroup_Hoenn": [
     "Hoenn_LittlerootTown",
@@ -789,7 +791,21 @@
     "Hoenn_Underwater_Route126",
     "Hoenn_Underwater_Route127",
     "Hoenn_Underwater_Route128",
-    "Hoenn_Underwater_SootopolisCity"
+    "Hoenn_Underwater_SootopolisCity",
+    "Hoenn_VictoryRoad_1F",
+    "Hoenn_VictoryRoad_B1F",
+    "Hoenn_VictoryRoad_B2F",
+    "Hoenn_Underwater_SeafloorCavern",
+    "Hoenn_SeafloorCavern_Entrance",
+    "Hoenn_SeafloorCavern_Room1",
+    "Hoenn_SeafloorCavern_Room2",
+    "Hoenn_SeafloorCavern_Room3",
+    "Hoenn_SeafloorCavern_Room4",
+    "Hoenn_SeafloorCavern_Room5",
+    "Hoenn_SeafloorCavern_Room6",
+    "Hoenn_SeafloorCavern_Room7",
+    "Hoenn_SeafloorCavern_Room8",
+    "Hoenn_SeafloorCavern_Room9"
   ],
   "gMapGroup_Johto": [
     "Johto_NewBarkTown",
