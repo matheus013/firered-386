@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 import re
+from unittest.mock import patch
 
 import test_dewford_journey as driver
 from test_sea_routes import run_cases
@@ -55,6 +56,35 @@ def route():
     return steps[1:]
 
 
+# Compare the resource counters at every map boundary. Only active habitats
+# may hold balls and steps, and revisiting Low Mid must not refill them.
+COUNTERS = """
+        if (step->shot)
+        {
+            u8 off = 8 + (step->shot - 1) * 4;
+            gPilotResult[off] = GetSafariZoneFlag();
+            gPilotResult[off + 1] = gNumSafariBalls;
+            gPilotResult[off + 2] = gSafariZoneStepCounter;
+            gPilotResult[off + 3] = gSafariZoneStepCounter >> 8;
+        }
+"""
+
+
+def check_counters(row, shots, steps):
+    previous = 601
+    for i, index in enumerate(shots):
+        area = steps[index-1][2] if index else START[0]
+        active = area.startswith(('MAP_JOHTO_SAFARI_ZONE_LOW_', 'MAP_JOHTO_SAFARI_ZONE_TOP_'))
+        off = 8 + i * 4
+        flag, balls = row[off:off+2]
+        remaining = int.from_bytes(row[off+2:off+4], 'little')
+        if active:
+            assert flag and balls == 30 and 0 < remaining < previous, (area, flag, balls, remaining)
+            previous = remaining
+        else:
+            assert not (flag or balls or remaining), (area, flag, balls, remaining)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build',type=Path)
@@ -64,7 +94,11 @@ def main():
     out = build/'safari56'
     out.mkdir(exist_ok=True)
     steps = route()
-    shots = driver.instrument(build,steps,START)
+    anchor = '        if (++sCoastIdle < 30) return;'
+    hook = '#include "safari_zone.h"\n' + driver.replace_once(driver.HOOK, anchor, anchor + COUNTERS)
+    with patch.object(driver, 'HOOK', hook):
+        shots = driver.instrument(build, steps, START)
+    assert 8 + 4 * len(shots) <= 128
     run_cases(build,out,1)
     match = re.search(r'case=1 stage=3 text=([0-9a-f]+)', (out/'emulator.log').read_text())
     if not match:
@@ -73,6 +107,7 @@ def main():
     done = int.from_bytes(row[:2],'little')
     if row[7] or done != len(steps)+1 or list(row[4:7]) != [22,0,0]:
         raise RuntimeError((done, list(row[2:8]), steps[max(0,done-2):done+1]))
+    check_counters(row, shots, steps)
     for i in range(len(shots)):
         assert (out/f'sea-case1-step{i}.png').stat().st_size
     print('PASS Johto Safari Zone round trip',len(steps),'commands',len(shots),'captures')
