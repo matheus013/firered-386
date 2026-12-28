@@ -84,7 +84,7 @@ change("  SDL_CondSignal(sdlSoundCond);\n  SDL_mutexV(sdlSoundMutex);\n}\n\nvoid
     ++audioStats.callbacks;
     audioStats.requested += requested;
     audioStats.consumed += stream - start;
-    for (; start + 1 < stream; start += 2) {
+    for (; stream - start >= 2; start += 2) {
       Sint16 sample;
       SDL_memcpy(&sample, start, sizeof sample);
       const int magnitude = SDL_abs(int(sample));
