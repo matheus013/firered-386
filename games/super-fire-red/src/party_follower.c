@@ -611,6 +611,12 @@ static void DrawIdleTwirl(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     }
 }
 
+static bool8 IsFieldPouncer(u16 species)
+{
+    return species == SPECIES_MEOWTH || species == SPECIES_NIDORAN_F
+        || species == SPECIES_NIDORAN_M || species == SPECIES_NIDORINO;
+}
+
 // A curious companion peeks to one side, pauses, then springs back.
 // Keep the excursion inside the current tile regardless of initial facing.
 static void DrawIdlePeek(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
@@ -621,8 +627,7 @@ static void DrawIdlePeek(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     u8 phase;
     if (tick < 32 || tick >= 64)
         return;
-    if (sprite->sIcon != SPECIES_MEOWTH && sprite->sIcon != SPECIES_NIDORAN_F
-        && sprite->sIcon != SPECIES_NIDORAN_M && sprite->sIcon != SPECIES_NIDORINO)
+    if (!IsFieldPouncer(sprite->sIcon))
         return;
     sideX = -*dy;
     sideY = *dx;
@@ -1099,6 +1104,12 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
             // Ease into the new heading at mid-stride with a low, level glide.
             gliding = TRUE;
             turnAt = 8;
+        }
+        else if (IsFieldPouncer(sprite->sIcon))
+        {
+            // Look into the bend near the apex, then land on the original trail.
+            turnAt = 9;
+            sprite->y -= (remaining >= 6 && remaining <= 13) + (remaining >= 8 && remaining <= 11);
         }
         else if (IsFieldHopper(sprite->sIcon))
         {

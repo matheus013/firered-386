@@ -94,6 +94,7 @@ def bound_probe(x, y, dx, dy):
         '                | (sprite->oam.matrixNum ? 3 : ((sprite->sPose >> 5) & 3));')
 
 
+POUNCERS = ["meowth", "nidoran_f", "nidoran_m", "nidorino"]
 BIRDS = ["pidgey", "pidgeot", "fearow", "spearow"]
 GLIDE = ["lapras", "omanyte", "kabuto", "voltorb"]
 HOPPERS = ["pikachu", "chansey", "kangaskhan", "doduo"]
@@ -328,6 +329,11 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
             turn = 4 if baseline else 6
             if not baseline:
                 rise += int(3 <= i <= 9) + int(5 <= i <= 7)
+        elif bank in POUNCERS:
+            turn = 4 if baseline else 9
+            rise = int(2 <= i <= 14) + int(6 <= i <= 10)
+            if not baseline:
+                rise += int(6 <= i <= 13) + int(8 <= i <= 11)
         elif bank in GLIDE:
             turn = 4 if baseline else 8
             rise = (int(2 <= i <= 14) + int(6 <= i <= 10)) if baseline else int(4 <= i <= 12)
@@ -352,13 +358,13 @@ if __name__ == '__main__':
     parser.add_argument('--hover', action='store_true', help='Check a full Magnemite hover cycle')
     parser.add_argument('--bird', action='store_true', help='Check two Pidgey hops at rest')
     parser.add_argument('--twirl', choices=['clefairy', 'jigglypuff', 'wigglytuff'])
-    parser.add_argument('--peek', choices=['meowth', 'nidoran_f', 'nidoran_m', 'nidorino'])
+    parser.add_argument('--peek', choices=POUNCERS)
     parser.add_argument('--spar', choices=['machop', 'machoke', 'poliwrath', 'cubone'])
     parser.add_argument('--waddle', choices=['psyduck', 'slowpoke', 'slowbro', 'seel'])
     parser.add_argument('--bound', choices=HOPPERS + GLIDE + BIRDS)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     parser.add_argument('--glance', action='store_true', help='Verify the second 80 frames of --bound')
-    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE, help='Check banking, hopping or gliding into a bend')
+    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS, help='Check directional movement into a bend')
     args = parser.parse_args()
     if args.bank and any((args.bound, args.icon, args.idle, args.greeting, args.bird, args.hover,
                           args.twirl, args.peek, args.spar, args.waddle)):
