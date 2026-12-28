@@ -80,18 +80,55 @@ PEEK_PROBE = TWIRL_PROBE.replace(
     '(sprite->oam.matrixNum ? 3 : ((sprite->sPose >> 5) & 3))')
 
 
-def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False, hover=False, bird=False, twirl=None, peek=None, spar=None, waddle=None):
+DIRECTIONS = {'north': ('UP', 0, -1), 'south': ('DOWN', 0, 1),
+              'east': ('RIGHT', 1, 0), 'west': ('LEFT', -1, 0)}
+
+
+def bound_probe(x, y, dx, dy):
+    # One byte per frame: signed local x, vertical offset biased by five, facing.
+    return GREETING_PROBE.replace('sLeaderX == MAP_OFFSET + 5', f'sLeaderX == MAP_OFFSET + {x}').replace(
+        'sLeaderY == MAP_OFFSET + 6', f'sLeaderY == MAP_OFFSET + {y} && sprite->sTrailX == MAP_OFFSET + 5').replace(
+        'sprite->y - gSprites[gPlayerAvatar.spriteId].y;',
+        f'(((sprite->x - gSprites[gPlayerAvatar.spriteId].x + {16*dx}) & 7) << 5)\n'
+        f'                | (((sprite->y - gSprites[gPlayerAvatar.spriteId].y + {16*dy - 3}) & 7) << 2)\n'
+        '                | (sprite->oam.matrixNum ? 3 : ((sprite->sPose >> 5) & 3));')
+
+
+def check_bound(row, out, species, direction, baseline):
+    def pose(x, y):
+        return 3 if x > 0 else 2 if x < 0 else int(y < 0)
+
+    _, dx, dy = DIRECTIONS[direction]
+    samples = [(((v >> 5) + 4) % 8 - 4, ((v >> 2) & 7) - 5, v & 3) for v in row[24:104]]
+    (out / 'motion.json').write_text(json.dumps(samples))
+    expected = [(0, 0, pose(dx, dy))] * 80
+    if not baseline:
+        heights = [0]*3 + [1, 2, 2, 3, 3, 3, 3, 2, 2, 1] + [0]*5
+        offsets = [0]*6 + [1]*4 + [2]*8
+        for i, (height, dist) in enumerate(zip(heights, offsets)):
+            for tick, facing, lift in ((32+i, pose(-dy, dx), height),
+                                       (67-i, pose(dy, -dx), max(0, height-1))):
+                expected[tick] = (-dy*dist, dx*dist-lift, facing if i < 14 else pose(dx, dy))
+    assert row[23] >= 80
+    for tick, (actual, target) in enumerate(zip(samples, expected)):
+        assert actual == target, (tick, actual, target)
+    assert all((out / f'corner-case1-step{i}.png').stat().st_size for i in range(0, 80, 2))
+    print('PASS', species, direction, '80 bound offsets and poses')
+
+
+def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False, hover=False, bird=False, twirl=None, peek=None, spar=None, waddle=None, bound=None, direction="north"):
     if build.resolve() == journey.GAME.resolve() or not (build / 'Makefile').is_file():
         raise ValueError('Expected a disposable, preconfigured build')
     out.mkdir(exist_ok=True, parents=True)
     map_id = 'MAP_HOENN_DEWFORD_TOWN'
     steps = [('RIGHT', 'POS', map_id, x, 7, 0) for x in (3, 4, 5)]
-    steps.append(('UP', 'POS', map_id, 5, 6, 0))
+    facing, dx, dy = DIRECTIONS[direction]
+    steps.append((facing, 'POS', map_id, 5+dx, 7+dy, 0))
     species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_CHARMANDER' if icon else 'SPECIES_PIKACHU'
     if bird:
         species = 'SPECIES_PIDGEY'
-    if twirl or peek or spar or waddle:
-        species = 'SPECIES_' + (twirl or peek or spar or waddle).upper()
+    if twirl or peek or spar or waddle or bound:
+        species = 'SPECIES_' + (twirl or peek or spar or waddle or bound).upper()
     setup = journey.SETUP.replace('SPECIES_BLASTOISE', species)
     with patch.object(journey, 'SETUP', setup):
         journey.instrument(build, steps, (map_id, 2, 7))
@@ -106,7 +143,7 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
             if (++sCoastIdle < 90) return;
         }
         else if (++sCoastIdle < 30) return;''')
-    if idle or hover or bird or twirl or peek or spar or waddle:
+    if idle or hover or bird or twirl or peek or spar or waddle or bound:
         code = journey.replace_once(code, 'if (++sCoastIdle < 30) return;',
             'if (++sCoastIdle < (sCoastIndex == 4 ? 175 : 30)) return;')
     main.write_text(code)
@@ -116,6 +153,8 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         probe = TWIRL_PROBE
     if peek or waddle:
         probe = PEEK_PROBE
+    if bound:
+        probe = bound_probe(5+dx, 7+dy, dx, dy)
     (build / 'src/party_follower.c').write_text(journey.replace_once(source.read_text(), anchor, anchor + probe))
     with (out / 'build.log').open('w') as log:
         subprocess.run(['make', '-j4'], cwd=build, stdout=log, stderr=subprocess.STDOUT, check=True)
@@ -131,7 +170,9 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         *['0x' + symbols[k] for k in ('gPilotCase', 'gPilotStage', 'gPilotResult', 'gPilotKeys', 'gPilotShot')]],
         timeout=60, text=True)
     row = bytes.fromhex(re.search('case=1 stage=3 text=([0-9a-f]+)', result)[1])
-    assert row[:2] == bytes([5, 0]) and row[4:8] == bytes([5, 6, 0, 0]), row[:8]
+    assert row[:2] == bytes([5, 0]) and row[4:8] == bytes([5+dx, 7+dy, 0, 0]), row[:8]
+    if bound:
+        return check_bound(row, out, bound, direction, baseline)
     if waddle:
         assert row[23] >= 80
         samples = [(((v >> 4) + 8) % 16 - 8, (v >> 2) & 3, v & 3) for v in row[24:104]]
@@ -215,6 +256,9 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         assert row[23] >= 160
         expected = [1] * 80
         if not baseline:
+            # Pikachu makes its short bound before the normal two glances.
+            expected[16:23] = [10] * 7
+            expected[27:34] = [2] * 7
             expected[48:58] = [10] * 10
             expected[64:74] = [2] * 10
         assert poses == expected, poses
@@ -271,7 +315,13 @@ if __name__ == '__main__':
     parser.add_argument('--peek', choices=['meowth', 'nidoran_f', 'nidoran_m', 'nidorino'])
     parser.add_argument('--spar', choices=['machop', 'machoke', 'poliwrath', 'cubone'])
     parser.add_argument('--waddle', choices=['psyduck', 'slowpoke', 'slowbro', 'seel'])
+    parser.add_argument('--bound', choices=['pikachu', 'chansey', 'kangaskhan', 'doduo'])
+    parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     args = parser.parse_args()
+    if args.bound and any((args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek, args.spar, args.waddle)):
+        parser.error('--bound needs a separate run')
+    if args.direction != 'north' and not args.bound:
+        parser.error('Only --bound tests all four directions')
     if args.waddle and any((args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek, args.spar)):
         parser.error('--waddle needs a separate run')
     if args.spar and (args.icon or args.greeting or args.idle or args.hover or args.bird or args.twirl or args.peek):
@@ -286,4 +336,4 @@ if __name__ == '__main__':
         parser.error('--twirl needs a separate run')
     if args.peek and (args.icon or args.greeting or args.idle or args.hover or args.bird or args.twirl):
         parser.error('--peek needs a separate run')
-    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek, args.spar, args.waddle)
+    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek, args.spar, args.waddle, args.bound, args.direction)

@@ -301,6 +301,34 @@ static void DrawIdleWaddle(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     }
 }
 
+// Look to the right, bound sideways and spring back with a smaller hop.
+// The lift is screen-relative but the step follows the direction of the trail.
+static void DrawIdleBound(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
+{
+    static const u8 sLift[] = {1, 2, 2, 3, 3, 3, 3, 2, 2, 1};
+    s16 sideX, sideY;
+    u8 phase, distance;
+
+    if (tick < 32 || tick >= 68)
+        return;
+    if (sprite->sIcon != SPECIES_PIKACHU && sprite->sIcon != SPECIES_CHANSEY
+        && sprite->sIcon != SPECIES_KANGASKHAN && sprite->sIcon != SPECIES_DODUO)
+        return;
+    sideX = -*dy;
+    sideY = *dx;
+    phase = tick < 50 ? tick - 32 : 67 - tick;
+    distance = (phase >= 6) + (phase >= 10);
+    sprite->x += sideX * distance;
+    sprite->y += sideY * distance;
+    if (phase >= 3 && phase < 3 + ARRAY_COUNT(sLift))
+        sprite->y -= sLift[phase - 3] - (tick >= 50);
+    if (tick < 46 || tick >= 54)
+    {
+        *dx = tick < 46 ? sideX : -sideX;
+        *dy = tick < 46 ? sideY : -sideY;
+    }
+}
+
 static void DrawFollower(struct Sprite *sprite, s16 remaining)
 {
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
@@ -340,6 +368,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         DrawIdlePeek(sprite, tick, &dx, &dy);
         DrawIdleSpar(sprite, tick, &dx, &dy);
         DrawIdleWaddle(sprite, tick, &dx, &dy);
+        DrawIdleBound(sprite, tick, &dx, &dy);
         sprite->oam.matrixNum = dx > 0 ? 8 : 0;
         frame = dx ? 2 : (dy < 0);
         tiles = info->images[frame].data;

@@ -198,3 +198,17 @@ git show 16b9a76f:games/super-fire-red/src/party_follower.c > /tmp/hg31-pre.c
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg31-before --source /tmp/hg31-pre.c --baseline --waddle psyduck
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg31-after --waddle psyduck
 ~~~
+
+## Salto lateral nas quatro direções
+
+Pikachu, Chansey, Kangaskhan e Doduo olham para a direita, dão um salto lateral curto e retornam com um salto menor. A altura acompanha a vertical da tela. O lado do salto acompanha o sentido da última passada. O efeito altera apenas o desenho e é interrompido ao retomar o movimento ou cumprimentar o acompanhante.
+
+Em Dewford o teste --bound verificou 80 amostras de deslocamento e orientação por combinação das quatro espécies com as quatro direções. A posição de repouso voltou ao normal após o salto. Para Pikachu também foram registradas as quatro direções na versão anterior. As capturas 42, 58 e 74 mostram a ida, a volta e o repouso. A inspeção visual cobriu as quatro direções de Pikachu e a orientação norte das outras três espécies.
+
+~~~sh
+git show d0dae22f:games/super-fire-red/src/party_follower.c > /tmp/hg32-pre.c
+for dir in north south east west; do
+  python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" "output/hg32-before/$dir" --source /tmp/hg32-pre.c --baseline --bound pikachu --direction "$dir"
+  python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" "output/hg32-after/$dir" --bound pikachu --direction "$dir"
+done
+~~~
