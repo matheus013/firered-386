@@ -186,3 +186,15 @@ git show ec7d9172:games/super-fire-red/src/party_follower.c > /tmp/motion30-pre.
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg30-before --source /tmp/motion30-pre.c --baseline --spar machoke
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg30-after --spar machoke
 ~~~
+
+## Balanço lateral em repouso
+
+Psyduck, Slowpoke, Slowbro e Seel dão dois passos lentos, primeiro para um lado e depois para o outro. O desenho se desloca até três pixels na lateral e um pixel para cima durante a passada. A posição lógica e a trilha permanecem intactas.
+
+O teste --waddle mede 80 amostras de posição, altura e direção por espécie em Dewford, com o jogador olhando para o norte. As capturas 40 e 60 mostram os dois lados e a 74 mostra o retorno. As demais orientações ainda precisam de inspeção visual.
+
+~~~sh
+git show 16b9a76f:games/super-fire-red/src/party_follower.c > /tmp/hg31-pre.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg31-before --source /tmp/hg31-pre.c --baseline --waddle psyduck
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg31-after --waddle psyduck
+~~~

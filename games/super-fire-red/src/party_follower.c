@@ -275,6 +275,32 @@ static void DrawIdleSpar(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     *dy = tick < 48 ? forwardX : -forwardX;
 }
 
+// Two slow weight shifts with a pause on each foot. Never move the trail.
+static void DrawIdleWaddle(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
+{
+    static const u8 sShift[] = {1, 2, 2, 3, 3, 3, 3, 2, 2, 1};
+    s16 sideX, sideY;
+    u8 phase;
+
+    if (tick < 32 || tick >= 72)
+        return;
+    if (sprite->sIcon != SPECIES_PSYDUCK && sprite->sIcon != SPECIES_SLOWPOKE
+        && sprite->sIcon != SPECIES_SLOWBRO && sprite->sIcon != SPECIES_SEEL)
+        return;
+    phase = ((tick - 32) % 20) / 2;
+    sideX = tick < 52 ? -*dy : *dy;
+    sideY = tick < 52 ? *dx : -*dx;
+    sprite->x += sideX * sShift[phase];
+    sprite->y += sideY * sShift[phase];
+    if (phase == 1 || phase == 2 || phase == 7 || phase == 8)
+        sprite->y--;
+    if (phase < 7)
+    {
+        *dx = sideX;
+        *dy = sideY;
+    }
+}
+
 static void DrawFollower(struct Sprite *sprite, s16 remaining)
 {
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
@@ -313,6 +339,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         DrawIdleTwirl(sprite, tick, &dx, &dy);
         DrawIdlePeek(sprite, tick, &dx, &dy);
         DrawIdleSpar(sprite, tick, &dx, &dy);
+        DrawIdleWaddle(sprite, tick, &dx, &dy);
         sprite->oam.matrixNum = dx > 0 ? 8 : 0;
         frame = dx ? 2 : (dy < 0);
         tiles = info->images[frame].data;
