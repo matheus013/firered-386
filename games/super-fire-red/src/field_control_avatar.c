@@ -959,6 +959,9 @@ static bool8 TryStartWarpEventScript(struct MapPosition *position, u16 metatileB
 
 static bool8 IsWarpMetatileBehavior(u16 metatileBehavior)
 {
+    // A submerged threshold with a warp event preserves Surf on both sides.
+    if (metatileBehavior == MB_UNUSED_WATER)
+        return TRUE;
     if (MetatileBehavior_IsWarpDoor(metatileBehavior) == TRUE)
         return TRUE;
     if (MetatileBehavior_IsLadder(metatileBehavior) == TRUE)

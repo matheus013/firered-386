@@ -6,7 +6,8 @@ Chimney_Researcher::
 	lock
 	faceplayer
 	goto_if_lt VAR_HOENN_STORY, 9, Chimney_Wait
-	goto_if_ge VAR_HOENN_STORY, 11, Chimney_Safe
+	goto_if_eq VAR_HOENN_STORY, 11, Chimney_Pass
+	goto_if_ge VAR_HOENN_STORY, 12, Chimney_Safe
 	setvar VAR_HOENN_STORY, 10
 	msgbox Chimney_Text_Warning, MSGBOX_DEFAULT
 	release
@@ -30,3 +31,11 @@ Chimney_Text_Wait::
 
 Chimney_Text_Safe::
 	.string "The pressure is back to normal.\nYou saved the mountain!$"
+
+Chimney_Pass::
+	msgbox Chimney_Text_Pass, MSGBOX_DEFAULT
+	release
+	end
+
+Chimney_Text_Pass::
+	.string "The pressure is normal again!\pLook for the MAGMA hideout\non JAGGED PASS to the south.$"

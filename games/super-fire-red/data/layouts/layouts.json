@@ -8454,6 +8454,78 @@
       "secondary_tileset": "gTileset_HoennPilotTram",
       "blockdata_filepath": "data/layouts/Hoenn_CableCarStation/map.bin",
       "border_filepath": "data/layouts/Hoenn_CableCarStation/border.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_GATE_ROUTE40_TRAINER_HILL_COURTYARD",
+      "name": "Johto_Gate_Route40_TrainerHill_Courtyard_Layout",
+      "width": 15,
+      "height": 12,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoPilotGateStandard",
+      "border_filepath": "data/layouts/Johto_Gate_Route40_TrainerHill_Courtyard/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_Gate_Route40_TrainerHill_Courtyard/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_EMBEDDED_TOWER",
+      "name": "Johto_EmbeddedTower_Layout",
+      "width": 29,
+      "height": 31,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoBurnedTower",
+      "border_filepath": "data/layouts/Johto_EmbeddedTower/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_EmbeddedTower/map.bin"
+    },
+    {
+      "id": "LAYOUT_JOHTO_TOHJO_FALLS_GIOVANNI_ROOM",
+      "name": "Johto_TohjoFalls_GiovanniRoom_Layout",
+      "width": 11,
+      "height": 11,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_JohtoPilotGeneral",
+      "secondary_tileset": "gTileset_JohtoPilotCave",
+      "border_filepath": "data/layouts/Johto_TohjoFalls_GiovanniRoom/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TohjoFalls_GiovanniRoom/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_JAGGED_PASS",
+      "name": "Hoenn_JaggedPass_Layout",
+      "width": 30,
+      "height": 46,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotJagged",
+      "border_filepath": "data/layouts/Hoenn_JaggedPass/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_JaggedPass/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_MAGMA_HIDEOUT_1F",
+      "name": "Hoenn_MagmaHideout_1F_Layout",
+      "width": 37,
+      "height": 38,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotJagged",
+      "border_filepath": "data/layouts/Hoenn_MagmaHideout_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_MagmaHideout_1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_HOENN_AQUA_HIDEOUT_1F",
+      "name": "Hoenn_AquaHideout_1F_Layout",
+      "width": 28,
+      "height": 30,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotAquabase",
+      "border_filepath": "data/layouts/Hoenn_AquaHideout_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_AquaHideout_1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }

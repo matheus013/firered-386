@@ -845,7 +845,8 @@
     "Hoenn_MossdeepCity_Mart",
     "Hoenn_SootopolisCity_PokemonCenter_1F",
     "Hoenn_SootopolisCity_Mart",
-    "Hoenn_EverGrandeCity_PokemonCenter_1F"
+    "Hoenn_EverGrandeCity_PokemonCenter_1F",
+    "Hoenn_JaggedPass"
   ],
   "gMapGroup_Johto": [
     "Johto_NewBarkTown",
@@ -1101,7 +1102,9 @@
     "Hoenn_MtChimney",
     "Hoenn_Route112_CableCarStation",
     "Hoenn_MtChimney_CableCarStation",
-    "Hoenn_Route117_DayCare"
+    "Hoenn_Route117_DayCare",
+    "Hoenn_MagmaHideout_1F",
+    "Hoenn_AquaHideout_1F"
   ],
   "gMapGroup_JohtoInteriors": [
     "Johto_EcruteakCity_SageOffice2",
@@ -1189,6 +1192,9 @@
     "Johto_Route28_House",
     "Johto_LakeOfRage_House1",
     "Johto_LakeOfRage_House2",
-    "Johto_Route34_DayCare"
+    "Johto_Route34_DayCare",
+    "Johto_Gate_Route40_TrainerHill_Courtyard",
+    "Johto_EmbeddedTower",
+    "Johto_TohjoFalls_GiovanniRoom"
   ]
 }

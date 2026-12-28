@@ -477,7 +477,12 @@
       "id": "MAPSEC_MT_PYRE"
     },
     {
-      "id": "MAPSEC_AQUA_HIDEOUT_OLD"
+      "id": "MAPSEC_AQUA_HIDEOUT_OLD",
+      "hoenn_name": "AQUA HIDEOUT",
+      "hoenn_x": 19,
+      "hoenn_y": 3,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
       "id": "MAPSEC_SHOAL_CAVE"
@@ -526,10 +531,20 @@
       "id": "MAPSEC_FIERY_PATH2"
     },
     {
-      "id": "MAPSEC_JAGGED_PASS"
+      "id": "MAPSEC_JAGGED_PASS",
+      "hoenn_name": "JAGGED PASS",
+      "hoenn_x": 6,
+      "hoenn_y": 2,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
-      "id": "MAPSEC_JAGGED_PASS2"
+      "id": "MAPSEC_JAGGED_PASS2",
+      "hoenn_name": "MAGMA HIDEOUT",
+      "hoenn_x": 6,
+      "hoenn_y": 2,
+      "hoenn_width": 1,
+      "hoenn_height": 1
     },
     {
       "id": "MAPSEC_SEALED_CHAMBER"

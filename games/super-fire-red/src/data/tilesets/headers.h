@@ -1989,3 +1989,25 @@ const struct Tileset gTileset_HoennChimney =
     .metatileAttributes = gMetatileAttributes_HoennChimney,
     .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
 };
+
+const struct Tileset gTileset_HoennPilotJagged =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotJagged,
+    .palettes = gTilesetPalettes_HoennPilotJagged,
+    .metatiles = gMetatiles_HoennPilotJagged,
+    .metatileAttributes = gMetatileAttributes_HoennPilotJagged,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotAquabase =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotAquabase,
+    .palettes = gTilesetPalettes_HoennPilotAquabase,
+    .metatiles = gMetatiles_HoennPilotAquabase,
+    .metatileAttributes = gMetatileAttributes_HoennPilotAquabase,
+    .callback = NULL,
+};

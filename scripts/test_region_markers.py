@@ -40,6 +40,9 @@ class RegionMarkers(unittest.TestCase):
             'MAPSEC_SKY_PILLAR': ([19, 10, 1, 1], 'MAPSEC_ROUTE_131'),
             'MAPSEC_CAVE_OF_ORIGIN': ([21, 7, 1, 1], 'MAPSEC_SOOTOPOLIS_CITY'),
             'MAPSEC_VICTORY_ROAD': ([27, 9, 1, 1], 'MAPSEC_EVER_GRANDE_CITY'),
+            'MAPSEC_JAGGED_PASS': ([6, 2, 1, 1], 'MAPSEC_MT_CHIMNEY'),
+            'MAPSEC_JAGGED_PASS2': ([6, 2, 1, 1], 'MAPSEC_MT_CHIMNEY'),
+            'MAPSEC_AQUA_HIDEOUT_OLD': ([19, 3, 1, 1], 'MAPSEC_LILYCOVE_CITY'),
             'MAPSEC_SEAFLOOR_CAVERN': ([24, 9, 1, 1], 'MAPSEC_ROUTE_128'),
         }
         for name, section, box, width, height in cases():
@@ -133,6 +136,9 @@ static void check(int region,int section,int left,int top,int w,int h,int width,
         else if(section==MAPSEC_SKY_PILLAR) assert(tile==MAPSEC_ROUTE_131);
         else if(section==MAPSEC_CAVE_OF_ORIGIN) assert(tile==MAPSEC_SOOTOPOLIS_CITY);
         else if(section==MAPSEC_VICTORY_ROAD) assert(tile==MAPSEC_EVER_GRANDE_CITY);
+        else if(section==MAPSEC_JAGGED_PASS) assert(tile==MAPSEC_MT_CHIMNEY);
+        else if(section==MAPSEC_JAGGED_PASS2) assert(tile==MAPSEC_MT_CHIMNEY);
+        else if(section==MAPSEC_AQUA_HIDEOUT_OLD) assert(tile==MAPSEC_LILYCOVE_CITY);
         else if(section==MAPSEC_SEAFLOOR_CAVERN) assert(tile==MAPSEC_ROUTE_128);
         else assert(tile==section);
     }

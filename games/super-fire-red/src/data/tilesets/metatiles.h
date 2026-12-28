@@ -525,3 +525,9 @@ const u32 gMetatileAttributes_HoennPilotTram[] = INCBIN_U32("data/tilesets/secon
 
 const u16 gMetatiles_HoennChimney[] = INCBIN_U16("data/tilesets/secondary/hoenn_chimney/metatiles.bin");
 const u32 gMetatileAttributes_HoennChimney[] = INCBIN_U32("data/tilesets/secondary/hoenn_chimney/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotJagged[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_jagged/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotJagged[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_jagged/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotAquabase[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_aquabase/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotAquabase[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_aquabase/metatile_attributes.bin");
