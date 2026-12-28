@@ -82,6 +82,8 @@ def professor_hints(script, source_map, index):
             5: ('BirchStern', 'Find the engineer on 1F of\\nthe shipyard in SLATEPORT.'),
             7: ('BirchAqua', 'Find the sailor on the left\\nupstairs at the shipyard.'),
             8: ('BirchMagma', 'Find the hiker on the right\\nupstairs at the shipyard.'),
+            9: ('BirchChimney', 'Take the cable car on ROUTE 112\\nto MT. CHIMNEY.'),
+            10: ('BirchCavern', 'Dive on ROUTE 128. Search deep\\ninside SEAFLOOR CAVERN.'),
             6: ('BirchPort', 'Tell the navigator on 2F of\\nthe shipyard about the beacon.'),
         }
     else:
@@ -93,11 +95,14 @@ def professor_hints(script, source_map, index):
     if source_map == 'NewBarkTown_Lab':
         guard += ('\tgoto_if_not_defeated TRAINER_JOHTO_ROCKET_SCOUT, ElmScout\n'
                   '\tgoto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, ElmAdmin\n'
+                  '\tgoto_if_eq VAR_0x402E, 0, ElmLake\n'
                   'Elm_DefaultResearch:\n')
         script += ('\nElmScout::\n\tmsgbox ElmScout_Text_Hint, MSGBOX_DEFAULT\n\trelease\n\tend\n'
                    '\nElmScout_Text_Hint::\n\t.string "Check the east studio on 5F\\nof the RADIO TOWER!$"\n'
                    '\nElmAdmin::\n\tmsgbox ElmAdmin_Text_Hint, MSGBOX_DEFAULT\n\trelease\n\tend\n'
                    '\nElmAdmin_Text_Hint::\n\t.string "The ROCKET ADMIN is still\\nin the east studio on 5F!$"\n')
+        script += ('\nElmLake::\n\tmsgbox ElmLake_Text_Hint, MSGBOX_DEFAULT\n\trelease\n\tend\n'
+                   '\nElmLake_Text_Hint::\n\t.string "Ask the old man on the south\\nshore of the LAKE OF RAGE.$"\n')
     anchor = branch + '::\n'
     assert script.count(anchor) == 1
     return script.replace(anchor, anchor + guard)

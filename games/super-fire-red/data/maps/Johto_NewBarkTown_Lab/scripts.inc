@@ -52,6 +52,7 @@ Johto_NewBarkTown_Lab_EventScript_Object1_Research::
 	goto_if_eq VAR_0x402D, 2, ElmRadio
 	goto_if_not_defeated TRAINER_JOHTO_ROCKET_SCOUT, ElmScout
 	goto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, ElmAdmin
+	goto_if_eq VAR_0x402E, 0, ElmLake
 Elm_DefaultResearch:
 	msgbox Johto_NewBarkTown_Lab_Text_ElmResearchAmbitions, MSGBOX_DEFAULT
 	release
@@ -437,3 +438,11 @@ ElmAdmin::
 
 ElmAdmin_Text_Hint::
 	.string "The ROCKET ADMIN is still\nin the east studio on 5F!$"
+
+ElmLake::
+	msgbox ElmLake_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmLake_Text_Hint::
+	.string "Ask the old man on the south\nshore of the LAKE OF RAGE.$"

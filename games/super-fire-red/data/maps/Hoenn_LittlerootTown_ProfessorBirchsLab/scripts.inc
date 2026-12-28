@@ -36,6 +36,8 @@ Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object1_Later::
 	goto_if_eq VAR_HOENN_STORY, 5, BirchStern
 	goto_if_eq VAR_HOENN_STORY, 7, BirchAqua
 	goto_if_eq VAR_HOENN_STORY, 8, BirchMagma
+	goto_if_eq VAR_HOENN_STORY, 9, BirchChimney
+	goto_if_eq VAR_HOENN_STORY, 10, BirchCavern
 	goto_if_eq VAR_HOENN_STORY, 6, BirchPort
 	msgbox Hoenn_LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait, MSGBOX_DEFAULT
 	release
@@ -188,6 +190,22 @@ BirchMagma::
 
 BirchMagma_Text_Hint::
 	.string "Find the hiker on the right\nupstairs at the shipyard.$"
+
+BirchChimney::
+	msgbox BirchChimney_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchChimney_Text_Hint::
+	.string "Take the cable car on ROUTE 112\nto MT. CHIMNEY.$"
+
+BirchCavern::
+	msgbox BirchCavern_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchCavern_Text_Hint::
+	.string "Dive on ROUTE 128. Search deep\ninside SEAFLOOR CAVERN.$"
 
 BirchPort::
 	msgbox BirchPort_Text_Hint, MSGBOX_DEFAULT
