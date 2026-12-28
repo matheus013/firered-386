@@ -209,6 +209,20 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_GOLDENROD_CITY_FLOWER_SHOP",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 44,
+      "y": 38,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_GOLDENROD_CITY_BIKE_SHOP",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 33,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_GOLDENROD_CITY_BILLS_HOUSE",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

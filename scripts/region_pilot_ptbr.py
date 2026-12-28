@@ -13,6 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Johto_GoldenrodCity_BikeShop_Text_Exchange': 'Trocar o VALE por uma BICICLETA\naqui em GOLDENROD?',
+    'Johto_GoldenrodCity_BikeShop_Text_Bike': '{PLAYER} trocou o VALE por\numa BICICLETA!',
+    'Johto_GoldenrodCity_BikeShop_Text_Register': 'Registre a BICICLETA na MOCHILA.\nUse SELECT onde puder pedalar.',
+    'Johto_GoldenrodCity_BikeShop_Text_Voucher': 'Para obter o VALE, visite o\nclube de fãs de VERMILION.',
+    'Johto_GoldenrodCity_BikeShop_Text_Rider': 'O vale dá uma bicicleta, aqui ou\nem CERULEAN CITY.',
+    'Johto_GoldenrodCity_BillsHouse_Text_Offer': 'BILL: Quer usar meu PC para\norganizar seus POKéMON?',
+    'Johto_OlivineCity_Cafe_Text_Offer': 'Bem-vindo ao CAFÉ DE OLIVINE!\nO que vai beber?',
+    'Johto_OlivineCity_Cafe_Text_Advice': 'Levo limonada para a travessia\naté CIANWOOD. Ela recupera HP.',
     'Hoenn_LilycoveCity_Harbor_Text_Board': 'Quer navegar até SLATEPORT?\nA viagem é gratuita.',
     'Hoenn_LilycoveCity_Harbor_Text_Closed': 'Esta linha abre após sua\nprimeira vitória na Liga Pokémon.',
     'Hoenn_SlateportCity_Harbor_Text_Board': 'Quer navegar até LILYCOVE?\nA viagem é gratuita.',

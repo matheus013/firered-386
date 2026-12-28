@@ -90,6 +90,13 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_OLIVINE_CITY_HOUSE3",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 43,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_OLIVINE_CITY_CAFE",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

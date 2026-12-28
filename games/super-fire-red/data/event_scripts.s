@@ -708,6 +708,9 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_VioletCity_TrainerSchool/scripts.inc"
 	.include "data/maps/Johto_AzaleaTown_KurtsHouse/scripts.inc"
 	.include "data/maps/Johto_GoldenrodCity_FlowerShop/scripts.inc"
+	.include "data/maps/Johto_GoldenrodCity_BikeShop/scripts.inc"
+	.include "data/maps/Johto_GoldenrodCity_BillsHouse/scripts.inc"
+	.include "data/maps/Johto_OlivineCity_Cafe/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"

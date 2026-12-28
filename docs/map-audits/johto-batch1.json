@@ -241,9 +241,7 @@
         "GoldenrodCity_Gym",
         "GoldenrodCity_RadioTower_1F",
         "GoldenrodCity_TrainStation",
-        "GoldenrodCity_GameCorner",
-        "GoldenrodCity_BillsHouse",
-        "GoldenrodCity_BikeShop"
+        "GoldenrodCity_GameCorner"
       ]
     },
     "EcruteakCity": {
@@ -275,7 +273,6 @@
       "closed_doors": [
         "OlivineCity_Lighthouse",
         "OlivineCity_Gym",
-        "OlivineCity_Cafe",
         "Route39_FarmHouse",
         "Route39_Barn",
         "Route40",

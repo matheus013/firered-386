@@ -944,7 +944,10 @@
     "Johto_CianwoodCity_House3",
     "Johto_VioletCity_TrainerSchool",
     "Johto_AzaleaTown_KurtsHouse",
-    "Johto_GoldenrodCity_FlowerShop"
+    "Johto_GoldenrodCity_FlowerShop",
+    "Johto_GoldenrodCity_BikeShop",
+    "Johto_GoldenrodCity_BillsHouse",
+    "Johto_OlivineCity_Cafe"
   ],
   "gMapGroup_HoennInteriors": [
     "Hoenn_PacifidlogTown_House1",
