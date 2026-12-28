@@ -72,7 +72,15 @@ TWIRL_PROBE = GREETING_PROBE.replace(
     '                | ((sprite->sPose >> 5) & 3) | sprite->oam.matrixNum;')
 
 
-def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False, hover=False, bird=False, twirl=None):
+PEEK_PROBE = TWIRL_PROBE.replace(
+    '((24 - (sprite->y - gSprites[gPlayerAvatar.spriteId].y)) << 4)',
+    '((sprite->x - gSprites[gPlayerAvatar.spriteId].x) << 4)\n'
+    '                | ((24 - (sprite->y - gSprites[gPlayerAvatar.spriteId].y)) << 2)').replace(
+    '((sprite->sPose >> 5) & 3) | sprite->oam.matrixNum',
+    '(sprite->oam.matrixNum ? 3 : ((sprite->sPose >> 5) & 3))')
+
+
+def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False, hover=False, bird=False, twirl=None, peek=None):
     if build.resolve() == journey.GAME.resolve() or not (build / 'Makefile').is_file():
         raise ValueError('Expected a disposable, preconfigured build')
     out.mkdir(exist_ok=True, parents=True)
@@ -82,8 +90,8 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_CHARMANDER' if icon else 'SPECIES_PIKACHU'
     if bird:
         species = 'SPECIES_PIDGEY'
-    if twirl:
-        species = 'SPECIES_' + twirl.upper()
+    if twirl or peek:
+        species = 'SPECIES_' + (twirl or peek).upper()
     setup = journey.SETUP.replace('SPECIES_BLASTOISE', species)
     with patch.object(journey, 'SETUP', setup):
         journey.instrument(build, steps, (map_id, 2, 7))
@@ -98,7 +106,7 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
             if (++sCoastIdle < 90) return;
         }
         else if (++sCoastIdle < 30) return;''')
-    if idle or hover or bird or twirl:
+    if idle or hover or bird or twirl or peek:
         code = journey.replace_once(code, 'if (++sCoastIdle < 30) return;',
             'if (++sCoastIdle < (sCoastIndex == 4 ? 175 : 30)) return;')
     main.write_text(code)
@@ -106,6 +114,8 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     probe = IDLE_PROBE if idle else GREETING_PROBE if greeting or hover or bird else PROBE
     if twirl:
         probe = TWIRL_PROBE
+    if peek:
+        probe = PEEK_PROBE
     (build / 'src/party_follower.c').write_text(journey.replace_once(source.read_text(), anchor, anchor + probe))
     with (out / 'build.log').open('w') as log:
         subprocess.run(['make', '-j4'], cwd=build, stdout=log, stderr=subprocess.STDOUT, check=True)
@@ -122,6 +132,19 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         timeout=60, text=True)
     row = bytes.fromhex(re.search('case=1 stage=3 text=([0-9a-f]+)', result)[1])
     assert row[:2] == bytes([5, 0]) and row[4:8] == bytes([5, 6, 0, 0]), row[:8]
+    if peek:
+        assert row[23] >= 80
+        samples = [(v >> 4, (v >> 2) & 3, v & 3) for v in row[24:104]]
+        (out / 'motion.json').write_text(json.dumps(samples))
+        expected = [(0, 0, 1)] * 80
+        if not baseline:
+            rise = [(1, 1), (1, 2), (2, 2), (3, 2), (4, 2), (4, 1), (4, 1)]
+            arc = rise + [(4, 0)] * 18 + rise[::-1]
+            expected[32:64] = [(x, y, 3 if i < 20 else 2) for i, (x, y) in enumerate(arc)]
+        assert samples == expected, samples
+        assert all((out / f'corner-case1-step{i}.png').stat().st_size for i in range(0, 80, 2))
+        print('PASS', peek, '80 sidestep positions, heights and poses')
+        return
     if twirl:
         assert row[23] >= 80
         samples = [(v & 15, v >> 4) for v in row[24:104]]
@@ -219,6 +242,7 @@ if __name__ == '__main__':
     parser.add_argument('--hover', action='store_true', help='Check a full Magnemite hover cycle')
     parser.add_argument('--bird', action='store_true', help='Check two Pidgey hops at rest')
     parser.add_argument('--twirl', choices=['clefairy', 'jigglypuff', 'wigglytuff'])
+    parser.add_argument('--peek', choices=['meowth', 'nidoran_f', 'nidoran_m', 'nidorino'])
     args = parser.parse_args()
     if args.idle and (args.icon or args.greeting):
         parser.error('--idle needs the directional Pikachu sheet and no greeting')
@@ -228,4 +252,6 @@ if __name__ == '__main__':
         parser.error('--bird uses Pidgey without other probes')
     if args.twirl and (args.icon or args.greeting or args.idle or args.hover or args.bird):
         parser.error('--twirl needs a separate run')
-    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl)
+    if args.peek and (args.icon or args.greeting or args.idle or args.hover or args.bird or args.twirl):
+        parser.error('--peek needs a separate run')
+    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek)

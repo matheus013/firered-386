@@ -229,6 +229,30 @@ static void DrawIdleTwirl(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     }
 }
 
+// A curious companion peeks to one side, pauses, then springs back.
+// Keep the excursion inside the current tile regardless of initial facing.
+static void DrawIdlePeek(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
+{
+    static const u8 sDistance[] = {1, 1, 2, 3, 4, 4, 4, 4};
+    static const u8 sLift[] = {1, 2, 2, 2, 2, 1, 1, 0};
+    s16 sideX, sideY;
+    u8 phase;
+    if (tick < 32 || tick >= 64)
+        return;
+    if (sprite->sIcon != SPECIES_MEOWTH && sprite->sIcon != SPECIES_NIDORAN_F
+        && sprite->sIcon != SPECIES_NIDORAN_M && sprite->sIcon != SPECIES_NIDORINO)
+        return;
+    sideX = -*dy;
+    sideY = *dx;
+    phase = tick < 48 ? tick - 32 : 63 - tick;
+    if (phase >= ARRAY_COUNT(sDistance))
+        phase = ARRAY_COUNT(sDistance) - 1;
+    sprite->x += sideX * sDistance[phase];
+    sprite->y += sideY * sDistance[phase] - sLift[phase];
+    *dx = tick < 52 ? sideX : -sideX;
+    *dy = tick < 52 ? sideY : -sideY;
+}
+
 static void DrawFollower(struct Sprite *sprite, s16 remaining)
 {
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
@@ -265,6 +289,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
             dy = tick < 128 ? oldX : -oldX;
         }
         DrawIdleTwirl(sprite, tick, &dx, &dy);
+        DrawIdlePeek(sprite, tick, &dx, &dy);
         sprite->oam.matrixNum = dx > 0 ? 8 : 0;
         frame = dx ? 2 : (dy < 0);
         tiles = info->images[frame].data;

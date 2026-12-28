@@ -162,3 +162,15 @@ git show 626afd98:games/super-fire-red/src/party_follower.c > /tmp/hg27-pre.c
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg27-before --twirl jigglypuff --baseline --source /tmp/hg27-pre.c
 python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg27-after --twirl jigglypuff
 ```
+
+## Passo lateral em repouso
+
+Meowth, Nidoran♀, Nidoran♂ e Nidorino dão um passo de até 4 pixels para o lado, olham de volta e retornam à posição inicial no quadro 64. O salto de 2 pixels na ida e na volta afeta apenas o desenho do acompanhante. A trilha e as colisões permanecem iguais.
+
+Em Dewford, com o jogador parado olhando para o norte, o teste no mGBA verifica posição, altura e direção durante 80 atualizações para cada uma das quatro espécies. As capturas 44, 54 e 70 mostram a saída, a virada e o retorno. As outras orientações ainda precisam de validação visual. Também passaram as regressões de giro, salto duplo, flutuação, repouso, saudação e curva.
+
+```sh
+git show aba5be94:games/super-fire-red/src/party_follower.c > /tmp/hg28-pre.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg28-before --peek meowth --baseline --source /tmp/hg28-pre.c
+python3 games/super-fire-red/scripts/test_follower_corner.py "$BUILD" output/hg28-after --peek meowth
+```
