@@ -439,25 +439,26 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
-| Johto | 74 | 66 conexões externas direcionadas com inversa. Caminho estático entre New Bark, Cherrygrove e Violet via portão da Rota 31. | [Ida e volta no mGBA](JOHTO_JOURNEY.md) em 692 comandos com Repel. Falta testar com encontros ativos. |
-| Hoenn | 62 | 36 fronteiras com células compatíveis e 111 saídas com retorno. Ida e volta Dewford–Slateport com encontros ativos no mGBA. | [Rota 104–Dewford–Slateport e retorno](map-audits/hoenn-west-coast.md) em 928 comandos com Repel. Falta incluir combates a oeste. |
+| Johto | 80 | 70 conexões direcionadas e 214 saídas. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
+| Hoenn | 75 | 110 conexões direcionadas e 111 saídas. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 136 mapas incluem interiores. O número não mede o percentual de campanha.
+Os 155 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+(26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
 a movimentação dos treinadores. Não abrir passagens diretas pelas montanhas
 entre 112 e 113 ou entre 114 e 115 apenas porque os mapas são vizinhos.
 A conexão entre a Rota 116 e Verdanturf passa pelo Rusturf Tunnel.
 
-O levantamento das referências em `docs/map-audits` indica como frentes
-seguintes as Rotas 124 a 134 e as cidades de Mossdeep, Sootopolis, Pacifidlog
-e Ever Grande em Hoenn. Em Johto, conferir a ligação de Cianwood com as
-Rotas 47 e 48 pelo Cliff Edge Gate e o acesso à Rota 28. Cada área precisa
-de conexão de volta, verificação das elevações e travessia em jogo antes
-de ser considerada navegável.
+O mGBA confirmou 16 divisas marítimas em ambos os sentidos, cada uma
+com início preparado e Surf ativo. Execute games/super-fire-red/scripts/test_sea_routes.py
+apenas em uma cópia descartável compilada, pois ele instrumenta o código.
+Falta percorrer as correntes até Slateport em uma sessão contínua.
+As novas áreas ainda precisam de encontros, treinadores e eventos.
+Sootopolis, Ever Grande, interiores de Mossdeep e Pacifidlog e mergulho seguem pendentes.
 
 ```sh
-python -B -m unittest scripts.test_johto_connectivity scripts.test_hoenn_connectivity scripts.test_hoenn_west_coast scripts.test_region_coast scripts.test_coast_encounters
+python -B -m unittest scripts.test_johto_connectivity scripts.test_johto_routes scripts.test_hoenn_east_coast scripts.test_hoenn_connectivity scripts.test_hoenn_west_coast scripts.test_region_coast scripts.test_coast_encounters
 ```
 
 ## Travessia contínua aprovada no mGBA
