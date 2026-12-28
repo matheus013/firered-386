@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import struct
+import sys
 import unittest
 from unittest.mock import patch
 
@@ -29,6 +30,31 @@ class CoastTests(unittest.TestCase):
 
     def test_installed_corridor(self):
         coast.check_dewford_corridor(GAME, self.layouts, self.tilesets)
+
+    def test_journey_inputs_do_not_skip_cells(self):
+        spec = importlib.util.spec_from_file_location('path_plan', GAME / 'scripts/dewford_path.py')
+        plan = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, {'region_water_cases': coast}):
+            spec.loader.exec_module(plan)
+        steps = plan.dewford_path(GAME, self.layouts, self.tilesets)
+        self.assertEqual(steps[0][:2], ('UP', 'SURF'))
+        current, x, y = 'MAP_HOENN_DEWFORD_TOWN', 19, 10
+        boundaries = []
+        delta = {'UP': (0, -1), 'DOWN': (0, 1), 'LEFT': (-1, 0), 'RIGHT': (1, 0)}
+        for key, mode, dest, nx, ny, surfing in steps:
+            if mode == 'MAP':
+                boundaries.append((current, x, y, key, dest, nx, ny))
+            else:
+                dx, dy = delta[key]
+                self.assertEqual((current, x + dx, y + dy), (dest, nx, ny))
+            current, x, y = dest, nx, ny
+        self.assertEqual(boundaries, [
+            ('MAP_HOENN_DEWFORD_TOWN', 19, 9, 'RIGHT', 'MAP_HOENN_ROUTE107', 0, 9),
+            ('MAP_HOENN_ROUTE107', 59, 9, 'RIGHT', 'MAP_HOENN_ROUTE108', 0, 9),
+            ('MAP_HOENN_ROUTE108', 59, 9, 'RIGHT', 'MAP_HOENN_ROUTE109', 0, 49),
+            ('MAP_HOENN_ROUTE109', 20, 0, 'UP', 'MAP_HOENN_SLATEPORT_CITY', 20, 59),
+        ])
+        self.assertEqual(steps[-1][2:], ('MAP_HOENN_SLATEPORT_CITY', 19, 20, 0))
 
     def test_disconnected_shores_and_sea(self):
         original = coast.coastal_grid
