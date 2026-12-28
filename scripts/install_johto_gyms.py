@@ -10,6 +10,8 @@ import shutil
 import struct
 
 from install_johto_platforms import install as install_platforms
+from install_johto_switches import install as install_switches
+from install_mahogany_ice import install as install_ice
 from region_groups import JOHTO_ROOMS, register_map
 from region_tilesets import behavior_names, convert_attributes, words
 
@@ -141,7 +143,7 @@ def install(game, hns):
             local = read(authored/'map.json')
             for field in ('object_events', 'coord_events'):
                 header[field] = local[field]
-            events = (authored/'scripts.inc').read_text(encoding='utf8')
+            events = (authored/'scripts.inc').read_bytes().decode('utf8')
         if city == 'EcruteakCity':
             events += ridge(header, gym, words((game/new['blockdata_filepath']).read_bytes()))
         write(folder/'map.json', header)
@@ -158,6 +160,8 @@ def install(game, hns):
     write(data/'layouts/layouts.json', layouts)
     (data/'event_scripts.s').write_bytes(scripts.encode())
     install_platforms(game)
+    install_ice(game)
+    install_switches(game)
 
 
 if __name__ == '__main__':
