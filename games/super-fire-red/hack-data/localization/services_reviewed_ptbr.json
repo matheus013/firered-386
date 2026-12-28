@@ -69,5 +69,6 @@
   "Wow.\nYour BIKE is really cool!": "Nossa!\nQue BICICLETA legal!",
   "A shiny new BICYCLE!": "Uma BICICLETA novinha!",
   "{PLAYER} received a BIKE VOUCHER\nfrom the CHAIRMAN.": "{PLAYER} recebeu um vale de\nbicicleta do presidente.",
-  "Take that BIKE VOUCHER to the\nBIKE SHOP in CERULEAN CITY.\\pExchange that for a BICYCLE\nfree of charge!\\pDon't worry, my favorite FEAROW\nwill FLY me anywhere I need to go.\\pSo, I have no need for a BICYCLE.\\pI hope you like cycling!": "Leve esse VALE-BICICLETA à\nbicicletaria de CERULEAN.\\pTroque o vale por uma\nBICICLETA de graça!\\pMeu FEAROW me leva aonde eu\nquiser voar.\\pPor isso eu não preciso de uma\nBICICLETA.\\pEspero que goste de pedalar!"
+  "Take that BIKE VOUCHER to the\nBIKE SHOP in CERULEAN CITY.\\pExchange that for a BICYCLE\nfree of charge!\\pDon't worry, my favorite FEAROW\nwill FLY me anywhere I need to go.\\pSo, I have no need for a BICYCLE.\\pI hope you like cycling!": "Leve esse VALE-BICICLETA à\nbicicletaria de CERULEAN.\\pTroque o vale por uma\nBICICLETA de graça!\\pMeu FEAROW me leva aonde eu\nquiser voar.\\pPor isso eu não preciso de uma\nBICICLETA.\\pEspero que goste de pedalar!",
+  "IN BAG:{FONT_SMALL} {STR_VAR_1}": "MOCHILA:{FONT_SMALL} {STR_VAR_1}"
 }
