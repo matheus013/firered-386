@@ -364,7 +364,7 @@ TALKS[len(CASES)]={'map':'VermilionCity','kind':'object','index':'region sailor'
 CASES.append(('MAP_VERMILION_CITY',23,30,0,0,[('LEFT','TALK')],GAME_CLEAR))
 _vermilion=(game/'data/maps/VermilionCity/text.inc').read_text(encoding='utf-8')
 TALKS[len(CASES)]={'map':'VermilionCity','kind':'object','index':'region sailor','script':'VermilionCity_EventScript_RegionSailor','what':'text','setup':GAME_CLEAR,
- 'expected':''.join(re.findall(r'\.string "([^"]*)"',_vermilion.split('VermilionCity_Text_RegionSailorLittleroot::')[1].split('\n\n')[0]))}
+ 'expected':''.join(re.findall(r'\.string "([^"]*)"',_vermilion.split('VermilionCity_Text_RegionSailorDestinations::')[1].split('\n\n')[0]))}
 TRIPS={}
 for start,sx,sy,key,setup,dest in [('MAP_VERMILION_CITY',23,30,'LEFT',GAME_CLEAR,'littleroot'),('MAP_VERMILION_CITY',23,30,'LEFT',GAME_CLEAR|DIRECT_NEW_BARK,'newbark'),
                                    (HOENN+'LITTLEROOT_TOWN',10,14,'UP',GAME_CLEAR,'vermilion'),(JOHTO+'NEW_BARK_TOWN',24,13,'UP',GAME_CLEAR,'vermilion')]:
@@ -529,7 +529,7 @@ def j_step(d):JOURNEY.append((J_WALK,d,255,255))      # a step that leaves the m
 def j_talk(face,no_mask=0):JOURNEY.extend([(J_FACE,face,0,0),(J_TALK,no_mask,0,0)])
 def j_check(name):JOURNEY.append((J_CHECK,len(JOURNEY_CHECKS),0,0));JOURNEY_CHECKS.append(name)
 H,J='Hoenn_','Johto_'
-# Vermilion: the region sailor, YES to Littleroot.
+# Vermilion: the region sailor, select Hoenn in the common ferry menu.
 j_talk('LEFT');j_check('ferry to Littleroot')
 # Littleroot -> Route 101: the rescue starts on the first step into the route.
 j_walk(H+'LittlerootTown',(11,14),(10,0));j_step('UP');j_check('rescue started')
@@ -546,7 +546,7 @@ j_walk(H+'LittlerootTown_MaysHouse_2F',(1,2),_may[1:3]);j_talk(_may[3]);j_check(
 j_walk(H+'LittlerootTown_MaysHouse_2F',_may[1:3],(1,3));j_step('UP')
 j_walk(H+'LittlerootTown_MaysHouse_1F',(2,3),(2,8));j_step('DOWN')
 j_walk(H+'LittlerootTown',(14,9),(10,14));j_talk('UP');j_check('back in Vermilion')
-# Vermilion: NO to Littleroot, YES to New Bark.
+# Vermilion: select Johto in the common ferry menu.
 j_walk('VermilionCity',(23,32),(23,30));j_talk('LEFT',1);j_check('ferry to New Bark')
 # Elm's lab: request, Chikorita, the aide's Potion.
 j_walk(J+'NewBarkTown',(24,13),(10,10));j_step('UP')
@@ -603,6 +603,8 @@ hook='''
 #include "pokemon_storage_system.h"
 #include "save.h"
 bool8 PilotYesNoActive(void);
+bool8 PilotChoiceActive(void);
+u8 Menu_GetCursorPos(void);
 extern const struct Tileset gTileset_General, gTileset_HoennPilotGeneral, gTileset_HoennPilotPetalburg;
 extern const struct Tileset gTileset_JohtoPilotGeneral, gTileset_JohtoPilotNewBarkTown, gTileset_HoennPilotBuilding;
 void CB2_NewGame(void);
@@ -653,6 +655,11 @@ EWRAM_DATA static s16 sJourneyX = 0, sJourneyY = 0;
 static u16 JourneyDialogueKey(u16 noMask)
 {
     bool8 active = PilotYesNoActive();
+    if (noMask && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_VERMILION_CITY)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_VERMILION_CITY) && PilotChoiceActive())
+    {
+        return Menu_GetCursorPos() == 0 ? DPAD_DOWN : A_BUTTON;
+    }
     if (active && !sJourneyWasYesNo) sJourneyPrompt++;
     sJourneyWasYesNo = active;
     if (active && sJourneyPrompt <= 8 && (noMask & (1 << (sJourneyPrompt - 1))))
@@ -1489,7 +1496,7 @@ assert movement.count(unfreeze)==1
 movement=movement.replace(unfreeze,unfreeze+'    if (PilotKeepFrozen())\n        return;\n').replace('#include "global.h"','#include "global.h"\nbool8 PilotKeepFrozen(void);',1)
 (test/'src/event_object_movement.c').write_text(movement)
 menu=test/'src/script_menu.c'
-menu.write_text(menu.read_text()+'\nbool8 PilotYesNoActive(void) { return FuncIsActiveTask(Task_YesNoMenu_HandleInput); }\n')
+menu.write_text(menu.read_text()+'\nbool8 PilotYesNoActive(void) { return FuncIsActiveTask(Task_YesNoMenu_HandleInput); }\nbool8 PilotChoiceActive(void) { return FuncIsActiveTask(Task_MultichoiceMenu_HandleInput); }\n')
 with (out/'build.log').open('w') as log:subprocess.run(['make','-j4'],cwd=test,stdout=log,stderr=subprocess.STDOUT,check=True)
 symbols={p[2]:p[0] for line in subprocess.check_output(['arm-none-eabi-nm','pokefirered.elf'],cwd=test,text=True).splitlines() if len(p:=line.split())==3}
 constants=dict(re.findall(r'#define (MAP_\w+|LAYOUT_\w+) +\(?(\d+[^)\n]*)',(test/'include/constants/maps.h').read_text()+(test/'include/constants/layouts.h').read_text()))

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'VermilionCity_Text_RegionSailorDestinations': 'HOENN: LITTLEROOT TOWN\nJOHTO: NEW BARK TOWN',
     'Hoenn_LilycoveCity_LilycoveMuseum_1F_FantasyPainting_Text': 'Uma torre surge do mar.\nUma fita verde gira ao redor.',
     'Hoenn_LilycoveCity_LilycoveMuseum_1F_BerryPainting_Text': 'Uma tigela de frutas. Uma\ndelas tem uma mordidinha.',
     'Hoenn_LilycoveCity_LilycoveMuseum_1F_OldPainting_Text': 'O porto ao amanhecer. Dois\nbarcos esperam a maré.',
@@ -1520,9 +1521,6 @@ PT = {
     'Hoenn_Route123_Text_RouteSign': '{RIGHT_ARROW} ROUTE 123\\n{LEFT_ARROW} ROUTE 118',
     'Hoenn_Route123_Text_BerryMastersHouse': 'CASA DO MESTRE DAS BERRIES',
     # SEAGALLOP to the pilots (new texts, no source game).
-    'VermilionCity_Text_RegionSailorLittleroot': 'Agora que você venceu a LIGA POKéMON, o SEAGALLOP também navega para terras distantes.' + P + 'Vamos para LITTLEROOT TOWN, em HOENN?',
-    'VermilionCity_Text_RegionSailorNewBark': 'Então que tal NEW BARK TOWN, em JOHTO?',
-    'VermilionCity_Text_RegionSailorAnytime': 'Volte quando quiser navegar!',
     'Hoenn_LittlerootTown_Text_Ferry': 'O SEAGALLOP pode levar você de volta a VERMILION CITY, em KANTO.' + P + 'Quer zarpar?',
     'Johto_NewBarkTown_Text_Ferry': 'O SEAGALLOP pode levar você de volta a VERMILION CITY, em KANTO.' + P + 'Quer zarpar?',
 }

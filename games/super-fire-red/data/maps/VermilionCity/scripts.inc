@@ -40,11 +40,12 @@ VermilionCity_EventScript_RegionSailor::
 	lock
 	faceplayer
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
-	msgbox VermilionCity_Text_RegionSailorLittleroot, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, VermilionCity_EventScript_SailToLittleroot
-	msgbox VermilionCity_Text_RegionSailorNewBark, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, VermilionCity_EventScript_SailToNewBark
-	msgbox VermilionCity_Text_RegionSailorAnytime
+	message VermilionCity_Text_RegionSailorDestinations
+	waitmessage
+	multichoice 17, 0, MULTICHOICE_REGION_FERRY, FALSE
+	closemessage
+	goto_if_eq VAR_RESULT, 0, VermilionCity_EventScript_SailToLittleroot
+	goto_if_eq VAR_RESULT, 1, VermilionCity_EventScript_SailToNewBark
 	release
 	end
 

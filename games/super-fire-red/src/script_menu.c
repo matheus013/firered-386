@@ -498,6 +498,14 @@ static const struct MenuAction sMultichoiceList_TrainerTowerMode[] = {
     { gOtherText_Exit }
 };
 
+static const u8 sFerryHoenn[] = _("HOENN");
+static const u8 sFerryJohto[] = _("JOHTO");
+static const struct MenuAction sMultichoiceList_RegionFerry[] = {
+    { sFerryHoenn },
+    { sFerryJohto },
+    { gOtherText_Exit }
+};
+
 static const struct MenuAction sMultichoiceList_Exit[] = {
     { gOtherText_Exit }
 };
@@ -567,6 +575,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] = {
     [MULTICHOICE_SEAGALLOP_VERMILION]                        = MULTICHOICE(sMultichoiceList_SeagallopVermilion),
     [MULTICHOICE_62]                                         = MULTICHOICE(sMultichoiceList_62),
     [MULTICHOICE_JOIN_OR_LEAD]                               = MULTICHOICE(sMultichoiceList_JoinOrLead),
+    [MULTICHOICE_REGION_FERRY]                               = MULTICHOICE(sMultichoiceList_RegionFerry),
     [MULTICHOICE_TRAINER_TOWER_MODE]                         = MULTICHOICE(sMultichoiceList_TrainerTowerMode),
 };
 
