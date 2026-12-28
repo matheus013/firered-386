@@ -21,9 +21,11 @@ class InteriorDoors(unittest.TestCase):
         for town in groups['gMapGroup_Hoenn']:
             original = json.loads((MAPS/town/'map.json').read_text())
             exits = original['warp_events']
-            base = [w for w in exits if w['dest_map'] not in interiors]
-            closed = [w['dest_map'].replace('MAP_HOENN_', 'MAP_', 1) for w in exits
-                      if w['dest_map'] in interiors]
+            # The rear spring entrance also follows the original batch doors.
+            extra = [w for w in exits if w['dest_map'] in interiors or
+                     (town == 'Hoenn_LavaridgeTown' and (w['x'], w['y']) == (9, 2))]
+            base = [w for w in exits if w not in extra]
+            closed = [w['dest_map'].replace('MAP_HOENN_', 'MAP_', 1) for w in extra]
             if not closed:
                 continue
             doors += len(closed)

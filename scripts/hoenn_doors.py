@@ -2,12 +2,17 @@
 import re
 
 
+def is_spring_door(warp):
+    return (warp['dest_map'] == 'MAP_HOENN_LAVARIDGE_TOWN_POKEMON_CENTER_1F'
+            and (warp['x'], warp['y']) == (9, 2))
+
+
 def preserve_interior_warps(old, groups, warps, closed):
     destinations = {'MAP_' + re.sub(r'(?<=[a-z])(?=[A-Z])', '_', name).upper()
                     for name in groups.get('gMapGroup_HoennInteriors', [])}
     for index, warp in enumerate(old['warp_events']):
         target = warp['dest_map']
-        if target not in destinations:
+        if target not in destinations and not is_spring_door(warp):
             continue
         if index != len(warps):
             raise ValueError(f"{old['name']}: reinstall would shift interior slot {index}")

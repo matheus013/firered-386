@@ -251,9 +251,11 @@ def main():
                 header[k] = old.get(k, [])
         if src == 'LavaridgeTown':
             # Append after the public interiors to preserve existing return IDs.
-            spring_index = len(warps)
-            warps.append(dict(x=9, y=2, elevation=0, dest_map=mid(src) + '_POKEMON_CENTER_1F', dest_warp_id='3'))
-            report['closed_doors'][src].remove('MAP_LAVARIDGE_TOWN_POKEMON_CENTER_1F')
+            spring_warp = dict(x=9, y=2, elevation=0, dest_map=mid(src) + '_POKEMON_CENTER_1F', dest_warp_id='3')
+            if spring_warp not in warps:
+                warps.append(spring_warp)
+                report['closed_doors'][src].remove('MAP_LAVARIDGE_TOWN_POKEMON_CENTER_1F')
+            spring_index = warps.index(spring_warp)
         write_json(mdir / 'map.json', header)
         if not (mdir / 'scripts.inc').exists():
             (mdir / 'scripts.inc').write_text(f'@ Hoenn batch {a.batch} (scripts/install_hoenn_batch2.py).\n{name}_MapScripts::\n\t.byte 0\n', encoding='utf-8', newline='\n')
