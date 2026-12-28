@@ -7458,6 +7458,102 @@
       "blockdata_filepath": "data/layouts/Hoenn_GraniteCave_StevensRoom/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_VIOLET_CITY_GYM",
+      "name": "Johto_VioletCity_Gym_Layout",
+      "width": 19,
+      "height": 21,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoGymEcruteakTheater",
+      "border_filepath": "data/layouts/Johto_VioletCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_VioletCity_Gym/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_AZALEA_TOWN_GYM",
+      "name": "Johto_AzaleaTown_Gym_Layout",
+      "width": 24,
+      "height": 60,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoGymAzaleaTownGym",
+      "border_filepath": "data/layouts/Johto_AzaleaTown_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_AzaleaTown_Gym/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_GOLDENROD_CITY_GYM",
+      "name": "Johto_GoldenrodCity_Gym_Layout",
+      "width": 34,
+      "height": 27,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoGymCafe",
+      "border_filepath": "data/layouts/Johto_GoldenrodCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_GoldenrodCity_Gym/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_ECRUTEAK_CITY_GYM",
+      "name": "Johto_EcruteakCity_Gym_Layout",
+      "width": 17,
+      "height": 48,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoGymEcruteakCityGym",
+      "border_filepath": "data/layouts/Johto_EcruteakCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_EcruteakCity_Gym/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_OLIVINE_CITY_GYM",
+      "name": "Johto_OlivineCity_Gym_Layout",
+      "width": 17,
+      "height": 22,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoGymEcruteakTheater",
+      "border_filepath": "data/layouts/Johto_OlivineCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_OlivineCity_Gym/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_CIANWOOD_CITY_GYM",
+      "name": "Johto_CianwoodCity_Gym_Layout",
+      "width": 21,
+      "height": 17,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoGymCianwoodCityGym",
+      "border_filepath": "data/layouts/Johto_CianwoodCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_CianwoodCity_Gym/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_MAHOGANY_TOWN_GYM",
+      "name": "Johto_MahoganyTown_Gym_Layout",
+      "width": 25,
+      "height": 30,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoGymSootopolisGym",
+      "border_filepath": "data/layouts/Johto_MahoganyTown_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_MahoganyTown_Gym/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_BLACKTHORN_CITY_GYM",
+      "name": "Johto_BlackthornCity_Gym_Layout",
+      "width": 41,
+      "height": 60,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoGymBlackthornGym",
+      "border_filepath": "data/layouts/Johto_BlackthornCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_BlackthornCity_Gym/map.bin",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }

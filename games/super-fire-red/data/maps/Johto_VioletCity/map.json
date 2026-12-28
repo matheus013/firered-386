@@ -193,6 +193,13 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_SPROUT_TOWER_1F",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 23,
+      "y": 36,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_VIOLET_CITY_GYM",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

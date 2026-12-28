@@ -459,3 +459,24 @@ const u32 gMetatileAttributes_HoennPilotMystery[] = INCBIN_U32("data/tilesets/se
 
 const u16 gMetatiles_HoennPilotGranite[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_granite/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotGranite[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_granite/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoGymEcruteakTheater[] = INCBIN_U16("data/tilesets/secondary/johto_gym_ecruteak_theater/metatiles.bin");
+const u32 gMetatileAttributes_JohtoGymEcruteakTheater[] = INCBIN_U32("data/tilesets/secondary/johto_gym_ecruteak_theater/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoGymAzaleaTownGym[] = INCBIN_U16("data/tilesets/secondary/johto_gym_azalea_town_gym/metatiles.bin");
+const u32 gMetatileAttributes_JohtoGymAzaleaTownGym[] = INCBIN_U32("data/tilesets/secondary/johto_gym_azalea_town_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoGymCafe[] = INCBIN_U16("data/tilesets/secondary/johto_gym_cafe/metatiles.bin");
+const u32 gMetatileAttributes_JohtoGymCafe[] = INCBIN_U32("data/tilesets/secondary/johto_gym_cafe/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoGymEcruteakCityGym[] = INCBIN_U16("data/tilesets/secondary/johto_gym_ecruteak_city_gym/metatiles.bin");
+const u32 gMetatileAttributes_JohtoGymEcruteakCityGym[] = INCBIN_U32("data/tilesets/secondary/johto_gym_ecruteak_city_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoGymCianwoodCityGym[] = INCBIN_U16("data/tilesets/secondary/johto_gym_cianwood_city_gym/metatiles.bin");
+const u32 gMetatileAttributes_JohtoGymCianwoodCityGym[] = INCBIN_U32("data/tilesets/secondary/johto_gym_cianwood_city_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoGymSootopolisGym[] = INCBIN_U16("data/tilesets/secondary/johto_gym_sootopolis_gym/metatiles.bin");
+const u32 gMetatileAttributes_JohtoGymSootopolisGym[] = INCBIN_U32("data/tilesets/secondary/johto_gym_sootopolis_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoGymBlackthornGym[] = INCBIN_U16("data/tilesets/secondary/johto_gym_blackthorn_gym/metatiles.bin");
+const u32 gMetatileAttributes_JohtoGymBlackthornGym[] = INCBIN_U32("data/tilesets/secondary/johto_gym_blackthorn_gym/metatile_attributes.bin");

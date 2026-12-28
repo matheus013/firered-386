@@ -1747,3 +1747,80 @@ const struct Tileset gTileset_HoennPilotGranite =
     .metatileAttributes = gMetatileAttributes_HoennPilotGranite,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_JohtoGymEcruteakTheater =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoGymEcruteakTheater,
+    .palettes = gTilesetPalettes_JohtoGymEcruteakTheater,
+    .metatiles = gMetatiles_JohtoGymEcruteakTheater,
+    .metatileAttributes = gMetatileAttributes_JohtoGymEcruteakTheater,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoGymAzaleaTownGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoGymAzaleaTownGym,
+    .palettes = gTilesetPalettes_JohtoGymAzaleaTownGym,
+    .metatiles = gMetatiles_JohtoGymAzaleaTownGym,
+    .metatileAttributes = gMetatileAttributes_JohtoGymAzaleaTownGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoGymCafe =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoGymCafe,
+    .palettes = gTilesetPalettes_JohtoGymCafe,
+    .metatiles = gMetatiles_JohtoGymCafe,
+    .metatileAttributes = gMetatileAttributes_JohtoGymCafe,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoGymEcruteakCityGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoGymEcruteakCityGym,
+    .palettes = gTilesetPalettes_JohtoGymEcruteakCityGym,
+    .metatiles = gMetatiles_JohtoGymEcruteakCityGym,
+    .metatileAttributes = gMetatileAttributes_JohtoGymEcruteakCityGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoGymCianwoodCityGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoGymCianwoodCityGym,
+    .palettes = gTilesetPalettes_JohtoGymCianwoodCityGym,
+    .metatiles = gMetatiles_JohtoGymCianwoodCityGym,
+    .metatileAttributes = gMetatileAttributes_JohtoGymCianwoodCityGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoGymSootopolisGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoGymSootopolisGym,
+    .palettes = gTilesetPalettes_JohtoGymSootopolisGym,
+    .metatiles = gMetatiles_JohtoGymSootopolisGym,
+    .metatileAttributes = gMetatileAttributes_JohtoGymSootopolisGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_JohtoGymBlackthornGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_JohtoGymBlackthornGym,
+    .palettes = gTilesetPalettes_JohtoGymBlackthornGym,
+    .metatiles = gMetatiles_JohtoGymBlackthornGym,
+    .metatileAttributes = gMetatileAttributes_JohtoGymBlackthornGym,
+    .callback = NULL,
+};

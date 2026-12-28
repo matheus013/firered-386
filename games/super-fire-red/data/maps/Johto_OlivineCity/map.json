@@ -104,6 +104,13 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_OLIVINE_CITY_LIGHTHOUSE_1F",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_OLIVINE_CITY_GYM",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
