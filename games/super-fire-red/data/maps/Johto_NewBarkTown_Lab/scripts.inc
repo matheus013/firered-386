@@ -63,6 +63,17 @@ Johto_NewBarkTown_Lab_EventScript_Object1_Research::
 	goto_if_unset FLAG_0x8F4, ElmIsles
 	goto_if_unset FLAG_0x8F7, ElmFalls
 	goto_if_unset FLAG_0x8F8, ElmForest
+	goto_if_lt VAR_HOENN_STORY, 3, ElmField
+	goto_if_lt VAR_HOENN_STORY, 17, ElmNotes
+	goto_if_unset FLAG_0x8F5, ElmNotes
+	goto_if_unset FLAG_0x8F6, ElmNotes
+	goto_if_unset FLAG_0x8F9, ElmNotes
+	goto_if_unset FLAG_0x8FA, ElmNotes
+	goto_if_unset FLAG_0x8FB, ElmNotes
+	goto_if_unset FLAG_0x8FC, ElmNotes
+	goto_if_unset FLAG_0x8FD, ElmNotes
+	goto_if_unset FLAG_0x8FE, ElmNotes
+	goto JointReport
 Elm_DefaultResearch:
 	msgbox Johto_NewBarkTown_Lab_Text_ElmResearchAmbitions, MSGBOX_DEFAULT
 	release
@@ -520,3 +531,19 @@ ElmForest::
 
 ElmForest_Text_Hint::
 	.string "Visit the shrine in ILEX\nFOREST to meet CELEBI.$"
+
+ElmField::
+	msgbox ElmField_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmField_Text_Hint::
+	.string "BIRCH called from HOENN! Find\nhis bag on ROUTE 101.$"
+
+ElmNotes::
+	msgbox ElmNotes_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmNotes_Text_Hint::
+	.string "BIRCH needs your field notes.\nMeet him in LITTLEROOT TOWN.$"

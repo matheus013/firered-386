@@ -54,6 +54,26 @@ Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object1_Later::
 	goto_if_unset FLAG_0x8FC, BirchSand
 	goto_if_unset FLAG_0x8FD, BirchIce
 	goto_if_unset FLAG_0x8FE, BirchSteel
+	goto_if_lt VAR_JOHTO_STORY, 3, BirchField
+	goto_if_lt VAR_0x402D, 3, BirchNotes
+	goto_if_not_defeated TRAINER_JOHTO_ROCKET_SCOUT, BirchNotes
+	goto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, BirchNotes
+	goto_if_eq VAR_0x402E, 0, BirchNotes
+	goto_if_lt VAR_0x402F, 3, BirchNotes
+	goto_if_unset FLAG_0x8F0, BirchNotes
+	goto_if_unset FLAG_0x8F1, BirchNotes
+	goto_if_unset FLAG_0x8F2, BirchNotes
+	goto_if_unset FLAG_0x8F3, BirchNotes
+	goto_if_unset FLAG_0x8F4, BirchNotes
+	goto_if_unset FLAG_0x8F7, BirchNotes
+	goto_if_unset FLAG_0x8F8, BirchNotes
+JointReport::
+	goto_if_unset FLAG_0x8FF, JointComet
+	goto_if_unset FLAG_SYS_GAME_CLEAR, JointLeague
+	goto_if_eq VAR_0x406D, 0, JointDiary
+	goto_if_eq VAR_0x406D, 1, JointSail
+	goto JointEnd
+
 Birch_DefaultResearch:
 	msgbox Hoenn_LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait, MSGBOX_DEFAULT
 	release
@@ -342,3 +362,59 @@ BirchSteel::
 
 BirchSteel_Text_Hint::
 	.string "Look for REGISTEEL inside the\nANCIENT TOMB on ROUTE 120.$"
+
+BirchField::
+	msgbox BirchField_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchField_Text_Hint::
+	.string "ELM needs help in JOHTO! His\nlab is in NEW BARK TOWN.$"
+
+BirchNotes::
+	msgbox BirchNotes_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchNotes_Text_Hint::
+	.string "A call from JOHTO! Ask ELM in\nNEW BARK about his research.$"
+
+JointComet::
+	msgbox JointComet_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+JointComet_Text_Hint::
+	.string "Our labs traced a signal to\nthe MOSSDEEP SPACE CENTER.\pCheck the crystal on 2F!$"
+
+JointLeague::
+	msgbox JointLeague_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+JointLeague_Text_Hint::
+	.string "Both labs need a CHAMPION.\nWin the KANTO LEAGUE first!$"
+
+JointDiary::
+	msgbox JointDiary_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+JointDiary_Text_Hint::
+	.string "Both labs found a clue to MEW!\nRead the FEB. 6 diary on 3F\lof the CINNABAR MANSION.$"
+
+JointSail::
+	msgbox JointSail_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+JointSail_Text_Hint::
+	.string "That chart leads to MEW! Ask\nthe sailor on the right at\lSLATEPORT HARBOR.$"
+
+JointEnd::
+	msgbox JointEnd_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+JointEnd_Text_Hint::
+	.string "JOHTO and HOENN have filed\nour joint report on MEW.\pYour name is on it, too!$"
