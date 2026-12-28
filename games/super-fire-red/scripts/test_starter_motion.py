@@ -22,6 +22,11 @@ GROUND = {
     'slither': 'ekans arbok seviper dratini dragonair dunsparce caterpie weedle wurmple',
     'control': 'rattata',
 }
+FROST = {
+    'shiver': 'snorunt smoochum elekid cleffa igglybuff togepi magby venonat shroomish wynaut whismur ralts',
+    'rock': 'spheal sealeo walrein dewgong piloswine wailmer pineco forretress pupitar shelgon cascoon silcoon metapod kakuna clamperl shellder cloyster',
+    'control': 'rattata',
+}
 HILLS = {
     'scurry': 'plusle minun pichu raichu sentret furret sandshrew sandslash teddiursa phanpy swinub',
     'stomp': 'aggron lairon donphan rhydon rhyhorn snorlax tyranitar golem steelix camerupt wailord ursaring metagross nidoking nidoqueen',
@@ -113,6 +118,14 @@ def expected(family, tick, horizontal=False):
     frame = (tick // 16) % 2
     if not 28 <= tick < 68 or family == 'control':
         return 0, 0, frame, 1
+    if family == 'shiver':
+        i = (tick - 28) // 2
+        dx = [0,1,2,1,0,2,1,0,2,1,0,0,0,1,2,1,0,1,1,0][i]
+        return -dx, int(i in (2,5,8,14)), int(i in (2,3,5,6,8,9,14,15,17,18)), 1
+    if family == 'rock':
+        i = (tick - 28) // 2
+        dx = [0,0,1,2,3,3,3,2,1,0,0,0,1,1,2,2,2,1,1,0][i]
+        return dx * (-1 if horizontal or i < 10 else 1), int(dx >= 2), int(i in (3,4,5,6,7,14,15,16)), 1
     if family == 'scurry':
         i = (tick - 28) // 2
         distance = [0,1,2,3,3,3,3,2,1,0,0,0,1,1,2,2,2,1,1,0][i]
@@ -169,24 +182,32 @@ def main():
     parser.add_argument('--baseline', type=Path, help='Path to the old party_follower.c')
     parser.add_argument('--quick', action='store_true')
     motion = parser.add_mutually_exclusive_group()
-    motion.add_argument('--paws', action='store_true', help='Use the trot and stretch groups')
-    motion.add_argument('--hills', action='store_true', help='Use the scurry and stomp groups')
-    motion.add_argument('--grove', action='store_true', help='Use the sway and jab groups')
-    motion.add_argument('--shore', action='store_true', help='Use the splash and sidestep groups')
-    motion.add_argument('--ground', action='store_true', help='Use the leap and slither groups')
+    # Share the CLI selection, sample groups and shortened surf probes.
+    profiles = {
+        'paws': (PAWS, [('absol','trot'), ('delcatty','stretch')]),
+        'ground': (GROUND, [('politoed','leap'), ('wurmple','slither')]),
+        'shore': (SHORE, [('feebas','splash'), ('paras','sidestep')]),
+        'grove': (GROVE, [('roselia','sway'), ('mankey','jab')]),
+        'hills': (HILLS, [('minun','scurry'), ('rhydon','stomp')]),
+        'frost': (FROST, [('togepi','shiver'), ('cloyster','rock')]),
+    }
+    for name, (groups, _) in profiles.items():
+        motion.add_argument('--'+name, dest='profile', action='store_const', const=name,
+                            help='Use the '+' and '.join(k for k in groups if k != 'control')+' groups')
     parser.add_argument('--portraits', action='store_true', help='Capture icons in the open plaza instead of the beach')
     parser.add_argument('--turn', action='store_true', help='Approach from the east and interrupt the idle by walking')
     parser.add_argument('--horizontal', action='store_true', help='Check the second arc with the trainer directly east')
     args = parser.parse_args()
-    if args.turn and not (args.portraits and (args.paws or args.ground or args.shore or args.grove or args.hills)):
-        parser.error('--turn requires --portraits and --paws, --shore, --grove, --hills or --ground')
-    if args.horizontal and (not (args.ground or args.shore or args.grove or args.hills) or not args.portraits or args.turn):
-        parser.error('--horizontal requires --ground, --grove, --hills or --shore with --portraits without --turn')
+    if args.turn and not (args.portraits and args.profile):
+        parser.error('--turn requires --portraits and a motion profile')
+    if args.horizontal and (args.profile in (None, 'paws') or not args.portraits or args.turn):
+        parser.error('--horizontal requires a non-paws profile with --portraits without --turn')
     build, out = args.build.resolve(), args.out.resolve()
     if build == journey.GAME or not (build/'pokefirered.elf').exists() or journey.ACTIVE:
         parser.error('Use a disposable build with DEWFORD_ACTIVE unset')
     out.mkdir(parents=True, exist_ok=True)
-    families = HILLS if args.hills else GROVE if args.grove else SHORE if args.shore else GROUND if args.ground else PAWS if args.paws else FAMILIES
+    families, interrupts = profiles.get(args.profile, (FAMILIES, [
+        ('treecko','grass'), ('torchic','fire'), ('mudkip','water')]))
     cases = [(species, group) for group, names in families.items()
              for species in names.split()[:1 if args.quick else None]]
     count = len(cases)
@@ -206,18 +227,8 @@ def main():
             route.append(('RIGHT','POS',TOWN,6,6,0))
             count = 0
             probe += TURN
-    elif args.hills:
-        cases += [('minun','scurry'), ('rhydon','stomp')]
-    elif args.grove:
-        cases += [('roselia','sway'), ('mankey','jab')]
-    elif args.shore:
-        cases += [('feebas','splash'), ('paras','sidestep')]
-    elif args.ground:
-        cases += [('politoed','leap'), ('wurmple','slither')]
-    elif args.paws:
-        cases += [('absol','trot'), ('delcatty','stretch')]
     else:
-        cases += [('treecko','grass'), ('torchic','fire'), ('mudkip','water')]
+        cases += interrupts
     party = ', '.join('SPECIES_'+sp.upper() for sp, _ in cases)
     setup = journey.SETUP.replace('    u16 move = MOVE_SURF;', '''
     extern volatile u32 gPilotCase;

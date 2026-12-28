@@ -191,11 +191,42 @@ enum {
     MOTION_JAB,
     MOTION_SCURRY,
     MOTION_STOMP,
+    MOTION_SHIVER,
+    MOTION_ROCK,
     FLIGHT_HOVER,
     FLIGHT_GLIDE,
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
+    [SPECIES_SNORUNT] = MOTION_SHIVER,
+    [SPECIES_SMOOCHUM] = MOTION_SHIVER,
+    [SPECIES_ELEKID] = MOTION_SHIVER,
+    [SPECIES_CLEFFA] = MOTION_SHIVER,
+    [SPECIES_IGGLYBUFF] = MOTION_SHIVER,
+    [SPECIES_TOGEPI] = MOTION_SHIVER,
+    [SPECIES_MAGBY] = MOTION_SHIVER,
+    [SPECIES_VENONAT] = MOTION_SHIVER,
+    [SPECIES_SHROOMISH] = MOTION_SHIVER,
+    [SPECIES_WYNAUT] = MOTION_SHIVER,
+    [SPECIES_WHISMUR] = MOTION_SHIVER,
+    [SPECIES_RALTS] = MOTION_SHIVER,
+    [SPECIES_SPHEAL] = MOTION_ROCK,
+    [SPECIES_SEALEO] = MOTION_ROCK,
+    [SPECIES_WALREIN] = MOTION_ROCK,
+    [SPECIES_DEWGONG] = MOTION_ROCK,
+    [SPECIES_PILOSWINE] = MOTION_ROCK,
+    [SPECIES_WAILMER] = MOTION_ROCK,
+    [SPECIES_PINECO] = MOTION_ROCK,
+    [SPECIES_FORRETRESS] = MOTION_ROCK,
+    [SPECIES_PUPITAR] = MOTION_ROCK,
+    [SPECIES_SHELGON] = MOTION_ROCK,
+    [SPECIES_CASCOON] = MOTION_ROCK,
+    [SPECIES_SILCOON] = MOTION_ROCK,
+    [SPECIES_METAPOD] = MOTION_ROCK,
+    [SPECIES_KAKUNA] = MOTION_ROCK,
+    [SPECIES_CLAMPERL] = MOTION_ROCK,
+    [SPECIES_SHELLDER] = MOTION_ROCK,
+    [SPECIES_CLOYSTER] = MOTION_ROCK,
     [SPECIES_PLUSLE] = MOTION_SCURRY,
     [SPECIES_MINUN] = MOTION_SCURRY,
     [SPECIES_PICHU] = MOTION_SCURRY,
@@ -602,6 +633,8 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
                                  0, 0, 0, 1, 2, 2, 2, 1, 0, 0};
     static const u8 sSway[] = {0, 0, 1, 1, 2, 2, 2, 1, 1, 0};
     static const u8 sJab[] = {0, 0, 0, 1, 3, 3, 2, 1, 0, 0};
+    static const u8 sShiver[] = {0, 1, 2, 1, 0, 2, 1, 0, 2, 1,
+                                 0, 0, 0, 1, 2, 1, 0, 1, 1, 0};
     static const u8 sCoil[] = {0, 1, 2, 3, 3, 3, 3, 2, 1, 0};
     u8 phase;
     s16 direction = sprite->oam.matrixNum ? -1 : 1;
@@ -623,6 +656,15 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
         if (sSplash[phase] >= 2)
             sprite->x += direction * (sSplash[phase] - 1);
         *frame = sSplash[phase] != 0;
+        return;
+    }
+    if (motion == MOTION_SHIVER)
+    {
+        // A quick tremor followed by a quieter echo after a short rest.
+        sprite->x += direction * sShiver[phase];
+        sprite->y -= sShiver[phase] == 2;
+        *frame = phase > 0 && sShiver[phase] && (phase >= 17 || sShiver[phase] == 2
+                                    || sShiver[phase - 1] == 2);
         return;
     }
     if (motion == MOTION_STOMP)
@@ -648,6 +690,17 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
         phase -= ARRAY_COUNT(sCoil);
         if (sprite->sLeaderX == sprite->sTrailX)
             direction = -direction;
+    }
+    if (motion == MOTION_ROCK)
+    {
+        // Round bodies rise as their weight rolls away from the contact point.
+        u8 shift = sSway[phase];
+        if (tick < 48 && shift)
+            shift += phase >= 3 && phase <= 7;
+        sprite->x += direction * shift;
+        sprite->y -= shift >= 2;
+        *frame = shift >= 2;
+        return;
     }
     if (motion == MOTION_SCURRY)
     {
