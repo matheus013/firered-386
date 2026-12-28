@@ -2,6 +2,8 @@ Hoenn_SlateportCity_SternsShipyard_2F_MapScripts::
 	.byte 0
 
 Hoenn_SlateportCity_SternsShipyard_2F_Navigator::
+	goto_if_eq VAR_HOENN_STORY, 16, SkyRelay_Confirm
+	goto_if_ge VAR_HOENN_STORY, 17, SkyRelay_Harbor
 	goto_if_eq VAR_HOENN_STORY, 6, Hoenn_Beacon_Check
 	goto_if_eq VAR_HOENN_STORY, 7, Hoenn_Scouts_Sailor
 	goto_if_eq VAR_HOENN_STORY, 8, Hoenn_Scouts_Hiker
@@ -121,3 +123,42 @@ Hoenn_Scouts_Text_MagmaLoss::
 
 Hoenn_Scouts_Text_Safe::
 	.string "The crew has the charts again.\nOur plan is sunk.$"
+
+SkyRelay_Confirm::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	msgbox SkyRelay_Text_Confirm, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, SkyRelay_Wrong
+	additem ITEM_PP_UP, 1
+	goto_if_eq VAR_RESULT, FALSE, SkyRelay_Full
+	setvar VAR_HOENN_STORY, 17
+	msgbox SkyRelay_Text_Reward, MSGBOX_DEFAULT
+	release
+	end
+
+SkyRelay_Wrong::
+	msgbox SkyRelay_Text_Wrong, MSGBOX_DEFAULT
+	release
+	end
+
+SkyRelay_Full::
+	msgbox SkyRelay_Text_Full, MSGBOX_DEFAULT
+	release
+	end
+
+SkyRelay_Text_Confirm::
+	.string "The convoy is waiting. Should\nI send three flashes?$"
+
+SkyRelay_Text_Wrong::
+	.string "That sends them to the reef!\nCheck the SPACE CENTER report.$"
+
+SkyRelay_Text_Full::
+	.string "Make room for a PP UP,\nthen confirm the signal.$"
+
+SkyRelay_Text_Reward::
+	.string "Two flashes! The last ship\nmade it past the reef.\pThe crew sent you a PP UP.\nThanks for bringing them home!$"
+
+SkyRelay_Harbor::
+	msgbox SkyRelay_Text_Safe, MSGBOX_NPC
+	end
