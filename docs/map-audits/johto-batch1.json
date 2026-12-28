@@ -216,7 +216,6 @@
       },
       "world_map_flag": "FLAG_WORLD_MAP_AZALEA_TOWN",
       "closed_doors": [
-        "SlowpokeWell_B1F",
         "UnionCave_1F"
       ]
     },

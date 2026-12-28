@@ -7938,6 +7938,30 @@
       "blockdata_filepath": "data/layouts/Johto_RuinsOfAlph_WordsRoom4/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_SLOWPOKE_WELL_B1F",
+      "name": "Johto_SlowpokeWell_B1F_Layout",
+      "width": 32,
+      "height": 32,
+      "primary_tileset": "gTileset_JohtoPilotGeneral",
+      "secondary_tileset": "gTileset_JohtoPilotCaveGray",
+      "border_filepath": "data/layouts/Johto_SlowpokeWell_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_SlowpokeWell_B1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_SLOWPOKE_WELL_B2F",
+      "name": "Johto_SlowpokeWell_B2F_Layout",
+      "width": 34,
+      "height": 30,
+      "primary_tileset": "gTileset_JohtoPilotGeneral",
+      "secondary_tileset": "gTileset_JohtoPilotCaveGray",
+      "border_filepath": "data/layouts/Johto_SlowpokeWell_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_SlowpokeWell_B2F/map.bin",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }

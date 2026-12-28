@@ -106,6 +106,13 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_AZALEA_TOWN_GYM",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 52,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_SLOWPOKE_WELL_B1F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
