@@ -189,11 +189,39 @@ enum {
     MOTION_SIDESTEP,
     MOTION_SWAY,
     MOTION_JAB,
+    MOTION_SCURRY,
+    MOTION_STOMP,
     FLIGHT_HOVER,
     FLIGHT_GLIDE,
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
+    [SPECIES_PLUSLE] = MOTION_SCURRY,
+    [SPECIES_MINUN] = MOTION_SCURRY,
+    [SPECIES_PICHU] = MOTION_SCURRY,
+    [SPECIES_RAICHU] = MOTION_SCURRY,
+    [SPECIES_SENTRET] = MOTION_SCURRY,
+    [SPECIES_FURRET] = MOTION_SCURRY,
+    [SPECIES_SANDSHREW] = MOTION_SCURRY,
+    [SPECIES_SANDSLASH] = MOTION_SCURRY,
+    [SPECIES_TEDDIURSA] = MOTION_SCURRY,
+    [SPECIES_PHANPY] = MOTION_SCURRY,
+    [SPECIES_SWINUB] = MOTION_SCURRY,
+    [SPECIES_AGGRON] = MOTION_STOMP,
+    [SPECIES_LAIRON] = MOTION_STOMP,
+    [SPECIES_DONPHAN] = MOTION_STOMP,
+    [SPECIES_RHYDON] = MOTION_STOMP,
+    [SPECIES_RHYHORN] = MOTION_STOMP,
+    [SPECIES_SNORLAX] = MOTION_STOMP,
+    [SPECIES_TYRANITAR] = MOTION_STOMP,
+    [SPECIES_GOLEM] = MOTION_STOMP,
+    [SPECIES_STEELIX] = MOTION_STOMP,
+    [SPECIES_CAMERUPT] = MOTION_STOMP,
+    [SPECIES_WAILORD] = MOTION_STOMP,
+    [SPECIES_URSARING] = MOTION_STOMP,
+    [SPECIES_METAGROSS] = MOTION_STOMP,
+    [SPECIES_NIDOKING] = MOTION_STOMP,
+    [SPECIES_NIDOQUEEN] = MOTION_STOMP,
     [SPECIES_BELLOSSOM] = MOTION_SWAY,
     [SPECIES_ODDISH] = MOTION_SWAY,
     [SPECIES_GLOOM] = MOTION_SWAY,
@@ -597,6 +625,14 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
         *frame = sSplash[phase] != 0;
         return;
     }
+    if (motion == MOTION_STOMP)
+    {
+        // Shift the weight between two deliberate steps with a long planted pause.
+        sprite->x += direction * (phase >= 4 && phase <= 13 ? 2 : phase >= 2 && phase <= 15);
+        sprite->y -= (phase >= 3 && phase <= 5) || (phase >= 13 && phase <= 15);
+        *frame = phase >= 5 && phase < 15;
+        return;
+    }
     if (motion == MOTION_JAB)
     {
         // Step back twice, keeping both strikes away from the player.
@@ -612,6 +648,14 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
         phase -= ARRAY_COUNT(sCoil);
         if (sprite->sLeaderX == sprite->sTrailX)
             direction = -direction;
+    }
+    if (motion == MOTION_SCURRY)
+    {
+        // Two quick steps and a shorter return without crossing into the trainer.
+        sprite->x += direction * (tick < 48 ? sCoil[phase] : sSway[phase]);
+        *frame = (phase >= 2 && phase <= 3) || (phase >= 6 && phase <= 7);
+        sprite->y -= *frame;
+        return;
     }
     if (motion == MOTION_SWAY)
     {
