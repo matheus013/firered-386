@@ -229,9 +229,7 @@
         "y": 37
       },
       "world_map_flag": "FLAG_WORLD_MAP_GOLDENROD_CITY",
-      "closed_doors": [
-        "GoldenrodCity_TrainStation"
-      ]
+      "closed_doors": []
     },
     "EcruteakCity": {
       "heal_location": {

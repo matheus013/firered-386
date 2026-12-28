@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Johto_GoldenrodCity_TrainStation_Text_Platform': 'Trem para SAFFRON suspenso.\nA plataforma está fechada.',
+    'Johto_GoldenrodCity_TrainStation_Text_Ferry': 'Vai para KANTO? Pegue o barco\nem NEW BARK até VERMILION.',
     'Hoenn_MauvilleCity_GameCorner_Text_Case': 'Traga um porta-fichas do\nrestaurante de CELADON.',
     'Hoenn_MauvilleCity_GameCorner_Text_Coins': 'Boas-vindas ao salão de jogos!\nQuer comprar moedas?',
     'Hoenn_MauvilleCity_GameCorner_Text_Play': 'Quer jogar nesta máquina?',
