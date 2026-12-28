@@ -22,6 +22,12 @@ GROUND = {
     'slither': 'ekans arbok seviper dratini dragonair dunsparce caterpie weedle wurmple',
     'control': 'rattata',
 }
+SUMMIT = {
+    'soar': 'lugia ho_oh aerodactyl articuno zapdos moltres dragonite tropius salamence',
+    'heave': 'groudon regirock regice registeel slaking loudred exploud',
+    'shuffle': 'bagon grumpig slakoth anorith exeggcute raticate',
+    'control': 'rattata',
+}
 SKY = {
     'breeze': 'hoppip skiploom jumpluff vibrava flygon latias latios rayquaza shedinja',
     'scan': 'porygon porygon2 beldum metang glalie electrode deoxys mewtwo',
@@ -144,9 +150,16 @@ def expected(family, tick, horizontal=False):
     frame = (tick // 16) % 2
     if not 28 <= tick < 68 or family == 'control':
         return 0, 0, frame, 1
-    if family in ('drift', 'pulse', 'brace', 'peek', 'greet', 'skip', 'perch', 'feint', 'breeze', 'scan'):
+    if family in ('drift', 'pulse', 'brace', 'peek', 'greet', 'skip', 'perch', 'feint', 'breeze', 'scan', 'soar', 'heave', 'shuffle'):
         i = (tick - 28) // 2 % 10
         direction = -1 if tick < 48 or horizontal else 1
+        if family == 'soar':
+            lift = (0, 0, 2, 4, 5, 5, 4, 3, 1, 0)[i]
+            return direction * (int(2 <= i <= 8) + int(4 <= i <= 6)), lift, int(1 <= i <= 4), 1
+        if family == 'heave':
+            return direction * int(3 <= i <= 6), int(2 <= i <= 4), int(2 <= i <= 7), 1
+        if family == 'shuffle':
+            return direction * max(0, min(i, 2, 7-i)), int(i in (1, 6)), int(i in (1, 2, 6, 7)), 1
         if family == 'breeze':
             dx = int(3 <= i <= 8) + int(5 <= i <= 7)
             return direction * dx, min(i, 9-i), int(2 <= i <= 6), 1
@@ -255,6 +268,7 @@ def main():
         'shore': (SHORE, [('feebas','splash'), ('paras','sidestep')]),
         'grove': (GROVE, [('roselia','sway'), ('mankey','jab')]),
         'hills': (HILLS, [('minun','scurry'), ('rhydon','stomp')]),
+        'summit': (SUMMIT, [('articuno','soar'), ('regice','heave'), ('bagon','shuffle')]),
         'sky': (SKY, [('flygon','breeze'), ('beldum','scan')]),
         'woodland': (WOODLAND, [('natu','perch'), ('scyther','feint')]),
         'greetings': (GREETINGS, [('ampharos','greet'), ('spinda','skip')]),

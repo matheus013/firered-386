@@ -205,11 +205,36 @@ enum {
     MOTION_FEINT,
     MOTION_BREEZE,
     MOTION_SCAN,
+    MOTION_SOAR,
+    MOTION_HEAVE,
+    MOTION_SHUFFLE,
     FLIGHT_HOVER,
     FLIGHT_GLIDE,
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
+    [SPECIES_LUGIA] = MOTION_SOAR,
+    [SPECIES_HO_OH] = MOTION_SOAR,
+    [SPECIES_AERODACTYL] = MOTION_SOAR,
+    [SPECIES_ARTICUNO] = MOTION_SOAR,
+    [SPECIES_ZAPDOS] = MOTION_SOAR,
+    [SPECIES_MOLTRES] = MOTION_SOAR,
+    [SPECIES_DRAGONITE] = MOTION_SOAR,
+    [SPECIES_TROPIUS] = MOTION_SOAR,
+    [SPECIES_SALAMENCE] = MOTION_SOAR,
+    [SPECIES_GROUDON] = MOTION_HEAVE,
+    [SPECIES_REGIROCK] = MOTION_HEAVE,
+    [SPECIES_REGICE] = MOTION_HEAVE,
+    [SPECIES_REGISTEEL] = MOTION_HEAVE,
+    [SPECIES_SLAKING] = MOTION_HEAVE,
+    [SPECIES_LOUDRED] = MOTION_HEAVE,
+    [SPECIES_EXPLOUD] = MOTION_HEAVE,
+    [SPECIES_BAGON] = MOTION_SHUFFLE,
+    [SPECIES_GRUMPIG] = MOTION_SHUFFLE,
+    [SPECIES_SLAKOTH] = MOTION_SHUFFLE,
+    [SPECIES_ANORITH] = MOTION_SHUFFLE,
+    [SPECIES_EXEGGCUTE] = MOTION_SHUFFLE,
+    [SPECIES_RATICATE] = MOTION_SHUFFLE,
     [SPECIES_HOPPIP] = MOTION_BREEZE,
     [SPECIES_SKIPLOOM] = MOTION_BREEZE,
     [SPECIES_JUMPLUFF] = MOTION_BREEZE,
@@ -846,6 +871,32 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
         phase -= ARRAY_COUNT(sCoil);
         if (sprite->sLeaderX == sprite->sTrailX)
             direction = -direction;
+    }
+    if (motion == MOTION_SOAR)
+    {
+        // One slow downstroke, a short glide, then a gentle landing.
+        static const u8 sHeight[] = {0, 0, 2, 4, 5, 5, 4, 3, 1, 0};
+        sprite->x += direction * ((phase >= 2 && phase <= 8) + (phase >= 4 && phase <= 6));
+        sprite->y -= sHeight[phase];
+        *frame = phase >= 1 && phase <= 4;
+        return;
+    }
+    if (motion == MOTION_HEAVE)
+    {
+        // Heavy companions hold their weight over one foot before settling.
+        sprite->x += direction * (phase >= 3 && phase <= 6);
+        sprite->y -= phase >= 2 && phase <= 4;
+        *frame = phase >= 2 && phase <= 7;
+        return;
+    }
+    if (motion == MOTION_SHUFFLE)
+    {
+        // Two quick footfalls, with a pause between them.
+        static const u8 sShuffle[] = {0, 1, 2, 2, 2, 2, 1, 0, 0, 0};
+        sprite->x += direction * sShuffle[phase];
+        sprite->y -= phase == 1 || phase == 6;
+        *frame = phase == 1 || phase == 2 || phase == 6 || phase == 7;
+        return;
     }
     if (motion == MOTION_BREEZE)
     {
