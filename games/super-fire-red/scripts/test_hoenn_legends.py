@@ -137,6 +137,13 @@ def main():
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
 """ + ('    GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);\n' if args.ptbr else ''))
     setup = setup.replace('TEST_FLAGS', ', '.join(flag_ids)).replace('HARDCORE_CASE', str(hardcore))
+    if args.regis:
+        # Puzzle progression is exercised separately through real field input.
+        setup = driver.replace_once(setup, '    Nuzlocke_Start();', """
+    Nuzlocke_Start();
+    VarSet(VAR_0x4034, 9);
+    VarSet(VAR_0x403F, 9);
+    VarSet(VAR_0x4041, 9);""")
     hook = hook.replace('TEST_FLAGS', ', '.join(flag_ids))
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
         driver.instrument(build, [])
