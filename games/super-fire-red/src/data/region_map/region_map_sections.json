@@ -117,14 +117,16 @@
       "hoenn_x": 21,
       "hoenn_y": 7,
       "hoenn_width": 1,
-      "hoenn_height": 1
+      "hoenn_height": 1,
+      "hoenn_name": "SOOTOPOLIS CITY"
     },
     {
       "id": "MAPSEC_EVER_GRANDE_CITY",
       "hoenn_x": 27,
       "hoenn_y": 8,
       "hoenn_width": 1,
-      "hoenn_height": 2
+      "hoenn_height": 2,
+      "hoenn_name": "EVER GRANDE CITY"
     },
     {
       "id": "MAPSEC_ROUTE_101",

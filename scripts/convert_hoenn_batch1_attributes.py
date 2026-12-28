@@ -22,6 +22,7 @@ LAYOUTS = ['LAYOUT_HOENN_OLDALE_TOWN', 'LAYOUT_HOENN_ROUTE102', 'LAYOUT_HOENN_RO
 # tilesets use most for that behavior (water: surf terrain bit 10 and water encounters bit 25).
 RULES = {
     'MB_DEEP_WATER': (0x02000412, 'surfable deep water, no Dive transition'),
+    'MB_SOOTOPOLIS_DEEP_WATER': (0x02000412, 'surfable deep water in the caldera'),
     'MB_INTERIOR_DEEP_WATER': (0x02000412, 'surfable deep water, no Dive transition'),
     'MB_EASTWARD_CURRENT': (0x02000450, 'FireRed eastward current'),
     'MB_WESTWARD_CURRENT': (0x02000451, 'FireRed westward current'),
@@ -150,6 +151,11 @@ LAYOUTS_17 = ['LAYOUT_HOENN_MOSSDEEP_CITY']
 TABLES_17 = [TABLES_14[0],
     (640, 'data/tilesets/secondary/mossdeep/metatile_attributes.bin', 'data/tilesets/secondary/hoenn_pilot_mossdeep_city/metatile_attributes.bin', 'gTileset_HoennPilotMossdeepCity', 'mossdeep_city'),
 ]
+LAYOUTS_18 = ['LAYOUT_HOENN_SOOTOPOLIS_CITY', 'LAYOUT_HOENN_EVER_GRANDE_CITY']
+TABLES_18 = [TABLES_14[0],
+    (640, 'data/tilesets/secondary/sootopolis/metatile_attributes.bin', 'data/tilesets/secondary/hoenn_pilot_sootopolis/metatile_attributes.bin', 'gTileset_HoennPilotSootopolis', 'sootopolis'),
+    (640, 'data/tilesets/secondary/ever_grande/metatile_attributes.bin', 'data/tilesets/secondary/hoenn_pilot_ever_grande/metatile_attributes.bin', 'gTileset_HoennPilotEverGrande', 'ever_grande'),
+]
 TABLES_3 = [
     (0, 'data/tilesets/primary/general/metatile_attributes.bin', 'data/tilesets/primary/hoenn_pilot/metatile_attributes.bin'),
     (640, 'data/tilesets/secondary/rustboro/metatile_attributes.bin', 'data/tilesets/secondary/hoenn_pilot_rustboro/metatile_attributes.bin', 'gTileset_HoennPilotRustboro'),
@@ -169,10 +175,10 @@ TABLES = [  # (offset, source table, installed table)
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--source', type=Path, required=True)
-    p.add_argument('--batch', type=int, choices=range(1, 18), default=1)
+    p.add_argument('--batch', type=int, choices=range(1, 19), default=1)
     p.add_argument('--report', type=Path)
     a = p.parse_args()
-    layouts_used, tables = {1: (LAYOUTS, TABLES), 2: (LAYOUTS_2, TABLES_2), 3: (LAYOUTS_3, TABLES_3), 4: (LAYOUTS_4, TABLES_4), 5: (LAYOUTS_5, TABLES_5), 6: (LAYOUTS_6, TABLES_6), 7: (LAYOUTS_7, TABLES_7), 8: (LAYOUTS_8, TABLES_8), 9: (LAYOUTS_9, TABLES_9), 10: (LAYOUTS_10, TABLES_10), 11: (LAYOUTS_11, TABLES_11), 12: (LAYOUTS_12, TABLES_12), 13: (LAYOUTS_13, TABLES_13), 14: (LAYOUTS_14, TABLES_14), 15: (LAYOUTS_15, TABLES_15), 16: (LAYOUTS_16, TABLES_16), 17: (LAYOUTS_17, TABLES_17)}[a.batch]
+    layouts_used, tables = {1: (LAYOUTS, TABLES), 2: (LAYOUTS_2, TABLES_2), 3: (LAYOUTS_3, TABLES_3), 4: (LAYOUTS_4, TABLES_4), 5: (LAYOUTS_5, TABLES_5), 6: (LAYOUTS_6, TABLES_6), 7: (LAYOUTS_7, TABLES_7), 8: (LAYOUTS_8, TABLES_8), 9: (LAYOUTS_9, TABLES_9), 10: (LAYOUTS_10, TABLES_10), 11: (LAYOUTS_11, TABLES_11), 12: (LAYOUTS_12, TABLES_12), 13: (LAYOUTS_13, TABLES_13), 14: (LAYOUTS_14, TABLES_14), 15: (LAYOUTS_15, TABLES_15), 16: (LAYOUTS_16, TABLES_16), 17: (LAYOUTS_17, TABLES_17), 18: (LAYOUTS_18, TABLES_18)}[a.batch]
     report_path = a.report or Path(f'docs/map-audits/hoenn-batch{a.batch}-attributes.json')
     names = behavior_names(a.source / 'include/constants/metatile_behaviors.h')
     layouts = {l['id']: l for l in json.loads((GAME / 'data/layouts/layouts.json').read_text())['layouts'] if 'id' in l}

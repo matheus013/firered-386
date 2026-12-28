@@ -1230,3 +1230,36 @@ const struct Tileset gTileset_HoennPilotMossdeepCity =
     .metatileAttributes = gMetatileAttributes_HoennPilotMossdeepCity,
     .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
 };
+
+const struct Tileset gTileset_HoennPilotSootopolis =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotSootopolis,
+    .palettes = gTilesetPalettes_HoennPilotSootopolis,
+    .metatiles = gMetatiles_HoennPilotSootopolis,
+    .metatileAttributes = gMetatileAttributes_HoennPilotSootopolis,
+    .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
+};
+
+const struct Tileset gTileset_HoennPilotEverGrande =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotEverGrande,
+    .palettes = gTilesetPalettes_HoennPilotEverGrande,
+    .metatiles = gMetatiles_HoennPilotEverGrande,
+    .metatileAttributes = gMetatileAttributes_HoennPilotEverGrande,
+    .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
+};
+
+const struct Tileset gTileset_HoennPilotUnderwater =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotUnderwater,
+    .palettes = gTilesetPalettes_HoennPilotUnderwater,
+    .metatiles = gMetatiles_HoennPilotUnderwater,
+    .metatileAttributes = gMetatileAttributes_HoennPilotUnderwater,
+    .callback = InitTilesetAnim_HoennPetalburgPilot,  // static
+};

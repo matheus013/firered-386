@@ -1,0 +1,8 @@
+{
+  "map": "EverGrandeCity",
+  "cells": 3200,
+  "pixels": 819200,
+  "status": "passed",
+  "scope": "static pixels and collision/elevation; excludes sprites, animation, scripts",
+  "target_layout_sha256": "290a2337e0136e5386c38f3513643ac91c7927d52880deefe6e50ef9851beedd"
+}

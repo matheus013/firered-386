@@ -704,7 +704,8 @@
     "Johto_Route28",
     "Johto_Route47",
     "Johto_Route48",
-    "Hoenn_MossdeepCity"
+    "Hoenn_MossdeepCity",
+    "Hoenn_EverGrandeCity"
   ],
   "gMapGroup_Hoenn": [
     "Hoenn_LittlerootTown",
@@ -781,7 +782,14 @@
     "Hoenn_Route133",
     "Hoenn_Route134",
     "Hoenn_PacifidlogTown",
-    "Hoenn_MossdeepCity"
+    "Hoenn_MossdeepCity",
+    "Hoenn_SootopolisCity",
+    "Hoenn_EverGrandeCity",
+    "Hoenn_Underwater_Route124",
+    "Hoenn_Underwater_Route126",
+    "Hoenn_Underwater_Route127",
+    "Hoenn_Underwater_Route128",
+    "Hoenn_Underwater_SootopolisCity"
   ],
   "gMapGroup_Johto": [
     "Johto_NewBarkTown",

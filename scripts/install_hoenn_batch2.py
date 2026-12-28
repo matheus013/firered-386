@@ -108,6 +108,9 @@ BATCHES = {
          {'MAPSEC_ROUTE_108': 'ROUTE 108'}),
     17: ({'MossdeepCity': ('MUS_VERMILLION', 'gTileset_HoennPilotMossdeepCity', 'mossdeep_city')}, {},
          {'MAPSEC_MOSSDEEP_CITY': 'MOSSDEEP CITY'}),
+    18: ({'SootopolisCity': ('MUS_LAVENDER', 'gTileset_HoennPilotSootopolis', 'sootopolis'),
+          'EverGrandeCity': ('MUS_VERMILLION', 'gTileset_HoennPilotEverGrande', 'ever_grande')}, {},
+         {'MAPSEC_SOOTOPOLIS_CITY': 'SOOTOPOLIS CITY', 'MAPSEC_EVER_GRANDE_CITY': 'EVER GRANDE CITY'}),
     # Route 130 uses General alone (no secondary blocks, including its border).
     # Keep it on the adjacent Pacifidlog pair to avoid loading an unused Cave set.
     16: ({**{f'Route{i}': ('MUS_ROUTE24', 'gTileset_HoennPilotMossdeep', 'mossdeep')
@@ -124,6 +127,7 @@ ALL_EXTERIORS = ['LittlerootTown', 'Route101', 'OldaleTown', 'Route102', 'Route1
                  'Route117', 'MauvilleCity', 'Route110', 'SlateportCity', 'Route118', 'Route111', 'Route109', 'Route112', 'LavaridgeTown', 'Route113', 'FallarborTown', 'Route114', 'Route115', 'Route119', 'FortreeCity', 'Route120', 'Route121', 'LilycoveCity', 'Route122', 'Route123', 'Route105', 'Route106', 'DewfordTown', 'Route107', 'Route108']
 ALL_EXTERIORS.extend(BATCHES[16][0])
 ALL_EXTERIORS.extend(BATCHES[17][0])
+ALL_EXTERIORS.extend(BATCHES[18][0])
 DOORS = [  # metatile, symbol in hoenn_pilot_doors.h (already defined for the Petalburg pair)
     (0x061, 'PokeCenter', 'DOOR_SOUND_SLIDING'), (0x041, 'PokeMart', 'DOOR_SOUND_SLIDING')]
 
@@ -214,6 +218,7 @@ def main():
         mdir.mkdir(parents=True, exist_ok=True)
         if (mdir / 'map.json').exists():  # keep events written by install_pilot_events.py
             old = json.loads((mdir / 'map.json').read_text(encoding='utf-8'))
+            header['connections'] = old.get('connections')
             for k in ('object_events', 'bg_events', 'coord_events'):
                 header[k] = old.get(k, [])
         write_json(mdir / 'map.json', header)
@@ -227,8 +232,11 @@ def main():
     for src in INSTALLED:
         path = g / 'data/maps' / ('Hoenn_' + src) / 'map.json'
         header = json.loads(path.read_text(encoding='utf-8'))
-        header['connections'] = [{'map': mid(em_ids[c['map']]), 'offset': c['offset'], 'direction': c['direction']}
-                                 for c in headers[src].get('connections') or [] if c['map'] in em_ids] or None
+        # Dive links are installed separately from Emerald's surface headers.
+        dives = [c for c in header.get('connections') or [] if c['direction'] == 'dive']
+        surface = [{'map': mid(em_ids[c['map']]), 'offset': c['offset'], 'direction': c['direction']}
+                   for c in headers[src].get('connections') or [] if c['map'] in em_ids]
+        header['connections'] = surface + dives or None
         write_json(path, header)
         if header['connections'] and 'Hoenn_' + src not in groups['connections_include_order']:
             groups['connections_include_order'].append('Hoenn_' + src)

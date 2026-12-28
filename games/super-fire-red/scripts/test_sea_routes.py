@@ -16,8 +16,7 @@ def seams(game):
     layouts = {v['id']: v for v in json.loads((game / 'data/layouts/layouts.json').read_text())['layouts'] if 'id' in v}
     grid = {}
     names = ['LilycoveCity', 'SlateportCity', 'PacifidlogTown'] + [f'Route{i}' for i in range(124, 135)]
-    if (game / 'data/maps/Hoenn_MossdeepCity/map.json').exists():
-        names.append('MossdeepCity')
+    names.extend(('MossdeepCity', 'EverGrandeCity'))
     for name in names:
         m = json.loads((game / f'data/maps/Hoenn_{name}/map.json').read_text())
         layout = layouts[m['layout']]
@@ -53,8 +52,10 @@ def instrument(build, cases, baseline):
         back = 'LEFT' if key == 'RIGHT' else 'UP'
         for i, (pos, button) in enumerate(((start, '0'), (end, 'DPAD_'+key), (start, 'DPAD_'+back))):
             name, x, y = start if baseline else pos
+            if baseline:
+                button = '0'
             rows.append(f'{{{button}, MAP_GROUP({name}), MAP_NUM({name}), {x}, {y}, 1, {i+1}}}')
-    driver.instrument(build, [])
+    driver.instrument(build, [], source=build if baseline else driver.GAME)
     p = build / 'src/main.c'
     source = p.read_text()
     a = source.index('static const struct CoastStep sCoastSteps[] = {') + len('static const struct CoastStep sCoastSteps[] = {')
@@ -74,33 +75,23 @@ def instrument(build, cases, baseline):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
-    parser.add_argument('--baseline', action='store_true', help='Capture city edges on a pre-expansion build')
+    parser.add_argument('--baseline', action='store_true', help='Capture both city edges and Route 128 before Ever Grande')
     args = parser.parse_args()
     build = args.build.resolve()
     if build == driver.GAME or not (build / 'pokefirered.elf').exists() or driver.ACTIVE:
         parser.error('Provide a disposable GBA build with DEWFORD_ACTIVE unset')
     cases = list(seams(driver.GAME))
     if args.baseline:
-        cases = [c for c in cases if c[0][0] in ('MAP_HOENN_LILYCOVE_CITY','MAP_HOENN_SLATEPORT_CITY')]
-    expected = 2 if args.baseline else 16
+        cases = [c for c in cases if c[0][0] in ('MAP_HOENN_LILYCOVE_CITY','MAP_HOENN_SLATEPORT_CITY')
+                 or c[1][0] == 'MAP_HOENN_EVER_GRANDE_CITY']
+    expected = 3 if args.baseline else 17
     if len(cases) != expected:
         raise ValueError(f'Expected {expected} sea crossings, found {len(cases)}')
     out = build / 'seams'
     out.mkdir(exist_ok=True)
     (out/'results.json').write_text('{"status":"running"}')
     instrument(build, cases, args.baseline)
-    with (out/'build.log').open('w') as log:
-        subprocess.run(['make', '-j6'], cwd=build, stdout=log, stderr=subprocess.STDOUT, check=True)
-    symbols = {row[2]: '0x'+row[0] for row in (line.split() for line in subprocess.check_output(
-        ['arm-none-eabi-nm','pokefirered.elf'], cwd=build, text=True).splitlines()) if len(row)==3}
-    runner = out/'runner'
-    subprocess.run(['gcc','-O2',str(driver.GAME/'scripts/region_pilot_smoke.c'),'-o',str(runner),'-lmgba','-lpng'],check=True)
-    for old in out.glob('sea-case*-step*.png'):
-        old.unlink()
-    with (out/'emulator.log').open('w') as log:
-        subprocess.run([str(runner),str(build/'pokefirered.gba'),str(out/'sea'),str(len(cases)),
-                        *[symbols[k] for k in ('gPilotCase','gPilotStage','gPilotResult','gPilotKeys','gPilotShot')]],
-                       stdout=log,stderr=subprocess.STDOUT,check=True,timeout=180)
+    run_cases(build, out, len(cases))
     records = re.findall(r'case=(\d+) stage=3 text=([0-9a-f]+)', (out/'emulator.log').read_text())
     assert len(records)==len(cases)
     failures=[]
@@ -114,6 +105,21 @@ def main():
     if failures:
         raise RuntimeError(failures)
     print('PASS',len(cases),'independent cases')
+
+
+def run_cases(build, out, count):
+    with (out/'build.log').open('w') as log:
+        subprocess.run(['make', '-j6'], cwd=build, stdout=log, stderr=subprocess.STDOUT, check=True)
+    symbols = {row[2]: '0x'+row[0] for row in (line.split() for line in subprocess.check_output(
+        ['arm-none-eabi-nm','pokefirered.elf'], cwd=build, text=True).splitlines()) if len(row)==3}
+    runner = out/'runner'
+    subprocess.run(['gcc','-O2',str(driver.GAME/'scripts/region_pilot_smoke.c'),'-o',str(runner),'-lmgba','-lpng'],check=True)
+    for old in out.glob('sea-case*-step*.png'):
+        old.unlink()
+    with (out/'emulator.log').open('w') as log:
+        subprocess.run([str(runner),str(build/'pokefirered.gba'),str(out/'sea'),str(count),
+                        *[symbols[k] for k in ('gPilotCase','gPilotStage','gPilotResult','gPilotKeys','gPilotShot')]],
+                       stdout=log,stderr=subprocess.STDOUT,check=True,timeout=180)
 
 
 if __name__ == '__main__':

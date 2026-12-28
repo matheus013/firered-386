@@ -10,7 +10,8 @@ import unittest
 
 
 GAME = Path(__file__).resolve().parents[1] / 'games/super-fire-red'
-REVERSE = {'right': 'left', 'left': 'right', 'up': 'down', 'down': 'up'}
+REVERSE = {'right': 'left', 'left': 'right', 'up': 'down', 'down': 'up',
+           'dive': 'emerge', 'emerge': 'dive'}
 # Map headers also describe neighboring scenery. These borders do not support
 # direct crossings. In particular, Verdanturf connects via Rusturf Tunnel.
 SCENERY = {
@@ -79,6 +80,21 @@ class HoennConnectivity(unittest.TestCase):
                 reverse = [(r['map'], r['direction'], r['offset'])
                            for r in maps[dest]['connections'] or []]
                 self.assertIn((key, REVERSE[direction], -offset), reverse, (key, edge))
+                if direction == 'dive':
+                    self.assertEqual(offset, 0)
+                    self.assertEqual(maps[dest]['map_type'], 'MAP_TYPE_UNDERWATER')
+                    if key == 'MAP_HOENN_SOOTOPOLIS_CITY':
+                        # The caldera maps to a small chamber via a fixed landing.
+                        self.assertEqual(dest, 'MAP_HOENN_UNDERWATER_SOOTOPOLIS_CITY')
+                        for mid, x, y in ((key, 29, 53), (dest, 9, 6)):
+                            width, height, cells = grids[mid]
+                            self.assertTrue(0 <= x < width and 0 <= y < height)
+                            self.assertFalse(cells[y * width + x] & 0xC00)
+                    else:
+                        self.assertEqual(grids[key][:2], grids[dest][:2])
+                    graph[key].add(dest)
+                    graph[dest].add(key)
+                    continue
                 if direction not in ('up', 'right'):
                     continue
                 borders.add((key, dest))

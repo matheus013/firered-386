@@ -22,6 +22,16 @@
       "map": "MAP_HOENN_ROUTE129",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_HOENN_EVER_GRANDE_CITY",
+      "offset": -40,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_HOENN_UNDERWATER_ROUTE128",
+      "offset": 0,
+      "direction": "dive"
     }
   ],
   "object_events": [],

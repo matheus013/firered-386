@@ -23,7 +23,7 @@ def load_sea():
     layouts = fixtures.CoastTests.layouts
     tilesets = fixtures.CoastTests.tilesets
     cells, maps = {}, {}
-    names = ['LilycoveCity', 'MossdeepCity', 'PacifidlogTown', 'SlateportCity']
+    names = ['LilycoveCity', 'MossdeepCity', 'PacifidlogTown', 'SlateportCity', 'EverGrandeCity']
     for name in names + [f'Route{i}' for i in range(124, 135)]:
         header, w, h, _, land = fixtures.coast.coastal_grid(fixtures.GAME, layouts, tilesets, 'Hoenn_' + name)
         key = header['id']
@@ -86,6 +86,15 @@ class EastCoastTests(unittest.TestCase):
     def test_route125_connected_by_surf_both_ways(self):
         self.assertTrue(NORTH in reachable(self.cells, self.maps, START))
         self.assertTrue(START in reachable(self.cells, self.maps, NORTH))
+
+    def test_ever_grande_waterfall_requires_more_than_surf(self):
+        city = 'MAP_HOENN_EVER_GRANDE_CITY'
+        base, summit = (city, 20, 68), (city, 20, 59)
+        reached = reachable(self.cells, self.maps, START)
+        self.assertIn(base, reached)
+        self.assertIn(START, reachable(self.cells, self.maps, base))
+        self.assertIn(summit, self.cells)
+        self.assertNotIn(summit, reached)
 
     def test_route125_isolated_without_mossdeep(self):
         without_city = dict(self.maps)

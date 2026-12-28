@@ -318,3 +318,12 @@ const u32 gMetatileAttributes_JohtoPilotReception[] = INCBIN_U32("data/tilesets/
 
 const u16 gMetatiles_HoennPilotMossdeepCity[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_mossdeep_city/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotMossdeepCity[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_mossdeep_city/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotSootopolis[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_sootopolis/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotSootopolis[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_sootopolis/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotEverGrande[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_ever_grande/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotEverGrande[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_ever_grande/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotUnderwater[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_underwater/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotUnderwater[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_underwater/metatile_attributes.bin");

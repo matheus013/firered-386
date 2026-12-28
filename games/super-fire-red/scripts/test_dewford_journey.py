@@ -249,7 +249,7 @@ def replace_once(source, old, new):
     return source.replace(old, new)
 
 
-def instrument(build, steps, origin=('MAP_HOENN_DEWFORD_TOWN', 2, 11)):
+def instrument(build, steps, origin=('MAP_HOENN_DEWFORD_TOWN', 2, 11), source=GAME):
     location, x, y = origin
     rows = [f'{{0, MAP_GROUP({location}), MAP_NUM({location}), {x}, {y}, 0, 1}}']
     shots = [0]
@@ -259,7 +259,7 @@ def instrument(build, steps, origin=('MAP_HOENN_DEWFORD_TOWN', 2, 11)):
             shots.append(i)
             shot = len(shots)
         rows.append(f'{{DPAD_{key}, MAP_GROUP({location}), MAP_NUM({location}), {x}, {y}, {surf}, {shot}}}')
-    main = (GAME / 'src/main.c').read_text()
+    main = (source / 'src/main.c').read_text()
     anchor = 'static void InitMainCallbacks(void)\n{'
     main = replace_once(main, anchor, HOOK.replace('COAST_STEPS', ',\n    '.join(rows)) + '\n' + anchor)
     main = replace_once(main, 'SetMainCallback2(CB2_InitCopyrightScreenAfterBootup);', 'SetMainCallback2(CoastBoot);')
@@ -267,7 +267,7 @@ def instrument(build, steps, origin=('MAP_HOENN_DEWFORD_TOWN', 2, 11)):
     main = main.replace('#include "global.h"', '#include "global.h"\nvoid CoastTick(void);', 1)
     define = '#define COAST_ACTIVE\n' if ACTIVE else ''
     (build / 'src/main.c').write_text(define + main)
-    world = (GAME / 'src/overworld.c').read_text()
+    world = (source / 'src/overworld.c').read_text()
     anchor = '    NewGameInitData();\n    ResetInitialPlayerAvatarState();'
     world = replace_once(world, anchor, '    NewGameInitData();\n    CoastSetup();\n    ResetInitialPlayerAvatarState();')
     world = world.replace('#include "global.h"', '#include "global.h"\nvoid CoastSetup(void);', 1)

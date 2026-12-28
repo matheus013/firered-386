@@ -27,6 +27,11 @@
       "map": "MAP_HOENN_ROUTE126",
       "offset": 0,
       "direction": "left"
+    },
+    {
+      "map": "MAP_HOENN_UNDERWATER_ROUTE127",
+      "offset": 0,
+      "direction": "dive"
     }
   ],
   "object_events": [],

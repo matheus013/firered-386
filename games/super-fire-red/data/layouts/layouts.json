@@ -5790,6 +5790,90 @@
       "secondary_tileset": "gTileset_HoennPilotMossdeepCity",
       "border_filepath": "data/layouts/Hoenn_MossdeepCity/border.bin",
       "blockdata_filepath": "data/layouts/Hoenn_MossdeepCity/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_SOOTOPOLIS_CITY",
+      "name": "Hoenn_SootopolisCity_Layout",
+      "width": 60,
+      "height": 60,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotSootopolis",
+      "border_filepath": "data/layouts/Hoenn_SootopolisCity/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_SootopolisCity/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_EVER_GRANDE_CITY",
+      "name": "Hoenn_EverGrandeCity_Layout",
+      "width": 40,
+      "height": 80,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotEverGrande",
+      "border_filepath": "data/layouts/Hoenn_EverGrandeCity/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_EverGrandeCity/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_UNDERWATER_ROUTE124",
+      "name": "Hoenn_Underwater_Route124_Layout",
+      "width": 80,
+      "height": 80,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotUnderwater",
+      "border_filepath": "data/layouts/Hoenn_Underwater_Route124/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_Underwater_Route124/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_UNDERWATER_ROUTE126",
+      "name": "Hoenn_Underwater_Route126_Layout",
+      "width": 80,
+      "height": 80,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotUnderwater",
+      "border_filepath": "data/layouts/Hoenn_Underwater_Route126/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_Underwater_Route126/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_UNDERWATER_ROUTE127",
+      "name": "Hoenn_Underwater_Route127_Layout",
+      "width": 80,
+      "height": 80,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotUnderwater",
+      "border_filepath": "data/layouts/Hoenn_Underwater_Route127/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_Underwater_Route127/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_UNDERWATER_ROUTE128",
+      "name": "Hoenn_Underwater_Route128_Layout",
+      "width": 120,
+      "height": 40,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotUnderwater",
+      "border_filepath": "data/layouts/Hoenn_Underwater_Route128/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_Underwater_Route128/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_UNDERWATER_SOOTOPOLIS_CITY",
+      "name": "Hoenn_Underwater_SootopolisCity_Layout",
+      "width": 20,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotGeneral",
+      "secondary_tileset": "gTileset_HoennPilotUnderwater",
+      "border_filepath": "data/layouts/Hoenn_Underwater_SootopolisCity/border.bin",
+      "blockdata_filepath": "data/layouts/Hoenn_Underwater_SootopolisCity/map.bin"
     }
   ]
 }
