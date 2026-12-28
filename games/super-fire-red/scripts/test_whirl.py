@@ -40,28 +40,53 @@ def plan():
     return steps
 
 
+def city_route():
+    city = 'MAP_JOHTO_CIANWOOD_CITY'
+    path = [('', 'POS', city,31,46,0)]
+    for area,route in [(city,'R3 r2'), (SEA,'r13 d12 r12 d10 R3')]:
+        if area == SEA:
+            path.append(('RIGHT','MAP',SEA,0,56,1))
+            path.append(('DOWN','POS',SEA,0,57,1))
+        x,y = path[-1][3:5]
+        for leg in route.split():
+            key,dx,dy = KEYS[leg[0].upper()]
+            surf = int(leg[0].islower())
+            for _ in range(int(leg[1:])):
+                x,y = x+dx,y+dy
+                mode = 'SURF' if surf and not path[-1][-1] else 'POS'
+                path.append((key,mode,area,x,y,surf))
+    assert path[-1][2:5] == START
+    opposite = dict(LEFT='RIGHT',RIGHT='LEFT',UP='DOWN',DOWN='UP')
+    back = []
+    for current,dest in zip(path[:0:-1],path[-2::-1]):
+        mode = 'MAP' if current[2]!=dest[2] else 'SURF' if dest[-1] and not current[-1] else 'POS'
+        back.append((opposite[current[0]],mode,*dest[2:]))
+    return path[0][2:5],path[1:]+plan()+back
+
+
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build',type=Path)
     parser.add_argument('--baseline',action='store_true')
+    parser.add_argument('--city',action='store_true',help='Start and finish at Cianwood Pokemon Center')
     args = parser.parse_args()
     build = args.build.resolve()
     if build==driver.GAME or not (build/'pokefirered.elf').exists() or driver.ACTIVE:
         parser.error('Provide a disposable compiled copy with DEWFORD_ACTIVE unset')
-    out = build/('pre' if args.baseline else 'post')
+    out = build/('pre' if args.baseline else 'city' if args.city else 'post')
     out.mkdir(exist_ok=True)
     if args.baseline:
         run_paths(build,out,[[(SEA,x,y)] for x,y in [(13,38),(48,39),(21,65),(56,77)]],baseline=True)
     else:
-        steps = plan()
-        shots = driver.instrument(build,steps,START)
+        start,steps = city_route() if args.city else (START,plan())
+        shots = driver.instrument(build,steps,start)
         run_cases(build,out,1)
         match = re.search(r'case=1 stage=3 text=([0-9a-f]+)',(out/'emulator.log').read_text())
         if not match:
             raise RuntimeError('Emulator did not finish')
         row = bytes.fromhex(match[1])
         done = int.from_bytes(row[:2],'little')
-        if row[7] or done != len(steps)+1 or list(row[4:7]) != [28,79,0]:
+        if row[7] or done != len(steps)+1 or list(row[4:7]) != [*start[1:],0]:
             raise RuntimeError((done,list(row[2:7]),steps[max(0,done-2):done+1]))
         for i in range(len(shots)):
             assert (out/f'sea-case1-step{i}.png').stat().st_size
