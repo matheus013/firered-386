@@ -195,11 +195,40 @@ enum {
     MOTION_ROCK,
     MOTION_PRANCE,
     MOTION_FOCUS,
+    MOTION_DRIFT,
+    MOTION_PULSE,
     FLIGHT_HOVER,
     FLIGHT_GLIDE,
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
+    [SPECIES_HORSEA] = MOTION_DRIFT,
+    [SPECIES_SEADRA] = MOTION_DRIFT,
+    [SPECIES_KINGDRA] = MOTION_DRIFT,
+    [SPECIES_TENTACOOL] = MOTION_DRIFT,
+    [SPECIES_TENTACRUEL] = MOTION_DRIFT,
+    [SPECIES_STARYU] = MOTION_DRIFT,
+    [SPECIES_STARMIE] = MOTION_DRIFT,
+    [SPECIES_GYARADOS] = MOTION_DRIFT,
+    [SPECIES_MANTINE] = MOTION_DRIFT,
+    [SPECIES_MILOTIC] = MOTION_DRIFT,
+    [SPECIES_HUNTAIL] = MOTION_DRIFT,
+    [SPECIES_GOREBYSS] = MOTION_DRIFT,
+    [SPECIES_KYOGRE] = MOTION_DRIFT,
+    [SPECIES_SURSKIT] = MOTION_DRIFT,
+    [SPECIES_DITTO] = MOTION_PULSE,
+    [SPECIES_GRIMER] = MOTION_PULSE,
+    [SPECIES_MUK] = MOTION_PULSE,
+    [SPECIES_GULPIN] = MOTION_PULSE,
+    [SPECIES_SWALOT] = MOTION_PULSE,
+    [SPECIES_WOBBUFFET] = MOTION_PULSE,
+    [SPECIES_SLUGMA] = MOTION_PULSE,
+    [SPECIES_MAGCARGO] = MOTION_PULSE,
+    [SPECIES_OCTILLERY] = MOTION_PULSE,
+    [SPECIES_LILEEP] = MOTION_PULSE,
+    [SPECIES_CRADILY] = MOTION_PULSE,
+    [SPECIES_CORSOLA] = MOTION_PULSE,
+    [SPECIES_OMASTAR] = MOTION_PULSE,
     [SPECIES_PONYTA] = MOTION_PRANCE,
     [SPECIES_RAPIDASH] = MOTION_PRANCE,
     [SPECIES_TAUROS] = MOTION_PRANCE,
@@ -743,6 +772,24 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
         phase -= ARRAY_COUNT(sCoil);
         if (sprite->sLeaderX == sprite->sTrailX)
             direction = -direction;
+    }
+    if (motion == MOTION_DRIFT)
+    {
+        // Fin stroke leads the rise, then the body settles as it drifts back.
+        static const u8 sDrift[] = {0, 1, 1, 2, 2, 2, 2, 2, 1, 0};
+        static const u8 sFloat[] = {0, 0, 0, 1, 1, 2, 2, 2, 1, 0};
+        sprite->x += direction * sDrift[phase];
+        sprite->y -= sFloat[phase];
+        *frame = phase >= 1 && phase <= 5;
+        return;
+    }
+    if (motion == MOTION_PULSE)
+    {
+        // Expand while planted, then relax with a small delayed rebound.
+        sprite->x += direction * sSway[phase];
+        sprite->y -= phase >= 6 && phase <= 8;
+        *frame = phase >= 2 && phase <= 6;
+        return;
     }
     if (motion == MOTION_ROCK)
     {

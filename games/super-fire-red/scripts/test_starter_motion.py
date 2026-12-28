@@ -22,6 +22,11 @@ GROUND = {
     'slither': 'ekans arbok seviper dratini dragonair dunsparce caterpie weedle wurmple',
     'control': 'rattata',
 }
+REEF = {
+    'drift': 'horsea seadra kingdra tentacool tentacruel staryu starmie gyarados mantine milotic huntail gorebyss kyogre surskit',
+    'pulse': 'ditto grimer muk gulpin swalot wobbuffet slugma magcargo octillery lileep cradily corsola omastar',
+    'control': 'rattata',
+}
 MEADOW = {
     'prance': 'ponyta rapidash tauros stantler girafarig raikou entei suicune mareep miltank numel persian aron',
     'focus': 'abra kadabra alakazam drowzee hypno xatu kirlia gardevoir mr_mime jynx dusclops sableye banette shuppet gengar',
@@ -123,6 +128,14 @@ def expected(family, tick, horizontal=False):
     frame = (tick // 16) % 2
     if not 28 <= tick < 68 or family == 'control':
         return 0, 0, frame, 1
+    if family in ('drift', 'pulse'):
+        i = (tick - 28) // 2 % 10
+        direction = -1 if tick < 48 or horizontal else 1
+        if family == 'drift':
+            dx = int(1 <= i <= 8) + int(3 <= i <= 7)
+            lift = int(3 <= i <= 8) + int(5 <= i <= 7)
+            return direction * dx, lift, int(1 <= i <= 5), 1
+        return direction * min(i // 2, 2, (10-i) // 2), int(6 <= i <= 8), int(2 <= i <= 6), 1
     if family == 'prance':
         i = (tick - 28) // 2
         dx = [0,0,1,1,2,3,3,2,2,2,2,2,3,3,2,1,1,0,0,0][i]
@@ -203,6 +216,7 @@ def main():
         'shore': (SHORE, [('feebas','splash'), ('paras','sidestep')]),
         'grove': (GROVE, [('roselia','sway'), ('mankey','jab')]),
         'hills': (HILLS, [('minun','scurry'), ('rhydon','stomp')]),
+        'reef': (REEF, [('mantine','drift'), ('swalot','pulse')]),
         'meadow': (MEADOW, [('raikou','prance'), ('gardevoir','focus')]),
         'frost': (FROST, [('togepi','shiver'), ('cloyster','rock')]),
     }
