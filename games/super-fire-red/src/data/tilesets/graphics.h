@@ -3397,3 +3397,37 @@ const u16 gTilesetPalettes_JohtoPilotAlphBasement[][16] = {
     INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/11.gbapal"),
     INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/palettes/12.gbapal"),
 };
+
+const u32 gTilesetTiles_JohtoBellchime[] = INCBIN_U32("data/tilesets/secondary/johto_bellchime_trail/tiles.4bpp.lz");
+const u16 gTilesetPalettes_JohtoBellchime[][16] = {
+    INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/palettes/12.gbapal"),
+};
+
+const u32 gTilesetTiles_JohtoTinTower[] = INCBIN_U32("data/tilesets/secondary/johto_power_plant_generator_room/tiles.4bpp.lz");
+const u16 gTilesetPalettes_JohtoTinTower[][16] = {
+    INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/palettes/12.gbapal"),
+};

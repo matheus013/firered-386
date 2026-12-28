@@ -1,5 +1,10 @@
 Johto_EcruteakCity_SageOffice2_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, BellchimeDoor
 	.byte 0
+
+BellchimeDoor::
+	setmetatile 7, 1, 0x60, FALSE
+	end
 
 Johto_EcruteakCity_SageOffice2_Sage::
 	lock

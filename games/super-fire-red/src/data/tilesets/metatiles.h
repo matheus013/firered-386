@@ -495,3 +495,9 @@ const u32 gMetatileAttributes_JohtoPilotAlphOutside[] = INCBIN_U32("data/tileset
 
 const u16 gMetatiles_JohtoPilotAlphBasement[] = INCBIN_U16("data/tilesets/secondary/johto_ruins_of_alph_b1_f/metatiles.bin");
 const u32 gMetatileAttributes_JohtoPilotAlphBasement[] = INCBIN_U32("data/tilesets/secondary/johto_ruins_of_alph_b1_f/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoBellchime[] = INCBIN_U16("data/tilesets/secondary/johto_bellchime_trail/metatiles.bin");
+const u32 gMetatileAttributes_JohtoBellchime[] = INCBIN_U32("data/tilesets/secondary/johto_bellchime_trail/metatile_attributes.bin");
+
+const u16 gMetatiles_JohtoTinTower[] = INCBIN_U16("data/tilesets/secondary/johto_power_plant_generator_room/metatiles.bin");
+const u32 gMetatileAttributes_JohtoTinTower[] = INCBIN_U32("data/tilesets/secondary/johto_power_plant_generator_room/metatile_attributes.bin");

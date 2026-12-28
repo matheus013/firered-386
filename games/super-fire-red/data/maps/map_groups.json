@@ -1118,6 +1118,17 @@
     "Johto_Gate_RuinsOfAlph_Route32",
     "Johto_Gate_RuinsOfAlph_Route36",
     "Johto_RuinsOfAlph_Lab",
-    "Johto_RuinsOfAlph_B1F"
+    "Johto_RuinsOfAlph_B1F",
+    "Johto_BellchimeTrail",
+    "Johto_TinTower_1F",
+    "Johto_TinTower_2F",
+    "Johto_TinTower_3F",
+    "Johto_TinTower_4F",
+    "Johto_TinTower_5F",
+    "Johto_TinTower_6F",
+    "Johto_TinTower_7F",
+    "Johto_TinTower_8F",
+    "Johto_TinTower_9F",
+    "Johto_TinTower_RoofDay"
   ]
 }

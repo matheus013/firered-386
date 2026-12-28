@@ -7746,6 +7746,138 @@
       "blockdata_filepath": "data/layouts/Johto_RuinsOfAlph_B1F/map.bin",
       "border_width": 2,
       "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_BELLCHIME_TRAIL",
+      "name": "Johto_BellchimeTrail_Layout",
+      "width": 70,
+      "height": 69,
+      "primary_tileset": "gTileset_JohtoPilotNorthWest",
+      "secondary_tileset": "gTileset_JohtoBellchime",
+      "border_filepath": "data/layouts/Johto_BellchimeTrail/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_BellchimeTrail/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_TIN_TOWER_1F",
+      "name": "Johto_TinTower_1F_Layout",
+      "width": 21,
+      "height": 19,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoTinTower",
+      "border_filepath": "data/layouts/Johto_TinTower_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TinTower_1F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_TIN_TOWER_2F",
+      "name": "Johto_TinTower_2F_Layout",
+      "width": 22,
+      "height": 19,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoTinTower",
+      "border_filepath": "data/layouts/Johto_TinTower_2F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TinTower_2F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_TIN_TOWER_3F",
+      "name": "Johto_TinTower_3F_Layout",
+      "width": 21,
+      "height": 18,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoTinTower",
+      "border_filepath": "data/layouts/Johto_TinTower_3F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TinTower_3F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_TIN_TOWER_4F",
+      "name": "Johto_TinTower_4F_Layout",
+      "width": 22,
+      "height": 18,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoTinTower",
+      "border_filepath": "data/layouts/Johto_TinTower_4F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TinTower_4F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_TIN_TOWER_5F",
+      "name": "Johto_TinTower_5F_Layout",
+      "width": 22,
+      "height": 18,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoTinTower",
+      "border_filepath": "data/layouts/Johto_TinTower_5F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TinTower_5F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_TIN_TOWER_6F",
+      "name": "Johto_TinTower_6F_Layout",
+      "width": 22,
+      "height": 18,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoTinTower",
+      "border_filepath": "data/layouts/Johto_TinTower_6F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TinTower_6F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_TIN_TOWER_7F",
+      "name": "Johto_TinTower_7F_Layout",
+      "width": 22,
+      "height": 18,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoTinTower",
+      "border_filepath": "data/layouts/Johto_TinTower_7F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TinTower_7F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_TIN_TOWER_8F",
+      "name": "Johto_TinTower_8F_Layout",
+      "width": 22,
+      "height": 18,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoTinTower",
+      "border_filepath": "data/layouts/Johto_TinTower_8F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TinTower_8F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_TIN_TOWER_9F",
+      "name": "Johto_TinTower_9F_Layout",
+      "width": 21,
+      "height": 18,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoTinTower",
+      "border_filepath": "data/layouts/Johto_TinTower_9F/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TinTower_9F/map.bin",
+      "border_width": 2,
+      "border_height": 2
+    },
+    {
+      "id": "LAYOUT_JOHTO_TIN_TOWER_ROOF_DAY",
+      "name": "Johto_TinTower_RoofDay_Layout",
+      "width": 23,
+      "height": 21,
+      "primary_tileset": "gTileset_JohtoPilotBuilding",
+      "secondary_tileset": "gTileset_JohtoTinTower",
+      "border_filepath": "data/layouts/Johto_TinTower_RoofDay/border.bin",
+      "blockdata_filepath": "data/layouts/Johto_TinTower_RoofDay/map.bin",
+      "border_width": 2,
+      "border_height": 2
     }
   ]
 }
