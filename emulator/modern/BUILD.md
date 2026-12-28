@@ -23,14 +23,14 @@ emite avisos no código histórico e usa `-fpermissive`.
 
 Alt+F6 alterna o filtro e Alt+F8 alterna a resolução. F6 e F8 sem Alt
 continuam disponíveis para estados. Os filtros aceitos são `nearest`,
-`smooth`, `integer`, `sharp` e `curves`. O console informa o backend escolhido pelo SDL2.
+`smooth`, `integer`, `sharp`, `curves` e `contour`. O console informa o backend escolhido pelo SDL2.
 Se a aceleração falhar, o emulador tenta o renderizador por software.
 
 ## Escopo dos testes
 
 `make test` verifica o módulo de vídeo em memória. O teste de integração
 copia uma ROM fornecida localmente para uma pasta temporária e executa o
-emulador quatro vezes. Verifica imagens distintas dos quatro filtros, conteúdo
+emulador cinco vezes. Verifica imagens distintas dos cinco filtros, conteúdo
 visível e barras laterais em 1920×1080. Se a ROM estiver em tela preta no
 quadro 120, use `--frames` para selecionar outro quadro.
 
@@ -100,6 +100,18 @@ até a saída final. Isso pode suavizar também os cantos da fonte. Para manter
 a geometria quadrada, use `sharp`. Nenhuma arte é gravada na ROM.
 
 Verificamos os quatro filtros em Direct3D 11 na RTX 4070 Ti em 3840×2160
-e comparamos o quadro 2050 com `sharp` e `curves`. O teste sintético do SDL
+e comparamos o quadro 2050 com `sharp`, `curves` e `contour`. O teste sintético do SDL
 em 1440p verifica canto, borda reta, centro e ponto isolado. A verificação
 de imagem não mede latência nem desempenho sustentado.
+
+## Contornos seletivos
+
+Selecione `contour` para suavizar apenas diagonais com continuidade na
+vizinhança de 5×5 pixels. A CPU preserva o centro e mistura 25% da cor
+da borda nas amostras adjacentes ao longo da diagonal. A GPU amplia a
+textura 3× para a resolução escolhida. Cantos retos isolados permanecem
+quadrados. A decisão é local e pode afetar letras com traços diagonais.
+
+Os cinco filtros passaram em 3840×2160 com Direct3D 11 na RTX 4070 Ti.
+O teste sintético do SDL em 1440p cobre tanto o canto reto quanto a
+diagonal. Para comparar com o filtro anterior, use o quadro 2050.

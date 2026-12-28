@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory(prefix="vba-modern-") as temp:
     work = Path(temp)
     shutil.copyfile(args.rom, work / "input.gba")
     images = []
-    for mode in ("nearest", "smooth", "sharp", "curves"):
+    for mode in ("nearest", "smooth", "sharp", "curves", "contour"):
         shot = work / (mode + ".bmp")
         env = dict(os.environ, HOME=temp, USERPROFILE=temp, SDL_AUDIODRIVER="dummy",
                    SDL_VIDEODRIVER="windows" if args.gpu else "dummy",
@@ -41,6 +41,8 @@ with tempfile.TemporaryDirectory(prefix="vba-modern-") as temp:
             raise RuntimeError(log)
         if mode == "curves" and ("VBA_CURVES target=" not in log or "Curves unavailable" in log):
             raise RuntimeError(log)
+        if mode == "contour" and ("contour=1" not in log or "Curves unavailable" in log):
+            raise RuntimeError(log)
         with Image.open(shot) as frame:
             image = frame.convert("RGB")
         h = args.resolution
@@ -55,4 +57,4 @@ with tempfile.TemporaryDirectory(prefix="vba-modern-") as temp:
         if args.screenshots:
             args.screenshots.mkdir(parents=True, exist_ok=True)
             image.save(args.screenshots / f"{mode}-{h}.png")
-    print(f"GBA, {h}p, letterboxing and four SDL2 filters OK")
+    print(f"GBA, {h}p, letterboxing and five SDL2 filters OK")

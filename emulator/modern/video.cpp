@@ -16,7 +16,7 @@ SDL_Texture *texture, *intermediate, *curves;
 SDL_Surface *screen;
 std::string caption = "VBA Link Modern";
 int preset = 0;
-enum Filter { Nearest, Smooth, Integer, Sharp, Curves, FilterCount };
+enum Filter { Nearest, Smooth, Integer, Sharp, Curves, Contour, FilterCount };
 Filter filter = Nearest;
 unsigned frames, stopAt;
 
@@ -74,6 +74,13 @@ SDL_Texture *sharpPass()
     return intermediate;
 }
 
+// Mix one part edge into three parts center without carries between RGB channels.
+Uint32 soften(Uint32 center, Uint32 edge)
+{
+    constexpr Uint32 rb=0xff00ff, g=0xff00;
+    return ((((center&rb)*3+(edge&rb))>>2)&rb) | ((((center&g)*3+(edge&g))>>2)&g);
+}
+
 // Round a corner only where two matching neighbours form a turn.
 // Keep the center and the four axial samples intact, including thin strokes.
 SDL_Texture *curvePass()
@@ -87,7 +94,7 @@ SDL_Texture *curvePass()
             curves=nullptr;
             return nullptr;
         }
-        std::fprintf(stderr,"VBA_CURVES target=%dx%d\n",screen->w*3,screen->h*3);
+        std::fprintf(stderr,"VBA_CURVES target=%dx%d contour=%d\n",screen->w*3,screen->h*3,filter==Contour);
     }
     void *pixels;
     int pitch;
@@ -106,6 +113,29 @@ SDL_Texture *curvePass()
             auto *mid=out+pitch/4;
             auto *bottom=mid+pitch/4;
             out[1]=mid[0]=mid[1]=mid[2]=bottom[1]=center;
+            if (filter==Contour && turn) {
+                out[0]=out[2]=bottom[0]=bottom[2]=center;
+                // Only extend a diagonal if it continues beyond the local corner.
+                // A square glyph corner has no continuation in either direction.
+                auto matches=[&](int dx,int dy,Uint32 edge) {
+                    return x+dx>=0 && x+dx<screen->w && y+dy>=0 && y+dy<screen->h
+                        && (row[x+dx+dy*stride]&0xffffff)==edge;
+                };
+                auto corner=[&](int dx,int dy,Uint32 a,Uint32 b,Uint32 *line) {
+                    if (a!=b || a==center) return;
+                    bool horizontal=matches(-dx,2*dy,a) && matches(-dx,dy,center);
+                    bool vertical=matches(2*dx,-dy,a) && matches(dx,-dy,center);
+                    if (!horizontal && !vertical) return;
+                    line[1+dx]=a;
+                    if (horizontal) line[1]=soften(center,a);
+                    if (vertical) mid[1+dx]=soften(center,a);
+                };
+                corner(-1,-1,left,up,out);
+                corner(1,-1,right,up,out);
+                corner(-1,1,left,down,bottom);
+                corner(1,1,right,down,bottom);
+                continue;
+            }
             out[0]=turn && left==up ? up : center;
             out[2]=turn && right==up ? up : center;
             bottom[0]=turn && left==down ? down : center;
@@ -131,7 +161,7 @@ void capture()
 
 void announce()
 {
-    const char *names[] = {"Nearest", "Smooth", "Integer", "Sharp", "Curves"};
+    const char *names[] = {"Nearest", "Smooth", "Integer", "Sharp", "Curves", "Contour"};
     int w=0, h=0;
     SDL_GetRendererOutputSize(renderer, &w, &h);
     std::string message = caption + " | " + std::to_string(w) + "x" + std::to_string(h) + " | " + names[filter];
@@ -153,6 +183,7 @@ SDL_Surface *modernVideoMode(int width, int height, int, Uint32 flags)
         if (mode && !std::strcmp(mode,"integer")) filter=Integer;
         if (mode && !std::strcmp(mode,"sharp")) filter=Sharp;
         if (mode && !std::strcmp(mode,"curves")) filter=Curves;
+        if (mode && !std::strcmp(mode,"contour")) filter=Contour;
         const char *limit = SDL_getenv("VBA_FRAMES");
         stopAt = limit ? std::strtoul(limit,nullptr,10) : 0;
         auto size = GpuPreset(preset);
@@ -212,7 +243,7 @@ int modernPresent(SDL_Surface *surface)
     SDL_Rect rect{(w-fit.w)/2,(h-fit.h)/2,fit.w,fit.h};
     SDL_SetRenderDrawColor(renderer,0,0,0,255);
     SDL_Texture *source = texture;
-    if (filter==Curves && fit.h>surface->h) {
+    if ((filter==Curves || filter==Contour) && fit.h>surface->h) {
         source=curvePass();
         if (!source) {
             SDL_Log("Curves unavailable, switching to nearest: %s",SDL_GetError());

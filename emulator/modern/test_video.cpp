@@ -79,6 +79,28 @@ int main()
     assert(pixel(1101,721)>=250 && pixel(1104,724)>=250);
     SDL_FreeSurface(rgb);
     SDL_FreeSurface(shot);
+    modernVideoQuit();
+    SDL_setenv("VBA_FILTER","contour",1);
+    src=modernVideoMode(240,160,32,0);
+    assert(src);
+    SDL_FillRect(src,nullptr,0);
+    SDL_FillRect(src,&quadrant,0xffffff);
+    // A 45 degree staircase and an unrelated square at the same height.
+    for (int y=75;y<=85;++y) {
+        SDL_Rect stair{180-y,y,10,1};
+        SDL_FillRect(src,&stair,0xffffff);
+    }
+    assert(modernPresent(src)==0);
+    shot=SDL_LoadBMP(path.c_str());
+    assert(shot);
+    rgb=SDL_ConvertSurfaceFormat(shot,SDL_PIXELFORMAT_RGB888,0);
+    assert(rgb);
+    assert(pixel(1281,721)>=245); // Square corner preserved.
+    assert(pixel(1101,721)<5 && pixel(1104,724)>=250);
+    assert(pixel(1104,721)>175 && pixel(1104,721)<205);
+    assert(pixel(1101,724)>175 && pixel(1101,724)<205);
+    SDL_FreeSurface(rgb);
+    SDL_FreeSurface(shot);
     std::filesystem::remove(path);
     std::filesystem::remove(dir);
     modernVideoQuit();
