@@ -201,11 +201,32 @@ enum {
     MOTION_PEEK,
     MOTION_GREET,
     MOTION_SKIP,
+    MOTION_PERCH,
+    MOTION_FEINT,
     FLIGHT_HOVER,
     FLIGHT_GLIDE,
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
+    [SPECIES_HOOTHOOT] = MOTION_PERCH,
+    [SPECIES_NATU] = MOTION_PERCH,
+    [SPECIES_PIDGEOTTO] = MOTION_PERCH,
+    [SPECIES_FARFETCHD] = MOTION_PERCH,
+    [SPECIES_DODRIO] = MOTION_PERCH,
+    [SPECIES_DELIBIRD] = MOTION_PERCH,
+    [SPECIES_TOGETIC] = MOTION_PERCH,
+    [SPECIES_PELIPPER] = MOTION_PERCH,
+    [SPECIES_ALTARIA] = MOTION_PERCH,
+    [SPECIES_SKARMORY] = MOTION_PERCH,
+    [SPECIES_SCIZOR] = MOTION_FEINT,
+    [SPECIES_SCYTHER] = MOTION_FEINT,
+    [SPECIES_ZANGOOSE] = MOTION_FEINT,
+    [SPECIES_MAWILE] = MOTION_FEINT,
+    [SPECIES_KABUTOPS] = MOTION_FEINT,
+    [SPECIES_VIGOROTH] = MOTION_FEINT,
+    [SPECIES_ELECTABUZZ] = MOTION_FEINT,
+    [SPECIES_MAGMAR] = MOTION_FEINT,
+    [SPECIES_ARMALDO] = MOTION_FEINT,
     [SPECIES_BLISSEY] = MOTION_GREET,
     [SPECIES_AMPHAROS] = MOTION_GREET,
     [SPECIES_FLAAFFY] = MOTION_GREET,
@@ -806,6 +827,24 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
         phase -= ARRAY_COUNT(sCoil);
         if (sprite->sLeaderX == sprite->sTrailX)
             direction = -direction;
+    }
+    if (motion == MOTION_PERCH)
+    {
+        // Tuck in, hop sideways, then fold the wings on landing.
+        static const u8 sHop[] = {0, 0, 2, 4, 4, 3, 1, 0, 0, 0};
+        sprite->x += direction * (phase >= 3 && phase <= 7);
+        sprite->y -= sHop[phase];
+        *frame = phase == 1 || (phase >= 4 && phase <= 7);
+        return;
+    }
+    if (motion == MOTION_FEINT)
+    {
+        // Draw back before a quick step toward the leader.
+        static const s8 sFeint[] = {0, -1, -1, -1, 1, 3, 2, 1, 0, 0};
+        sprite->x += direction * sFeint[phase];
+        sprite->y -= phase == 4 || phase == 5;
+        *frame = phase >= 4 && phase <= 6;
+        return;
     }
     if (motion == MOTION_GREET)
     {

@@ -22,6 +22,11 @@ GROUND = {
     'slither': 'ekans arbok seviper dratini dragonair dunsparce caterpie weedle wurmple',
     'control': 'rattata',
 }
+WOODLAND = {
+    'perch': 'hoothoot natu pidgeotto farfetchd dodrio delibird togetic pelipper altaria skarmory',
+    'feint': 'scizor scyther zangoose mawile kabutops vigoroth electabuzz magmar armaldo',
+    'control': 'rattata',
+}
 GREETINGS = {
     'greet': 'blissey ampharos flaaffy clefable nidorina lickitung exeggutor slowking golduck',
     'skip': 'aipom snubbull sneasel kecleon spinda smeargle',
@@ -134,9 +139,15 @@ def expected(family, tick, horizontal=False):
     frame = (tick // 16) % 2
     if not 28 <= tick < 68 or family == 'control':
         return 0, 0, frame, 1
-    if family in ('drift', 'pulse', 'brace', 'peek', 'greet', 'skip'):
+    if family in ('drift', 'pulse', 'brace', 'peek', 'greet', 'skip', 'perch', 'feint'):
         i = (tick - 28) // 2 % 10
         direction = -1 if tick < 48 or horizontal else 1
+        if family == 'perch':
+            lift = (0, 0, 2, 4, 4, 3, 1, 0, 0, 0)[i]
+            return direction * int(3 <= i <= 7), lift, int(i == 1 or 4 <= i <= 7), 1
+        if family == 'feint':
+            dx = (0, -1, -1, -1, 1, 3, 2, 1, 0, 0)[i]
+            return direction * dx, int(i in (4, 5)), int(4 <= i <= 6), 1
         if family == 'greet':
             dx = int(1 <= i <= 7) + int(3 <= i <= 5)
             return direction * dx, int(i in (6, 7)), int(1 <= i <= 5), 1
@@ -233,6 +244,7 @@ def main():
         'shore': (SHORE, [('feebas','splash'), ('paras','sidestep')]),
         'grove': (GROVE, [('roselia','sway'), ('mankey','jab')]),
         'hills': (HILLS, [('minun','scurry'), ('rhydon','stomp')]),
+        'woodland': (WOODLAND, [('natu','perch'), ('scyther','feint')]),
         'greetings': (GREETINGS, [('ampharos','greet'), ('spinda','skip')]),
         'caves': (CAVES, [('onix','brace'), ('trapinch','peek')]),
         'reef': (REEF, [('mantine','drift'), ('swalot','pulse')]),
