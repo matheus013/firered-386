@@ -8814,6 +8814,30 @@
       "secondary_tileset": "gTileset_HoennPilotUnderpass",
       "border_filepath": "data/layouts/Hoenn_DesertUnderpass/border.bin",
       "blockdata_filepath": "data/layouts/Hoenn_DesertUnderpass/map.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_ROUTE110_TRICK_HOUSE_ENTRANCE",
+      "name": "Hoenn_Route110_TrickHouseEntrance_Layout",
+      "width": 12,
+      "height": 8,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotTrickentry",
+      "blockdata_filepath": "data/layouts/Hoenn_Route110_TrickHouseEntrance/map.bin",
+      "border_filepath": "data/layouts/Hoenn_Route110_TrickHouseEntrance/border.bin"
+    },
+    {
+      "id": "LAYOUT_HOENN_ROUTE110_TRICK_HOUSE_PUZZLE1",
+      "name": "Hoenn_Route110_TrickHousePuzzle1_Layout",
+      "width": 15,
+      "height": 22,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_HoennPilotBuilding",
+      "secondary_tileset": "gTileset_HoennPilotTrickmaze",
+      "blockdata_filepath": "data/layouts/Hoenn_Route110_TrickHousePuzzle1/map.bin",
+      "border_filepath": "data/layouts/Hoenn_Route110_TrickHousePuzzle1/border.bin"
     }
   ]
 }

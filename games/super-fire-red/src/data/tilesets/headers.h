@@ -2099,3 +2099,25 @@ const struct Tileset gTileset_HoennPilotUnderpass =
     .metatileAttributes = gMetatileAttributes_HoennPilotUnderpass,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotTrickentry =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotTrickentry,
+    .palettes = gTilesetPalettes_HoennPilotTrickentry,
+    .metatiles = gMetatiles_HoennPilotTrickentry,
+    .metatileAttributes = gMetatileAttributes_HoennPilotTrickentry,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotTrickmaze =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotTrickmaze,
+    .palettes = gTilesetPalettes_HoennPilotTrickmaze,
+    .metatiles = gMetatiles_HoennPilotTrickmaze,
+    .metatileAttributes = gMetatileAttributes_HoennPilotTrickmaze,
+    .callback = NULL,
+};

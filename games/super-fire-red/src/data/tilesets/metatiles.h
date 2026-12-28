@@ -555,3 +555,9 @@ const u32 gMetatileAttributes_HoennPilotFossildig[] = INCBIN_U32("data/tilesets/
 
 const u16 gMetatiles_HoennPilotUnderpass[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_underpass/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotUnderpass[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_underpass/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotTrickentry[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_trickentry/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotTrickentry[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_trickentry/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotTrickmaze[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_trickmaze/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotTrickmaze[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_trickmaze/metatile_attributes.bin");

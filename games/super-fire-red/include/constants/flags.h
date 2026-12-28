@@ -490,7 +490,7 @@
 #define FLAG_0x13D               0x13D
 #define FLAG_0x13E               0x13E
 #define FLAG_HIDE_HOENN_UNDERPASS_FOSSIL 0x13F
-#define FLAG_0x140               0x140
+#define FLAG_HOENN_TRICK_MAZE     0x140
 #define FLAG_0x141               0x141
 #define FLAG_0x142               0x142
 #define FLAG_0x143               0x143
