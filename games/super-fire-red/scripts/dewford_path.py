@@ -31,10 +31,15 @@ def _walk(cells, start, goal):
     return reversed(path)
 
 
-def dewford_path(game, layouts, tilesets, *, centers=False):
+def dewford_path(game, layouts, tilesets, *, centers=False, active=False):
     """Yield a list of (key, mode, map ID, x, y, surfing) after each input."""
     maps = ['DewfordTown', 'Route107', 'Route108', 'Route109', 'SlateportCity']
     grids = [coastal_grid(game, layouts, tilesets, 'Hoenn_' + name) for name in maps]
+    if active:
+        # Leave room for the swimmer approaching from the north on Route 107
+        # and bypass the three intersecting trainer sightlines on Route 109.
+        grids[1][3].discard((16, 9))
+        grids[3][4].difference_update((x, 13) for x in range(17, 25))
     for header, width, _, water, land in grids:
         # The beach chairs on Route 109 have zero collision bits but elevation 4.
         # Stay on the ground plane (3) or neutral tiles (0) after landing.

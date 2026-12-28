@@ -3,6 +3,40 @@
 #include "hardcore_smoke.c"
 #undef main
 #include <assert.h>
+#ifdef CHECK_HOENN_WATER
+// Bytes 0..7 of gPilotResult remain reserved for the coastal route.
+struct BattleTrace {
+    unsigned started, won, frames;
+};
+
+static void TraceBattle(struct mCore *core, uint32_t result, unsigned frame, unsigned test,
+                        struct BattleTrace *trace, const char *prefix, color_t *pixels)
+{
+    unsigned started = core->busRead8(core, result + 8);
+    unsigned won = core->busRead8(core, result + 9);
+    unsigned active = core->busRead8(core, result + 13);
+    if (started != trace->started || won != trace->won || (!active && trace->frames)) {
+        fprintf(stderr, "battle case=%u frame=%u step=%u started=%u won=%u trainers=%u wild=%u outcome=%u active=%u trainer=%u species=%u\n",
+                test, frame, core->busRead16(core, result), started, won,
+                core->busRead8(core, result + 10), core->busRead8(core, result + 11),
+                core->busRead8(core, result + 12), active, core->busRead16(core, result + 14),
+                core->busRead16(core, result + 16));
+    }
+    if (!active || started != trace->started) trace->frames = 0;
+    trace->started = started;
+    trace->won = won;
+    if (!active || !started) return;
+    ++trace->frames;
+    // Keep only the latest diagnostic for prolonged battles.
+    if (trace->frames == 280 || (trace->frames >= 1200 && (trace->frames - 1200) % 1800 == 0)) {
+        char label[64];
+        snprintf(label, sizeof label, "case%u-battle%u%s", test, started - 1,
+                 trace->frames == 280 ? "" : "-late");
+        Shot(prefix, label, pixels);
+    }
+}
+#endif
+
 int main(int argc, char **argv)
 {
     assert(argc == 9 || argc == 11);
@@ -24,11 +58,16 @@ int main(int argc, char **argv)
         core->reset(core); for (int i = 0; i < 400; i++) core->runFrame(core);
         core->busWrite32(core, addrCase, test);
         unsigned stage = 0;
+#ifdef CHECK_HOENN_WATER
+        struct BattleTrace battle = {0};
+#endif
         for (unsigned f = 0; f < 200000 && stage < 3; f++) {
             core->setKeys(core, core->busRead16(core, addrKeys));
             core->runFrame(core);
 #ifdef CHECK_HOENN_WATER
-            if (core->busRead32(core, addrStage) == 1 && core->busRead16(core, addrResult) == 90) {
+            if (core->busRead32(core, addrStage))
+                TraceBattle(core, addrResult, f, test, &battle, argv[2], pixels);
+            if (!battle.frames && core->busRead32(core, addrStage) == 1 && core->busRead16(core, addrResult) == 90) {
                 for (unsigned i = 0; i < 4; i++) {
                     unsigned hash = 1;
                     for (unsigned j = 0; j < 6 * 32; j += 4)
