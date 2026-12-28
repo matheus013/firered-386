@@ -208,7 +208,7 @@ def run(build, steps, shots, report):
         ['arm-none-eabi-nm', 'pokefirered.elf'], cwd=build, text=True).splitlines()
         if len(parts := line.split()) == 3}
     runner = build / 'region-pilot-smoke'
-    subprocess.run(['gcc', '-O2', '-Wall', '-Wextra', str(GAME / 'scripts/region_pilot_smoke.c'),
+    subprocess.run(['gcc', '-DCHECK_HOENN_WATER', '-O2', '-Wall', '-Wextra', str(GAME / 'scripts/region_pilot_smoke.c'),
                     '-o', str(runner), '-lmgba', '-lpng'], check=True)
     command = [str(runner), str(build / 'pokefirered.gba'), str(OUT / 'coast'), '1',
                *['0x' + symbols[s] for s in ('gPilotCase', 'gPilotStage', 'gPilotResult', 'gPilotKeys', 'gPilotShot')]]

@@ -1,5 +1,5 @@
 {
-  "status": "STAGED_NOT_INSTALLED",
+  "status": "INSTALLED",
   "source_sha256": "aa89d9e3c7146cb71bc42048f66d6f98897ee0d5fdb2c971ea99b21579625518",
   "tracks": [
     {
@@ -30,13 +30,187 @@
           "sha256": "1fd5fe404db1fe3b0a5c8645dad7dabdf061d53cad5497bebe2ccb783d0530e4"
         }
       ]
+    },
+    {
+      "name": "Water",
+      "phase": 1,
+      "start": 432,
+      "count": 30,
+      "sequence": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "frames": [
+        {
+          "file": "Water_0.4bpp",
+          "bytes": 960,
+          "sha256": "62249d1b930d256f3cfc5b75ceb7c26ec155c681182516b21c21517ed112e475"
+        },
+        {
+          "file": "Water_1.4bpp",
+          "bytes": 960,
+          "sha256": "0cc30a33d74d4362b0ae6285bd8d80ef27c680a38a642457d6fb5ac32c479f7c"
+        },
+        {
+          "file": "Water_2.4bpp",
+          "bytes": 960,
+          "sha256": "50173db226a1e5ebbf75ffd230cf838cf7abba84d8abd982c680b6615a2e755e"
+        },
+        {
+          "file": "Water_3.4bpp",
+          "bytes": 960,
+          "sha256": "0ff570655eca1cc8da5ac112434e22facefc65c67dc5c0bd224302e0275bec4a"
+        },
+        {
+          "file": "Water_4.4bpp",
+          "bytes": 960,
+          "sha256": "1f4daaaaad85a5f19c9002e0a4b63718b8ee540ac74bd2f0ebd8bc3c92ee1e8f"
+        },
+        {
+          "file": "Water_5.4bpp",
+          "bytes": 960,
+          "sha256": "91de7e52f1d71a2e0125e8f07c872f937c8ff362aba1b3d649492f18ec8af11f"
+        },
+        {
+          "file": "Water_6.4bpp",
+          "bytes": 960,
+          "sha256": "4678e3f114519354ebd13b60bedb02930268c083854c7ee9e40f661a3e9f7d2e"
+        },
+        {
+          "file": "Water_7.4bpp",
+          "bytes": 960,
+          "sha256": "3b890e7ed57a136c25270965d2ef7a461ff85f1dffa19af97542b7b88cfe654e"
+        }
+      ]
+    },
+    {
+      "name": "SandWaterEdge",
+      "phase": 2,
+      "start": 464,
+      "count": 10,
+      "sequence": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "0"
+      ],
+      "frames": [
+        {
+          "file": "SandWaterEdge_0.4bpp",
+          "bytes": 320,
+          "sha256": "010586f933201bbbd6782f14d24ff474f1beb0162d69595ed32c63d5a078978b"
+        },
+        {
+          "file": "SandWaterEdge_1.4bpp",
+          "bytes": 320,
+          "sha256": "4e29d17a65cc07ca837ef34755763fc491df6b9137083b9defbcf1f3193a1e78"
+        },
+        {
+          "file": "SandWaterEdge_2.4bpp",
+          "bytes": 320,
+          "sha256": "65865d4b1ba58a2e23e334258fa86523e464da26b41506ac3410c6c2c113748e"
+        },
+        {
+          "file": "SandWaterEdge_3.4bpp",
+          "bytes": 320,
+          "sha256": "3b4880adc25249190b71bc5d09415d1e02fdaac0d4d7c5beafcee0e8481e1efb"
+        },
+        {
+          "file": "SandWaterEdge_4.4bpp",
+          "bytes": 320,
+          "sha256": "7ae9707e7ed170d29c691de293cfc4b66e60a346c3a8fcb3f7cc7d8869f0e72c"
+        },
+        {
+          "file": "SandWaterEdge_5.4bpp",
+          "bytes": 320,
+          "sha256": "2d203ff71378933d8bd8b6307f5ade84a354f3be24b46a863313d32a7f60b1fb"
+        },
+        {
+          "file": "SandWaterEdge_6.4bpp",
+          "bytes": 320,
+          "sha256": "27f6e75dac484f0ed8cdb7c6e88be63883cb1d8c0616621dc670fe29515afbe8"
+        }
+      ]
+    },
+    {
+      "name": "Waterfall",
+      "phase": 3,
+      "start": 496,
+      "count": 6,
+      "sequence": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "frames": [
+        {
+          "file": "Waterfall_0.4bpp",
+          "bytes": 192,
+          "sha256": "f57b6038b28928f27808d8fe4544f2c936fd8406a938fa2e4092bb89f2f07afe"
+        },
+        {
+          "file": "Waterfall_1.4bpp",
+          "bytes": 192,
+          "sha256": "a2d23935d747b41fff1231a5076e5681aca4710533ff9630040e3ea373ddfc7d"
+        },
+        {
+          "file": "Waterfall_2.4bpp",
+          "bytes": 192,
+          "sha256": "ec864496c4b315352ea87cf3a0452149c007675baa1d3b5b0dad97b4d05d1fb0"
+        },
+        {
+          "file": "Waterfall_3.4bpp",
+          "bytes": 192,
+          "sha256": "8967770c8bde2bf0b70304ab82139acd2b28e2f1f16d5d8d361925d6b4c8fb51"
+        }
+      ]
+    },
+    {
+      "name": "LandWaterEdge",
+      "phase": 4,
+      "start": 480,
+      "count": 10,
+      "sequence": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "frames": [
+        {
+          "file": "LandWaterEdge_0.4bpp",
+          "bytes": 320,
+          "sha256": "a4210f66f02596d56536681b469ece5cfdd40db9ae1a6e163216055d033dc447"
+        },
+        {
+          "file": "LandWaterEdge_1.4bpp",
+          "bytes": 320,
+          "sha256": "61c60c01297d4ab71c5092b21ca99742381013270c283c0c3355269d0122029b"
+        },
+        {
+          "file": "LandWaterEdge_2.4bpp",
+          "bytes": 320,
+          "sha256": "d88480c2a2bae013c875b6a8c4f20c2b2143b19349bdd2bfacd066415fd7c81c"
+        },
+        {
+          "file": "LandWaterEdge_3.4bpp",
+          "bytes": 320,
+          "sha256": "60e916a546a4e34f9b9dab2c905bba72dca5929382ec4e20ab44ddf8101b62e2"
+        }
+      ]
     }
   ],
-  "omitted": [
-    "Water",
-    "SandWaterEdge",
-    "Waterfall",
-    "LandWaterEdge"
-  ],
-  "limits": "Indexed pixel roundtrip only. No DMA/VRAM or gameplay validation; pilot exteriors only."
+  "omitted": [],
+  "limits": "Indexed pixel roundtrip only. No DMA/VRAM or gameplay validation."
 }

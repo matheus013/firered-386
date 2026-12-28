@@ -52,10 +52,10 @@ escala inteira e vizinho mais próximo. Desligar suavização durante a compara�
 Manter a mesma configuração de correção de cor nas duas capturas. O aumento
 inteiro deixa os pixels nítidos sem redesenhar a arte.
 
-## Prioridade para a próxima revisão de movimento
+## Animações instaladas em Hoenn
 
 O código de animação do tileset geral de Hoenn em
-`src/data/tilesets/hoenn_pilot_anims.h` cobre as flores. A revisão dos índices
+`src/data/tilesets/hoenn_pilot_anims.h` agora anima flores, água, espuma na areia, cachoeiras e a margem terrestre. A revisão dos índices
 primários identificou três conjuntos adicionais do Emerald a verificar.
 
 | Efeito | Índices | Células que referenciam os tiles | Mapas |
@@ -64,7 +64,9 @@ primários identificou três conjuntos adicionais do Emerald a verificar.
 | Espuma na areia | 464–473 | 837 | 11 |
 | Cachoeira | 496–501 | 36 | 2 |
 
-Começar pela Route 108, onde 1.181 dos 1.200 blocos referenciam a água.
-Antes de ativar cada faixa, comparar dois quadros da memória de vídeo e
-conferir a troca de tilesets na fronteira. Os números indicam referências
+Na Route 108, 1.181 dos 1.200 blocos referenciam água. A viagem no mGBA
+detectou mudanças nas quatro faixas de memória de vídeo no passo 90, durante
+a travessia dessa rota. A conferência de 26 quadros em 4bpp e 160 transferências
+em 512 ciclos cobre a sequência de atualização. A aparência de cada cachoeira
+ainda precisa de inspeção no próprio mapa. Os números indicam referências
 a tiles, sem medir quantos pixels ficam visíveis sob as camadas superiores.
