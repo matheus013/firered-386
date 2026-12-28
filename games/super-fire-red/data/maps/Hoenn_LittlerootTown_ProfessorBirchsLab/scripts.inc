@@ -47,6 +47,8 @@ Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object1_Later::
 	goto_if_unset FLAG_0x8F5, BirchOrigin
 	goto_if_unset FLAG_0x8F6, BirchSea
 	goto_if_unset FLAG_0x8F9, BirchSky
+	goto_if_eq VAR_HOENN_STORY, 15, BirchSignal
+	goto_if_eq VAR_HOENN_STORY, 16, BirchRescue
 	goto_if_unset FLAG_0x8FA, BirchSpace
 	goto_if_unset FLAG_0x8FB, BirchLagoon
 	goto_if_unset FLAG_0x8FC, BirchSand
@@ -284,6 +286,22 @@ BirchSky::
 
 BirchSky_Text_Hint::
 	.string "Climb SKY PILLAR and look for\nRAYQUAZA at the summit.$"
+
+BirchSignal::
+	msgbox BirchSignal_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchSignal_Text_Hint::
+	.string "Check the radio on 2F of the\nMOSSDEEP SPACE CENTER.$"
+
+BirchRescue::
+	msgbox BirchRescue_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+BirchRescue_Text_Hint::
+	.string "Relay the signal to the crew\non 2F of SLATEPORT shipyard.$"
 
 BirchSpace::
 	msgbox BirchSpace_Text_Hint, MSGBOX_DEFAULT

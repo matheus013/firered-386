@@ -53,6 +53,9 @@ Johto_NewBarkTown_Lab_EventScript_Object1_Research::
 	goto_if_not_defeated TRAINER_JOHTO_ROCKET_SCOUT, ElmScout
 	goto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, ElmAdmin
 	goto_if_eq VAR_0x402E, 0, ElmLake
+	goto_if_eq VAR_0x402F, 0, ElmShow
+	goto_if_eq VAR_0x402F, 1, ElmElder
+	goto_if_eq VAR_0x402F, 2, ElmReturn
 	goto_if_unset FLAG_0x8F0, ElmBeasts
 	goto_if_unset FLAG_0x8F1, ElmBeasts
 	goto_if_unset FLAG_0x8F2, ElmBeasts
@@ -453,6 +456,30 @@ ElmLake::
 
 ElmLake_Text_Hint::
 	.string "Ask the old man on the south\nshore of the LAKE OF RAGE.$"
+
+ElmShow::
+	msgbox ElmShow_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmShow_Text_Hint::
+	.string "The DJ on 5F of the RADIO\nTOWER wants a new story.$"
+
+ElmElder::
+	msgbox ElmElder_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmElder_Text_Hint::
+	.string "Visit the elder at the shrine\nin DRAGON'S DEN.$"
+
+ElmReturn::
+	msgbox ElmReturn_Text_Hint, MSGBOX_DEFAULT
+	release
+	end
+
+ElmReturn_Text_Hint::
+	.string "Tell the DJ on 5F what the\nelder taught you.$"
 
 ElmBeasts::
 	msgbox ElmBeasts_Text_Hint, MSGBOX_DEFAULT

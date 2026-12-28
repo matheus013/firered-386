@@ -100,6 +100,9 @@ def professor_hints(script, source_map, index):
         guard += ('\tgoto_if_not_defeated TRAINER_JOHTO_ROCKET_SCOUT, ElmScout\n'
                   '\tgoto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, ElmAdmin\n'
                   '\tgoto_if_eq VAR_0x402E, 0, ElmLake\n'
+                  '\tgoto_if_eq VAR_0x402F, 0, ElmShow\n'
+                  '\tgoto_if_eq VAR_0x402F, 1, ElmElder\n'
+                  '\tgoto_if_eq VAR_0x402F, 2, ElmReturn\n'
                   '\tgoto_if_unset FLAG_0x8F0, ElmBeasts\n'
                   '\tgoto_if_unset FLAG_0x8F1, ElmBeasts\n'
                   '\tgoto_if_unset FLAG_0x8F2, ElmBeasts\n'
@@ -115,6 +118,9 @@ def professor_hints(script, source_map, index):
         script += ('\nElmLake::\n\tmsgbox ElmLake_Text_Hint, MSGBOX_DEFAULT\n\trelease\n\tend\n'
                    '\nElmLake_Text_Hint::\n\t.string "Ask the old man on the south\\nshore of the LAKE OF RAGE.$"\n')
         objectives = (
+            ('ElmShow', 'The DJ on 5F of the RADIO\\nTOWER wants a new story.'),
+            ('ElmElder', "Visit the elder at the shrine\\nin DRAGON'S DEN."),
+            ('ElmReturn', 'Tell the DJ on 5F what the\\nelder taught you.'),
             ('ElmBeasts', 'Face the three beasts on B1F\\nof the BURNED TOWER.'),
             ('ElmSummit', 'Look for HO-OH on the roof\\nof the BELL TOWER.'),
             ('ElmIsles', 'Search the WHIRL ISLANDS\\nfor LUGIA.'),
@@ -126,6 +132,8 @@ def professor_hints(script, source_map, index):
                   '\tgoto_if_unset FLAG_0x8F5, BirchOrigin\n'
                   '\tgoto_if_unset FLAG_0x8F6, BirchSea\n'
                   '\tgoto_if_unset FLAG_0x8F9, BirchSky\n'
+                  '\tgoto_if_eq VAR_HOENN_STORY, 15, BirchSignal\n'
+                  '\tgoto_if_eq VAR_HOENN_STORY, 16, BirchRescue\n'
                   '\tgoto_if_unset FLAG_0x8FA, BirchSpace\n'
                   '\tgoto_if_unset FLAG_0x8FB, BirchLagoon\n'
                   '\tgoto_if_unset FLAG_0x8FC, BirchSand\n'
@@ -136,6 +144,8 @@ def professor_hints(script, source_map, index):
             ('BirchOrigin', 'Look for GROUDON on B1F\\nof the CAVE OF ORIGIN.'),
             ('BirchSea', 'Look for KYOGRE deep inside\\nSEAFLOOR CAVERN.'),
             ('BirchSky', 'Climb SKY PILLAR and look for\\nRAYQUAZA at the summit.'),
+            ('BirchSignal', 'Check the radio on 2F of the\\nMOSSDEEP SPACE CENTER.'),
+            ('BirchRescue', 'Relay the signal to the crew\\non 2F of SLATEPORT shipyard.'),
             ('BirchSpace', 'Look for LATIOS near the SPACE\\nCENTER in MOSSDEEP.'),
             ('BirchLagoon', 'Look for LATIAS near the POKéMON\\nCENTER in PACIFIDLOG.'),
             ('BirchSand', 'Search the DESERT RUINS on\\nROUTE 111 for REGIROCK.'),
