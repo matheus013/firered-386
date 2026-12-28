@@ -137,7 +137,7 @@ def check_bound(row, out, species, direction, baseline, glance):
     print('PASS', species, direction, '80 directional offsets and poses')
 
 
-def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False, hover=False, bird=False, twirl=None, peek=None, spar=None, waddle=None, bound=None, direction="north", glance=False):
+def run(build, source, out, baseline=False, icon=False, greeting=False, idle=False, hover=False, bird=False, twirl=None, peek=None, spar=None, waddle=None, bound=None, direction="north", glance=False, bank=None):
     if build.resolve() == journey.GAME.resolve() or not (build / 'Makefile').is_file():
         raise ValueError('Expected a disposable, preconfigured build')
     out.mkdir(exist_ok=True, parents=True)
@@ -146,6 +146,8 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     facing, dx, dy = DIRECTIONS[direction]
     steps.append((facing, 'POS', map_id, 5+dx, 7+dy, 0))
     species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_CHARMANDER' if icon else 'SPECIES_PIKACHU'
+    if bank:
+        species = 'SPECIES_' + bank.upper()
     if bird:
         species = 'SPECIES_PIDGEY'
     if twirl or peek or spar or waddle or bound:
@@ -319,7 +321,13 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
             assert samples[i] == [-i, 22 - i - rise, int(0 < i <= 8), flip], (i, samples[i])
             continue
         rise = int(4 <= i <= 12) if baseline else int(2 <= i <= 14) + int(6 <= i <= 10)
-        facing = [1, 0] if i <= (0 if baseline else 4) else [2, 8]
+        turn = 0 if baseline else 4
+        if bank:
+            rise = int(2 <= i <= 14) + int(6 <= i <= 10)
+            turn = 4 if baseline else 8
+            if not baseline:
+                rise += min(i // 2, (16-i) // 2, 3)
+        facing = [1, 0] if i <= turn else [2, 8]
         assert samples[i] == [-i, 24 - i - rise, *facing], (i, samples[i])
 
 
@@ -341,7 +349,11 @@ if __name__ == '__main__':
     parser.add_argument('--bound', choices=['pikachu', 'chansey', 'kangaskhan', 'doduo'] + GLIDE + BIRDS)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     parser.add_argument('--glance', action='store_true', help='Verify the second 80 frames of --bound')
+    parser.add_argument('--bank', choices=BIRDS, help='Check a bird turning mid-stride')
     args = parser.parse_args()
+    if args.bank and any((args.bound, args.icon, args.idle, args.greeting, args.bird, args.hover,
+                          args.twirl, args.peek, args.spar, args.waddle)):
+        parser.error('--bank needs a separate run')
     if args.glance and not args.bound:
         parser.error('--glance requires --bound')
     if args.bound and any((args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek, args.spar, args.waddle)):
@@ -362,4 +374,4 @@ if __name__ == '__main__':
         parser.error('--twirl needs a separate run')
     if args.peek and (args.icon or args.greeting or args.idle or args.hover or args.bird or args.twirl):
         parser.error('--peek needs a separate run')
-    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek, args.spar, args.waddle, args.bound, args.direction, args.glance)
+    run(args.build.resolve(), args.source, args.out.resolve(), args.baseline, args.icon, args.greeting, args.idle, args.hover, args.bird, args.twirl, args.peek, args.spar, args.waddle, args.bound, args.direction, args.glance, args.bank)

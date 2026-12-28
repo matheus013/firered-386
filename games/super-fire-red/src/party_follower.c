@@ -564,6 +564,12 @@ static u8 FlightHeight(u8 motion, u8 tick, s16 dy, u8 greeting)
 }
 
 // A short pair of hops during a quiet pause, before the existing glances.
+static bool8 IsFieldBird(u16 species)
+{
+    return species == SPECIES_PIDGEY || species == SPECIES_PIDGEOT
+        || species == SPECIES_SPEAROW || species == SPECIES_FEAROW;
+}
+
 // Use display offsets only. A greeting or a new stride cancels both hops.
 static void DrawBirdHop(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 {
@@ -572,17 +578,12 @@ static void DrawBirdHop(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     s16 forwardX = *dx;
     if (tick < 24 || tick >= 24 + ARRAY_COUNT(sHeight) || !sHeight[tick - 24])
         return;
-    switch (sprite->sIcon)
+    if (IsFieldBird(sprite->sIcon))
     {
-    case SPECIES_PIDGEY:
-    case SPECIES_PIDGEOT:
-    case SPECIES_SPEAROW:
-    case SPECIES_FEAROW:
         // Face the opposite side on the second hop. Land facing the trainer.
         sprite->y -= sHeight[tick - 24];
         *dx = tick < 40 ? -*dy : *dy;
         *dy = tick < 40 ? forwardX : -forwardX;
-        break;
     }
 }
 
@@ -1071,10 +1072,18 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     const void *tiles;
     u16 size;
 
-    // On a right-angle bend turn during the last quarter of the stride.
+    // Birds turn at the top of a short arc. The other followers turn later.
+    bool8 bank = remaining && remaining <= 16 && info && IsFieldBird(sprite->sIcon)
+        && (sprite->sFromX || sprite->sFromY) && sprite->sFromX * dx + sprite->sFromY * dy == 0;
+    if (bank)
+    {
+        u8 lift = (remaining < 8 ? remaining : 16 - remaining) / 2;
+        sprite->y -= lift > 3 ? 3 : lift;
+    }
+
     // Keep moving along the tile path, without cutting across an obstacle.
     if (remaining && (sprite->sFromX || sprite->sFromY)
-        && (remaining > 4 || sprite->sFromX * dx + sprite->sFromY * dy != 0))
+        && (remaining > (bank ? 8 : 4) || sprite->sFromX * dx + sprite->sFromY * dy != 0))
     {
         dx = -sprite->sFromX;
         dy = -sprite->sFromY;
