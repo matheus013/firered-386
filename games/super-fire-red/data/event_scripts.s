@@ -774,6 +774,8 @@ gStdScriptsEnd::
 	.include "data/maps/Johto_RuinsOfAlph_WordsRoom4/scripts.inc"
 	.include "data/maps/Johto_SlowpokeWell_B1F/scripts.inc"
 	.include "data/maps/Johto_SlowpokeWell_B2F/scripts.inc"
+	.include "data/maps/Johto_MtMortar_2F/scripts.inc"
+	.include "data/maps/Johto_MtMortar_B1F/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"

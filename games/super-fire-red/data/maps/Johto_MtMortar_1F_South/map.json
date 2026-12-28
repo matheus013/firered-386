@@ -93,6 +93,20 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_MT_MORTAR_1F_NORTH",
       "dest_warp_id": "2"
+    },
+    {
+      "x": 30,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_MT_MORTAR_2F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 30,
+      "y": 46,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_MT_MORTAR_B1F",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],
