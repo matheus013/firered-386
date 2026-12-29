@@ -49,6 +49,28 @@ static const u8 sFieldGraphics[] = {
 #include "data/follower_starters.h"
 #include "data/follower_families.h"
 #include "data/follower_routes.h"
+#include "data/follower_garden.h"
+
+static const struct ObjectEventGraphicsInfo *GardenGraphics(u16 icon)
+{
+    if (icon >= SPECIES_ODDISH && icon <= SPECIES_VILEPLUME)
+        return &sOddishFamily[icon - SPECIES_ODDISH];
+    if (icon == SPECIES_BELLOSSOM)
+        return &sBellossomFamily[icon - SPECIES_BELLOSSOM];
+    if (icon >= SPECIES_BELLSPROUT && icon <= SPECIES_VICTREEBEL)
+        return &sBellsproutFamily[icon - SPECIES_BELLSPROUT];
+    if (icon >= SPECIES_HOPPIP && icon <= SPECIES_JUMPLUFF)
+        return &sHoppipFamily[icon - SPECIES_HOPPIP];
+    if (icon >= SPECIES_SUNKERN && icon <= SPECIES_SUNFLORA)
+        return &sSunkernFamily[icon - SPECIES_SUNKERN];
+    if (icon >= SPECIES_LOTAD && icon <= SPECIES_LUDICOLO)
+        return &sLotadFamily[icon - SPECIES_LOTAD];
+    if (icon >= SPECIES_SEEDOT && icon <= SPECIES_SHIFTRY)
+        return &sSeedotFamily[icon - SPECIES_SEEDOT];
+    if (icon >= SPECIES_CACNEA && icon <= SPECIES_CACTURNE)
+        return &sCacneaFamily[icon - SPECIES_CACNEA];
+    return NULL;
+}
 
 static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
 {
@@ -81,7 +103,7 @@ static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
     if (icon == SPECIES_PERSIAN)
         return &sRouteCat[icon - SPECIES_PERSIAN];
     if (icon >= ARRAY_COUNT(sFieldGraphics) || !sFieldGraphics[icon])
-        return NULL;
+        return GardenGraphics(icon);
     return GetObjectEventGraphicsInfo(sFieldGraphics[icon]);
 }
 
@@ -267,9 +289,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_SLAKOTH] = MOTION_SHUFFLE,
     [SPECIES_ANORITH] = MOTION_SHUFFLE,
     [SPECIES_EXEGGCUTE] = MOTION_SHUFFLE,
-    [SPECIES_HOPPIP] = MOTION_BREEZE,
-    [SPECIES_SKIPLOOM] = MOTION_BREEZE,
-    [SPECIES_JUMPLUFF] = MOTION_BREEZE,
     [SPECIES_VIBRAVA] = MOTION_BREEZE,
     [SPECIES_FLYGON] = MOTION_BREEZE,
     [SPECIES_LATIAS] = MOTION_BREEZE,
@@ -430,21 +449,7 @@ static const u8 sIconMotion[] = {
     [SPECIES_METAGROSS] = MOTION_STOMP,
     [SPECIES_NIDOKING] = MOTION_STOMP,
     [SPECIES_NIDOQUEEN] = MOTION_STOMP,
-    [SPECIES_BELLOSSOM] = MOTION_SWAY,
-    [SPECIES_ODDISH] = MOTION_SWAY,
-    [SPECIES_GLOOM] = MOTION_SWAY,
-    [SPECIES_VILEPLUME] = MOTION_SWAY,
-    [SPECIES_BELLSPROUT] = MOTION_SWAY,
-    [SPECIES_WEEPINBELL] = MOTION_SWAY,
-    [SPECIES_VICTREEBEL] = MOTION_SWAY,
-    [SPECIES_SUNKERN] = MOTION_SWAY,
-    [SPECIES_SUNFLORA] = MOTION_SWAY,
     [SPECIES_ROSELIA] = MOTION_SWAY,
-    [SPECIES_CACNEA] = MOTION_SWAY,
-    [SPECIES_CACTURNE] = MOTION_SWAY,
-    [SPECIES_SEEDOT] = MOTION_SWAY,
-    [SPECIES_NUZLEAF] = MOTION_SWAY,
-    [SPECIES_SHIFTRY] = MOTION_SWAY,
     [SPECIES_TANGELA] = MOTION_SWAY,
     [SPECIES_HITMONCHAN] = MOTION_JAB,
     [SPECIES_HITMONLEE] = MOTION_JAB,
@@ -491,9 +496,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_POLITOED] = MOTION_LEAP,
     [SPECIES_WOOPER] = MOTION_LEAP,
     [SPECIES_QUAGSIRE] = MOTION_LEAP,
-    [SPECIES_LOTAD] = MOTION_LEAP,
-    [SPECIES_LOMBRE] = MOTION_LEAP,
-    [SPECIES_LUDICOLO] = MOTION_LEAP,
     [SPECIES_EKANS] = MOTION_SLITHER,
     [SPECIES_ARBOK] = MOTION_SLITHER,
     [SPECIES_SEVIPER] = MOTION_SLITHER,
@@ -599,7 +601,7 @@ static bool8 IsFieldTwirl(u16 species)
     return species == SPECIES_CLEFAIRY || species == SPECIES_JIGGLYPUFF
         || species == SPECIES_WIGGLYTUFF
         || species == SPECIES_CLEFFA || species == SPECIES_CLEFABLE
-        || species == SPECIES_IGGLYBUFF;
+        || species == SPECIES_IGGLYBUFF || GardenGraphics(species) != NULL;
 }
 
 // A single twirl, using four existing views rather than rotating the bitmap.
