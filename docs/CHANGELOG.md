@@ -1,10 +1,21 @@
 # Histórico de versões
 
-## Em desenvolvimento após v0.6.0-preview.1
+## Pokémon G World · próximo ciclo
+
+A partir da próxima publicação, as tags seguem o formato `gworld-vX.Y.Z`. O GitHub mantém as cinco releases publicadas mais recentes dessa linha, incluindo prévias. Rascunhos, tags Git e versões históricas ficam fora da limpeza. A [v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) permanece disponível em caráter permanente.
+
+## v0.6.0 · encerramento da série 0.6
+
+**Inicie um novo jogo.** A versão inclui a etapa 83. A campanha contínua foi verificada até Mt. Moon. A conclusão das três regiões num único save continua pendente.
+
+- Epílogo conjunto de Johto e Hoenn, pistas na Radio Tower e puzzle de acompanhante na Devon.
+- Contratos repetíveis de Alphas e raids, hordas e combates opcionais.
+- Sprites direcionais para 120 das 386 espécies, incluindo Surskit e Masquerain.
+- A ROM de 32 MiB usa patch BPS. O suporte nativo segue em desenvolvimento.
 
 - O projeto passou a se chamar **Pokémon G World**. O nome anterior permanece nos arquivos das prévias já publicadas.
 - Seis áreas de captura e uma casa de descanso abriram na Rota 121. O boletim conecta a Radio Tower ao Centro Espacial.
-- O guia inclui as tabelas da expansão. As 27 espécies com folhas direcionais têm movimentos próprios nas curvas.
+- O guia inclui as tabelas da expansão. A primeira leva de animações de curva contemplou 27 espécies.
 
 ## Integração de Johto e Hoenn na main
 

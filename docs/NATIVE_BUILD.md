@@ -115,6 +115,10 @@ Para comparar uma captura de 240 × 160 nas duas escalas, compile
 `cc -I native/runtime/src/platform scripts/preview_desktop_hd.c -lSDL2 -lpng -o /tmp/preview_hd`
 e execute `/tmp/preview_hd entrada.png original.png suave.png`.
 
+## v0.6.0 · etapa 83
+
+Windows e Linux passaram nos testes de abertura, Normal, Hardcore, Randomizer, importação e gravação com releitura. O [diário](MULTIREGION_WORKLOG.md) registra o SHA-256 do GBA usado nos dois builds. A campanha nativa completa ainda precisa de validação.
+
 ## Etapa 81 — Sincronização com a expansão
 
 A compilação de PC grava build.json ao lado do executável. O arquivo registra plataforma, SHA-256 da ROM de origem, SHA-256 do executável e contagem das unidades compiladas. Na raiz, use o mesmo PC_PLATFORM nos dois comandos.

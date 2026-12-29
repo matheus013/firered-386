@@ -1,0 +1,30 @@
+name: Reter cinco releases G World
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+concurrency: gworld-retention
+jobs:
+  retain:
+    if: startsWith(github.event.release.tag_name, 'gworld-v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const repo = context.repo
+            const eligible = r => !r.draft && r.published_at &&
+              /^gworld-v\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$/.test(r.tag_name) &&
+              !/^gworld-v0\.6\./.test(r.tag_name)
+            const all = await github.paginate(github.rest.repos.listReleases, {...repo, per_page: 100})
+            const ordered = all.filter(eligible).sort((a,b) =>
+              Date.parse(b.published_at) - Date.parse(a.published_at) || b.id - a.id)
+            for (const r of ordered.slice(5)) {
+              const params = {...repo, release_id: r.id}
+              const {data} = await github.rest.repos.getRelease(params)
+              if (eligible(data) && data.tag_name === r.tag_name && data.published_at === r.published_at) {
+                core.info('Removendo release ' + r.tag_name + ' e preservando a tag')
+                await github.rest.repos.deleteRelease(params)
+              }
+            }

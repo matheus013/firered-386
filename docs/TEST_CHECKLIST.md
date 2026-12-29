@@ -2,6 +2,13 @@
 
 **A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
 
+## v0.6.0 · etapa 83
+
+- [x] Boot GBA de 900 quadros e 72 cenários isolados de eventos no mGBA.
+- [x] Seis testes por plataforma nativa, incluindo importação e reabertura do save.
+- [ ] Alcançar o epílogo desde Pallet no mesmo save. Último ponto confirmado em Mt. Moon.
+- [ ] Validar os sensores da Devon e o epílogo em Windows e Linux.
+
 ## Integração em main
 
 - [ ] Completar Johto e Hoenn em ambas as ordens desde Vermilion, em saves contínuos, sem preparar flags.

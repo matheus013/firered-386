@@ -6,6 +6,8 @@
 
 A versão em `main` inclui a expansão de Johto e Hoenn em desenvolvimento. Para jogar, confira a versão do download antes de seguir os guias. Os resultados de cada teste valem para a versão e o percurso indicados. O diário e as revisões registram decisões anteriores à integração.
 
+[Versão permanente 0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) · [Ciclo G World](CHANGELOG.md) · [Compilação nativa](NATIVE_BUILD.md)
+
 ## Guias e planejamento
 
 - [Pokémon G World](../README.md)

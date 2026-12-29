@@ -76,7 +76,7 @@ repositório e arquivados externamente. Seus workflows também foram retirados.
 
 O README fica na raiz; os guias, relatórios de testes e o histórico de mudanças ficam em `docs/`. Os comandos de reprodução continuam sendo executados na raiz do projeto.
 
-**[Prévia publicada v0.6.0-preview.1](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0-preview.1)**. A prévia foi publicada com o nome anterior, Super FireRed 386. O nome Pokémon G World e os recursos recentes desta branch chegam em uma versão futura. [Histórico](docs/CHANGELOG.md).
+**[Baixar v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0)** · Última versão da série 0.6. Para aplicar o patch BPS, use FireRed USA 1.0. [Histórico e política de versões](docs/CHANGELOG.md).
 
 
 **Desenvolvimento após v0.4.0:** há revisão da IA/ginásios, categorias por golpe, correção de sobreposição e importação parcial dos learnsets recentes. Estas mudanças ainda não completam a geração IX nem atualizam automaticamente a Release antiga. [Estado exato, testes e pendências](docs/MODERNIZATION.md). [Revisão da IA dos líderes/E4](docs/AI_REVIEW.md).
@@ -100,7 +100,7 @@ No Windows, execute pela raiz com `wsl -d Ubuntu -u root -- make -C games/super-
 
 ## Download
 
-[Ver a prévia v0.6.0-preview.1](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0-preview.1). Inicie um novo jogo. Não use saves de prévias anteriores. Para continuar uma partida da mesma versão, mantenha o mesmo nome-base para a ROM e o save.
+[Baixar v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0). Inicie um novo jogo. Não use saves de prévias anteriores. Para continuar uma partida da mesma versão, mantenha o mesmo nome-base para a ROM e o save.
 
 O empacotador usa IPS para imagens de 16 MiB e BPS para imagens de 32 MiB. Para gerar o BPS, instale a versão de linha de comando do [Floating IPS](https://github.com/Alcaro/Flips) como `flips` no PATH. Ele também reaplica o patch para conferir o resultado. A base para ambos é FireRed USA 1.0 com SHA-1 `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc`.
 

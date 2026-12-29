@@ -1,5 +1,7 @@
 # Diário de trabalho: Johto e Hoenn no Pokémon G World
 
+A etapa 83 encerrou a série 0.6 na `main`. Os nomes das branches abaixo são referências históricas.
+
 Registro cronológico de tudo o que foi feito na branch `codex/firered-johto-hoenn`:
 o que mudou, por quê, como foi verificado e o que ficou pendente. O plano e os
 marcos ficam em [MULTIREGION_ROADMAP.md](MULTIREGION_ROADMAP.md); este arquivo é o

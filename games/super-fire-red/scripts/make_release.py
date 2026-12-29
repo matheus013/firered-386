@@ -11,7 +11,7 @@ root = Path(__file__).resolve().parents[3]
 parser = argparse.ArgumentParser()
 parser.add_argument('--version', default='v0.4.0-dev')
 args = parser.parse_args()
-if not re.fullmatch(r'v\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?', args.version):
+if not re.fullmatch(r'(?:gworld-)?v\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?', args.version):
     parser.error('Invalid version')
 out = root / 'games/super-fire-red/output' / 'release' / args.version
 out.mkdir(parents=True, exist_ok=True)

@@ -45,8 +45,7 @@ significa licença irrestrita. Nenhum desses recursos foi incorporado nesta etap
 
 A expansão foi integrada à `main` a partir de `codex/firered-johto-hoenn`. O código inclui mapas, eventos e testes em desenvolvimento. A distribuição de uma nova versão depende da validação de novos saves, das campanhas e dos [testes de integração](TEST_CHECKLIST.md). Os testes no mGBA usam builds locais isoladas.
 
-- Não há workflows ativos em `.github/workflows` nesta branch após a retirada
-  dos workflows HeartGold. O workflow aninhado do FireRed não é executado pelo GitHub.
+- A etapa 83 encerra a série 0.6 na `main`. O workflow de retenção atua apenas nas releases G World. Não compila nem distribui o jogo.
 
 | Marco | Entrega verificável | Estado |
 |---|---|---|
