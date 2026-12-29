@@ -1,5 +1,7 @@
 # Hoenn · Auditoria da história principal
 
+A etapa 99 acrescenta [investigações e transmissão final](REGIONAL_EVENTS.md) ao roteiro descrito abaixo. A transmissão exige Johto em 4, Hoenn em 19 e os relatórios em 4 ou 5.
+
 Etapa 97. O roteiro próprio do G World tem 19 avanços numerados em `VAR_HOENN_STORY`. O grafo estático encontrou os 19 a partir de eventos vinculados aos mapas. Isso mede a cobertura das transições declaradas. Ainda falta validar a campanha inteira em um único save desde Pallet, reservada para a etapa de balanceamento.
 
 ## Roteiro auditado

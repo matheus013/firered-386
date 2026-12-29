@@ -2239,6 +2239,8 @@ def main():
         "Make space for a new Pokémon.": "Abra espaço para um Pokémon.",
         "Make room for three NET BALLS.": "Abra espaço para três NET BALLS.",
     })
+    events = GAME / 'hack-data/localization/regional_events_ptbr.json'
+    rows.update(json.loads(events.read_text(encoding='utf-8')))
     # BufferMonCategory reads these directly from the Pokédex (not map text labels).
     rows.update({'LEAF': 'FOLHA', 'FIRE MOUSE': 'RATO DE FOGO', 'BIG JAW': 'MANDIBULA'})
     out = GAME / 'hack-data/localization/region_pilot_ptbr.json'

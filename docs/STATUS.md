@@ -1,6 +1,6 @@
 # 1. Progresso por área
 
-Etapa 98. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). Geografia mede cobertura do catálogo da etapa 98 e conexão dos mapas registrados. Os percentuais não certificam equivalência visual ou travessia integral. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
+Etapa 99. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). Geografia mede cobertura do catálogo da etapa 98 e conexão dos mapas registrados. Os percentuais não certificam equivalência visual ou travessia integral. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
 
 | Área | Progresso | Status |
 |---|---:|:---:|
@@ -12,8 +12,8 @@ Etapa 98. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JO
 | Interiores e edificações | 85% | 🟡 |
 | Cavernas e puzzles | 85% | 🟡 |
 | História de Kanto | 95% | 🟢 |
-| História de Johto | 70% | 🟡 |
-| História de Hoenn | 75% | 🟡 |
+| História de Johto | 100%² | 🟢 |
+| História de Hoenn | 100%² | 🟢 |
 | Integração das campanhas | 80% | 🟡 |
 | Eventos de lendários | 90% | 🟢 |
 | Distribuição dos 386 Pokémon | 100% | 🟢 |
@@ -34,6 +34,8 @@ Etapa 98. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JO
 | Preparação da release 1.0 | 65% | 🟡 |
 
 🟢 90–100% · 🟡 60–89% · 🔴 abaixo de 60% · 🟣 adiado por decisão de projeto.
+
+² Cobertura de implementação dos estados numerados do roteiro do G World. Johto tem 4/4 avanços e Hoenn 19/19. Esta métrica substitui as estimativas históricas de 70% e 75%. Os [100 mapas da expansão recente](REGIONAL_EVENTS.md) têm scripts de interação, incluindo serviços e pistas. A validação integral no mesmo save continua pendente. Não há percentual validado para a totalidade dos eventos opcionais nas 604 áreas.
 
 ¹ Há um destino local para cada referência do catálogo, incluindo adaptações. Os testes pontuais dependem de estados preparados.
 

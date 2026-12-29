@@ -3152,3 +3152,11 @@ Veja os testes de [Johto](JOHTO_TRAVERSALS.md), [Hoenn](HOENN_TRAVERSALS.md) e [
 A galeria local output/galeria98.html reúne 26 capturas em 13 pares. O gerador scripts/gallery_campaign98.py usa as capturas locais das duas versões. Os arquivos de saída ficam fora do Git.
 
 Validação final da etapa 98. Os 39 testes Python passaram. A ROM iniciou por 900 quadros no mGBA. Os executáveis nativos passaram em seis cenários cada no Windows e no Linux com vídeo e áudio simulados, incluindo importação e recarga. Os manifestos apontam para o SHA-256 GBA 49e6159403547000d4ac582124522a6b33a2d81f1f640c0269a42a3eb0303a52. A compilação incremental usou uma base local preparada e os testes de travessia foram feitos na versão GBA.
+
+## Etapa 99 · Notícias de duas regiões
+
+O programa de Goldenrod encerra as investigações de Olivine, Meteor Falls, New Mauville e Câmara Selada após as duas Ligas e os relatórios regionais. Os cientistas no segundo andar dos Centros de Hoenn e no lobby de Ecruteak orientam o jogador. O Mt. Silver ganhou um recado para a rádio. A sinalização de Goldenrod deixou de indicar o piso anterior no quinto e no sexto andar. Veja [percursos, estados e interações](REGIONAL_EVENTS.md).
+
+O mGBA confirmou a missão do navio com 204 comandos, a subida e descida do Mt. Silver com 502 comandos, 16 casos da loja, 18 percursos de serviços, 13 cenários da cerimônia de Johto, 28 do registro e da transmissão, 14 dos relatórios e 18 do retorno. Cada teste começa em um ponto preparado. O teste de campanha completa permanece na issue 25.
+
+Passaram 91 testes Python. A ROM iniciou por 900 quadros. O SHA-256 GBA 5d93f12d2bc1fa5d2261089eafa3187775665e6ea67c5f9681f62914ab6f9bbe consta nos dois manifestos nativos. Windows e Linux passaram em 6/6 casos cada, incluindo importação e recarga de save, com áudio e vídeo simulados. A compilação incremental usou bases locais preparadas. Os testes específicos dos eventos foram no GBA. A galeria local output/galeria101.html contém 21 pares de capturas e usa scripts/gallery_events.py. ROM, saves e capturas ficam fora do Git.

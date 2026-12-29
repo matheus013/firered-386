@@ -1,5 +1,9 @@
 # Pokémon G World
 
+## Etapa 99
+
+[Eventos dos 100 mapas e epílogo](REGIONAL_EVENTS.md) · [Porto de Olivine](JOHTO_EVENTS.md) · [O sino falso](HOENN_MOUNTAIN_EVENTS.md) · [Investigação marítima](HOENN_SEA_EVENTS.md)
+
 ## Etapa 98
 
 [Travessias em Johto](JOHTO_TRAVERSALS.md) · [Travessias em Hoenn](HOENN_TRAVERSALS.md)

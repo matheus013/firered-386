@@ -1,2 +1,60 @@
 Johto_EcruteakCity_BattleTowerLobby_MapScripts::
 	.byte 0
+
+@ Field notes 101
+DispatchJohto::
+	goto_if_questlog EventScript_ReleaseEnd
+	lockall
+	goto_if_lt VAR_JOHTO_STORY, 3, DispatchJohto0
+	goto_if_lt VAR_0x402D, 3, DispatchJohto1
+	goto_if_lt VAR_0x40F8, 3, DispatchJohto2
+	goto_if_lt VAR_0x40FD, 3, DispatchJohto3
+	goto_if_lt VAR_JOHTO_STORY, 4, DispatchJohto4
+	goto DispatchJohtoFinal
+
+DispatchJohto0::
+	msgbox DispatchJohto0Msg, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DispatchJohto0Msg::
+	.string "ELM needs you in NEW BARK.\nTake a partner and face SILVER.$"
+
+DispatchJohto1::
+	msgbox DispatchJohto1Msg, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DispatchJohto1Msg::
+	.string "Check the MAHOGANY basement.\nSend the signal to GOLDENROD.$"
+
+DispatchJohto2::
+	msgbox DispatchJohto2Msg, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DispatchJohto2Msg::
+	.string "Visit the OLIVINE lighthouse.\nMedicine comes from CIANWOOD.$"
+
+DispatchJohto3::
+	msgbox DispatchJohto3Msg, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DispatchJohto3Msg::
+	.string "ROCKET has a backup relay.\nCheck the RADIO TOWER studios.$"
+
+DispatchJohto4::
+	msgbox DispatchJohto4Msg, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DispatchJohto4Msg::
+	.string "Check the PC at the lab.\nEight wins open INDIGO PLATEAU.$"
+DispatchJohtoFinal::
+	msgbox DispatchJohtoFinalMsg, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DispatchJohtoFinalMsg::
+	.string "Check the harbor in OLIVINE.\nSend news to GOLDENROD MART 6F.$"

@@ -1,5 +1,10 @@
 Johto_GoldenrodCity_DepartmentStore_5F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, GoldenrodFloor5_Load
 	.byte 0
+
+GoldenrodFloor5_Load:
+	setmetatile 6, 2, 0x293, 0
+	end
 
 Johto_GoldenrodCity_DepartmentStore_5F_Clerk::
 	goto_if_questlog EventScript_ReleaseEnd

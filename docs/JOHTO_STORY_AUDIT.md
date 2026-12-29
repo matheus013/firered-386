@@ -1,5 +1,7 @@
 # Johto · auditoria de progressão da etapa 97
 
+A etapa 99 acrescenta [investigações e transmissão final](REGIONAL_EVENTS.md) ao roteiro descrito abaixo. A transmissão exige Johto em 4, Hoenn em 19 e os relatórios em 4 ou 5.
+
 ## Registro no Planalto Índigo
 
 O teste test_johto_ceremony.py passou em 13 cenários no mGBA. O trajeto de (5,12) a (5,4) registrou o estado 4 a partir de 3 com Kanto e oito líderes. Faltando qualquer líder, todos ou a conclusão de Kanto, o estado continuou em 3. Os estados 2 e 4 ficaram inalterados. O teste termina antes dos créditos e do salvamento.

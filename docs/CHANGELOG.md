@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## Etapa 99 · Notícias de duas regiões
+
+O programa de Goldenrod encerra as investigações de Olivine, Meteor Falls, New Mauville e Câmara Selada após as duas Ligas e os relatórios regionais. Os cientistas no segundo andar dos Centros de Hoenn e no lobby de Ecruteak orientam o jogador. O Mt. Silver ganhou um recado para a rádio. A sinalização de Goldenrod deixou de indicar o piso anterior no quinto e no sexto andar. Veja [percursos, estados e interações](REGIONAL_EVENTS.md).
+
+
 ## Etapa 98 · Cem mapas regionais
 
 National Park e concurso, porto e navio de Olivine, Mt. Silver, travessias de Kanto, cavernas, navio abandonado, andares de serviços e mergulhos em Hoenn. [Detalhes e limites](GEOGRAPHY.md).
