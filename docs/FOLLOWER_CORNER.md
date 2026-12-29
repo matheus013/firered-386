@@ -386,3 +386,7 @@ Psyduck, Slowpoke, Slowbro e Seel viram a oito pixels do destino e fazem dois mo
 ## Curvas das últimas sete folhas disponíveis
 
 Clefairy, Jigglypuff e Wigglytuff flutuam ao virar a dez pixels do destino. Machop, Machoke, Poliwrath e Cubone apoiam o pé e tomam impulso aos oito pixels. O teste no mGBA registrou 160 amostras entre sete espécies, duas referências anteriores e Psyduck como controle. As 27 espécies com folhas direcionais agora têm perfis de curva em sete grupos. As demais 359 usam ícones.
+
+## Etapa 78 — Insetos
+
+Caterpie, Metapod, Butterfree, Weedle, Kakuna, Beedrill, Wurmple, Silcoon, Beautifly, Cascoon e Dustox elevam a cobertura a 110/386 (28,5%). Restam 276. Laterais espelhadas, sem passadas independentes. O banco bugs passou no mGBA antes e depois. scripts/gallery_campaign78.py incorpora as 176 capturas de comparação e seis da campanha a partir dos arquivos locais.

@@ -102,3 +102,15 @@ python3 games/super-fire-red/scripts/run_campaign_validation.py
 O runner executa eventos da história, carrega seu save na sequência assistida, testa os rivais e audita os mapas/saves. Pode levar vários minutos. Os logs e ROMs/saves descartáveis ficam em `games/super-fire-red/output/tests/`; não devem ser usados como progresso legítimo do jogador. Qualquer falha retorna código diferente de zero. `--collect-only` apenas confere e reúne resultados já completos para o SHA atual.
 
 O [checklist](TEST_CHECKLIST.md) mantém abertos os percursos e condições ainda não homologados. Esta auditoria adicionou testes e documentação; não gerou uma nova versão do jogo.
+
+## Etapa 78 — Save real na Floresta de Viridian
+
+Na build de produção com os insetos, execute em games/super-fire-red/scripts com mGBA e o ELF correspondente.
+
+```sh
+python3 -B test_pallet_parcel.py /tmp/all65 /tmp/replay78 --forest
+```
+
+PASS em 93.326 quadros desde o início e 1.780 após reiniciar. Somente botões, sem teleporte. Na floresta (39,56), o teste descarta o estado do emulador e abre o save nativo. Compara posição, personalidade e treinador de cada integrante na ordem original e verifica Pokédex e Exp. Share.
+
+Na continuação manual da partida de Pallet, Squirtle caiu contra Shroomish, Wurmple assumiu e a equipe chegou a (11,26). A derrota contra Caterpie devolveu o jogador ao Centro de Viridian, onde salvamos novamente. Esse trecho posterior ao Continue não faz parte do teste automatizado. A travessia até Pewter em test_viridian_road.py passou com 246 movimentos, Repel e treinadores já vencidos em outro cenário. Falta vencer o caminho na campanha e alcançar Johto e Hoenn no mesmo save.
