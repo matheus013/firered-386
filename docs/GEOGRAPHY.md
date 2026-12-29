@@ -41,7 +41,7 @@ Testes pontuais em cópias instrumentadas do GBA, com estados iniciais preparado
 
 - Johto ainda não registra o National Park normal e de concurso, os mapas do porto de Olivine e do S.S. Aqua. O portão liga as rotas 35 e 36. Há variantes de maré no lago, andares, acessos e variantes do Mt. Silver sem par exato.
 - Hoenn ainda não registra os conjuntos Abandoned Ship, Meteor Falls, Mirage Tower, Mt. Pyre, New Mauville e Shoal Cave. Também faltam equivalentes confirmados para câmaras e áreas subaquáticas, entre outros destinos opcionais. A Trainer Hill está registrada em Johto. Os destinos de competição do Battle Frontier exigem definição separada do conteúdo da campanha.
-- A varredura das células de porta com frente livre encontrou 20 sem saída convencional. Quatro são elevadores por script (loja de Goldenrod, andares 2–5). A [revisão dos outros 16 pontos](DOOR_REVIEW.md) identificou 11 elementos de cenário, três soleiras e duas portas do elevador ausente da Trainer Hill. Não se atribuiu um destino fictício a essas portas.
+- A varredura das células de porta com frente livre encontrou 20 sem saída convencional. Quatro são elevadores por script (loja de Goldenrod, andares 2–5). A [revisão dos outros 16 pontos](DOOR_REVIEW.md) identificou 11 elementos de cenário, três soleiras e duas portas da Trainer Hill, agora com descida por script. Não se atribuiu um destino fictício a essas portas.
 
 | Mapa | Coordenadas locais (x,y) |
 |---|---|

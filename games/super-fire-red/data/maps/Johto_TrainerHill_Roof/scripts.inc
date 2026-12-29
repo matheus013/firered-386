@@ -37,3 +37,11 @@ Hill_Text_Prize::
 
 Hill_Text_Done::
 	.string "Your team conquered the hill!$"
+
+Hill_Descend::
+	goto_if_questlog EventScript_ReleaseEnd
+	lockall
+	warp MAP_JOHTO_TRAINER_HILL_ENTRANCE, 17, 9
+	waitstate
+	releaseall
+	end

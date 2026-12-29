@@ -24,7 +24,7 @@ INPUT = """
     {
         if (sCoastFrames <= 24) gPilotKeys = DPAD_UP;
         if (sCoastFrames == 50) gPilotKeys = A_BUTTON;
-        if (sCoastFrames == 180)
+        if (sCoastFrames == 220)
         {
             gPilotShot = 21;
             if (!field || !arrived) gPilotResult[7] = 5;
@@ -45,14 +45,16 @@ def main():
     paths = []
     for name, x, y in CELLS:
         start = (name, x, y + 1)
-        if name.endswith('_BATTLE_TENT_LOBBY'):
+        if name.endswith('_TRAINER_HILL_ROOF'):
+            paths.append([start, ('UP', 'MAP_JOHTO_TRAINER_HILL_ENTRANCE', 17, 9)])
+        elif name.endswith('_BATTLE_TENT_LOBBY'):
             paths.append([start, ('UP', name, x, y), ('DOWN', *start)])
         else:
             paths.append([start, ('UP', *start)])
     anchor = '    if (arrived && field && surf == step->surfing)'
     with patch.object(driver, 'HOOK', driver.replace_once(driver.HOOK, anchor, INPUT + anchor)):
         run_paths(build, out, paths)
-    print('Confirmed', len(paths), 'unbound cells, including three walkable tent tiles')
+    print('Confirmed', len(paths), 'cells, including the one-way lift and three walkable tent tiles')
 
 
 if __name__ == '__main__':

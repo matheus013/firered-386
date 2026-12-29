@@ -3130,3 +3130,7 @@ A auditoria encontrou dois acessos bloqueados por NPCs. Ambos foram liberados. V
 O mGBA passou em 28 cenários do registro e da transmissão, com recarga das 16 vitórias, 10 dos computadores de Elm, 14 dos relatórios e 7 da passagem para o Planalto. Os cenários usam estados preparados. A cerimônia de Johto ainda precisa de validação em jogo. A galeria local gerada por scripts/gallery_campaign97.py reúne 40 capturas.
 
 61 testes Python passaram. A versão GBA iniciou por 900 quadros. Windows e Linux passaram em seis testes nativos cada, com manifestos vinculados ao SHA-256 GBA 8e46ae01b160328e26ed449a0f5ba1bab61fc71c8f4414cafe73ea12cbe0c4db. Esses testes não verificam as campanhas completas no PC.
+
+### Complemento da etapa 97
+
+Cerimônia de Johto aprovada em 13 cenários até o registro. A derrota e nova tentativa contra Falkner passaram duas vezes com reposicionamento instrumentado entre as lutas. A descida direta do terraço da Trainer Hill passou no teste de 16 portas. Galeria ampliada para 42 capturas. A build final GBA passou em 900 quadros, SHA-256 00b36ff6173194edcb1af9934dc2fe47096f52358411ce2dea4297a4f5ebedc6. Seis testes aprovados em cada plataforma nativa com o novo manifesto.

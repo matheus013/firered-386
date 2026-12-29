@@ -1,5 +1,9 @@
 # Johto · auditoria de progressão da etapa 97
 
+## Registro no Planalto Índigo
+
+O teste test_johto_ceremony.py passou em 13 cenários no mGBA. O trajeto de (5,12) a (5,4) registrou o estado 4 a partir de 3 com Kanto e oito líderes. Faltando qualquer líder, todos ou a conclusão de Kanto, o estado continuou em 3. Os estados 2 e 4 ficaram inalterados. O teste termina antes dos créditos e do salvamento.
+
 ## Resultado
 
 Os testes pontuais listados abaixo passaram no mGBA. Não apareceu bloqueio permanente nesses cenários. O avanço do enredo usa várias variáveis independentes. A ordem abaixo orienta a revisão e não obriga o jogador a terminar todos os arcos nessa sequência.
@@ -42,6 +46,7 @@ python3 -B games/super-fire-red/scripts/test_elm_leader_pc.py /tmp/copia-de-test
 | `test_johto_leader_battles.py` | 8 batalhas reais em dupla com atributos de teste elevados, vitória e flag correspondente. O início de cada caso fica diante do líder. |
 | `test_elm_leader_pc.py` | 10 respostas distintas em PT-BR, antes de Silver, com zero a sete vitórias e após a oitava. |
 | `test_coast_broadcast.py`, `test_coast_beacon.py` e `test_backup_signal.py` | 10, 10 e 13 cenários regionais de rádio, farol e retransmissor. |
+| `test_johto_leader_retry.py` | Duas batalhas em dupla contra Falkner (1016) na mesma sessão. Após perder com dois Pokémon a 1 HP, o jogador voltou ao Centro de Violet com a equipe curada e sem a flag de vitória. O teste reposicionou o jogador diante do líder e elevou os atributos para a segunda luta. A vitória marcou a flag. O percurso do Centro ao ginásio fica fora deste teste. |
 | `test_joint_reports.py` e `test_homecoming.py` | 14 e 18 cenários de relatórios, homenagem e retomada. |
 
 ## Limites

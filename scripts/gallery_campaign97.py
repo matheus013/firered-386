@@ -25,6 +25,7 @@ for region, names in [
         shot = f"/sea-case{i}-step0"
         pair(region.title() + " · " + name, region + "97-before" + shot,
              region + "97-after" + shot)
+pair("Trainer Hill · descida", "rooftop98", "arrival98", ("Terraço · pressione A", "Chegada no térreo"))
 pair("Acessos liberados", "geo97/inside1", "geo97/inside2", ("Goldenrod", "Mahogany"))
 pair("Destinos do ferry", "geo97/littleroot", "geo97/newbark", ("Hoenn", "Johto"))
 (OUT / "galeria97.html").write_text("\n".join(page) + "</html>", encoding="utf-8")
