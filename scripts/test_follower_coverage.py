@@ -20,13 +20,15 @@ class Followers(unittest.TestCase):
         starters += (GAME/'src/data/follower_families.h').read_text(encoding='utf-8')
         starters += (GAME/'src/data/follower_routes.h').read_text(encoding='utf-8')
         starters += (GAME/'src/data/follower_garden.h').read_text(encoding='utf-8')
+        starters += (GAME/'src/data/follower_bugs.h').read_text(encoding='utf-8')
         custom = re.findall(r'\[SPECIES_(\w+) - SPECIES_\w+\] = \{.paletteTag = TAG_NONE, .images = s(\w+)FollowerImages', starters)
         ranges = [('BULBASAUR', 'BLASTOISE'), ('CHIKORITA', 'FERALIGATR'), ('TREECKO', 'SWAMPERT')]
         expected = {name for name in roster if any(ids[first] <= ids[name] <= ids[last] for first, last in ranges)}
         expected.update('TOGEPI TOGETIC PICHU RAICHU CLEFFA CLEFABLE IGGLYBUFF EEVEE VAPOREON JOLTEON FLAREON ESPEON UMBREON'.split())
         expected.update('RATTATA RATICATE PIDGEOTTO SENTRET FURRET POOCHYENA MIGHTYENA ZIGZAGOON LINOONE SANDSHREW SANDSLASH PERSIAN'.split())
         expected.update('ODDISH GLOOM VILEPLUME BELLOSSOM BELLSPROUT WEEPINBELL VICTREEBEL HOPPIP SKIPLOOM JUMPLUFF SUNKERN SUNFLORA LOTAD LOMBRE LUDICOLO SEEDOT NUZLEAF SHIFTRY CACNEA CACTURNE'.split())
-        self.assertEqual(len(expected), 72)
+        expected.update('CATERPIE METAPOD BUTTERFREE WEEDLE KAKUNA BEEDRILL WURMPLE SILCOON BEAUTIFLY CASCOON DUSTOX'.split())
+        self.assertEqual(len(expected), 83)
         self.assertCountEqual([name for name, _ in custom], expected)
         for name, asset in custom:
             self.assertEqual(name, asset.upper())

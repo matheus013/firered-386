@@ -50,6 +50,24 @@ static const u8 sFieldGraphics[] = {
 #include "data/follower_families.h"
 #include "data/follower_routes.h"
 #include "data/follower_garden.h"
+#include "data/follower_bugs.h"
+
+static const struct ObjectEventGraphicsInfo *BugGraphics(u16 icon)
+{
+    if (icon >= SPECIES_CATERPIE && icon <= SPECIES_BUTTERFREE)
+        return &sCaterpieFamily[icon - SPECIES_CATERPIE];
+    if (icon >= SPECIES_WEEDLE && icon <= SPECIES_BEEDRILL)
+        return &sWeedleFamily[icon - SPECIES_WEEDLE];
+    if (icon >= SPECIES_WURMPLE && icon <= SPECIES_DUSTOX)
+        return &sWurmpleFamily[icon - SPECIES_WURMPLE];
+    return NULL;
+}
+
+static bool8 IsWingedBug(u16 species)
+{
+    return species == SPECIES_BUTTERFREE || species == SPECIES_BEEDRILL
+        || species == SPECIES_BEAUTIFLY || species == SPECIES_DUSTOX;
+}
 
 static const struct ObjectEventGraphicsInfo *GardenGraphics(u16 icon)
 {
@@ -74,6 +92,8 @@ static const struct ObjectEventGraphicsInfo *GardenGraphics(u16 icon)
 
 static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
 {
+    if (BugGraphics(icon) != NULL)
+        return BugGraphics(icon);
     if (icon >= SPECIES_BULBASAUR && icon <= SPECIES_BLASTOISE)
         return &sKantoStarters[icon - SPECIES_BULBASAUR];
     if (icon >= SPECIES_CHIKORITA && icon <= SPECIES_FERALIGATR)
@@ -422,10 +442,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_FORRETRESS] = MOTION_ROCK,
     [SPECIES_PUPITAR] = MOTION_ROCK,
     [SPECIES_SHELGON] = MOTION_ROCK,
-    [SPECIES_CASCOON] = MOTION_ROCK,
-    [SPECIES_SILCOON] = MOTION_ROCK,
-    [SPECIES_METAPOD] = MOTION_ROCK,
-    [SPECIES_KAKUNA] = MOTION_ROCK,
     [SPECIES_CLAMPERL] = MOTION_ROCK,
     [SPECIES_SHELLDER] = MOTION_ROCK,
     [SPECIES_CLOYSTER] = MOTION_ROCK,
@@ -502,9 +518,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_DRATINI] = MOTION_SLITHER,
     [SPECIES_DRAGONAIR] = MOTION_SLITHER,
     [SPECIES_DUNSPARCE] = MOTION_SLITHER,
-    [SPECIES_CATERPIE] = MOTION_SLITHER,
-    [SPECIES_WEEDLE] = MOTION_SLITHER,
-    [SPECIES_WURMPLE] = MOTION_SLITHER,
     [SPECIES_GROWLITHE] = MOTION_TROT,
     [SPECIES_ARCANINE] = MOTION_TROT,
     [SPECIES_HOUNDOUR] = MOTION_TROT,
@@ -542,14 +555,10 @@ static const u8 sIconMotion[] = {
     [SPECIES_SWELLOW] = FLIGHT_GLIDE,
     [SPECIES_WINGULL] = FLIGHT_GLIDE,
     [SPECIES_SWABLU] = FLIGHT_GLIDE,
-    [SPECIES_BUTTERFREE] = FLIGHT_FLUTTER,
-    [SPECIES_BEEDRILL] = FLIGHT_FLUTTER,
     [SPECIES_VENOMOTH] = FLIGHT_FLUTTER,
     [SPECIES_LEDYBA] = FLIGHT_FLUTTER,
     [SPECIES_LEDIAN] = FLIGHT_FLUTTER,
     [SPECIES_YANMA] = FLIGHT_FLUTTER,
-    [SPECIES_BEAUTIFLY] = FLIGHT_FLUTTER,
-    [SPECIES_DUSTOX] = FLIGHT_FLUTTER,
     [SPECIES_NINJASK] = FLIGHT_FLUTTER,
     [SPECIES_MASQUERAIN] = FLIGHT_FLUTTER,
     [SPECIES_VOLBEAT] = FLIGHT_FLUTTER,
@@ -601,7 +610,8 @@ static bool8 IsFieldTwirl(u16 species)
     return species == SPECIES_CLEFAIRY || species == SPECIES_JIGGLYPUFF
         || species == SPECIES_WIGGLYTUFF
         || species == SPECIES_CLEFFA || species == SPECIES_CLEFABLE
-        || species == SPECIES_IGGLYBUFF || GardenGraphics(species) != NULL;
+        || species == SPECIES_IGGLYBUFF || GardenGraphics(species) != NULL
+        || (BugGraphics(species) != NULL && !IsWingedBug(species));
 }
 
 // A single twirl, using four existing views rather than rotating the bitmap.
@@ -733,7 +743,7 @@ static bool8 IsFieldGlider(u16 species)
 {
     return species == SPECIES_CHARIZARD || species == SPECIES_LAPRAS || species == SPECIES_KABUTO
         || species == SPECIES_OMANYTE || species == SPECIES_VOLTORB
-        || species == SPECIES_TOGETIC;
+        || species == SPECIES_TOGETIC || IsWingedBug(species);
 }
 
 // Glide to each side of the trail, turning back before the return stroke.
