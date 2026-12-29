@@ -107,7 +107,7 @@ def main():
     print('PASS',len(cases),'independent cases')
 
 
-def run_cases(build, out, count):
+def run_cases(build, out, count, timeout=180):
     with (out/'build.log').open('w') as log:
         subprocess.run(['make', '-j6'], cwd=build, stdout=log, stderr=subprocess.STDOUT, check=True)
     symbols = {row[2]: '0x'+row[0] for row in (line.split() for line in subprocess.check_output(
@@ -119,7 +119,7 @@ def run_cases(build, out, count):
     with (out/'emulator.log').open('w') as log:
         subprocess.run([str(runner),str(build/'pokefirered.gba'),str(out/'sea'),str(count),
                         *[symbols[k] for k in ('gPilotCase','gPilotStage','gPilotResult','gPilotKeys','gPilotShot')]],
-                       stdout=log,stderr=subprocess.STDOUT,check=True,timeout=max(180, count * 10))
+                       stdout=log,stderr=subprocess.STDOUT,check=True,timeout=max(timeout, count * 10))
 
 
 if __name__ == '__main__':

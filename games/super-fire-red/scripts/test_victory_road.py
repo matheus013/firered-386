@@ -35,7 +35,7 @@ def main():
     run_paths(build, out, DOORS + LADDERS)
 
 
-def run_paths(build, out, paths, baseline=False, *, checkpoints=False):
+def run_paths(build, out, paths, baseline=False, *, checkpoints=False, timeout=180):
     starts, steps, ends, final_surf = [], [], [], []
     for path in paths:
         name, x, y = path[0][:3]
@@ -72,7 +72,7 @@ def run_paths(build, out, paths, baseline=False, *, checkpoints=False):
     b = source.index(';', a) + 1
     p.write_text(source[:a] + '    extern volatile u32 gPilotCase;\n    switch (gPilotCase) {\n'
                  + '\n'.join(starts) + '\n    }' + source[b:])
-    run_cases(build, out, len(ends))
+    run_cases(build, out, len(ends), timeout)
     records = re.findall(r'case=(\d+) stage=3 text=([0-9a-f]+)', (out/'emulator.log').read_text())
     failures = []
     for i, (number, data) in enumerate(records):
