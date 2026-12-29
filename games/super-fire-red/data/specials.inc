@@ -465,4 +465,5 @@ gSpecials::
 	def_special Nuzlocke_IsActive
 	def_special StartWildBattle
 	def_special DeclineRaid
+	def_special IsHoennSafariHabitat
 gSpecialsEnd::

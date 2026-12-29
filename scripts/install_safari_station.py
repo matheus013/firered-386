@@ -1,4 +1,4 @@
-"""Open the Route 121 field station without enabling the reserve itself."""
+"""Open the Route 121 field station and preserve the connected habitats."""
 from install_chimney import GAME, SOURCE
 from hoenn_public import install_buildings, person
 from install_union_cave import read, write
@@ -7,7 +7,7 @@ ROOMS = [('shop', 'safarystation', ('SafariZoneEntrance',))]
 
 
 def activity(key, area):
-    # Leave out the two doors to the reserve until its maps are connected.
+    # Preserve existing door IDs. The reserve installer appends the two inner doors.
     area['warp_events'] = area['warp_events'][2:]
     area['object_events'] = [person('SCIENTIST', 14, 9, 'SafariRelief')]
     return (GAME / 'data/maps' / area['name'] / 'scripts.inc').read_bytes().decode()
@@ -30,3 +30,6 @@ if __name__ == '__main__':
         install_buildings(GAME, SOURCE, 'Route121', ROOMS, activity)
     finally:
         exterior_slot('0')
+    if (GAME/'data/maps/Hoenn_SafariZone_South/map.json').exists():
+        from install_hoenn_safari import install
+        install()

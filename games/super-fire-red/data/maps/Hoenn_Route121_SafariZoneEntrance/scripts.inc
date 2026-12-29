@@ -1,4 +1,5 @@
 Hoenn_Route121_SafariZoneEntrance_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, HoennSafari_Leave
 	.byte 0
 
 SafariRelief::
@@ -30,4 +31,29 @@ SafariRelief_Text_Crate::
 	.string "You guided our ship home!\nThe medicine is here.\pTake this for your team.$"
 
 SafariRelief_Text_Thanks::
-	.string "The injured POKéMON are\nrecovering thanks to you!\pThe reserve is still closed.$"
+	.string "The injured POKéMON are\nrecovering thanks to you!\pThe reserve is open! Use the\nexit on the left.$"
+
+HoennSafari_Enter::
+	goto_if_set FLAG_SYS_SAFARI_MODE, HoennSafari_Done
+	special EnterSafariMode
+	end
+
+HoennSafari_Leave::
+	goto_if_unset FLAG_SYS_SAFARI_MODE, HoennSafari_Done
+	special ExitSafariMode
+HoennSafari_Done:
+	end
+
+SafariReception::
+	msgbox SafariReception_Text_Start, MSGBOX_NPC
+	end
+
+SafariLodge::
+	msgbox SafariLodge_Text_Tip, MSGBOX_NPC
+	end
+
+SafariReception_Text_Start::
+	.string "The reserve is free! Take the\nleft exit to enter.\pYou have 30 SAFARI BALLS and\n600 steps. Retire to return.$"
+
+SafariLodge_Text_Tip::
+	.string "Six habitats share one visit.\nYour remaining steps and BALLS\lcarry over between them.$"

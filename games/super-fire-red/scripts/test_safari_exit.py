@@ -1,4 +1,4 @@
-"""Test Johto retirement, time limit and simulated last-ball outcomes in a disposable mGBA build."""
+"""Test regional retirement, time limit and simulated last-ball outcomes in a disposable mGBA build."""
 import argparse
 from pathlib import Path
 import re
@@ -35,12 +35,18 @@ EXIT = """
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
-    build = parser.parse_args().build.resolve()
+    parser.add_argument('--hoenn', action='store_true')
+    args = parser.parse_args()
+    build = args.build.resolve()
+    start, court, x, y = START, COURT, 14, 8
+    if args.hoenn:
+        start = ('MAP_HOENN_SAFARI_ZONE_SOUTH', 32, 34)
+        court, x, y = 'MAP_HOENN_ROUTE121_SAFARI_ZONE_ENTRANCE', 3, 4
     if build == driver.GAME or not (build/'pokefirered.elf').exists() or driver.ACTIVE:
         parser.error('Use a disposable compiled copy with DEWFORD_ACTIVE unset')
-    out = build/'safari-exit'
+    out = build / ('hoenn-exit' if args.hoenn else 'safari-exit')
     out.mkdir(exist_ok=True)
-    path = [('UP', 'MAP', COURT, 14, 8, 0), ('UP', 'POS', COURT, 14, 7, 0)]
+    path = [('UP', 'MAP', court, x, y, 0), ('UP', 'POS', court, x, y-1, 0)]
     hook = '#include "safari_zone.h"\nextern const u8 SafariZone_EventScript_Exit[];\n'
     anchor = '        if (++sCoastIdle < 30) return;'
     hook += driver.replace_once(driver.HOOK, anchor, anchor + EXIT)
@@ -53,14 +59,14 @@ def main():
     }
 ''' + anchor)
     with patch.object(driver, 'HOOK', hook):
-        driver.instrument(build, path, START)
+        driver.instrument(build, path, start)
     run_cases(build, out, 4)
     rows = re.findall(r'case=(\d+) stage=3 text=([0-9a-f]+)', (out/'emulator.log').read_text())
     assert [i for i, _ in rows] == ['1', '2', '3', '4'], rows
     for case, raw in rows:
         row = bytes.fromhex(raw)
-        assert row[:2] == bytes([3, 0]) and row[4:8] == bytes([14, 7, 0, 0]), (case, list(row[:8]))
-    print('PASS Johto retirement, timeout, both last-ball outcomes, counter reset and movement')
+        assert row[:2] == bytes([3, 0]) and row[4:8] == bytes([x, y-1, 0, 0]), (case, list(row[:8]))
+    print('PASS regional retirement, timeout, both last-ball outcomes, counter reset and movement')
 
 
 if __name__ == '__main__':

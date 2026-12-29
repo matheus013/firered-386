@@ -6,6 +6,7 @@
 #include "event_data.h"
 #include "field_screen_effect.h"
 #include "constants/maps.h"
+#include "constants/region_map_sections.h"
 
 bool8 IsJohtoSafariHabitat(void)
 {
@@ -85,4 +86,9 @@ void CB2_EndSafariBattle(void)
         ScriptContext_Stop();
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }
+}
+
+bool8 IsHoennSafariHabitat(void)
+{
+    return GetCurrentRegionMapSectionId() == MAPSEC_SAFARI_ZONE;
 }
