@@ -1859,3 +1859,4 @@ Text_TestMsg::
 	.include "data/maps/Hoenn_Route110_TrickHousePuzzle1/scripts.inc"
 	.include "data/maps/Hoenn_Route121_SafariZoneEntrance/scripts.inc"
 	.include "data/scripts/raid_offer.inc"
+	.include "data/maps/Hoenn_FieryPath/scripts.inc"
