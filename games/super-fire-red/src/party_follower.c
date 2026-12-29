@@ -587,6 +587,12 @@ static void DrawBirdHop(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     }
 }
 
+static bool8 IsFieldTwirl(u16 species)
+{
+    return species == SPECIES_CLEFAIRY || species == SPECIES_JIGGLYPUFF
+        || species == SPECIES_WIGGLYTUFF;
+}
+
 // A single twirl, using four existing views rather than rotating the bitmap.
 // Rotate the local facing only. The trail remains anchored to the same tile.
 static void DrawIdleTwirl(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
@@ -595,8 +601,7 @@ static void DrawIdleTwirl(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     s16 oldX = *dx;
     if (tick < 32 || tick >= 56)
         return;
-    if (sprite->sIcon != SPECIES_CLEFAIRY && sprite->sIcon != SPECIES_JIGGLYPUFF
-        && sprite->sIcon != SPECIES_WIGGLYTUFF)
+    if (!IsFieldTwirl(sprite->sIcon))
         return;
     sprite->y -= sHeight[(tick - 32) / 2];
     if (tick >= 40 && tick < 48)
@@ -640,6 +645,12 @@ static void DrawIdlePeek(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     *dy = tick < 52 ? sideY : -sideY;
 }
 
+static bool8 IsFieldSpar(u16 species)
+{
+    return species == SPECIES_MACHOP || species == SPECIES_MACHOKE
+        || species == SPECIES_POLIWRATH || species == SPECIES_CUBONE;
+}
+
 // Two short practice hops with alternating turns. Only change the drawn pose.
 static void DrawIdleSpar(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 {
@@ -649,8 +660,7 @@ static void DrawIdleSpar(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
     if (tick < 32 || tick >= 64)
         return;
-    if (sprite->sIcon != SPECIES_MACHOP && sprite->sIcon != SPECIES_MACHOKE
-        && sprite->sIcon != SPECIES_POLIWRATH && sprite->sIcon != SPECIES_CUBONE)
+    if (!IsFieldSpar(sprite->sIcon))
         return;
     phase = (tick - 32) % 16;
     if (phase >= 12)
@@ -1097,6 +1107,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     u8 turnAt = 4;
     bool8 gliding = FALSE;
     bool8 waddling = FALSE;
+    bool8 planting = FALSE;
     if (remaining && remaining <= 16 && info && (sprite->sFromX || sprite->sFromY) && !dot)
     {
         if (IsFieldBird(sprite->sIcon))
@@ -1115,6 +1126,18 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         {
             // Two short steps with a grounded pivot between them.
             waddling = TRUE;
+            turnAt = 8;
+        }
+        else if (IsFieldTwirl(sprite->sIcon))
+        {
+            // Float across the corner, turning just before the top of the arc.
+            turnAt = 10;
+            sprite->y -= (remaining >= 4 && remaining <= 12) + (remaining >= 6 && remaining <= 10);
+        }
+        else if (IsFieldSpar(sprite->sIcon))
+        {
+            // Plant one foot to pivot, then push off into the new heading.
+            planting = TRUE;
             turnAt = 8;
         }
         else if (IsFieldPouncer(sprite->sIcon))
@@ -1188,7 +1211,10 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         // The field sheets repeat the standing pose for both feet. Lift
         // gradually by two pixels, using distance so running stays in sync.
         sprite->y += 2;
-        if (waddling)
+        if (planting)
+            sprite->y -= (remaining >= 10 && remaining <= 13)
+                + (remaining >= 2 && remaining <= 6) + (remaining >= 3 && remaining <= 5);
+        else if (waddling)
             sprite->y -= (remaining >= 2 && remaining <= 6) || (remaining >= 10 && remaining <= 14);
         else if (gliding)
             sprite->y -= remaining >= 4 && remaining <= 12;
