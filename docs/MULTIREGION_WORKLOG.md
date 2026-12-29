@@ -3099,3 +3099,11 @@ Após a retomada da rádio, a guia de Goldenrod 1F oferece notícias do lago ou 
 Passaram 34 testes unitários, 30 cenários preparados no mGBA, 900 quadros de inicialização e seis testes nativos em cada sistema. A correção de cronologia foi recompilada. SHA-256 final do GBA confirmado nos manifestos Windows e Linux `df192fe39f71a6d298cf3f354361f386ef6c3cd08eb03d65f1fae711f6e862c5`. Os testes verificam escolhas em estados preparados, sem percorrer a campanha ou garantir persistência em save real.
 
 A galeria scripts/gallery_campaign94.py usa before94, after94 e mem94 locais em output. O Chrome carregou 14 espécies e 16 capturas de diálogo PT-BR. A flutuação, o voo planado e as batidas de asa diferem em 66 de 112 pares. Os quadros iniciais foram preservados.
+
+## Etapa 95 · O farol e a fornalha
+
+O guia no segundo andar do farol de Olivine indica como chegar à casa do herborista ou levar o remédio a Ampharos. O jogador também pode observar os barcos pela luneta. O boletim conserva prioridade. O pesquisador no Monte Chimney permite ensaiar a escolha da válvula e, após o resgate, consultar a pressão ou seguir as pegadas da equipe Magma. Referências de cenário [Olivine](https://github.com/pret/pokecrystal/blob/master/maps/OlivineLighthouse6F.asm) e [Monte Chimney](https://github.com/pret/pokeemerald/blob/master/data/maps/MtChimney/scripts.inc).
+
+Passaram 40 testes unitários e 38 casos no mGBA com estados preparados, incluindo as oito decisões novas. A resposta azul em PT-BR ocupa uma linha adicional e foi capturada até a última palavra. GBA iniciou por 900 quadros. Windows e Linux passaram nos seis casos por sistema, com SHA-256 do GBA `71a30e3aa80e89a5d57900c9de283d142ae4fdcdf4e9bbc9db20db2f68b94404`. O percurso completo e a persistência dos eventos após reiniciar permanecem pendentes.
+
+O gerador scripts/gallery_campaign95.py usa before95, after95 e mem95 em output. A galeria abriu no Chrome com 17 espécies e 17 capturas de diálogo. Mudaram 66 de 136 pares de quadros nas curvas, sem alteração no primeiro quadro de cada espécie.

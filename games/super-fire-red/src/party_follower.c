@@ -1373,6 +1373,25 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
                     || (remaining >= 7 && remaining <= 9) || (remaining >= 2 && remaining <= 4);
                 sprite->y -= stride + (remaining >= 5 && remaining <= 11);
             }
+            else if (gait == MOTION_STRETCH || gait == MOTION_JAB)
+            {
+                // Lead with the front paws or plant the rear foot before a quick pivot.
+                customLift = TRUE;
+                turnAt = gait == MOTION_STRETCH ? 9 : 6;
+                stride = (remaining >= 10 && remaining <= 13) || (remaining >= 2 && remaining <= 5);
+                sprite->y -= stride + (gait == MOTION_STRETCH && remaining >= 11 && remaining <= 12);
+            }
+            else if (gait == MOTION_SIDESTEP || gait == MOTION_SWAY)
+            {
+                // Keep the base level. Crabs alternate feet and vines hold
+                // the trailing pose as the body catches up with the turn.
+                customLift = TRUE;
+                turnAt = 7;
+                if (gait == MOTION_SIDESTEP)
+                    stride = (remaining >= 11 && remaining <= 14) || (remaining >= 4 && remaining <= 7);
+                else
+                    stride = remaining >= 5 && remaining <= 13;
+            }
             else if (gait == MOTION_PULSE)
             {
                 // Compress through the bend and stretch on exit, keeping

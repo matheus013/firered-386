@@ -202,3 +202,7 @@ Em Goldenrod, escolha entre ouvir uma conversa Rocket e pedir o caminho até o e
 ## Etapa 94 · Depois da invasão
 
 A rádio de Goldenrod volta ao ar com notícias do Lago da Fúria. Em Slateport, a carta recuperada traz pistas que mudam após a visita ao pesquisador. Acompanhantes que flutuam, planam ou batem as asas ganharam ritmos de curva próprios.
+
+## Etapa 95 · O farol e a fornalha
+
+A guia do farol orienta a busca e a entrega do remédio de Ampharos. No Monte Chimney é possível testar a válvula na maquete e seguir pistas da equipe Magma após o resgate. Novas passadas nas curvas de quatro grupos de acompanhantes.
