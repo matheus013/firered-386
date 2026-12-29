@@ -1,5 +1,11 @@
 # Passos e curvas do acompanhante em terra
 
+## Famílias das primeiras rotas
+
+Rattata, Raticate, Sentret, Furret, Poochyena, Mightyena, Zigzagoon, Linoone, Sandshrew, Sandslash, Persian e Pidgeotto ganharam poses direcionais. A cobertura chegou a 79 das 386 espécies. Outras 307 usam ícones.
+
+O teste `test_follower_corner.py --bank routes` avaliou 384 amostras em 24 execuções antes e depois. Cada espécie tem três desenhos de 16 × 16 pixels. O perfil espelhado representa a quarta direção. Faltam quadros separados para os pés.
+
 ## Togepi, Eevee e famílias relacionadas
 
 Togepi, Togetic, Pichu, Raichu, Cleffa, Clefable, Igglybuff, Eevee, Vaporeon, Jolteon, Flareon, Espeon e Umbreon receberam 39 poses. A cobertura chegou a 67 de 386 espécies. Outras 319 ainda usam ícones. O teste `test_follower_corner.py --bank families` verificou 416 amostras de movimento em 26 execuções antes e depois da mudança. Os perfis são espelhados e os pés ainda não têm quadros separados.

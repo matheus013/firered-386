@@ -387,4 +387,14 @@ Depois de vencer Silver, aceite o pedido do Sr. Pokémon na Rota 30 e procure El
 
 Com o comboio em Slateport e as vitórias contra Sidney, Phoebe, Glacia, Drake e Wallace, use o terminal ao fundo do Hall da Fama de Hoenn. Após restaurar o sinal, completar Dragon’s Den, o resgate marítimo e a missão do transmissor, procure o DJ no 5F da Radio Tower de Goldenrod para anunciar o título. O registro avança o estado de Hoenn de 17 para 18 e a transmissão para 19.
 
-O percurso da Liga incluiu as cinco batalhas em dupla, o registro e a saída. A equipe de teste recebeu ataque e velocidade elevados para validar o fluxo. Em 24 cenas de `test_league_finale.py`, os testes cobriram pré-requisitos, recusa, repetição e recarga. Falta percorrer a viagem inteira entre o Hall e Goldenrod.
+O percurso da Liga incluiu as cinco batalhas em dupla, o registro e a saída. A equipe de teste recebeu ataque e velocidade elevados para validar o fluxo. Em 24 cenas de `test_league_finale.py`, os testes cobriram pré-requisitos, recusa, repetição e recarga.
+
+### Do Hall da Fama a Goldenrod
+
+Em `test_league_broadcast.py`, o jogador começa no terminal com as cinco vitórias, insígnias, missões anteriores, repelente e treinadores de estrada vencidos. O roteiro usa os controles do jogo para assinar o registro, sair pela Victory Road, descer a cachoeira de Ever Grande e cruzar as Rotas 128, 127, 126 e 124 com Surf. Em Lilycove, recuse Slateport e aceite a balsa para Olivine.
+
+De Olivine, siga pelas Rotas 39 e 38 até Ecruteak. Atravesse as Rotas 37, 36 e 35, use Corte e entre em Goldenrod pelo norte. Suba ao 5F da torre e fale com o DJ. Em 1.449 comandos contínuos, o teste verificou as etapas 17, 18 e 19 e um passo após o anúncio. A parte de Johto também pode ser executada com `test_olivine_broadcast.py`. A travessia com encontros e batalhas ativos continua pendente.
+
+### Pistas do encerramento
+
+Depois do comboio, os assistentes de Elm e Birch orientam o jogador conforme a etapa da campanha, preservando a entrega dos itens iniciais. Durante a missão do transmissor, o DJ antes indicava Mahogany mesmo após a investigação. Agora encaminha ao receptor de 91,3 MHz no 4F Magma e depois ao cais no B2F Aqua. Os testes cobriram 13 cenários por idioma e 12 regressões do encerramento.

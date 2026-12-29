@@ -2962,3 +2962,9 @@ A branch chegou a 504 mapas de expansão com o [boletim e a Safari Zone](map-aud
 - [Ovo Misterioso e registro](map-audits/region-interiors.md#ovo-misterioso) com testes separados para a viagem do ovo e as cinco batalhas da Liga. A mensagem de nascimento passou a usar “saiu do OVO”.
 - Acompanhantes direcionais em 67 espécies. Localização com 10.076 entradas e auditoria sem mudanças nos IDs de mapas.
 - ROM com 16.785.100 bytes usados, EWRAM em 95,24% e IWRAM em 91,02%. Inicialização de 900 quadros. A suíte regional registrou 58 testes aprovados e dois pulados. Mais sete passaram no contêiner.
+
+## Percurso da Liga a Goldenrod e pistas dos laboratórios
+
+- [Travessia pelo porto de Lilycove](map-audits/region-interiors.md#do-hall-da-fama-a-goldenrod) em 1.449 comandos sem reposicionar o personagem. A preparação inicial incluiu vitórias e pré-requisitos. A etapa do DJ passou a indicar a base correspondente ao progresso do transmissor.
+- Doze espécies com poses direcionais, total de 79. Localização com 10.078 entradas. A auditoria preservou 48 grupos e 761 posições de layout.
+- ROM com 16.790.852 bytes usados, EWRAM em 95,24% e IWRAM em 91,02%. Inicialização de 900 quadros. A suíte regional passou em 58 casos com dois pulados, além de sete no contêiner.
