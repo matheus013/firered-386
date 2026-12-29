@@ -117,8 +117,8 @@ def range_text(values):
 def encounters_guide():
     group = json.loads(read(GAME / 'src/data/wild_encounters.json'))['wild_encounter_groups'][0]
     fields = {field['type']: field for field in group['fields']}
-    all_rows = [row for row in group['encounters'] if row['base_label'].endswith('_FireRed')]
-    assert len(all_rows) == 132
+    all_rows = [row for row in group['encounters'] if row['base_label'].endswith(('_FireRed', '_Pilot'))]
+    assert sum(r['base_label'].endswith('_FireRed') for r in all_rows) == 132
     map_data = {json.loads(read(path))['id']: json.loads(read(path)) for path in (GAME/'data/maps').glob('*/map.json')}
     maps = {key: data['name'] for key, data in map_data.items()}
     layouts = {layout['id']: layout for layout in json.loads(read(GAME/'data/layouts/layouts.json'))['layouts'] if 'id' in layout}
@@ -144,8 +144,8 @@ def encounters_guide():
             seen.add(row['map']); rows.append(row)
     routes = sorted((row for row in rows if row['map'].startswith('MAP_ROUTE')), key=lambda r: natural(maps[r['map']]))
     others = sorted((row for row in rows if not row['map'].startswith('MAP_ROUTE')), key=lambda r: natural(maps[r['map']]))
-    out = ['# Encontros por rota e área — FireRed 386', '',
-           'Guia dos encontros válido para v0.4.0-dev com randomizer desligado. A distribuição foi introduzida na v0.3.0-dev: as 386 espécies estão distribuídas e podem ser capturadas diretamente no modo Normal, sem troca, reprodução ou tickets de evento. Veja também o [índice das 386 espécies](SPECIES_LOCATIONS.md). No Hardcore, os mesmos encontros existem, mas a cota por seção limita as capturas da tentativa; não é possível prometer a coleção completa sob essa regra.', '',
+    out = ['# Encontros por rota e área — Pokémon G World', '',
+           'Guia de Pokémon G World com Randomizer desligado. Inclui os mapas da expansão. As probabilidades são das tabelas base, antes dos [encontros especiais](RAIDS_HORDAS_ALPHA.md). A distribuição foi introduzida na v0.3.0-dev: as 386 espécies estão distribuídas e podem ser capturadas diretamente no modo Normal, sem troca, reprodução ou tickets de evento. Veja também o [índice das 386 espécies](SPECIES_LOCATIONS.md). No Hardcore, os mesmos encontros existem, mas a cota por seção limita as capturas da tentativa; não é possível prometer a coleção completa sob essa regra.', '',
            '## Como ler as probabilidades', '',
            '- **Chance** é a participação da espécie na tabela, condicionada a ocorrer um encontro pelo método indicado. Não é chance por passo, por lançamento de vara ou de captura.',
            '- Grama/caverna, Surf, Rock Smash, Old Rod, Good Rod e Super Rod têm tabelas separadas. Cada uma soma 100%; slots repetidos da mesma espécie foram somados.',
