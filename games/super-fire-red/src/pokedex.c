@@ -2,9 +2,13 @@
 #include "pokedex.h"
 #include "pokedex_screen.h"
 
-// Unused
+#include "game_settings.h"
+#include "data/pokedex_categories_ptbr.h"
+
 const u8 *GetPokedexCategoryName(u16 dexNum)
 {
+    if (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR && dexNum <= NATIONAL_DEX_COUNT)
+        return sCategoryNamesPt[dexNum];
     return gPokedexEntries[dexNum].categoryName;
 }
 

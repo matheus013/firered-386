@@ -1,27 +1,153 @@
 # Pokémon G World
 
-Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Kanto, Johto e Hoenn na mesma partida, com batalhas em dupla, modo Hardcore, acompanhantes e pós-jogo regional.
+Explore Kanto, Johto e Hoenn no mesmo save de FireRed. Monte uma equipe entre 386 espécies, enfrente treinadores em duplas e viaje entre regiões para resolver investigações, buscar Alphas e disputar raids.
 
-[Baixar v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) · [Documentação](docs/INDEX.md) · [Histórico](docs/CHANGELOG.md) · [Plano 1.0](docs/MULTIREGION_ROADMAP.md) · [Testes](docs/TEST_CHECKLIST.md)
+**Desenvolvimento na `main` · etapa 106 · GBA e PC nativo.** Comece um jogo novo. Saves e estados de emulador de versões anteriores são incompatíveis. A [v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) é a última versão da série anterior. As mudanças abaixo descrevem o código atual.
 
-**Comece um novo jogo.** A v0.6.0 é a última publicação da série anterior. A tabela acompanha o desenvolvimento na `main`.
+[Progresso](#progresso-por-área) · [Mudanças da ROM](#mudanças-da-rom) · [Roadmap](#roadmap) · [Documentação](docs/INDEX.md) · [Histórico](docs/CHANGELOG.md) · [Issues](https://github.com/matheus013/pokemon-g-world/issues)
 
-## Andamento por módulo · etapa 105
+## Progresso por área
 
-[Progresso por área](docs/STATUS.md)
+**16 de 28 áreas atingiram a meta definida para o módulo.** A média simples de 87,6% dá o mesmo peso a todas as áreas. A preparação da versão 1.0 está estimada em **65%**. A última partida contínua documentada chegou a Cerulean com uma insígnia e o Helix Fossil.
 
-| Módulo | Progresso confirmado | Próxima validação |
+| Área | Progresso | Status |
+|---|---:|:---:|
+| Engine e sistemas fundamentais | 95% | 🟢 |
+| Geografia de Kanto | 100% | 🟢 |
+| Geografia de Johto | 100% | 🟢 |
+| Geografia de Hoenn | 100% | 🟢 |
+| Conexões entre regiões | 100% | 🟢 |
+| Interiores e edificações | 100% | 🟢 |
+| Cavernas e puzzles | 100% | 🟢 |
+| História de Kanto | 100% | 🟢 |
+| História de Johto | 100% | 🟢 |
+| História de Hoenn | 100% | 🟢 |
+| Integração das campanhas | 100% | 🟢 |
+| Eventos de lendários | 100% | 🟢 |
+| Distribuição dos 386 Pokémon | 100% | 🟢 |
+| Ginásios e Liga | 100% | 🟢 |
+| Safari Zones | 95% | 🟢 |
+| Raids, hordas e Alphas | 90% | 🟢 |
+| Sistemas de qualidade de vida | 95% | 🟢 |
+| Randomizer e Hardcore | 90% | 🟢 |
+| Tradução PT-BR | 88% | 🟡 |
+| Interface | 85% | 🟡 |
+| Melhorias gráficas | 100% | 🟢 |
+| Sprites direcionais | 100% | 🟢 |
+| Animações padrão HeartGold | 100% | 🟢 |
+| Balanceamento das três regiões | 15% | 🟣 |
+| Inteligência artificial e times | 45% | 🟣 |
+| Testes completos de campanha | 0% | 🟣 |
+| Documentação | 90% | 🟢 |
+| Preparação da release 1.0 | 65% | 🟡 |
+
+🟢 90 a 100% · 🟡 60 a 89% · 🔴 abaixo de 60% · 🟣 adiado para a revisão final.
+
+Os percentuais combinam estimativas históricas e contagens de escopo. Geografia mede conexões no catálogo, história mede etapas implementadas e gráficos medem os casos da bateria visual. Testes completos contam regiões concluídas no mesmo save desde Pallet. Consulte os [critérios e limites de cada indicador](docs/STATUS.md).
+
+## Mudanças da ROM
+
+### Campanha, mapas e exploração
+
+| Módulo | O que mudou | Evidência e limites |
 |---|---|---|
-| Campanha contínua | 1 de 8 insígnias, Helix Fossil e chegada a Cerulean na partida da etapa 79 | Backlog com balanceamento |
-| Mapas | [604 mapas conectados](docs/GEOGRAPHY.md), 1.616 saídas e 91/91 referências com destino | Validar terreno e eventos na campanha contínua |
-| Interiores e cavernas | [345 interiores com eventos e 128 áreas subterrâneas](docs/map-audits/region-interiors.md) em Johto e Hoenn | [49 pontos de exploração](docs/PUZZLES.md) com testes pontuais. Falta o percurso contínuo |
-| [Kanto e Sevii](docs/KANTO.md) | 8 ginásios, Liga, rede de Celio, 4 meios de viagem e catálogo de 21 lendários | Conferir na mesma partida |
-| História | 4 etapas de Johto, 19 de Hoenn e [epílogo em Goldenrod](docs/REGIONAL_EVENTS.md) | [TV de Pallet e dois finais](docs/REGIONAL_EVENTS.md). Falta validar as três campanhas no mesmo save |
-| Eventos regionais | [100/100 mapas novos com interações](docs/REGIONAL_EVENTS.md), quatro investigações e um recado no Mt. Silver | Percurso integral no mesmo save |
-| [Interface e tradução](docs/ETAPA_105.md) | 4.814 campos medidos e 10.658 entradas no catálogo | Revisar textos e telas em contexto |
-| [Safari e encontros](docs/ETAPA_105.md) | 18 saídas, 8 grupos de raids lendárias e 17 espécies | Capturas durante a campanha |
-| Pós-jogo | Puzzle da Devon, boletins e contratos em três regiões | Completar os ciclos após a campanha |
-| [Ginásios e Liga](docs/ETAPA_103.md) | 24 ginásios auditados, 16 líderes e 5 batalhas da Liga de Hoenn testados | Percurso contínuo e balanceamento |
-| Acompanhantes | [Pacote local](docs/MERRP.md) com 386/386 espécies em 32×32 (100%) | [416 folhas, terrenos e clima](docs/ETAPA_104.md). Revisar outros percursos durante a campanha |
-| GBA | Inicialização validada por 900 quadros | Campanhas Normal e Hardcore completas |
-| PC nativo | 6/6 em Windows e Linux. F6 alterna original, 2× e 4× | Campanha, áudio e controles físicos |
+| [Geografia](docs/GEOGRAPHY.md) · 100% | Kanto e Sevii recebem conexões com Johto e Hoenn. Há rotas terrestres, marítimas, subaquáticas e acessos por trem e barco. | 604 mapas conectados, 1.616 saídas e 91/91 referências com destino local. Há adaptações dos mapas originais. |
+| [Interiores](docs/map-audits/region-interiors.md) · 100% | Centros, lojas, casas, ginásios, estações, Devon Corporation, museus e Centro Espacial. | 345/345 interiores registrados em Johto e Hoenn têm interações. A qualidade de cada serviço ainda pode variar. |
+| [Cavernas e puzzles](docs/PUZZLES.md) · 100% | Gelo, plataformas, blocos, ruínas, passagens e desafios com acompanhantes. Inclui Ice Path, Union Cave, Ruínas de Alph, Whirl Islands, Mt. Silver, Seafloor Cavern, Sky Pillar e Victory Road. | 128 áreas subterrâneas e 49 pontos de exploração auditados. |
+| [Kanto e conexões](docs/REGIONAL_EVENTS.md) · 100% | Após a Liga, a TV de Pallet indica o embarque em Vermilion. Escolha começar por New Bark ou Littleroot. Há orientações conforme a viagem e retorno a Pallet. | Embarque, relatórios e duas homenagens implementados. |
+| [Johto](docs/JOHTO_STORY_AUDIT.md) · 100% | Ovo Misterioso, farol e Ampharos, Lake of Rage, Gyarados vermelho, esconderijo Rocket, Radio Tower, torres de Ecruteak e eventos lendários. | 4/4 avanços principais do roteiro próprio. [Travessias](docs/JOHTO_TRAVERSALS.md). |
+| [Hoenn](docs/HOENN_STORY_AUDIT.md) · 100% | Devon, resgate marítimo, transmissor, Mt. Chimney, Jagged Pass, Aqua e Magma, crise dos lendários, Sootopolis e Liga de Ever Grande. | 19/19 avanços principais. [Travessias](docs/HOENN_TRAVERSALS.md). |
+| [Integração](docs/REGIONAL_EVENTS.md) · 100% | Quatro investigações, pistas em portos e montanhas, recado no Mt. Silver e epílogo. | Os 100 mapas do último lote têm interações, incluindo serviços e pistas compartilhadas. |
+
+### Batalhas e construção de equipes
+
+- **Ginásios e Liga · 100% dos eventos auditados.** São 24 ginásios. A primeira luta contra o rival no laboratório continua individual. As batalhas regulares de treinadores da base passaram para duplas. A revisão original abrangeu 636 equipes. Líderes e Elite Four da base usam seis integrantes. A revanche da E4 de Kanto chega ao nível 100. [Desafios em ordem](docs/CHALLENGE_TEAMS.md) · [Auditoria regional](docs/ETAPA_103.md).
+- **IA e times · 45%.** A IA avalia os dois adversários, precisão, dano no aliado, clima, telas, controle de velocidade, Helping Hand e Protect. Os times da E4 adaptam estratégias de campeões oficiais às espécies disponíveis. A revisão competitiva das três regiões está programada para o fim. [Estratégias da Liga](docs/E4_CHAMPIONS.md) · [Equipes](docs/TRAINER_REVIEW.md).
+- **Engine · 95%.** Tipo Fada, atributos atualizados, categorias física, especial e status por golpe, poder, precisão, PP e prioridade revisados. São 577 golpes, dos quais 223 foram acrescentados. O lote de modernização cobre **223/225 (99,1%)**. Ally Switch e Fling continuam pendentes. [Modernização](docs/MODERNIZATION.md).
+- **Aprendizado.** As 386 espécies usam referências da geração IX ou, quando ausentes, de jogos anteriores disponíveis. Golpes por evolução entram no nível correspondente. A compatibilidade preserva exceções de TMs antigas e acessos de HMs. Não há Mega Evolução, Z-Moves, Dynamax ou Terastalização.
+
+### Capturas e pós-jogo
+
+- **Distribuição e eventos lendários · 100% do catálogo.** Há fontes de obtenção para as 386 espécies e eventos fixos para os lendários e míticos previstos, incluindo Celebi, Mew, Jirachi, Deoxys, Regis, Latios e Latias, Groudon, Kyogre e Rayquaza. A disponibilidade respeita acessos e marcos da história. [Encontros por área](docs/ENCOUNTERS.md).
+- **Safari Zones · 95%.** Kanto cobra ₽500. Johto tem entrada livre e seis áreas com orçamento compartilhado. Há 30 Safari Balls e 600 passos por sessão. A auditoria cobre 16 habitats, 367 posições nas tabelas e 24 saídas em quatro configurações. [Testes de captura e saída](docs/SAFARI_106.md).
+- **Raids, hordas e Alphas · 90%.** Encontros terrestres elegíveis usam a tabela abaixo. Surf, pesca, Safari e encontros fixos ficam fora. As frações são por encontro elegível. O bônus de HP vale durante o combate. [Regras](docs/RAIDS_HORDAS_ALPHA.md) · [Testes](docs/ALPHA_106.md).
+
+| Modalidade | Liberação | Chance | Shiny alvo | IVs perfeitos mínimos | HP |
+|---|---|---:|---:|---:|---:|
+| Alpha | 2 insígnias | 24/512 com duas, depois 16/512 | 1/128 | 1 | 1,25× |
+| Horda | 3 insígnias | 8/512 | 1/128 no líder | 1 no líder | 1,25× no líder |
+| Raid ★ | 2 a 4 insígnias | 4/512 | 1/64 | 1 | 2× |
+| Raid ★★ | 5 a 8 antes da Liga | 4/512 | 1/48 | 2 | 2,5× |
+| Raid ★★★ | Após a Liga | 3/512 | 1/32 | 3 | 3× |
+| Raid lendária | Após a Liga | 1/512 | 1/32 | 3 | 3× |
+
+Nas hordas, dois guardas precedem o líder capturável. As raids são individuais e o convite mostra espécie e nível. Recusar preserva a tentativa da área. A raid lendária garante um lendário de nível 85 entre 17 espécies distribuídas em oito grupos. A identidade Alpha persiste no PC, na evolução e ao recarregar.
+
+**Contratos repetíveis.** Procure o responsável na Rota 121. Ao receber o prêmio, o destino alterna entre as rotas 121, 29 e 1. Cancelar ou estar com a mochila cheia preserva o destino. O pós-jogo também inclui boletins, uma investigação de frequências em Slateport e a homenagem final. [O último boletim](docs/POSTGAME_1_0.md) · [Contratos](docs/ETAPA_105.md).
+
+
+### Modos de jogo e treinamento
+
+| Recurso | Normal | Hardcore Nuzlocke |
+|---|---|---|
+| Teto de experiência | Conforme insígnias e Liga | Mesmo teto. Acima dele o Pokémon fica indisponível temporariamente |
+| Editor nos Centros | EVs desde o início. IVs e natureza após a Liga | EVs, IVs e natureza desde o início |
+| Desmaio | Recuperação normal | Perda permanente após receber as primeiras Poké Balls de Oak |
+| Capturas | Sem cota de área | Primeira oportunidade elegível por área, com regras de duplicatas e shiny |
+| Batalha | Opções normais | Set fixo. Mochila restrita às bolas permitidas |
+| Centros Pokémon | Curas ilimitadas | Três curas por enfermeira em cada um dos 46 Centros com contador próprio |
+| Rare Candy | Disponibilidade normal | ₽1 em lojas comuns e revenda por ₽0 |
+| Derrota total | Retorno normal | A tentativa termina e o jogador volta ao menu |
+
+**Randomizer e Hardcore · 90%.** Na criação do save, escolha o modo e depois ative ou desative o Randomizer. A semente fica gravada. Mudam iniciais, encontros e equipes de treinadores, com níveis e tamanhos de equipe preservados. Presentes e eventos roteirizados ficam fixos. O jogo não impede o uso de saves anteriores para restaurar uma tentativa. [Configurações](docs/SETTINGS.md) · [Regras completas](docs/HARDCORE.md).
+
+**Qualidade de vida · 95%.**
+
+- Pokédex Nacional desde a entrega da Pokédex inicial. Após entregar o Parcel a Oak, o Exp. Share global pode ser ligado ou desligado. Participantes recebem EXP integral e reservas aptas recebem metade. Ovos e desmaiados ficam de fora.
+- TMs reutilizáveis. As 50 TMs da base estão à venda no segundo andar de Celadon antes da Liga. A chance shiny comum é 1/256, preservadas as exceções de geração.
+- Evoluções por troca adaptadas ao nível 37, incluindo Alakazam, Machamp, Golem, Gengar, Steelix, Kingdra, Scizor, Porygon2, Politoed e Huntail. King's Rock e Deep Sea Scale permitem escolher Slowking e Gorebyss pela mochila.
+- O cientista dos Centros exibe retrato, saldo, barras de EVs e IVs, atributos previstos e confirmação. O teto de nível da Liga de Kanto avança por batalha de 80 até 92 e chega a 100 depois da vitória. [Guia de jogo](docs/GAME_GUIDE.md).
+
+### Interface, idiomas e gráficos
+
+| Recurso | Implementado | O que ainda precisa de validação |
+|---|---|---|
+| Interface · 85% | Categoria dos golpes no resumo, batalha e TM Case. Editor visual de atributos, identificação de Alpha e prévia de raid. 4.814 campos passaram na medição. | Telas dinâmicas, mensagens longas e navegação nas duas plataformas. |
+| PT-BR · 88% | Idioma em Opções. 10.660 substituições, 4.469 marcadas como revisadas. Pokédex com 386/386 descrições revisadas, 273 categorias, altura em metros e peso em kg. | 6.191 substituições ainda sem revisão assinalada. A fonte simplifica alguns acentos. [Auditoria](docs/PT_106.md). |
+| Sprites · 100% | 386 espécies com poses direcionais de 32×32 no pacote local. Cinco NPCs recoloridos, grama, setas e ícones atualizados. Exp. Share e funções dos itens seguem as regras do G World. | [Origem e créditos de Merrp](docs/MERRP.md). O pacote local é necessário para reproduzir o visual. |
+| Animações · 100% do conjunto testado | Acompanhante do primeiro lugar, curvas, reações, formas e efeitos de terreno. 416 folhas, 386 curvas e 48 cenários de terreno, forma e clima. | Observar posicionamento em outros percursos. [Bateria visual](docs/ETAPA_104.md). |
+| Gráficos · 100% do conjunto testado | PC com saída original, 2× e 4× via F6. Renderização 3840×2160 em alvo Direct3D 11 na RTX 4070 Ti. | O teste 4K usou uma cena fixa em monitor 1080p. Desempenho sustentado em outras GPUs continua em aberto. |
+
+**Acompanhantes e itens.** A paleta acompanha a variante comum ou shiny. O pacote inclui 27 variantes extras de Unown e três formas climáticas de Castform. A interação com B + A tem reações a poças, areia, grama, gelo e locais específicos. A grama tem cinco quadros e as setas brancas e douradas têm oito. São 375 identificadores de itens compartilhados, com ícone próprio para os oito HMs. O Emblema Magma e o Mapa Antigo podem ser recuperados se a entrega ficar pendente, sem impedir a continuação da história. [Créditos dos recursos](docs/CREDITS.md).
+
+### Versões e testes
+
+A ROM GBA e o PC nativo compartilham fontes. As builds nativas de Windows e Linux têm **6/6 casos de inicialização, seleção de modo e save** por sistema. Esse conjunto não mede a campanha completa, áudio, multiplayer ou todos os combates. [Compilar para PC](docs/NATIVE_BUILD.md) · [Checklist](docs/TEST_CHECKLIST.md) · [Auditoria 106](docs/ETAPA_106.md).
+
+## Roadmap
+
+| Ordem | Entrega | Progresso de referência | Critério para encerrar |
+|---|---|---|---|
+| 1 | Interface e português | 85% e 88% | Revisar os textos restantes e conferir os fluxos nas duas plataformas. |
+| 2 | Safari, raids, hordas e Alphas | 95% e 90% | Validar estoque de bolas, derrota, captura frustrada, encontro seguinte e paridade com PC. |
+| 3 | Refinamento das três regiões | 100% do roteiro principal | Corrigir pistas, revisitas, diálogos e missões opcionais ainda nas [issues abertas](https://github.com/matheus013/pokemon-g-world/issues). |
+| 4 | Sistemas, modos e conveniência | 90–95% por área | Rever limites, serviços, revanches e persistência dos modos. |
+| 5 | Balanceamento e IA | 15% e 45% | Revisar curva, itens, sets, duplas e dificuldade em Normal e Hardcore após as demais funcionalidades. |
+| 6 | Campanhas completas | 0/3 regiões concluídas em sequência | Partir de Pallet, completar as três regiões e o pós-jogo sem teleporte de teste, com um save por modo. [Acompanhamento #25](https://github.com/matheus013/pokemon-g-world/issues/25). |
+| 7 | Lançamento 1.0 | 65% de preparação | Resolver bloqueios, validar builds e patches, conferir documentação e publicar notas de versão. |
+
+### Pendências acompanhadas no GitHub
+
+| Grupo | Trabalho aberto |
+|---|---|
+| Testes de campo | [#68](https://github.com/matheus013/pokemon-g-world/issues/68) · Safari, uso da mochila em hordas, falha de captura, derrota e paridade no PC |
+| Tradução | [#69](https://github.com/matheus013/pokemon-g-world/issues/69) · Revisão em contexto. [#53](https://github.com/matheus013/pokemon-g-world/issues/53) · Seguir as pistas de Olivine e Nova Mauville |
+| Kanto | [#40](https://github.com/matheus013/pokemon-g-world/issues/40) · Segunda apresentação da Pokédex Nacional. [#58](https://github.com/matheus013/pokemon-g-world/issues/58) · Explicação das TMs por Brock. [#66](https://github.com/matheus013/pokemon-g-world/issues/66) · Desfecho de Cubone em Lavender |
+| Sevii | [#41](https://github.com/matheus013/pokemon-g-world/issues/41) · Amizade no Water Labyrinth. [#42](https://github.com/matheus013/pokemon-g-world/issues/42) · Memorial Pillar e Celadon. [#61](https://github.com/matheus013/pokemon-g-world/issues/61) · Adiar o pedido de Celio |
+| Johto e Hoenn | [#46](https://github.com/matheus013/pokemon-g-world/issues/46) · Falas de New Bark. [#52](https://github.com/matheus013/pokemon-g-world/issues/52) · Mapa Antigo e embarque em Slateport. [#64](https://github.com/matheus013/pokemon-g-world/issues/64) · Revisitar o Sr. Pokémon com o Ovo |
+
+**Backlog sem percentual próprio.** HMs de campo sem ocupar golpes, catálogo expandido de TMs, estoque pós-Liga de Celadon, lembrete gratuito de golpes, troca de habilidade, repetição de encontros fixos derrotados, novas revanches e alternativas de combate nos boletins. O escopo final depende da revisão de cada sistema. [Plano do pós-jogo](docs/POSTGAME_1_0.md).
+
+**Após a 1.0.** Adicionar uma região por vez, validando campanha, viagens de volta e saves antes da próxima. A ordem está aberta. Teto de nível 500 e [combate em tempo real](docs/REALTIME_COMBAT.md) permanecem como propostas sem implementação agendada. [Plano multirregional](docs/MULTIREGION_ROADMAP.md).
+
+**Publicações.** Preservar a v0.6.0 e manter as cinco versões mais recentes do ciclo G World. Use os guias correspondentes à versão instalada.

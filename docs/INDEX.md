@@ -1,5 +1,9 @@
 # Pokémon G World
 
+## Etapa 106
+
+[Resultados](ETAPA_106.md) · [Pokédex](PT_106.md) · [Safari](SAFARI_106.md) · [Hordas e raids](ALPHA_106.md) · [Etapa 105](ETAPA_105.md)
+
 ## Etapa 99
 
 [Eventos dos 100 mapas e epílogo](REGIONAL_EVENTS.md) · [Porto de Olivine](JOHTO_EVENTS.md) · [O sino falso](HOENN_MOUNTAIN_EVENTS.md) · [Investigação marítima](HOENN_SEA_EVENTS.md)

@@ -48,7 +48,9 @@ INCLUDES = """
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
-    parser.add_argument('--capture', action='store_true')
+    outcome = parser.add_mutually_exclusive_group()
+    outcome.add_argument('--capture', action='store_true')
+    outcome.add_argument('--flee', action='store_true')
     args = parser.parse_args()
     build = args.build.resolve()
     if build == driver.GAME or not (build/'pokefirered.elf').exists() or driver.ACTIVE:
@@ -57,15 +59,26 @@ def main():
     out.mkdir(exist_ok=True)
     start, check = START, CHECK
     hook = INCLUDES + driver.HOOK
-    if args.capture:
+    if args.flee:
+        # Run in Hardcore with the encounter spent. Neither contract may pay out.
+        check = check.replace("B_OUTCOME_WON", "B_OUTCOME_RAN")
+        check = check.replace("CONTRACT_ALPHA_DONE", "CONTRACT_ALPHA").replace("CONTRACT_RAID_DONE", "CONTRACT_RAID")
+        check += """
+            if (gAlphaEncounter != ALPHA_NONE || gAlphaStars != 0)
+                gPilotResult[7] = 18;
+"""
+        actions = [('Action', 'BtlController_EmitTwoReturnValues(1,B_ACTION_RUN,0);')]
+    elif args.capture:
         hook = '#include "item.h"\n#include "constants/items.h"\n' + hook
         start = start[:start.index("            u8 area")] + start[start.index("            if (gPilotCase >"):]
         start = start[:start.index("            Nuzlocke_")] + "            AddBagItem(ITEM_MASTER_BALL, 1);\n" + start[start.index("            VarSet"):]
         check = check.replace("B_OUTCOME_WON", "B_OUTCOME_CAUGHT")
+        actions = [('Action', 'BtlController_EmitTwoReturnValues(1,B_ACTION_USE_ITEM,0);'),
+                   ('Item', 'gSpecialVar_ItemId = ITEM_MASTER_BALL; BtlController_EmitOneReturnValue(1,ITEM_MASTER_BALL);')]
+    if args.flee or args.capture:
         controller = build / 'src/battle_controller_player.c'
         player = '#include "constants/items.h"\n' + controller.read_text()
-        for name, body in [('Action', 'BtlController_EmitTwoReturnValues(1,B_ACTION_USE_ITEM,0);'),
-                           ('Item', 'gSpecialVar_ItemId = ITEM_MASTER_BALL; BtlController_EmitOneReturnValue(1,ITEM_MASTER_BALL);')]:
+        for name, body in actions:
             anchor = 'static void PlayerHandleChoose' + name + '(void)\n{'
             pos = player.index(anchor) + len(anchor)
             player = player[:pos] + '\n    ' + body + '\n    PlayerBufferExecCompleted();' + player[player.index('\n}', pos):]

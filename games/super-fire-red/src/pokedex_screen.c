@@ -1,4 +1,6 @@
 #include "global.h"
+#include "game_settings.h"
+#include "localization.h"
 #include "gflib.h"
 #include "graphics.h"
 #include "m4a.h"
@@ -2668,21 +2670,21 @@ void DexScreen_DexPageZoomEffectFrame(u8 bg, u8 scale)
 
 void DexScreen_PrintMonCategory(u8 windowId, u16 species, u8 x, u8 y)
 {
-    u8 * categoryName;
+    const u8 *categoryName;
     u8 index, categoryStr[12];
 
     species = SpeciesToNationalPokedexNum(species);
 
-    categoryName = (u8 *)gPokedexEntries[species].categoryName;
+    categoryName = GetPokedexCategoryName(species);
     index = 0;
     if (DexScreen_GetSetPokedexFlag(species, FLAG_GET_CAUGHT, FALSE))
     {
-#if REVISION == 0
-        while ((categoryName[index] != CHAR_SPACE) && (index < 11))
-#else
-        while ((categoryName[index] != EOS) && (index < 11))
-#endif
+        while (index < 11 && categoryName[index] != EOS)
         {
+#if REVISION == 0
+            if (GameSettings_GetLanguage() != GAME_LANGUAGE_PTBR && categoryName[index] == CHAR_SPACE)
+                break;
+#endif
             categoryStr[index] = categoryName[index];
             index++;
         }
@@ -2700,7 +2702,32 @@ void DexScreen_PrintMonCategory(u8 windowId, u16 species, u8 x, u8 y)
 
     DexScreen_AddTextPrinterParameterized(windowId, FONT_SMALL, categoryStr, x, y, 0);
     x += GetStringWidth(FONT_SMALL, categoryStr, 0);
-    DexScreen_AddTextPrinterParameterized(windowId, FONT_SMALL, gText_PokedexPokemon, x, y, 0);
+    if (x + GetStringWidth(FONT_SMALL, gText_PokedexPokemon, 0) <= 104)
+        DexScreen_AddTextPrinterParameterized(windowId, FONT_SMALL, gText_PokedexPokemon, x, y, 0);
+}
+
+// Dex records store decimetres and hectograms, both in tenths of the displayed unit.
+static void PrintMetricStat(u8 windowId, u16 dexNum, u8 x, u8 y, bool8 weight)
+{
+    static const u8 heightLabel[] = _("ALT.");
+    static const u8 weightLabel[] = _("PESO");
+    static const u8 kilograms[] = _(" kg");
+    static const u8 metres[] = _(" m");
+    static const u8 unknown[] = _("??,?");
+    u8 buffer[16], *end;
+    u16 value = weight ? gPokedexEntries[dexNum].weight : gPokedexEntries[dexNum].height;
+
+    if (DexScreen_GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT, FALSE))
+    {
+        end = ConvertIntToDecimalStringN(buffer, value / 10, STR_CONV_MODE_LEFT_ALIGN, 4);
+        *end++ = CHAR_COMMA;
+        *end++ = CHAR_0 + value % 10;
+    }
+    else
+        end = StringCopy(buffer, unknown);
+    StringCopy(end, weight ? kilograms : metres);
+    DexScreen_AddTextPrinterParameterized(windowId, FONT_SMALL, weight ? weightLabel : heightLabel, x, y, 0);
+    DexScreen_AddTextPrinterParameterized(windowId, FONT_SMALL, buffer, x + 30, y, 0);
 }
 
 void DexScreen_PrintMonHeight(u8 windowId, u16 species, u8 x, u8 y)
@@ -2712,6 +2739,11 @@ void DexScreen_PrintMonHeight(u8 windowId, u16 species, u8 x, u8 y)
     u8 i;
 
     species = SpeciesToNationalPokedexNum(species);
+    if (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+    {
+        PrintMetricStat(windowId, species, x, y, FALSE);
+        return;
+    }
     height = gPokedexEntries[species].height;
     labelText = gText_HT;
 
@@ -2772,6 +2804,11 @@ void DexScreen_PrintMonWeight(u8 windowId, u16 species, u8 x, u8 y)
     u32 j;
 
     species = SpeciesToNationalPokedexNum(species);
+    if (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+    {
+        PrintMetricStat(windowId, species, x, y, TRUE);
+        return;
+    }
     weight = gPokedexEntries[species].weight;
     labelText = gText_WT;
     lbsText = gText_Lbs;
@@ -2865,7 +2902,7 @@ void DexScreen_PrintMonFlavorText(u8 windowId, u16 species, u8 x, u8 y)
         printerTemplate.currentChar = gPokedexEntries[species].description;
         printerTemplate.windowId = windowId;
         printerTemplate.fontId = FONT_NORMAL;
-        printerTemplate.letterSpacing = 1;
+        printerTemplate.letterSpacing = GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? 0 : 1;
         printerTemplate.lineSpacing = 0;
         printerTemplate.unk = 0;
         printerTemplate.fgColor = 1;

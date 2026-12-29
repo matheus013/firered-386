@@ -37,7 +37,14 @@ ACTION = """
     if (IsHordeGuardActive())
     {
         gPilotResult[23] |= 1 << slot;
-        BtlController_EmitTwoReturnValues(1, B_ACTION_USE_MOVE, 0);
+        // Force one Master Ball past the bag UI per guard, then defeat it.
+        if (!(gPilotResult[26] & (1 << slot)))
+        {
+            gPilotResult[26] |= 1 << slot;
+            BtlController_EmitTwoReturnValues(1, B_ACTION_USE_ITEM, 0);
+        }
+        else
+            BtlController_EmitTwoReturnValues(1, B_ACTION_USE_MOVE, 0);
     }
     else
     {
@@ -102,6 +109,13 @@ def main():
         end = player.index('\n}', start)
         player = player[:start] + anchor + '\n    ' + body + '\n    PlayerBufferExecCompleted();' + player[end:]
     controller = build/'src/battle_controller_player.c'
+    commands = build/'src/battle_script_commands.c'
+    original_commands = commands.read_text()
+    blocked = 'gBattlescriptCurrInstr = BattleScript_NuzlockeCaptureBlocked;'
+    # Record the real throw handler reaching the rejection branch for each slot.
+    commands.write_text('extern unsigned char gPilotResult[128];\n' +
+                        driver.replace_once(original_commands, blocked,
+                                            'gPilotResult[27] |= 1 << gBattlerPartyIndexes[1];\n        ' + blocked))
     battle = build/'src/battle_main.c'
     original = battle.read_text()
     battle.write_text(driver.replace_once(original, 'void CB2_InitBattle(void)\n{', 'void CB2_InitBattle(void)\n{' + INTRO))
@@ -109,13 +123,15 @@ def main():
     try:
         run_cases(build, out, 6)
     finally:
+        commands.write_text(original_commands)
         controller.write_bytes((driver.GAME/'src/battle_controller_player.c').read_bytes())
         battle.write_text(original)
     records = re.findall(r'case=(\d+) stage=3 text=([0-9a-f]+)', (out/'emulator.log').read_text())
     rows = [bytes.fromhex(raw) for _, raw in records]
     assert len(rows) == 6
     for i, row in enumerate(rows):
-        print(i+1, list(row[:26]))
+        print(i+1, list(row[:28]))
+        assert row[26:28] == (bytes([3, 3]) if i == 0 else bytes(2))
         assert row[0] == 2 and row[7] == 0 and row[12] == 7
         assert row[14:16] == bytes([2, 130])
         assert row[22:24] == (bytes([7,3]) if i == 0 else bytes([1,0]))
