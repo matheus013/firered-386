@@ -3075,3 +3075,11 @@ A suíte test_regional_memories.py passou em dez casos de mGBA com estados prepa
 O gerador scripts/gallery_campaign91.py usa as capturas locais before91, after91 e mem91 dentro de output. O Chrome abriu a galeria com 14 espécies e quatro diálogos. Mudaram 46 de 112 pares de quadros em Dewford, preservando os 14 quadros iniciais. O teste de curvas agora limita o número de processos às espécies disponíveis em amostras menores que quatro.
 
 GBA iniciou por 900 quadros. Windows e Linux passaram em seis casos cada com SHA-256 do GBA `c002fccadee587c8c9c9df38498719d15f93a213dd052e5c68ec446073f4d0a7` nos dois manifestos. A campanha completa permanece no backlog.
+
+## Etapa 92 · Sinais de rádio
+
+Em Goldenrod, a guia da Radio Tower 2F reproduz a gravação após a entrevista de Violet e convida a identificar o som. Em Mossdeep, o cientista do Centro Espacial 1F oferece a última mensagem do comboio ou o caminho até o navegador no estágio 16, preservando a prioridade do Aurora Ticket. As escolhas são repetíveis. Referências de cenário [Radio Tower](https://github.com/pret/pokecrystal/blob/master/maps/RadioTower2F.asm) e [Centro Espacial](https://github.com/pret/pokeemerald/blob/master/data/maps/MossdeepCity_SpaceCenter_1F/scripts.inc).
+
+Passaram 20 testes unitários e 14 casos preparados em PT-BR no mGBA. As quatro respostas novas foram conferidas nas capturas. Ainda falta avaliar o áudio por escuta, a persistência em save real e o percurso contínuo. GBA iniciou por 900 quadros. Os seis testes nativos passaram em Windows e Linux, com SHA-256 do GBA `336b5a78a0afd4b17fa438863dbd1dff24cda3d0f690a49f4cf1a9f23d4800bc` em ambos os manifestos.
+
+Use scripts/gallery_campaign92.py com as pastas locais output/before92, output/after92 e output/mem92. A galeria abriu no Chrome com 14 espécies e quatro diálogos. As curvas de nadadores, peixes e grandes voadores mudaram em 56 dos 112 pares de quadros. O primeiro quadro de cada espécie permaneceu igual.

@@ -7,6 +7,7 @@ Meteor_Research::
 	faceplayer
 	checkitem ITEM_AURORA_TICKET
 	goto_if_eq VAR_RESULT, TRUE, Meteor_Ready
+	goto_if_eq VAR_HOENN_STORY, 16, Meteor_Convoy
 	goto_if_lt VAR_HOENN_STORY, 17, Meteor_Wait
 	goto_if_lt VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, Meteor_Pass
 	msgbox Meteor_Text_Scan, MSGBOX_YESNO
@@ -24,6 +25,25 @@ Meteor_End:
 Meteor_Wait:
 	msgbox Meteor_Text_Wait, MSGBOX_DEFAULT
 	goto Meteor_End
+
+Meteor_Convoy:
+	msgbox Meteor_Text_Choice, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Meteor_Directions
+	msgbox Meteor_Text_Convoy, MSGBOX_DEFAULT
+	goto Meteor_End
+
+Meteor_Directions:
+	msgbox Meteor_Text_Directions, MSGBOX_DEFAULT
+	goto Meteor_End
+
+Meteor_Text_Choice::
+	.string "The last ship sent us a call.\pPlay it back? Say NO for\ndirections to the navigator.$"
+
+Meteor_Text_Convoy::
+	.string "This is the last ship!\nThree flashes dead ahead!\pLook out! That's the reef.\nWait for TWO flashes!$"
+
+Meteor_Text_Directions::
+	.string "Go to the shipyard in\nSLATEPORT.\pThe navigator on 2F can\nwarn the convoy by radio.$"
 
 Meteor_Pass:
 	msgbox Meteor_Text_Pass, MSGBOX_DEFAULT

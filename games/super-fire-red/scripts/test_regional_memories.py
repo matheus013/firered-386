@@ -12,11 +12,14 @@ MUSEUM = ('MAP_HOENN_SLATEPORT_CITY_OCEANIC_MUSEUM_1F', 2, 8)
 LAKE = ('MAP_JOHTO_LAKE_OF_RAGE', 32, 36)
 YARD = ('MAP_HOENN_SLATEPORT_CITY_STERNS_SHIPYARD_1F', 10, 8)
 
+TOWER = ('MAP_JOHTO_GOLDENROD_CITY_RADIO_TOWER_2F', 10, 7)
+SPACE = ('MAP_HOENN_MOSSDEEP_CITY_SPACE_CENTER_1F', 6, 5)
+
 INPUT = """
     if (sCoastIndex == sStops[gPilotCase - 1] + 1 && sCoastFrames <= 1050)
     {
         bool8 violet = gPilotCase <= 3;
-        bool8 accept = gPilotCase == 2 || gPilotCase == 5 || gPilotCase == 10;
+        bool8 accept = gPilotCase == 2 || gPilotCase == 5 || gPilotCase == 10 || gPilotCase == 12 || gPilotCase == 14;
         bool8 replay = gPilotCase == 3 || gPilotCase == 6;
         if (sCoastFrames == 1) gPilotKeys = step->keys;
         if (sCoastFrames == 25) gPilotKeys = A_BUTTON;
@@ -32,7 +35,14 @@ INPUT = """
         if (!field && sCoastFrames >= 640 && sCoastFrames % 15 == 0) gPilotKeys = B_BUTTON;
         if (sCoastFrames == 1050)
         {
-            if (gPilotCase >= 7)
+            if (gPilotCase >= 11)
+            {
+                if (!field || FlagGet(FLAG_UNUSED_0x4AF) != (gPilotCase <= 12)
+                    || FlagGet(FLAG_0x145) || VarGet(VAR_HOENN_STORY) != 16
+                    || CheckBagHasItem(ITEM_AURORA_TICKET, 1))
+                    gPilotResult[7] = 9;
+            }
+            else if (gPilotCase >= 7)
             {
                 if (!field || FlagGet(FLAG_UNUSED_0x4AF) != (gPilotCase == 8)
                     || FlagGet(FLAG_0x145) != (gPilotCase >= 9)
@@ -55,9 +65,9 @@ CONFIG = """
     VarSet(VAR_0x402D, 3);
     VarSet(VAR_0x402E, 1);
     FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
-    VarSet(VAR_HOENN_STORY, 17);
-    if (gPilotCase == 3 || gPilotCase == 8) FlagSet(FLAG_UNUSED_0x4AF);
-    if (gPilotCase == 6 || gPilotCase >= 9) FlagSet(FLAG_0x145);
+    VarSet(VAR_HOENN_STORY, gPilotCase >= 11 ? 16 : 17);
+    if (gPilotCase == 3 || gPilotCase == 8 || gPilotCase == 11 || gPilotCase == 12) FlagSet(FLAG_UNUSED_0x4AF);
+    if (gPilotCase == 6 || (gPilotCase >= 9 && gPilotCase <= 10)) FlagSet(FLAG_0x145);
 """
 
 
@@ -68,14 +78,14 @@ def main():
     if build == driver.GAME or not (build/'pokefirered.elf').exists() or driver.ACTIVE:
         parser.error('Provide a disposable compiled build')
     (build/'memories-pt').mkdir(exist_ok=True)
-    paths = [[start, ('RIGHT' if start == VIOLET else 'UP', *start)] for start in [VIOLET]*3 + [MUSEUM]*3 + [LAKE]*2 + [YARD]*2]
+    paths = [[start, ('RIGHT' if start == VIOLET else 'UP', *start)] for start in [VIOLET]*3 + [MUSEUM]*3 + [LAKE]*2 + [YARD]*2 + [TOWER]*2 + [SPACE]*2]
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook = '#include "item.h"\n#include "event_data.h"\n#include "constants/items.h"\n' + driver.replace_once(driver.HOOK, anchor, INPUT + anchor)
     setup = '#include "game_settings.h"\n' + driver.SETUP
     setup = setup.rstrip().removesuffix('}') + CONFIG + '}\n'
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
         run_paths(build, build/'memories-pt', paths)
-    for a, b, shot in ((7, 8, 22), (9, 10, 21)):
+    for a, b, shot in ((7, 8, 22), (9, 10, 21), (11, 12, 21), (13, 14, 21)):
         frames = [(build/'memories-pt'/f'sea-case{i}-step{shot}.png').read_bytes() for i in (a, b)]
         if frames[0] == frames[1]:
             raise RuntimeError(f'No visible dialogue change between cases {a} and {b}')

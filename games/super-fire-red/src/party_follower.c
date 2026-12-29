@@ -1250,7 +1250,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     bool8 gliding = FALSE;
     bool8 waddling = FALSE;
     bool8 planting = FALSE;
-    bool8 grounded = FALSE;
+    bool8 customLift = FALSE;
     if (remaining && remaining <= 16 && directional && (sprite->sFromX || sprite->sFromY) && !dot)
     {
         if (IsFieldBird(sprite->sIcon))
@@ -1325,23 +1325,41 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
             if (gait == MOTION_SLITHER)
             {
                 // Carry a single wave through the turn without a walking bounce.
-                grounded = TRUE;
+                customLift = TRUE;
                 turnAt = 10;
                 stride = remaining >= 4 && remaining <= 12;
             }
             else if (gait == MOTION_BRACE || gait == MOTION_STOMP)
             {
                 // Settle the weight before rotating, then lift on the push-off.
-                grounded = TRUE;
+                customLift = TRUE;
                 turnAt = 6;
                 stride = (remaining >= 11 && remaining <= 14) || (remaining >= 2 && remaining <= 5);
                 sprite->y -= stride;
+            }
+            else if (gait == MOTION_DRIFT || gait == MOTION_SOAR)
+            {
+                // Swimmers trail the turn, large flyers bank early. Hold a
+                // single pose through the apex without adding a walking bounce.
+                customLift = TRUE;
+                turnAt = gait == MOTION_SOAR ? 10 : 6;
+                stride = remaining >= 5 && remaining <= 12;
+                sprite->y -= (remaining >= 3 && remaining <= 13)
+                    + (gait == MOTION_SOAR && remaining >= 6 && remaining <= 10);
+            }
+            else if (gait == MOTION_SPLASH)
+            {
+                // A short tail flick at takeoff and a smaller one on landing.
+                customLift = TRUE;
+                turnAt = 7;
+                stride = (remaining >= 11 && remaining <= 13) || (remaining >= 3 && remaining <= 5);
+                sprite->y -= (remaining >= 6 && remaining <= 12) + (remaining >= 8 && remaining <= 10);
             }
             else if (gait == MOTION_PRANCE || gait == MOTION_TROT)
             {
                 // Keep the supporting foot down at the pivot. Hooves lift higher
                 // on entry while trotting partners keep both steps even.
-                grounded = TRUE;
+                customLift = TRUE;
                 stride = (remaining >= 10 && remaining <= 13) || (remaining >= 3 && remaining <= 6);
                 sprite->y -= stride + (gait == MOTION_PRANCE && remaining >= 11 && remaining <= 12);
             }
@@ -1354,7 +1372,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
             else if (gait == MOTION_SCURRY)
             {
                 // Three short contacts rather than a sustained jump.
-                grounded = TRUE;
+                customLift = TRUE;
                 stride = (remaining >= 12 && remaining <= 14)
                     || (remaining >= 7 && remaining <= 9) || (remaining >= 2 && remaining <= 4);
                 sprite->y -= stride;
@@ -1445,7 +1463,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
             sprite->y -= (remaining >= 2 && remaining <= 6) || (remaining >= 10 && remaining <= 14);
         else if (gliding)
             sprite->y -= remaining >= 4 && remaining <= 12;
-        else if (!grounded)
+        else if (!customLift)
         {
             if (remaining >= 2 && remaining <= 14)
                 sprite->y--;

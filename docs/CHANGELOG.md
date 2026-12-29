@@ -190,3 +190,7 @@ Entrevista opcional em Violet com três Dive Balls e uma homenagem assinável ao
 ## Etapa 91 · A gravação e o treino do comboio
 
 O pescador comenta a entrevista de Violet e o engenheiro oferece um exercício de navegação após a assinatura no museu. Acompanhantes em 32×32 ganharam ritmos de curva específicos para trote, passada alta, saltitos e passos rápidos.
+
+## Etapa 92 · Sinais de rádio
+
+A rádio de Goldenrod reproduz o grito gravado após a entrevista de Violet. Antes do resgate, Mossdeep permite escolher entre a mensagem do comboio e instruções para encontrar o navegador. Novas curvas para nadadores, peixes e grandes voadores.
