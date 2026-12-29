@@ -1,5 +1,6 @@
 """Break a rock using Rock Smash in each Hoenn Safari rocky habitat."""
 import argparse
+import re
 from pathlib import Path
 from unittest.mock import patch
 import test_dewford_journey as driver
@@ -45,3 +46,7 @@ if __name__ == '__main__':
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
         run_paths(build, out, [[(area, x, y+2), ('UP', area, x, y+1), ('UP', area, x, y)]
                               for area, x, y in [(north, 25, 10), (north+'EAST', 11, 11)]])
+    results = re.findall(r'case=(\d+) stage=3 text=([0-9a-f]+)', (out/'emulator.log').read_text())
+    for case, raw in results:
+        if bytes.fromhex(raw)[9] != 1:
+            raise AssertionError(f'No Safari battle after Rock Smash in case {case}')

@@ -13,6 +13,13 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'BeaconDJ_Text_Tower': 'Um navio perdeu o rádio na neblina!\\pPeça ajuda ao faroleiro no 3F do FAROL de OLIVINE.',
+    'BeaconDJ_Text_Lab': 'Dois sinais na neblina! Fale com o cientista no 2F do CENTRO ESPACIAL de MOSSDEEP.',
+    'BeaconFog_Text_Start': 'Pedir dois sinais de luz ao AMPHAROS para guiar o navio?',
+    'BeaconFog_Text_Landed': 'A luz de AMPHAROS guiou nosso navio até o porto!\\pO capitão deixou isto para você.',
+    'BeaconFog_Text_Full': 'Abra espaço para um MAX ELIXIR e volte aqui.',
+    'HoennSafari_Text_Feed': 'Isca no comedouro!\\pNesta área, a taxa de encontros\\nna grama dobra por 100 passos.',
+    'HoennSafari_Text_Bike': 'Nos trilhos e na subida,\\nvocê usa uma bici emprestada.\\pUse ROCK SMASH nas pedras\\nao norte para achar POKéMON.',
     'CoastDJ_Text_Request': 'A frota de SLATEPORT está salva! Vamos divulgar o sinal?\\pFale com o cientista no 2F do CENTRO ESPACIAL de MOSSDEEP.',
     'CoastDJ_Text_Test': 'Estamos no ar! Dois sinais indicam passagem segura?',
     'CoastDJ_Text_Wrong': 'Espere! Três sinais indicam recife. Vamos tentar de novo.',

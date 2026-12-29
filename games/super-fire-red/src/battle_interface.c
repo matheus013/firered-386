@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "localization.h"
 #include "battle_anim.h"
 #include "battle_interface.h"
 #include "battle_message.h"
@@ -1759,7 +1760,7 @@ static void UpdateLeftNoOfBallsTextOnHealthbox(u8 healthboxSpriteId)
     u32 windowId, spriteTileNum;
     u8 *windowTileData;
 
-    txtPtr = StringCopy(text, gText_HighlightRed_Left);
+    txtPtr = StringCopy(text, L10n_GetText(gText_HighlightRed_Left));
     ConvertIntToDecimalStringN(txtPtr, gNumSafariBalls, STR_CONV_MODE_LEFT_ALIGN, 2);
 
     windowTileData = AddTextPrinterAndCreateWindowOnHealthbox(text, 47 - GetStringWidth(FONT_SMALL, text, 0), 3, &windowId);
