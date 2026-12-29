@@ -1,4 +1,4 @@
-"""Isolated real Route 121 wild battles, after injecting the eligible land species."""
+"""Isolated real regional contract battles, after injecting the eligible land species."""
 import argparse
 from pathlib import Path
 from unittest.mock import patch
@@ -16,10 +16,12 @@ START = """
         if (sCoastFrames == 60 && field)
         {
             u8 area = GetCurrentRegionMapSectionId();
+            if (gPilotCase > 4) FlagSet(FLAG_CONTRACT_KANTO);
+            else if (gPilotCase > 2) FlagSet(FLAG_CONTRACT_JOHTO);
             Nuzlocke_ChooseMode(GAME_MODE_HARDCORE);
             Nuzlocke_Start();
             gSaveBlock2Ptr->challenge.encounters[area / 8] |= 1 << (area % 8);
-            VarSet(VAR_ROUTE121_CONTRACT, gPilotCase == 1 ? CONTRACT_ALPHA : CONTRACT_RAID);
+            VarSet(VAR_ROUTE121_CONTRACT, gPilotCase % 2 ? CONTRACT_ALPHA : CONTRACT_RAID);
             ZeroEnemyPartyMons();
             CreateMon(&gEnemyParty[0], SPECIES_POOCHYENA, 26, 12, FALSE, 0, OT_ID_PLAYER_ID, 0);
             StartLandWildBattle();
@@ -32,7 +34,7 @@ START = """
 CHECK = """
             gPilotResult[16] = VarGet(VAR_ROUTE121_CONTRACT);
             if (gPilotResult[12] != B_OUTCOME_WON || !gPilotResult[15]
-                || gPilotResult[16] != (gPilotCase == 1 ? CONTRACT_ALPHA_DONE : CONTRACT_RAID_DONE))
+                || gPilotResult[16] != (gPilotCase % 2 ? CONTRACT_ALPHA_DONE : CONTRACT_RAID_DONE))
                 gPilotResult[7] = 17;
 """
 INCLUDES = """
@@ -46,23 +48,40 @@ INCLUDES = """
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
+    parser.add_argument('--capture', action='store_true')
     args = parser.parse_args()
     build = args.build.resolve()
     if build == driver.GAME or not (build/'pokefirered.elf').exists() or driver.ACTIVE:
         parser.error('Use a disposable compiled build')
     out = build / 'contracts82battle'
     out.mkdir(exist_ok=True)
+    start, check = START, CHECK
     hook = INCLUDES + driver.HOOK
+    if args.capture:
+        hook = '#include "item.h"\n#include "constants/items.h"\n' + hook
+        start = start[:start.index("            u8 area")] + start[start.index("            if (gPilotCase >"):]
+        start = start[:start.index("            Nuzlocke_")] + "            AddBagItem(ITEM_MASTER_BALL, 1);\n" + start[start.index("            VarSet"):]
+        check = check.replace("B_OUTCOME_WON", "B_OUTCOME_CAUGHT")
+        controller = build / 'src/battle_controller_player.c'
+        player = '#include "constants/items.h"\n' + controller.read_text()
+        for name, body in [('Action', 'BtlController_EmitTwoReturnValues(1,B_ACTION_USE_ITEM,0);'),
+                           ('Item', 'gSpecialVar_ItemId = ITEM_MASTER_BALL; BtlController_EmitOneReturnValue(1,ITEM_MASTER_BALL);')]:
+            anchor = 'static void PlayerHandleChoose' + name + '(void)\n{'
+            pos = player.index(anchor) + len(anchor)
+            player = player[:pos] + '\n    ' + body + '\n    PlayerBufferExecCompleted();' + player[player.index('\n}', pos):]
+        controller.write_text(player)
     action = BATTLE.replace('gPilotResult[8] = 1;', """
         gPilotResult[8] = 1;
         if (!Nuzlocke_CanCatch() && Nuzlocke_IsActive() &&
-            gAlphaEncounter == (gPilotCase == 1 ? ALPHA_SOLO : ALPHA_RAID))
+            gAlphaEncounter == (gPilotCase % 2 ? ALPHA_SOLO : ALPHA_RAID))
             gPilotResult[15] = 1;
     """)
+    if args.capture:
+        action = action.replace("!Nuzlocke_CanCatch() && Nuzlocke_IsActive() &&", "")
     for anchor, code in [
         ('    if (gMain.callback1 != CB1_Overworld) return;', action),
-        ('    if (arrived && field && surf == step->surfing)', START),
-        ('            gPilotResult[0] = sCoastIndex;', CHECK),
+        ('    if (arrived && field && surf == step->surfing)', start),
+        ('            gPilotResult[0] = sCoastIndex;', check),
     ]:
         hook = driver.replace_once(hook, anchor, code + anchor)
     setup = driver.replace_once(driver.SETUP, '    WarpIntoMap();', """
@@ -72,7 +91,8 @@ def main():
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
 """)
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
-        run_paths(build, out, [[DESK], [DESK]])
+        run_paths(build, out, [[location] for location in
+                  (DESK, ('MAP_JOHTO_ROUTE29', 10, 9), ('MAP_ROUTE1', 9, 10)) for _ in range(2)])
 
 
 if __name__ == '__main__':

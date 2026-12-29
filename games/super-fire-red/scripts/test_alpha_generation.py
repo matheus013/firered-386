@@ -68,7 +68,7 @@ static u8 CheckEncounter(u16 roll, u8 mode, u8 stars)
     {
         if (sAllowedLegends[i] == species)
         {
-            gPilotResult[16+i] = TRUE;
+            gPilotResult[16+i] |= 1 << gPilotResult[10];
             return 0;
         }
     }
@@ -83,6 +83,10 @@ static u8 CheckEncounter(u16 roll, u8 mode, u8 stars)
 
 static void RunGenerationCases(void)
 {
+    static const u16 maps[] = {
+        MAP_ROUTE1, MAP_SEAFOAM_ISLANDS_1F, MAP_CERULEAN_CAVE_1F, MAP_JOHTO_ROUTE29,
+        MAP_JOHTO_ROUTE43, MAP_HOENN_ROUTE101, MAP_HOENN_RUSTURF_TUNNEL, MAP_HOENN_ROUTE119
+    };
     u16 i;
     GameSettings_ChooseRandomizer(gPilotCase == 2);
     if (GameSettings_IsRandomizer() != (gPilotCase == 2))
@@ -104,7 +108,18 @@ static void RunGenerationCases(void)
     CHECK(1, 3, 1);
     FlagSet(FLAG_BADGE05_GET);
     CHECK(1, 3, 2);
+    FlagClear(FLAG_BADGE03_GET);
     FlagSet(FLAG_BADGE06_GET);
+    CHECK(1, 3, 2);
+    FlagClear(FLAG_BADGE04_GET);
+    FlagClear(FLAG_BADGE05_GET);
+    CHECK(4, 2, 0);
+    FlagClear(FLAG_BADGE02_GET);
+    CHECK(0, 3, 1);
+    FlagSet(FLAG_BADGE02_GET);
+    FlagSet(FLAG_BADGE03_GET);
+    FlagSet(FLAG_BADGE04_GET);
+    FlagSet(FLAG_BADGE05_GET);
     FlagSet(FLAG_BADGE07_GET);
     FlagSet(FLAG_BADGE08_GET);
     CHECK(0, 3, 2);
@@ -112,6 +127,10 @@ static void RunGenerationCases(void)
     CHECK(1, 3, 3);
     for (i = 0; i < 512; i++)
     {
+        u16 map = maps[i % ARRAY_COUNT(maps)];
+        gPilotResult[10] = i % ARRAY_COUNT(maps);
+        gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(map);
+        gSaveBlock1Ptr->location.mapNum = MAP_NUM(map);
         gPilotResult[0] = CheckEncounter(0, 4, 3);
         if (gPilotResult[0]) return;
     }
@@ -187,9 +206,9 @@ def main():
     assert [case for case, _ in results] == ['1', '2'], results
     for case, raw in results:
         row = bytes.fromhex(raw)
-        assert row[0] == 0 and row[1] == 11 and row[8:10] == bytes([1, 1]), (case, list(row[:10]))
-        assert row[16:33] == bytes([1]) * 17, (case, list(row[16:33]))
-        print(f'PASS randomizer={int(case)-1}: 11 boundary cases, 512 legendary raids, all 17 seen, Hardcore leader and duplicates')
+        assert row[0] == 0 and row[1] == 14 and row[8:10] == bytes([1, 1]), (case, list(row[:10]))
+        assert row[16:33] == bytes([6, 3, 1, 4, 8, 8, 16, 16, 8, 64, 64, 64, 160, 32, 128, 64, 32]), (case, list(row[16:33]))
+        print(f'PASS randomizer={int(case)-1}: 14 boundary cases, 512 legendary raids, all 17 in expected habitats, Hardcore leader and duplicates')
 
 
 if __name__ == '__main__':

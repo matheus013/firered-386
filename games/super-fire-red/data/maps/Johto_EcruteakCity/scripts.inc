@@ -24,6 +24,11 @@ Johto_EcruteakCity_EventScript_Object4::
 	end
 
 Johto_EcruteakCity_EventScript_Object5::
+	goto_if_ge VAR_0x40F8, 3, Ecruteak_FisherHome
+	msgbox Ecruteak_FisherWaiting, MSGBOX_NPC
+	end
+
+Ecruteak_FisherHome::
 	msgbox Johto_EcruteakCity_Text_Fisher_JasmineReturned, MSGBOX_NPC
 	end
 
@@ -136,3 +141,6 @@ Johto_EcruteakCity_Text_Sign::
 	.string "Ecruteak City\n"
 	.string "A historical city\p"
 	.string "where the past meets the present$"
+
+Ecruteak_FisherWaiting::
+	.string "No night fishing for me until\nthe OLIVINE light shines again.$"

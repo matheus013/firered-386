@@ -47,18 +47,18 @@ RaidOffer_Cancel:
 	end
 
 RaidOffer_Text_EN1:
-	.string "RAID 1 - ALPHA\nJoin the battle?$"
+	.string "RAID 1 - {STR_VAR_1}\nALPHA Lv. {STR_VAR_2}. Join?$"
 RaidOffer_Text_EN2:
-	.string "RAID 2 - ALPHA\nJoin the battle?$"
+	.string "RAID 2 - {STR_VAR_1}\nALPHA Lv. {STR_VAR_2}. Join?$"
 RaidOffer_Text_EN3:
-	.string "RAID 3 - ALPHA\nJoin the battle?$"
+	.string "RAID 3 - {STR_VAR_1}\nALPHA Lv. {STR_VAR_2}. Join?$"
 RaidOffer_Text_EN4:
-	.string "LEGENDARY RAID - Lv. 85\nJoin the battle?$"
+	.string "LEGENDARY RAID - {STR_VAR_3}\n{STR_VAR_1} Lv. {STR_VAR_2}. Join?$"
 RaidOffer_Text_PT1:
-	.string "RAID 1 - ALPHA\nEntrar na batalha?$"
+	.string "RAID 1 - {STR_VAR_1}\nALPHA Nv. {STR_VAR_2}. Entrar?$"
 RaidOffer_Text_PT2:
-	.string "RAID 2 - ALPHA\nEntrar na batalha?$"
+	.string "RAID 2 - {STR_VAR_1}\nALPHA Nv. {STR_VAR_2}. Entrar?$"
 RaidOffer_Text_PT3:
-	.string "RAID 3 - ALPHA\nEntrar na batalha?$"
+	.string "RAID 3 - {STR_VAR_1}\nALPHA Nv. {STR_VAR_2}. Entrar?$"
 RaidOffer_Text_PT4:
-	.string "RAID LENDÁRIA - Nv. 85\nEntrar na batalha?$"
+	.string "RAID LENDÁRIA - {STR_VAR_3}\n{STR_VAR_1} Nv. {STR_VAR_2}. Entrar?$"

@@ -10,7 +10,7 @@ from test_victory_road import run_paths
 # Route 121 resident at (29,14), facing north from the tile below.
 DESK = ('MAP_HOENN_ROUTE121', 29, 15)
 # Alpha, raid, decline, cancel, prize, reload, raid prize, keep, locked, repeat.
-INITIAL = (0, 0, 0, 1, 3, 0, 4, 2, 0, 0)
+INITIAL = (0, 0, 0, 1, 3, 0, 4, 2, 0, 0, 3, 4, 0, 0, 3, 4)
 TALK = """
     if (sCoastFrames == 1 && !field)
     {
@@ -25,6 +25,7 @@ TALK = """
         if (sCoastFrames == 210) gPilotShot = 20;
         if (sCoastFrames == 230)
             gPilotKeys = (gPilotCase == 2 || gPilotCase == 3 || gPilotCase == 6 || gPilotCase == 8) ? B_BUTTON : A_BUTTON;
+        if (sCoastFrames == 376) gPilotShot = 22;
         if (sCoastFrames == 390)
             gPilotKeys = (gPilotCase == 3 || gPilotCase == 6) ? B_BUTTON : A_BUTTON;
         if (sCoastFrames == 550) gPilotShot = 21;
@@ -36,17 +37,27 @@ PREP = """
     {
         static const u8 initial[] = {STATES};
         VarSet(VAR_ROUTE121_CONTRACT, initial[gPilotCase-1]);
+        if (gPilotCase == 11 || gPilotCase == 13) FlagSet(FLAG_CONTRACT_JOHTO);
+        if (gPilotCase == 12 || gPilotCase == 14) FlagSet(FLAG_CONTRACT_KANTO);
+        if (gPilotCase >= 15)
+        {
+            u16 i;
+            for (i = 0; i < BAG_ITEMS_COUNT; i++)
+                gSaveBlock1Ptr->bagPocket_Items[i].itemId = ITEM_POTION;
+        }
         if (gPilotCase != 9) FlagSet(FLAG_SYS_GAME_CLEAR);
         gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
     }
 """.replace("STATES", ",".join(map(str, INITIAL)))
 CHECK = """
-            static const u8 expected[] = {1,2,0,0,0,0,0,2,0,1};
+            static const u8 expected[] = {1,2,0,0,0,0,0,2,0,1,0,0,1,1,3,4};
             gPilotResult[8] = VarGet(VAR_ROUTE121_CONTRACT);
             gPilotResult[9] = BagGetQuantityByItemId(ITEM_SUPER_POTION);
             if (gPilotResult[8] != expected[gPilotCase-1] ||
-                gPilotResult[9] != ((gPilotCase == 5 || gPilotCase == 6) ? 1 : 0) ||
-                BagGetQuantityByItemId(ITEM_HYPER_POTION) != (gPilotCase == 7))
+                gPilotResult[9] != ((gPilotCase == 5 || gPilotCase == 6 || gPilotCase == 11) ? 1 : 0) ||
+                BagGetQuantityByItemId(ITEM_HYPER_POTION) != (gPilotCase == 7 || gPilotCase == 12) ||
+                FlagGet(FLAG_CONTRACT_JOHTO) != (gPilotCase == 5 || gPilotCase == 6 || gPilotCase == 7 || gPilotCase == 13) ||
+                FlagGet(FLAG_CONTRACT_KANTO) != (gPilotCase == 11 || gPilotCase == 14))
                 gPilotResult[7] = 15;
             if (gPilotCase == 5)
             {

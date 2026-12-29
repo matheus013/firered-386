@@ -132,3 +132,66 @@ DevonPair_Text_Done::
 
 DevonPair_Text_After::
 	.string "The sensors recorded all three\nsteps. Perfect teamwork!$"
+
+Effort_Fallarbor::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, AreLeadMonEVsMaxedOut
+	goto_if_ne VAR_RESULT, TRUE, Hoenn_RustboroCity_DevonCorp_2F_Effort_EVsLow
+	msgbox Effort_FallarborText, MSGBOX_DEFAULT
+	goto Effort_RibbonDesk
+
+Effort_FallarborText::
+	.string "Ash and all, 510 EVs!$"
+
+Effort_Slateport::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, AreLeadMonEVsMaxedOut
+	goto_if_ne VAR_RESULT, TRUE, Hoenn_RustboroCity_DevonCorp_2F_Effort_EVsLow
+	msgbox Effort_SlateportText, MSGBOX_DEFAULT
+	goto Effort_RibbonDesk
+
+Effort_SlateportText::
+	.string "510 EVs! Next port, RUSTBORO.$"
+
+Effort_Verdanturf::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, AreLeadMonEVsMaxedOut
+	goto_if_ne VAR_RESULT, TRUE, Hoenn_RustboroCity_DevonCorp_2F_Effort_EVsLow
+	msgbox Effort_VerdanturfText, MSGBOX_DEFAULT
+	goto Effort_RibbonDesk
+
+Effort_VerdanturfText::
+	.string "That fresh air paid off! 510 EVs!$"
+
+Effort_Sootopolis::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, AreLeadMonEVsMaxedOut
+	goto_if_ne VAR_RESULT, TRUE, Hoenn_RustboroCity_DevonCorp_2F_Effort_EVsLow
+	msgbox Effort_SootopolisText, MSGBOX_DEFAULT
+	goto Effort_RibbonDesk
+
+Effort_SootopolisText::
+	.string "Mystery solved! 510 EVs!$"
+
+Effort_Ecruteak::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, AreLeadMonEVsMaxedOut
+	goto_if_ne VAR_RESULT, TRUE, Hoenn_RustboroCity_DevonCorp_2F_Effort_EVsLow
+	msgbox Effort_EcruteakText, MSGBOX_DEFAULT
+	goto Effort_RibbonDesk
+
+Effort_EcruteakText::
+	.string "Tower training paid off! 510 EVs!$"
+
+Effort_RibbonDesk::
+	msgbox Effort_RibbonDeskText, MSGBOX_DEFAULT
+	release
+	end
+
+Effort_RibbonDeskText::
+	.string "For the ribbon, go to DEVON\nin RUSTBORO CITY, 3F.$"

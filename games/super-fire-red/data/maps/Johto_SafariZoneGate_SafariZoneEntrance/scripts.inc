@@ -6,4 +6,4 @@ SafariTrail::
 	end
 
 SafariTrail_Text::
-	.string "Field journal: draw a map of\peach habitat. Circle the spots\nwhere you find new tracks.$"
+	.string "Free entry! Six habitats share\n30 SAFARI BALLS and 600 steps.\pPress START to check your\nsteps or retire early.$"

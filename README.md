@@ -6,7 +6,7 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 
 **Comece um novo jogo.** A v0.6.0 é a última publicação da série anterior. A tabela acompanha o desenvolvimento na `main`.
 
-## Andamento por módulo · etapa 104
+## Andamento por módulo · etapa 105
 
 [Progresso por área](docs/STATUS.md)
 
@@ -18,7 +18,9 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 | [Kanto e Sevii](docs/KANTO.md) | 8 ginásios, Liga, rede de Celio, 4 meios de viagem e catálogo de 21 lendários | Conferir na mesma partida |
 | História | 4 etapas de Johto, 19 de Hoenn e [epílogo em Goldenrod](docs/REGIONAL_EVENTS.md) | [TV de Pallet e dois finais](docs/REGIONAL_EVENTS.md). Falta validar as três campanhas no mesmo save |
 | Eventos regionais | [100/100 mapas novos com interações](docs/REGIONAL_EVENTS.md), quatro investigações e um recado no Mt. Silver | Percurso integral no mesmo save |
-| Pós-jogo | Puzzle da Devon, boletins, contratos de Alphas e raids | Completar os ciclos após a campanha |
+| [Interface e tradução](docs/ETAPA_105.md) | 4.814 campos medidos e 10.658 entradas no catálogo | Revisar textos e telas em contexto |
+| [Safari e encontros](docs/ETAPA_105.md) | 18 saídas, 8 grupos de raids lendárias e 17 espécies | Capturas durante a campanha |
+| Pós-jogo | Puzzle da Devon, boletins e contratos em três regiões | Completar os ciclos após a campanha |
 | [Ginásios e Liga](docs/ETAPA_103.md) | 24 ginásios auditados, 16 líderes e 5 batalhas da Liga de Hoenn testados | Percurso contínuo e balanceamento |
 | Acompanhantes | [Pacote local](docs/MERRP.md) com 386/386 espécies em 32×32 (100%) | [416 folhas, terrenos e clima](docs/ETAPA_104.md). Revisar outros percursos durante a campanha |
 | GBA | Inicialização validada por 900 quadros | Campanhas Normal e Hardcore completas |

@@ -1358,6 +1358,8 @@ KantoSightings_Cave:
     msgbox KantoSightings_Mewtwo, MSGBOX_DEFAULT
 KantoSightings_Islands:
     msgbox KantoSightings_Diary, MSGBOX_DEFAULT
+    goto_if_unset FLAG_SYS_GAME_CLEAR, EventScript_Return
+    msgbox KantoSightings_Raids, MSGBOX_DEFAULT
     return
 
 KantoRoutes_Ask::
@@ -1395,3 +1397,6 @@ KantoSightings_Mewtwo::
 
 KantoSightings_Diary::
     .string "A diary on CINNABAR points to\nSLATEPORT.\pFor news from space, ask at\nMOSSDEEP SPACE CENTER.$"
+
+KantoSightings_Raids::
+    .string "Legendary raids vary by land!\nTry SEAFOAM for ARTICUNO.\pLook for LUGIA on ROUTE 43\nand KYOGRE on ROUTE 119.\pThe REGIS favor the rocks\nof RUSTURF TUNNEL.$"

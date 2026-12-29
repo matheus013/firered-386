@@ -20,12 +20,18 @@ Route121Contract_OfferRaid:
 	goto_if_ne VAR_RESULT, YES, Route121Contract_End
 	setvar VAR_ROUTE121_CONTRACT, CONTRACT_RAID
 Route121Contract_Start:
+	goto_if_set FLAG_CONTRACT_JOHTO, Route121Contract_StartJOHTO
+	goto_if_set FLAG_CONTRACT_KANTO, Route121Contract_StartKANTO
 	msgbox Route121Contract_Text_Start, MSGBOX_DEFAULT
 	goto Route121Contract_End
 Route121Contract_ActiveAlpha:
+	goto_if_set FLAG_CONTRACT_JOHTO, Route121Contract_ActiveAlphaJOHTO
+	goto_if_set FLAG_CONTRACT_KANTO, Route121Contract_ActiveAlphaKANTO
 	msgbox Route121Contract_Text_StopAlpha, MSGBOX_YESNO
 	goto Route121Contract_Cancel
 Route121Contract_ActiveRaid:
+	goto_if_set FLAG_CONTRACT_JOHTO, Route121Contract_ActiveRaidJOHTO
+	goto_if_set FLAG_CONTRACT_KANTO, Route121Contract_ActiveRaidKANTO
 	msgbox Route121Contract_Text_StopRaid, MSGBOX_YESNO
 Route121Contract_Cancel:
 	goto_if_ne VAR_RESULT, YES, Route121Contract_End
@@ -36,12 +42,14 @@ Route121Contract_AlphaReward:
 	additem ITEM_SUPER_POTION
 	goto_if_eq VAR_RESULT, FALSE, Route121Contract_Full
 	setvar VAR_ROUTE121_CONTRACT, CONTRACT_IDLE
+	call Route121Contract_Advance
 	msgbox Route121Contract_Text_AlphaReward, MSGBOX_DEFAULT
 	goto Route121Contract_End
 Route121Contract_RaidReward:
 	additem ITEM_HYPER_POTION
 	goto_if_eq VAR_RESULT, FALSE, Route121Contract_Full
 	setvar VAR_ROUTE121_CONTRACT, CONTRACT_IDLE
+	call Route121Contract_Advance
 	msgbox Route121Contract_Text_RaidReward, MSGBOX_DEFAULT
 	goto Route121Contract_End
 Route121Contract_Full:
@@ -352,3 +360,53 @@ Hoenn_Route121_Text_MtPyrePierSign::
 Hoenn_Route121_Text_SafariZoneSign::
 	.string "“Filled with rare POKéMON!”\n"
 	.string "SAFARI ZONE$"
+
+@ Only a successful payout advances the itinerary. Cancellation keeps the destination.
+Route121Contract_Advance:
+	goto_if_set FLAG_CONTRACT_JOHTO, Route121Contract_NextKanto
+	goto_if_set FLAG_CONTRACT_KANTO, Route121Contract_NextHoenn
+	setflag FLAG_CONTRACT_JOHTO
+	return
+Route121Contract_NextKanto:
+	clearflag FLAG_CONTRACT_JOHTO
+	setflag FLAG_CONTRACT_KANTO
+	return
+Route121Contract_NextHoenn:
+	clearflag FLAG_CONTRACT_KANTO
+	return
+
+Route121Contract_StartJOHTO:
+	msgbox Route121Contract_StartJOHTO_Text, MSGBOX_DEFAULT
+	goto Route121Contract_End
+Route121Contract_StartJOHTO_Text::
+	.string "Search ROUTE 29 in JOHTO.\nCheck the grass by NEW BARK.\pWin or catch the target.\nReport back on ROUTE 121.$"
+
+Route121Contract_ActiveAlphaJOHTO:
+	msgbox Route121Contract_ActiveAlphaJOHTO_Text, MSGBOX_YESNO
+	goto Route121Contract_Cancel
+Route121Contract_ActiveAlphaJOHTO_Text::
+	.string "Cancel the ALPHA contract\non ROUTE 29 in JOHTO?$"
+
+Route121Contract_ActiveRaidJOHTO:
+	msgbox Route121Contract_ActiveRaidJOHTO_Text, MSGBOX_YESNO
+	goto Route121Contract_Cancel
+Route121Contract_ActiveRaidJOHTO_Text::
+	.string "Cancel the RAID contract\non ROUTE 29 in JOHTO?$"
+
+Route121Contract_StartKANTO:
+	msgbox Route121Contract_StartKANTO_Text, MSGBOX_DEFAULT
+	goto Route121Contract_End
+Route121Contract_StartKANTO_Text::
+	.string "Search ROUTE 1 in KANTO.\nCheck the grass by PALLET.\pWin or catch the target.\nReport back on ROUTE 121.$"
+
+Route121Contract_ActiveAlphaKANTO:
+	msgbox Route121Contract_ActiveAlphaKANTO_Text, MSGBOX_YESNO
+	goto Route121Contract_Cancel
+Route121Contract_ActiveAlphaKANTO_Text::
+	.string "Cancel the ALPHA contract\non ROUTE 1 in KANTO?$"
+
+Route121Contract_ActiveRaidKANTO:
+	msgbox Route121Contract_ActiveRaidKANTO_Text, MSGBOX_YESNO
+	goto Route121Contract_Cancel
+Route121Contract_ActiveRaidKANTO_Text::
+	.string "Cancel the RAID contract\non ROUTE 1 in KANTO?$"

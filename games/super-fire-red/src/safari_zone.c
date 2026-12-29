@@ -106,7 +106,9 @@ bool8 SafariZoneTakeStep(void)
     if (sFeederSteps)
         sFeederSteps--;
     UpdateSafariBike();
-    gSafariZoneStepCounter--;
+    // A pending exit must never roll zero back to 65535 steps.
+    if (gSafariZoneStepCounter != 0)
+        gSafariZoneStepCounter--;
     if (gSafariZoneStepCounter == 0)
     {
         ScriptContext_SetupScript(SafariZone_EventScript_TimesUp);
@@ -126,14 +128,14 @@ void CB2_EndSafariBattle(void)
     {
         SetMainCallback2(CB2_ReturnToField);
     }
-    else if (gBattleOutcome == B_OUTCOME_NO_SAFARI_BALLS)
+    else if (gBattleOutcome != B_OUTCOME_CAUGHT)
     {
         RunScriptImmediately(SafariZone_EventScript_OutOfBallsMidBattle);
         WarpIntoMap();
         gFieldCallback = FieldCB_SafariZoneRanOutOfBalls;
         SetMainCallback2(CB2_LoadMap);
     }
-    else if (gBattleOutcome == B_OUTCOME_CAUGHT)
+    else
     {
         ScriptContext_SetupScript(SafariZone_EventScript_OutOfBalls);
         ScriptContext_Stop();

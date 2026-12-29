@@ -232,12 +232,61 @@ static bool8 UnlockedTanobyOrAreNotInTanoby(void)
 EWRAM_DATA u8 gAlphaEncounter = ALPHA_NONE;
 EWRAM_DATA u8 gAlphaStars = 0;
 
-static const u16 sRaidLegends[] = {
-    SPECIES_ARTICUNO, SPECIES_ZAPDOS, SPECIES_MOLTRES, SPECIES_MEWTWO,
-    SPECIES_RAIKOU, SPECIES_ENTEI, SPECIES_SUICUNE, SPECIES_LUGIA, SPECIES_HO_OH,
-    SPECIES_REGIROCK, SPECIES_REGICE, SPECIES_REGISTEEL, SPECIES_LATIAS,
-    SPECIES_LATIOS, SPECIES_KYOGRE, SPECIES_GROUDON, SPECIES_RAYQUAZA
-};
+// A habitat can only draw from its own nonempty pool. Keep this separate
+// from fixed story encounters, including their capture and respawn flags.
+#define RAID_DRAW(pool) ((pool)[Random() % ARRAY_COUNT(pool)])
+
+static u16 ChooseRaidLegend(void)
+{
+    static const u16 kantoBirds[] = {SPECIES_ZAPDOS, SPECIES_MOLTRES};
+    static const u16 kantoIce[] = {SPECIES_ARTICUNO, SPECIES_ZAPDOS};
+    static const u16 kantoCave[] = {SPECIES_MEWTWO, SPECIES_ARTICUNO};
+    static const u16 johtoPlains[] = {SPECIES_RAIKOU, SPECIES_ENTEI, SPECIES_HO_OH};
+    static const u16 johtoWater[] = {SPECIES_SUICUNE, SPECIES_LUGIA};
+    static const u16 hoennSky[] = {SPECIES_LATIAS, SPECIES_LATIOS, SPECIES_RAYQUAZA};
+    static const u16 hoennStone[] = {SPECIES_REGIROCK, SPECIES_REGICE, SPECIES_REGISTEEL, SPECIES_GROUDON};
+    static const u16 hoennRain[] = {SPECIES_KYOGRE, SPECIES_LATIAS};
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+    u8 number = gSaveBlock1Ptr->location.mapNum;
+
+    switch ((group << 8) | number)
+    {
+    case MAP_SEAFOAM_ISLANDS_1F:
+    case MAP_SEAFOAM_ISLANDS_B1F:
+    case MAP_SEAFOAM_ISLANDS_B2F:
+    case MAP_SEAFOAM_ISLANDS_B3F:
+    case MAP_SEAFOAM_ISLANDS_B4F:
+        return RAID_DRAW(kantoIce);
+    case MAP_CERULEAN_CAVE_1F:
+    case MAP_CERULEAN_CAVE_2F:
+    case MAP_CERULEAN_CAVE_B1F:
+        return RAID_DRAW(kantoCave);
+    case MAP_JOHTO_TOHJO_FALLS_CAVERN:
+    case MAP_JOHTO_ICE_PATH_1F:
+    case MAP_JOHTO_ROUTE39:
+    case MAP_JOHTO_ROUTE42:
+    case MAP_JOHTO_ROUTE43:
+        return RAID_DRAW(johtoWater);
+    case MAP_HOENN_RUSTURF_TUNNEL:
+    case MAP_HOENN_ROUTE111:
+    case MAP_HOENN_ROUTE112:
+    case MAP_HOENN_ROUTE113:
+        return RAID_DRAW(hoennStone);
+    case MAP_HOENN_ROUTE118:
+    case MAP_HOENN_ROUTE119:
+    case MAP_HOENN_ROUTE120:
+    case MAP_HOENN_ROUTE123:
+        return RAID_DRAW(hoennRain);
+    }
+
+    if (group == MAP_GROUP(MAP_JOHTO_ROUTE29))
+        return RAID_DRAW(johtoPlains);
+    if (group == MAP_GROUP(MAP_HOENN_ROUTE101))
+        return RAID_DRAW(hoennSky);
+    return RAID_DRAW(kantoBirds);
+}
+
+#undef RAID_DRAW
 
 static void CreateHordeGuard(struct Pokemon *mon, u16 species, u8 level)
 {
@@ -250,7 +299,7 @@ static void CreateHordeGuard(struct Pokemon *mon, u16 species, u8 level)
 
 void AlphaPrepareEncounter(u16 roll)
 {
-    u8 badges = 0;
+    u8 badges = 0, i;
     u8 level;
     u16 species;
     bool8 cleared = FlagGet(FLAG_SYS_GAME_CLEAR);
@@ -259,8 +308,10 @@ void AlphaPrepareEncounter(u16 roll)
     gAlphaStars = 0;
     if (roll >= 28)
         return;
-    while (badges < 8 && FlagGet(FLAG_BADGE01_GET + badges))
-        badges++;
+    // Kanto gyms may be cleared out of order.
+    for (i = 0; i < NUM_BADGES; i++)
+        if (FlagGet(FLAG_BADGE01_GET + i))
+            badges++;
     if (!cleared && badges < 2)
         return;
 
@@ -276,7 +327,7 @@ void AlphaPrepareEncounter(u16 roll)
         if (cleared && roll == 0)
         {
             // Select after randomization. Never remap a legendary into a regular species.
-            species = sRaidLegends[Random() % ARRAY_COUNT(sRaidLegends)];
+            species = ChooseRaidLegend();
             CreateMon(&gEnemyParty[0], species, 85, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
             gAlphaEncounter = ALPHA_LEGENDARY_RAID;
         }

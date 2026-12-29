@@ -1,5 +1,6 @@
 #include "global.h"
 #include "alpha.h"
+#include "data.h"
 #include "game_settings.h"
 
 extern const u8 EventScript_RaidOffer[];
@@ -251,9 +252,12 @@ void StartWildBattle(void)
 
 static u16 Route121Contract(void)
 {
-    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_HOENN_ROUTE121)
-        || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_HOENN_ROUTE121)
-        || !FlagGet(FLAG_SYS_GAME_CLEAR))
+    u16 target = FlagGet(FLAG_CONTRACT_JOHTO) ? MAP_JOHTO_ROUTE29
+        : FlagGet(FLAG_CONTRACT_KANTO) ? MAP_ROUTE1 : MAP_HOENN_ROUTE121;
+
+    if (!FlagGet(FLAG_SYS_GAME_CLEAR)
+        || gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(target)
+        || gSaveBlock1Ptr->location.mapNum != MAP_NUM(target))
         return CONTRACT_IDLE;
     return VarGet(VAR_ROUTE121_CONTRACT);
 }
@@ -270,6 +274,10 @@ static void PrepareLandEncounter(void)
         AlphaPrepareEncounter(Random() & 511);
 }
 
+static const u8 sRaidJohto[] = _("JOHTO");
+static const u8 sRaidHoenn[] = _("HOENN");
+static const u8 sRaidKanto[] = _("KANTO");
+
 void StartLandWildBattle(void)
 {
     if (!GetSafariZoneFlag()
@@ -279,6 +287,10 @@ void StartLandWildBattle(void)
     {
         gSpecialVar_0x8004 = gAlphaEncounter == ALPHA_LEGENDARY_RAID ? 4 : gAlphaStars;
         gSpecialVar_0x8005 = GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR;
+        StringCopy(gStringVar1, gSpeciesNames[GetMonData(gEnemyParty, MON_DATA_SPECIES)]);
+        ConvertIntToDecimalStringN(gStringVar2, GetMonData(gEnemyParty, MON_DATA_LEVEL), STR_CONV_MODE_LEFT_ALIGN, 3);
+        StringCopy(gStringVar3, gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_ROUTE29)
+            ? sRaidJohto : gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_ROUTE101) ? sRaidHoenn : sRaidKanto);
         ScriptContext_SetupScript(EventScript_RaidOffer);
         return;
     }

@@ -634,6 +634,22 @@ static const u8 *const sEggHatchTimeTexts[] = {
     gText_PokeSum_EggHatch_AlmostReady
 };
 
+static const u8 sHatchPt[][64] = {
+    _("Ainda vai demorar\npara o OVO\nchocar."),
+    _("O que será?\nAinda falta\num tempo."),
+    _("Está se mexendo.\nLogo vai\nchocar!"),
+    _("Faz barulho!\nJá vai chocar!")
+};
+static const u8 sOriginPt[][80] = {
+    _("O casal da CRECHE encontrou\neste OVO."),
+    _("OVO recebido em uma troca."),
+    _("Um viajante entregou este OVO."),
+    _("OVO recebido em uma troca."),
+    _("OVO recebido em um lugar especial."),
+    _("Uma senhora no SPA entregou\neste OVO."),
+    _("OVO recebido em uma troca.")
+};
+
 static const u8 *const sEggOriginTexts[] = {
     gText_PokeSum_EggOrigin_DayCare,      
     gText_PokeSum_EggOrigin_Trade,
@@ -797,11 +813,11 @@ static const struct WindowTemplate sWindowTemplates_Info[] =
     [POKESUM_WIN_INFO_5 - 3] = {
         .bg = 0,
         .tilemapLeft = 0,
-        .tilemapTop = 0,
-        .width = 0,
-        .height = 0,
-        .paletteNum = 0,
-        .baseBlock = 0x0000
+        .tilemapTop = 12,
+        .width = 10,
+        .height = 2,
+        .paletteNum = 6,
+        .baseBlock = 0x015d
     },
     [POKESUM_WIN_INFO_6 - 3] = {
         .bg = 0,
@@ -2475,9 +2491,40 @@ static void PokeSum_PrintRightPaneText(void)
     PutWindowTilemap(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE]);
 }
 
+// The English captions are baked into the page background.
+static void PrintInfoLabelsPt(void)
+{
+    static const u8 labels[][8] = {_("N."), _("NOME"), _("TIPO"), _("TREIN."), _("ID"), _("ITEM")};
+    static const u8 colors[] = {10, 14, 10};
+    u8 win = sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE];
+    u8 i;
+    static const u8 heading[] = _("HISTÓRICO");
+    u8 memo = sMonSummaryScreen->windowIds[POKESUM_WIN_INFO_5];
+    FillWindowPixelBuffer(memo, 0);
+    if (!sMonSummaryScreen->isEgg)
+    {
+        FillWindowPixelRect(memo, PIXEL_FILL(10), 4, 6, 76, 10);
+        AddTextPrinterParameterized3(memo, FONT_SMALL, 15, 5, colors, TEXT_SKIP_DRAW, heading);
+        PutWindowTilemap(memo);
+        CopyWindowToVram(memo, 2);
+    }
+    for (i = 0; i < ARRAY_COUNT(labels); i++)
+    {
+        u8 y = 4 + 15 * i;
+        if (sMonSummaryScreen->isEgg && i != 1)
+            continue;
+        FillWindowPixelRect(win, PIXEL_FILL(10), 3, y, 41, 12);
+        AddTextPrinterParameterized3(win, FONT_SMALL, 23 - GetStringWidth(FONT_SMALL, labels[i], 0) / 2,
+                                     y, colors, TEXT_SKIP_DRAW, labels[i]);
+    }
+}
+
 static void PrintInfoPage(void)
 {
     static const u8 sAlphaLabel[] = _("ALPHA");
+
+    if (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+        PrintInfoLabelsPt();
 
     AddTextPrinterParameterized3(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], FONT_NORMAL, 47, 19, sLevelNickTextColors[0], TEXT_SKIP_DRAW, sMonSummaryScreen->summary.speciesNameStrBuf);
 
@@ -2511,7 +2558,7 @@ static void PrintInfoPage(void)
         if (sMonSummaryScreen->isBadEgg)
             hatchMsgIndex = 0;
 
-        AddTextPrinterParameterized3(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], FONT_NORMAL, 7, 45, sLevelNickTextColors[0], TEXT_SKIP_DRAW, sEggHatchTimeTexts[hatchMsgIndex]);
+        AddTextPrinterParameterized3(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], FONT_NORMAL, 7, 45, sLevelNickTextColors[0], TEXT_SKIP_DRAW, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sHatchPt[hatchMsgIndex] : sEggHatchTimeTexts[hatchMsgIndex]);
     }
 }
 
@@ -2633,6 +2680,14 @@ static void PokeSum_PrintTrainerMemo(void)
         PokeSum_PrintTrainerMemo_Egg();
 }
 
+static const u8 sMemoMetPt[] = _("Natureza {DYNAMIC 0x00}   Nv. {DYNAMIC 0x01}\nEncontro em {DYNAMIC 0x02}.");
+static const u8 sMemoApparentlyMetPt[] = _("Natureza {DYNAMIC 0x00}   Nv. {DYNAMIC 0x01}\nProvável local: {DYNAMIC 0x02}.");
+static const u8 sMemoHatchedPt[] = _("Natureza {DYNAMIC 0x00}   Nv. {DYNAMIC 0x01}\nNasceu em {DYNAMIC 0x02}.");
+static const u8 sMemoFatefulEncounterMetPt[] = _("Natureza {DYNAMIC 0x00}   Nv. {DYNAMIC 0x01}\nEncontro especial.");
+static const u8 sMemoFatefulEncounterHatchedPt[] = _("Natureza {DYNAMIC 0x00}   Nv. {DYNAMIC 0x01}\nNasceu em {DYNAMIC 0x02}.\nEncontro especial.");
+static const u8 sMemoApparentlyFatefulEncounterHatchedPt[] = _("Natureza {DYNAMIC 0x00}   Nv. {DYNAMIC 0x01}\nProvável local: {DYNAMIC 0x02}.\nEncontro especial.");
+static const u8 sMemoMetInATradePt[] = _("Natureza {DYNAMIC 0x00}\nRecebido em uma troca.");
+
 static void PokeSum_PrintTrainerMemo_Mon_HeldByOT(void)
 {
     u8 nature;
@@ -2674,16 +2729,16 @@ static void PokeSum_PrintTrainerMemo_Mon_HeldByOT(void)
         if (GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_MODERN_FATEFUL_ENCOUNTER) == TRUE)
         {
             if (PokeSum_IsMonBoldOrGentle(nature))
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_FatefulEncounterHatched_BoldGentleGrammar);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoFatefulEncounterHatchedPt : gText_PokeSum_FatefulEncounterHatched_BoldGentleGrammar);
             else
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_FatefulEncounterHatched);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoFatefulEncounterHatchedPt : gText_PokeSum_FatefulEncounterHatched);
         }
         else
         {
             if (PokeSum_IsMonBoldOrGentle(nature))
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_Hatched_BoldGentleGrammar);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoHatchedPt : gText_PokeSum_Hatched_BoldGentleGrammar);
             else
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_Hatched);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoHatchedPt : gText_PokeSum_Hatched);
         }
     }
     else
@@ -2691,16 +2746,16 @@ static void PokeSum_PrintTrainerMemo_Mon_HeldByOT(void)
         if (metLocation == METLOC_FATEFUL_ENCOUNTER)
         {
             if (PokeSum_IsMonBoldOrGentle(nature))
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_FatefulEncounterMet_BoldGentleGrammar);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoFatefulEncounterMetPt : gText_PokeSum_FatefulEncounterMet_BoldGentleGrammar);
             else
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_FatefulEncounterMet);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoFatefulEncounterMetPt : gText_PokeSum_FatefulEncounterMet);
         }
         else
         {
             if (PokeSum_IsMonBoldOrGentle(nature))
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_Met_BoldGentleGrammar);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoMetPt : gText_PokeSum_Met_BoldGentleGrammar);
             else
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_Met);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoMetPt : gText_PokeSum_Met);
         }
     }
 
@@ -2741,16 +2796,16 @@ static void PokeSum_PrintTrainerMemo_Mon_NotHeldByOT(void)
         if (metLocation == METLOC_FATEFUL_ENCOUNTER)
         {
             if (PokeSum_IsMonBoldOrGentle(nature))
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_FatefulEncounterMet_BoldGentleGrammar);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoFatefulEncounterMetPt : gText_PokeSum_FatefulEncounterMet_BoldGentleGrammar);
             else
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_FatefulEncounterMet);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoFatefulEncounterMetPt : gText_PokeSum_FatefulEncounterMet);
         }
         else
         {
             if (PokeSum_IsMonBoldOrGentle(nature))
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_MetInATrade_BoldGentleGrammar);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoMetInATradePt : gText_PokeSum_MetInATrade_BoldGentleGrammar);
             else
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_MetInATrade);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoMetInATradePt : gText_PokeSum_MetInATrade);
         }
 
         AddTextPrinterParameterized4(sMonSummaryScreen->windowIds[POKESUM_WIN_TRAINER_MEMO], FONT_NORMAL, 0, 3, 0, 0, sLevelNickTextColors[0], TEXT_SKIP_DRAW, natureMetOrHatchedAtLevelStr);
@@ -2771,16 +2826,16 @@ static void PokeSum_PrintTrainerMemo_Mon_NotHeldByOT(void)
         if (GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_MODERN_FATEFUL_ENCOUNTER) == TRUE)
         {
             if (PokeSum_IsMonBoldOrGentle(nature))
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_ApparentlyFatefulEncounterHatched_BoldGentleGrammar);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoApparentlyFatefulEncounterHatchedPt : gText_PokeSum_ApparentlyFatefulEncounterHatched_BoldGentleGrammar);
             else
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_ApparentlyFatefulEncounterHatched);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoApparentlyFatefulEncounterHatchedPt : gText_PokeSum_ApparentlyFatefulEncounterHatched);
         }
         else
         {
             if (PokeSum_IsMonBoldOrGentle(nature))
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_ApparentlyMet_BoldGentleGrammar);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoApparentlyMetPt : gText_PokeSum_ApparentlyMet_BoldGentleGrammar);
             else
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_ApparentlyMet);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoApparentlyMetPt : gText_PokeSum_ApparentlyMet);
         }
     }
     else
@@ -2788,16 +2843,16 @@ static void PokeSum_PrintTrainerMemo_Mon_NotHeldByOT(void)
         if (metLocation == METLOC_FATEFUL_ENCOUNTER)
         {
             if (PokeSum_IsMonBoldOrGentle(nature))
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_FatefulEncounterMet_BoldGentleGrammar);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoFatefulEncounterMetPt : gText_PokeSum_FatefulEncounterMet_BoldGentleGrammar);
             else
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_FatefulEncounterMet);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoFatefulEncounterMetPt : gText_PokeSum_FatefulEncounterMet);
         }
         else
         {
             if (PokeSum_IsMonBoldOrGentle(nature))
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_ApparentlyMet_BoldGentleGrammar);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoApparentlyMetPt : gText_PokeSum_ApparentlyMet_BoldGentleGrammar);
             else
-                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_ApparentlyMet);
+                DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sMemoApparentlyMetPt : gText_PokeSum_ApparentlyMet);
         }
     }
 
@@ -2862,7 +2917,7 @@ static void PokeSum_PrintTrainerMemo_Egg(void)
     if (sMonSummaryScreen->isBadEgg)
         chosenStrIndex = 0;
 
-    AddTextPrinterParameterized4(sMonSummaryScreen->windowIds[POKESUM_WIN_TRAINER_MEMO], FONT_NORMAL, 0, 3, 0, 0, sLevelNickTextColors[0], TEXT_SKIP_DRAW, sEggOriginTexts[chosenStrIndex]);
+    AddTextPrinterParameterized4(sMonSummaryScreen->windowIds[POKESUM_WIN_TRAINER_MEMO], FONT_NORMAL, 0, 3, 0, 0, sLevelNickTextColors[0], TEXT_SKIP_DRAW, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sOriginPt[chosenStrIndex] : sEggOriginTexts[chosenStrIndex]);
 }
 
 static void PokeSum_PrintExpPoints_NextLv(void)
