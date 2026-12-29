@@ -90,16 +90,42 @@ def verify_detail(folder, reserve):
     print('PASS', name, folder)
 
 
+def capture_switch(exe, start):
+    # Pokemon -> second slot -> Shift. Check entry before Snorlax can KO Pikachu.
+    events = [(start, 0x80), (start+20, 1), (start+180, 0x80), (start+210, 1)]
+    capture(exe, start+240, 'switch-select', events)
+    capture(exe, start+760, 'switch-active', events+[(start+260, 1)])
+    verify_switch(exe.parent)
+
+
+def verify_switch(folder):
+    with Image.open(folder / 'switch-active.png') as shot:
+        # Yellow back sprite in the player's quadrant, outside party icons and HP bars.
+        sprite = shot.convert('RGB').crop((160,270,620,490))
+        colors = sprite.getcolors(sprite.width * sprite.height)
+        if not any(rgb == (255, 238, 0) and count > 8000 for count, rgb in colors):
+            raise ValueError('Reserve Pikachu did not enter the field')
+    print('PASS switch to Pikachu', folder)
+
+
 def capture(exe, frames, menu, events=()):
     with tempfile.TemporaryDirectory() as tmp:
         snapshot = Path(tmp)/'battle.bmp'
         keys = Path(tmp)/'keys.txt'
         sequence = [(450, 1), *events]
+        # Replay button masks through the desktop mapper instead of injecting
+        # already-translated GBA keys. Cover both Xbox cancel bindings.
+        if os.name == 'nt':
+            buttons = {1:0x1000, 2:0x2000 if menu.startswith('bag') else 0x4000,
+                       16:8, 32:4, 64:1, 128:2}
+            sequence = [(frame, buttons[key]) for frame,key in sequence]
         keys.write_text(''.join(f'{frame} {frame+4} {button:x}\n' for frame, button in sequence))
         env = dict(os.environ, SDL_VIDEODRIVER='dummy',SDL_AUDIODRIVER='dummy',
                    FIRERED_PC_TEST_FRAMES=str(frames),FIRERED_PC_TEST_FAST='1',
                    FIRERED_PC_SAVE_DIR=tmp,FIRERED_PC_SCREENSHOT=str(snapshot),
                    FIRERED_PC_TEST_INPUT=str(keys),DUALSCREEN_DEBUG='1')
+        if os.name == 'nt':
+            env['FIRERED_PC_TEST_XINPUT'] = '1'
         proc = subprocess.run([exe],env=env,cwd=tmp,timeout=60,capture_output=True)
         (exe.parent/(menu+'.log')).write_bytes(proc.stdout+proc.stderr)
         proc.check_returncode()
@@ -165,7 +191,7 @@ if __name__=='__main__':
     parser.add_argument('--frames',type=int,default=1500)
     parser.add_argument('--prepare',action='store_true')
     parser.add_argument('--run',action='store_true')
-    parser.add_argument('--reserve',action='store_true',help='Add a reserve to test invalid switching')
+    parser.add_argument('--reserve',action='store_true',help='Test invalid and successful switching')
     parser.add_argument('--language', choices=['en','ptbr'], default='ptbr')
     args=parser.parse_args()
     if args.reserve and args.stage != 'after':
@@ -189,6 +215,7 @@ if __name__=='__main__':
             raise ValueError('Native probe changed')
         if args.reserve:
             capture_party_detail(exe, args.frames, True)
+            capture_switch(exe, args.frames)
             raise SystemExit
         capture(exe, args.frames, 'actions')
         capture(exe, args.frames, 'moves', [(args.frames-80, 1)])

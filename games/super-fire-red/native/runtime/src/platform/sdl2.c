@@ -51,6 +51,9 @@ extern u32 gSaveCounter;
 static SDL_atomic_t sTestFrame;
 static struct { unsigned start, end, keys; } sTestInputs[256];
 static unsigned sTestInputCount;
+#ifdef _WIN32
+static bool sTestXInput;
+#endif
 static jmp_buf sGameThreadExit;
 SDL_Thread *mainLoopThread;
 SDL_Window *sdlWindow;
@@ -506,6 +509,9 @@ int main(int argc, char **argv)
     {
         const char *inputPath = SDL_getenv("FIRERED_PC_TEST_INPUT");
         FILE *input = inputPath ? fopen(inputPath, "r") : NULL;
+#ifdef _WIN32
+        sTestXInput = SDL_getenv("FIRERED_PC_TEST_XINPUT") != NULL;
+#endif
         if (input)
         {
             while (sTestInputCount < 256 && fscanf(input, "%u %u %x", &sTestInputs[sTestInputCount].start,
@@ -1757,12 +1763,12 @@ void ProcessEvents(void)
                         "Enter    Start\n"
                         "\\    Select\n\n"
                         "1-9, 0    Speed / Velocidade 1x-10x\n"
-                        "Space / Espaco    10x (hold / segure)\n"
+                        "Space / Espaço    10x (hold / segure)\n"
                         "Ctrl + P    Pause / Pausa\n"
                         "F6    Filter / Filtro    1x, 2x, 4x\n"
 #ifdef _WIN32
                         "\nXbox (XInput)\n"
-                        "A / X    A / B\n"
+                        "A    Confirmar / Confirm\nB ou X    Voltar / Back\n"
                         "LB / RB    L / R\n"
                         "Start / Back    Start / Select\nRT    10x (hold / segure)\n"
 #endif
@@ -1825,6 +1831,22 @@ void ProcessEvents(void)
 
 #ifdef _WIN32
 #define STICK_THRESHOLD 0.5f
+static u16 MapXInputButtons(u16 buttons)
+{
+    u16 xinputKeys = 0;
+    /* A */      xinputKeys |= (buttons & XINPUT_GAMEPAD_A) >> 12;
+    /* B */      xinputKeys |= (buttons & (XINPUT_GAMEPAD_B | XINPUT_GAMEPAD_X)) ? 2 : 0;
+    /* Start */  xinputKeys |= (buttons & XINPUT_GAMEPAD_START) >> 1;
+    /* Select */ xinputKeys |= (buttons & XINPUT_GAMEPAD_BACK) >> 3;
+    /* L */      xinputKeys |= (buttons & XINPUT_GAMEPAD_LEFT_SHOULDER) << 1;
+    /* R */      xinputKeys |= (buttons & XINPUT_GAMEPAD_RIGHT_SHOULDER) >> 1;
+    /* Up */     xinputKeys |= (buttons & XINPUT_GAMEPAD_DPAD_UP) << 6;
+    /* Down */   xinputKeys |= (buttons & XINPUT_GAMEPAD_DPAD_DOWN) << 6;
+    /* Left */   xinputKeys |= (buttons & XINPUT_GAMEPAD_DPAD_LEFT) << 3;
+    /* Right */  xinputKeys |= (buttons & XINPUT_GAMEPAD_DPAD_RIGHT) << 1;
+    return xinputKeys;
+}
+
 u16 GetXInputKeys()
 {
     XINPUT_STATE state;
@@ -1835,17 +1857,7 @@ u16 GetXInputKeys()
 
     if (dwResult == ERROR_SUCCESS)
     {
-        /* A */      xinputKeys |= (state.Gamepad.wButtons & XINPUT_GAMEPAD_A) >> 12;
-        /* B */      xinputKeys |= (state.Gamepad.wButtons & XINPUT_GAMEPAD_X) >> 13;
-        /* Start */  xinputKeys |= (state.Gamepad.wButtons & XINPUT_GAMEPAD_START) >> 1;
-        /* Select */ xinputKeys |= (state.Gamepad.wButtons & XINPUT_GAMEPAD_BACK) >> 3;
-        /* L */      xinputKeys |= (state.Gamepad.wButtons & XINPUT_GAMEPAD_LEFT_SHOULDER) << 1;
-        /* R */      xinputKeys |= (state.Gamepad.wButtons & XINPUT_GAMEPAD_RIGHT_SHOULDER) >> 1;
-        /* Up */     xinputKeys |= (state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_UP) << 6;
-        /* Down */   xinputKeys |= (state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_DOWN) << 6;
-        /* Left */   xinputKeys |= (state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_LEFT) << 3;
-        /* Right */  xinputKeys |= (state.Gamepad.wButtons & XINPUT_GAMEPAD_DPAD_RIGHT) << 1;
-
+        xinputKeys = MapXInputButtons(state.Gamepad.wButtons);
 
         /* Control Stick */
         float xAxis = (float)state.Gamepad.sThumbLX / (float)SHRT_MAX;
@@ -1873,6 +1885,9 @@ u16 Platform_GetKeyInput(void)
         u16 keys = 0;
         for (unsigned i = 0; i < sTestInputCount; i++)
             if (frame >= sTestInputs[i].start && frame < sTestInputs[i].end) keys |= sTestInputs[i].keys;
+#ifdef _WIN32
+        if (sTestXInput) return MapXInputButtons(keys);
+#endif
         return keys;
     }
 #ifdef _WIN32

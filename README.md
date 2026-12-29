@@ -124,6 +124,8 @@ Nas hordas, dois guardas precedem o líder capturável. As raids são individuai
 
 **Multiplayer experimental no PC** · Abra `Jogar-LAN.cmd` em dois PCs na mesma rede privada. F8 abre Pokémon Jump, F9 abre Dodrio Berry Picking e F10 abre Berry Crush. [Preparação e limites](docs/LINK_72.md#lan).
 
+[Revisão 131](docs/QA_131.md) · Troca em batalha, cura e consumo de Poções verificados. Foram testadas 28 interações com NPCs e três minijogos entre Windows e Linux. No controle Xbox, B e X permitem voltar.
+
 [Revisão 130](docs/QA_130.md) · Bolsa, equipe e Resumo em batalha testados com comandos automatizados no Windows e Linux. Corrigido o fechamento duplicado da janela de Pokémon Jump.
 
 [Revisão 129](docs/QA_129.md) · Batalha confirmada com controle no Windows. Corrigido o corte no menu da equipe e revisadas 12 mensagens de combate. A auditoria inclui 4.816 medições de interface.
