@@ -1,6 +1,6 @@
 # 1. Progresso por área
 
-Etapa 102. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). Geografia mede cobertura do catálogo da etapa 98 e conexão dos mapas registrados. Os percentuais não certificam equivalência visual ou travessia integral. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
+Etapa 103. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). Geografia mede cobertura do catálogo da etapa 98 e conexão dos mapas registrados. Os percentuais não certificam equivalência visual ou travessia integral. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
 
 | Área | Progresso | Status |
 |---|---:|:---:|
@@ -17,16 +17,16 @@ Etapa 102. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](J
 | Integração das campanhas | 100%⁵ | 🟢 |
 | Eventos de lendários | 100%⁶ | 🟢 |
 | Distribuição dos 386 Pokémon | 100% | 🟢 |
-| Ginásios e Liga | 85% | 🟡 |
+| Ginásios e Liga | 100%⁷ | 🟢 |
 | Safari Zones | 95% | 🟢 |
 | Raids, hordas e Alphas | 90% | 🟢 |
 | Sistemas de qualidade de vida | 95% | 🟢 |
 | Randomizer e Hardcore | 90% | 🟢 |
 | Tradução PT-BR | 88% | 🟡 |
 | Interface | 85% | 🟡 |
-| Melhorias gráficas | 60% | 🟡 |
+| Melhorias gráficas | 16/16⁸ | 🟡 |
 | Sprites direcionais | 100% | 🟢 |
-| Animações padrão HeartGold | 35% | 🔴 |
+| Animações padrão HeartGold | 386/386⁸ | 🟡 |
 | Balanceamento das três regiões | 15% | 🟣 |
 | Inteligência artificial e times | 45% | 🟣 |
 | Testes completos de campanha | 0% | 🟣 |
@@ -50,3 +50,8 @@ Etapa 102. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](J
 - Preparação da release acompanha o trabalho de publicação. Os módulos têm pesos diferentes e não há média geral validada.
 
 ⁶ [Cobertura do catálogo da etapa 102](KANTO.md). O percentual mede presença dos marcos listados, quatro grupos de conexões testados e 21 espécies com eventos fixos. A campanha contínua segue no backlog.
+
+
+⁷ [Etapa 103](ETAPA_103.md). Cobertura dos eventos dos 24 ginásios e dos registros das Ligas. Oito líderes de Kanto e a revanche de Indigo foram verificados nos scripts. O balanceamento e a partida contínua mantêm seus próprios indicadores.
+
+⁸ [Testes gráficos](ETAPA_103.md). As contagens medem espécies com ciclos e curvas verificados e combinações de saída SDL aprovadas. Os dois módulos continuam em revisão. Não existe um denominador para a equivalência visual completa com HeartGold ou para todo o acabamento gráfico.

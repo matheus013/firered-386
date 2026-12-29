@@ -6,7 +6,7 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 
 **Comece um novo jogo.** A v0.6.0 é a última publicação da série anterior. A tabela acompanha o desenvolvimento na `main`.
 
-## Andamento por módulo · etapa 102
+## Andamento por módulo · etapa 103
 
 [Progresso por área](docs/STATUS.md)
 
@@ -19,6 +19,7 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 | História | 4 etapas de Johto, 19 de Hoenn e [epílogo em Goldenrod](docs/REGIONAL_EVENTS.md) | [TV de Pallet e dois finais](docs/REGIONAL_EVENTS.md). Falta validar as três campanhas no mesmo save |
 | Eventos regionais | [100/100 mapas novos com interações](docs/REGIONAL_EVENTS.md), quatro investigações e um recado no Mt. Silver | Percurso integral no mesmo save |
 | Pós-jogo | Puzzle da Devon, boletins, contratos de Alphas e raids | Completar os ciclos após a campanha |
-| Acompanhantes | [Pacote local](docs/MERRP.md) com 386/386 espécies em 32×32 (100%) | Revisar outras direções, terrenos e formas |
+| [Ginásios e Liga](docs/ETAPA_103.md) | 24 ginásios auditados, 16 líderes e 5 batalhas da Liga de Hoenn testados | Percurso contínuo e balanceamento |
+| Acompanhantes | [Pacote local](docs/MERRP.md) com 386/386 espécies em 32×32 (100%) | [386 curvas e seis repousos no mGBA](docs/ETAPA_103.md). Revisar terrenos e formas |
 | GBA | Inicialização validada por 900 quadros | Campanhas Normal e Hardcore completas |
 | PC nativo | 6 de 6 testes em Windows e 6 de 6 em Linux | Campanha, áudio e controles físicos |
