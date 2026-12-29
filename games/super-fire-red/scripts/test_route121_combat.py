@@ -11,6 +11,14 @@ from test_route121_contracts import DESK
 # Inject a common eligible target instead of waiting for a random grass step.
 # The production battle setup selects the Alpha or raid, including offer and traits.
 START = """
+    if (gPilotResult[8] == 2 && !field)
+    {
+        if (sCoastFrames == 90)
+            gPilotShot = 85;
+        if (sCoastFrames > 90 && sCoastFrames % 12 < 3)
+            gPilotKeys = A_BUTTON;
+        return;
+    }
     if (!gPilotResult[8])
     {
         if (sCoastFrames == 60 && field)
@@ -40,6 +48,8 @@ CHECK = """
 INCLUDES = """
 #include "nuzlocke.h"
 #include "alpha.h"
+#include "item.h"
+#include "constants/items.h"
 #include "event_data.h"
 #include "region_map.h"
 """
@@ -48,6 +58,7 @@ INCLUDES = """
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
+    parser.add_argument('--ptbr', action='store_true')
     outcome = parser.add_mutually_exclusive_group()
     outcome.add_argument('--capture', action='store_true')
     outcome.add_argument('--flee', action='store_true')
@@ -75,6 +86,13 @@ def main():
         check = check.replace("B_OUTCOME_WON", "B_OUTCOME_CAUGHT")
         actions = [('Action', 'BtlController_EmitTwoReturnValues(1,B_ACTION_USE_ITEM,0);'),
                    ('Item', 'gSpecialVar_ItemId = ITEM_MASTER_BALL; BtlController_EmitOneReturnValue(1,ITEM_MASTER_BALL);')]
+    check += """
+            gPilotResult[32] = BagGetQuantityByItemId(ITEM_EV_KIT)
+                + BagGetQuantityByItemId(ITEM_IV_CAP) + BagGetQuantityByItemId(ITEM_GOLD_CAP)
+                + BagGetQuantityByItemId(ITEM_RAID_MINT) + BagGetQuantityByItemId(ITEM_ABILITY_CAP);
+            if (gPilotResult[32] != EXPECTED_LOOT)
+                gPilotResult[7] = 19;
+""".replace("EXPECTED_LOOT", "0" if args.flee else "(gPilotCase % 2 ? 0 : 1)")
     if args.flee or args.capture:
         controller = build / 'src/battle_controller_player.c'
         player = '#include "constants/items.h"\n' + controller.read_text()
@@ -103,6 +121,9 @@ def main():
     gSaveBlock2Ptr->optionsBattleSceneOff = TRUE;
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
 """)
+    if args.ptbr:
+        hook = '#include "game_settings.h"\n' + hook
+        setup = '#include "game_settings.h"\n' + setup.replace("    WarpIntoMap();", "    WarpIntoMap();\n    GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);")
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
         run_paths(build, out, [[location] for location in
                   (DESK, ('MAP_JOHTO_ROUTE29', 10, 9), ('MAP_ROUTE1', 9, 10)) for _ in range(2)])

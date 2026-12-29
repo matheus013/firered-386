@@ -181,7 +181,6 @@
   "Is there anything else I can do?": "Posso ajudar em algo mais?",
   "Please come again!": "Volte sempre!",
   "We hope to see you again!": "Esperamos ver você de novo!",
-  "Normal: return after the League.\nHardcore: training from the start.": "Normal: volte após a Liga.\nHardcore: treino desde o início.",
   "HARDCORE: this Center has\n{STR_VAR_1} heal(s) remaining.": "HARDCORE: curas restantes\nneste Centro: {STR_VAR_1}.",
   "HARDCORE: all 3 heals at this\nCenter have been used.": "HARDCORE: as 3 curas deste\nCentro já foram usadas.",
   "HARDCORE: capture blocked!\nNo encounter available in this area.": "HARDCORE: captura bloqueada!\nSem captura disponível nesta área.",
@@ -201,6 +200,5 @@
   "{DPAD_UPDOWN}PICK {A_BUTTON}SWITCH": "{DPAD_UPDOWN}SEL. {A_BUTTON}TROCAR",
   "{DPAD_UPDOWN}PICK": "{DPAD_UPDOWN}SEL.",
   "{DPAD_UPDOWN}PICK {A_BUTTON}DELETE": "{DPAD_UPDOWN}SEL. {A_BUTTON}APAGAR",
-  "EV training is always free.\nNature and IVs: after the League\\lin Normal; always in Hardcore.": "Treino de EVs sempre liberado.\nNatureza e IVs: após a Liga\\lno Normal; sempre no Hardcore.",
   "KNOWN MOVES": "GOLPES"
 }

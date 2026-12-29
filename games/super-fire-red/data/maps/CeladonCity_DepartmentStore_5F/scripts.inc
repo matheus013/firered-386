@@ -26,6 +26,9 @@ CeladonCity_DepartmentStore_5F_EventScript_ClerkXItems::
 
 	.align 2
 CeladonCity_DepartmentStore_5F_XItems::
+	.2byte ITEM_MACHO_BRACE
+	.2byte ITEM_EVERSTONE
+	.2byte ITEM_LAX_INCENSE
 	.2byte ITEM_X_ATTACK
 	.2byte ITEM_X_DEFEND
 	.2byte ITEM_X_SPEED

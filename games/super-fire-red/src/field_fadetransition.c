@@ -1,4 +1,5 @@
 #include "global.h"
+#include "training.h"
 #include "gflib.h"
 #include "field_fadetransition.h"
 #include "overworld.h"
@@ -508,6 +509,7 @@ static void Task_SafariZoneRanOutOfBalls(u8 taskId)
         UnlockPlayerFieldControls();
         DestroyTask(taskId);
         ClearPlayerHeldMovementAndUnfreezeObjectEvents();
+        Training_ReportReward();
     }
 }
 

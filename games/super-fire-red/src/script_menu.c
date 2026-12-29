@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game_settings.h"
 #include "gflib.h"
 #include "menu.h"
 #include "task.h"
@@ -992,6 +993,10 @@ bool8 CreatePCMenu(void)
     return TRUE;
 }
 
+static const u8 sPlayerPcPT[] = _("PC de {PLAYER}");
+static const u8 sTrainingEN[] = _("Raid training");
+static const u8 sTrainingPT[] = _("Treino de raid");
+
 static void CreatePCMenuWindow(void)
 {
     u8 cursorWidth = GetMenuCursorDimensionByFont(FONT_NORMAL, 0);
@@ -1014,31 +1019,34 @@ static void CreatePCMenuWindow(void)
     }
     if (FlagGet(FLAG_SYS_GAME_CLEAR))
     {
-        numItems = 5;
-        windowId = CreateWindowFromRect(0, 0, windowWidth, 10);
+        numItems = 6;
+        windowId = CreateWindowFromRect(0, 0, windowWidth, 12);
         SetStdWindowBorderStyle(windowId, FALSE);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_ProfOakSPc, cursorWidth, 34, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_HallOfFame_2, cursorWidth, 50, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_LogOff, cursorWidth, 66, TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_ProfOakSPc, cursorWidth, 50, TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_HallOfFame_2, cursorWidth, 66, TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_LogOff, cursorWidth, 82, TEXT_SKIP_DRAW, NULL);
     }
     else
     {
         if (FlagGet(FLAG_SYS_POKEDEX_GET))
-            numItems = 4;
+            numItems = 5;
         else
-            numItems = 3;
+            numItems = 4;
         windowId = CreateWindowFromRect(0, 0, windowWidth, numItems * 2);
         SetStdWindowBorderStyle(windowId, FALSE);
         if (FlagGet(FLAG_SYS_POKEDEX_GET))
-            AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_ProfOakSPc, cursorWidth, 34, TEXT_SKIP_DRAW, NULL);
+            AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_ProfOakSPc, cursorWidth, 50, TEXT_SKIP_DRAW, NULL);
         AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_LogOff, cursorWidth, 2 + 16 * (numItems - 1), TEXT_SKIP_DRAW, NULL);
     }
     if (FlagGet(FLAG_SYS_NOT_SOMEONES_PC))
         AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_BillSPc, cursorWidth, 2 , TEXT_SKIP_DRAW, NULL);
     else
         AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_SomeoneSPc, cursorWidth, 2 , TEXT_SKIP_DRAW, NULL);
-    StringExpandPlaceholders(gStringVar4, gText_SPc);
+    StringExpandPlaceholders(gStringVar4, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sPlayerPcPT : gText_SPc);
     Menu_PrintFormatIntlPlayerName(windowId, gStringVar4, cursorWidth, 18);
+    AddTextPrinterParameterized(windowId, FONT_NORMAL,
+        GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sTrainingPT : sTrainingEN,
+        cursorWidth, 34, TEXT_SKIP_DRAW, NULL);
     Menu_InitCursor(windowId, FONT_NORMAL, 0, 2, 16, numItems, 0);
     CreateMCMenuInputHandlerTask(FALSE, numItems, windowId, MULTICHOICE_NONE);
     ScheduleBgCopyTilemapToVram(0);

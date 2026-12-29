@@ -2546,7 +2546,7 @@ static void PrintInfoPage(void)
 
         eggCycles = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_FRIENDSHIP);
 
-        if (eggCycles <= 5)
+        if (eggCycles >= 128 || eggCycles <= 5)
             hatchMsgIndex = 3;
         else if (eggCycles <= 10)
             hatchMsgIndex = 2;
@@ -4195,7 +4195,7 @@ static void PokeSum_SetMonPicSpriteCallback(u16 spriteId)
     {
         u8 friendship = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_FRIENDSHIP);
 
-        if (friendship <= 5)
+        if (friendship >= 128 || friendship <= 5)
             sMonPicBounceState->vigor = 2;
         else
         {

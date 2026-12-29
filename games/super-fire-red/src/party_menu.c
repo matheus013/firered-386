@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game_settings.h"
 #include "nuzlocke.h"
 #include "gflib.h"
 #include "battle.h"
@@ -4328,6 +4329,8 @@ static bool8 IsHPRecoveryItem(u16 item)
 {
     const u8 *effect;
 
+    if (item >= ITEM_POMEG_BERRY && item <= ITEM_TAMATO_BERRY)
+        return FALSE;
     if (item == ITEM_ENIGMA_BERRY)
         effect = gSaveBlock1Ptr->enigmaBerry.itemEffect;
     else
@@ -4340,6 +4343,13 @@ static bool8 IsHPRecoveryItem(u16 item)
 
 static void GetMedicineItemEffectMessage(u16 item)
 {
+    if (item >= ITEM_POMEG_BERRY && item <= ITEM_TAMATO_BERRY)
+    {
+        static const u8 resetEn[] = _("Selected EVs reset to zero.");
+        static const u8 resetPt[] = _("EVs do atributo zerados.");
+        StringCopy(gStringVar4, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? resetPt : resetEn);
+        return;
+    }
     switch (GetItemEffectType(item))
     {
     case ITEM_EFFECT_CURE_POISON:
@@ -5328,6 +5338,8 @@ u8 GetItemEffectType(u16 item)
     const u8 *itemEffect;
     u32 statusCure;
 
+    if (item >= ITEM_POMEG_BERRY && item <= ITEM_TAMATO_BERRY)
+        return ITEM_EFFECT_NONE;
     if (!IS_POKEMON_ITEM(item))
         return ITEM_EFFECT_NONE;
     // Read the item's effect properties.

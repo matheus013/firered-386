@@ -81,7 +81,15 @@ FourIsland_EventScript_DaycareMan::
 	release
 	end
 
+FourIsland_EventScript_DaycareBlocked::
+	call DayCare_ShowStatus
+	goto EventScript_ReleaseEnd
+
 FourIsland_EventScript_DaycareEggWaiting::
+	specialvar VAR_RESULT, Daycare_GetBreedingStatus
+	goto_if_ge VAR_RESULT, 3, FourIsland_EventScript_DaycareBlocked
+	specialvar VAR_RESULT, Nuzlocke_IsActive
+	call_if_eq VAR_RESULT, TRUE, DayCare_ShowStatus
 	msgbox DayCare_Text_DoYouWantEgg, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, FourIsland_EventScript_DaycareAcceptEgg
 	msgbox DayCare_Text_IWillKeepDoYouWantIt, MSGBOX_YESNO

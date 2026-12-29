@@ -1,3 +1,5 @@
+> Histórico da proposta inicial. Consulte as [regras implementadas](CRIACAO_E_TREINO.md) e o [plano atualizado](BALANCEAMENTO_REGIOES.md).
+
 # Kanto e preparação competitiva
 
 Proposta para o ciclo de balanceamento. Os números abaixo são hipóteses para teste. O jogo ainda usa a curva e o editor atuais.

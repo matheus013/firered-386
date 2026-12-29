@@ -12,7 +12,7 @@ Selecione ENGLISH ou PT-BR em **OPTIONS**. O catálogo tem 10.761 substituiçõe
 
 Ao criar o save: **Normal/Hardcore → Randomizer OFF/ON**. O randomizer troca encontros selvagens, iniciais e espécies/golpes dos treinadores, preservando níveis e tamanhos dos elencos; sua semente fica gravada. Encontros roteirizados e presentes permanecem fixos. Os times e locais dos guias representam o randomizer desligado. [Detalhes e limites](SETTINGS.md).
 
-O cientista mostra retrato, painéis azuis, barras de EV/IV, saldo de EVs e prévia dos atributos antes da confirmação. **Normal: EVs desde o início; IVs e natureza após a Liga. Hardcore: os três desde o início.** [Revisão da interface e testes](UI_REVIEW.md).
+No PC dos Centros, abra **Treino de raid**. [Veja os custos, a criação e a regra de uma hora por ovo perfeito](CRIACAO_E_TREINO.md).
 
 ![Nova tela de edição de EVs](images/training-evs-ptbr.png)
 

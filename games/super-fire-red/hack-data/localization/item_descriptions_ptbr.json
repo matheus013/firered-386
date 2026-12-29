@@ -1,4 +1,9 @@
 {
+  "ITEM_ABILITY_CAP": "Alterna duas habilidades no PC.",
+  "ITEM_EV_KIT": "Treina até 84 EVs no PC.",
+  "ITEM_GOLD_CAP": "Treina todos os IVs no PC sem alterar a herança.",
+  "ITEM_IV_CAP": "Treina um IV no PC sem alterar a herança.",
+  "ITEM_RAID_MINT": "Altera o efeito da natureza no PC.",
   "ITEM_MASTER_BALL": "Captura qualquer Pokémon selvagem sem falhar.",
   "ITEM_ULTRA_BALL": "Captura melhor que uma GREAT BALL.",
   "ITEM_GREAT_BALL": "Captura melhor que uma POKé BALL comum.",

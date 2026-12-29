@@ -1,6 +1,12 @@
 #include "global.h"
 #include "pokemon.h"
 #include "training.h"
+#include "item.h"
+#include "game_settings.h"
+#include "random.h"
+#include "alpha.h"
+#include "script.h"
+#include "constants/battle.h"
 #include "nuzlocke.h"
 #include "event_data.h"
 #include "string_util.h"
@@ -39,7 +45,10 @@ static void RecalculateWithoutHealing(struct Pokemon *mon)
 
 bool8 Training_SetNature(struct Pokemon *mon, u8 nature)
 {
-    u16 tagged = 0xA500 | nature;
+    u16 tagged = GetMonData(mon, MON_DATA_TRAINING_NATURE);
+    if ((tagged & 0xE000) != 0xC000)
+        tagged = 0xC000;
+    tagged = (tagged & ~31) | nature;
     if (nature >= NUM_NATURES || !Training_AreAdvancedEditsUnlocked() || !Training_CanEdit(mon))
         return FALSE;
     SetMonData(mon, MON_DATA_TRAINING_NATURE, &tagged);
@@ -67,18 +76,87 @@ bool8 Training_SetEVs(struct Pokemon *mon, const u8 *values)
     return TRUE;
 }
 
+// C-tagged word: nature in bits 0..4, six max flags in 5..10,
+// zero Attack/Speed in 11..12. Natural IVs remain in the original substruct.
+u8 Training_EffectiveIV(struct Pokemon *mon, u8 stat)
+{
+    u16 tag = GetMonData(mon, MON_DATA_TRAINING_NATURE);
+    if ((tag & 0xE000) == 0xC000)
+    {
+        if ((stat == STAT_ATK && (tag & 0x800)) || (stat == STAT_SPEED && (tag & 0x1000)))
+            return 0;
+        if (tag & (32 << stat))
+            return 31;
+    }
+    return GetMonData(mon, MON_DATA_HP_IV + stat);
+}
+
 bool8 Training_SetIVs(struct Pokemon *mon, const u8 *values)
 {
     u8 i;
+    u16 tag;
     if (!Training_AreAdvancedEditsUnlocked() || !Training_CanEdit(mon))
         return FALSE;
+    tag = 0xC000 | GetNature(mon);
     for (i = 0; i < NUM_STATS; i++)
-        if (values[i] > MAX_PER_STAT_IVS)
+    {
+        if (values[i] == GetMonData(mon, MON_DATA_HP_IV + i))
+            continue;
+        if (values[i] == 31)
+            tag |= 32 << i;
+        else if (values[i] == 0 && (i == STAT_ATK || i == STAT_SPEED))
+            tag |= i == STAT_ATK ? 0x800 : 0x1000;
+        else
             return FALSE;
-    for (i = 0; i < NUM_STATS; i++)
-        SetMonData(mon, MON_DATA_HP_IV + i, &values[i]);
+    }
+    SetMonData(mon, MON_DATA_TRAINING_NATURE, &tag);
     RecalculateWithoutHealing(mon);
     return TRUE;
+}
+
+static EWRAM_DATA u16 sRewardItem = 0;
+static EWRAM_DATA u8 sRewardDestination = 0;
+extern const u8 EventScript_RaidLootBag[];
+extern const u8 EventScript_RaidLootPC[];
+extern const u8 EventScript_RaidLootFull[];
+
+bool8 Training_TryRaidReward(u8 encounter, u8 stars, u8 outcome)
+{
+    static const u16 common[] = {ITEM_EV_KIT, ITEM_IV_CAP, ITEM_RAID_MINT, ITEM_ABILITY_CAP};
+    if (sRewardDestination || (encounter != ALPHA_RAID && encounter != ALPHA_LEGENDARY_RAID)
+        || (outcome != B_OUTCOME_WON && outcome != B_OUTCOME_CAUGHT))
+        return FALSE;
+    if (encounter == ALPHA_LEGENDARY_RAID || (stars >= 3 && Random() % 10 == 0))
+        sRewardItem = ITEM_GOLD_CAP;
+    else
+        sRewardItem = common[Random() % ARRAY_COUNT(common)];
+    if (AddBagItem(sRewardItem, 1))
+        sRewardDestination = 1;
+    else if (AddPCItem(sRewardItem, 1))
+        sRewardDestination = 2;
+    else
+        sRewardDestination = 3;
+    return sRewardDestination != 3;
+}
+
+void Training_ReportReward(void)
+{
+    static const u8 bagEn[] = _("Raid reward in Bag");
+    static const u8 bagPt[] = _("Prêmio da raid na Bolsa");
+    static const u8 pcEn[] = _("Raid reward sent to PC");
+    static const u8 pcPt[] = _("Prêmio da raid no PC");
+    static const u8 fullEn[] = _("No room in Bag or PC");
+    static const u8 fullPt[] = _("Sem espaço na Bolsa ou PC");
+    bool8 pt;
+    if (!sRewardDestination)
+        return;
+    pt = GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR;
+    CopyItemName(sRewardItem, gStringVar1);
+    StringCopy(gStringVar2, sRewardDestination == 1 ? (pt ? bagPt : bagEn)
+        : sRewardDestination == 2 ? (pt ? pcPt : pcEn) : (pt ? fullPt : fullEn));
+    ScriptContext_SetupScript(sRewardDestination == 1 ? EventScript_RaidLootBag
+        : sRewardDestination == 2 ? EventScript_RaidLootPC : EventScript_RaidLootFull);
+    sRewardDestination = 0;
 }
 
 // Legacy saves initialized all 32 bytes but only used the first 19. Keep

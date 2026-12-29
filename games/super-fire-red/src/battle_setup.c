@@ -1,5 +1,6 @@
 #include "global.h"
 #include "alpha.h"
+#include "training.h"
 #include "data.h"
 #include "game_settings.h"
 
@@ -489,6 +490,7 @@ static void CB2_EndWildBattle(void)
         else if (contract == CONTRACT_RAID && gAlphaEncounter == ALPHA_RAID)
             VarSet(VAR_ROUTE121_CONTRACT, CONTRACT_RAID_DONE);
     }
+    Training_TryRaidReward(gAlphaEncounter, gAlphaStars, gBattleOutcome);
     gAlphaEncounter = ALPHA_NONE;
     gAlphaStars = 0;
     CpuFill16(0, (void *)BG_PLTT, BG_PLTT_SIZE);

@@ -1062,11 +1062,12 @@
  
 --- a/src/item_use.c
 +++ b/src/item_use.c
-@@ -39,6 +39,13 @@
+@@ -39,6 +39,14 @@
  #include "constants/songs.h"
  #include "constants/field_weather.h"
  
 +#ifdef PLATFORM_SDL2
++#include "nuzlocke.h"
 +#include "platform/dualscreen.h"
 +#include "battle_interface.h"
 +#include "battle_gfx_sfx_util.h"
@@ -1076,7 +1077,7 @@
  static EWRAM_DATA void (*sItemUseOnFieldCB)(u8 taskId) = NULL;
  
  static void FieldCB_FadeInFromBlack(void);
-@@ -948,3 +955,153 @@
+@@ -948,3 +956,155 @@
      SetQuestLogEvent(eventId, (void *)data);
      Free(data);
  }
@@ -1167,12 +1168,14 @@
 +    s32 i;
 +
 +    if (!gMain.inBattle || !category || !CheckBagHasItem(itemId, 1)
++     || !Nuzlocke_CanUseBattleItem(itemId)
 +     || gBattlerInMenuId >= gBattlersCount
 +     || GetBattlerSide(gBattlerInMenuId) != B_SIDE_PLAYER)
 +        return DS_BMENU_RESULT_CANT_USE;
 +    if (category == 1)
 +    {
-+        if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) || IsPlayerPartyAndPokemonStorageFull())
++        if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) || IsPlayerPartyAndPokemonStorageFull()
++         || IsHordeGuardActive() || !Nuzlocke_CanCatch())
 +            return DS_BMENU_RESULT_CANT_USE;
 +        RemoveBagItem(itemId, 1);
 +        return DS_BMENU_RESULT_USED; // the battle script throws the ball

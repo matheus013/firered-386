@@ -13,4 +13,7 @@ void Training_CheckCenter(void);
 void Training_UseCenter(void);
 u8 Training_GetCenterUses(void);
 u16 Training_CopyShopStock(const u16 *source, u16 *dest);
+u8 Training_EffectiveIV(struct Pokemon *mon, u8 stat);
+bool8 Training_TryRaidReward(u8 encounter, u8 stars, u8 outcome);
+void Training_ReportReward(void);
 #endif

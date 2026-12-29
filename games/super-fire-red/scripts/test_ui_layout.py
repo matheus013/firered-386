@@ -114,7 +114,7 @@ void TrainingUiAudit(void)
         budget=220;
         if(i==UI_FREE || i==UI_PREVIEW)budget=68;
         if(i>=UI_HP)budget=55;
-        if(i==UI_NATURE || i==UI_EVS || i==UI_IVS || i==UI_BACK || i==UI_OLDNEW || i==UI_CONFIRM)budget=120;
+        if(i==UI_NATURE || i==UI_EVS || i==UI_IVS || i==UI_ABILITY || i==UI_OLDNEW || i==UI_CONFIRM)budget=120;
         LayoutMeasure(7,i,GetStringWidth(FONT_SMALL,T(i),0),budget);
     }
     LayoutMeasure(7,29,GetStringWidth(FONT_SMALL,GameSettings_GetLanguage()==GAME_LANGUAGE_PTBR?sAdvancedLockedPt:sAdvancedLockedEn,0),220);

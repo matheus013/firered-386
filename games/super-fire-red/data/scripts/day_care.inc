@@ -2,6 +2,11 @@ Route5_PokemonDayCare_EventScript_DaycareMan::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
+	specialvar VAR_RESULT, IsThereMonInRoute5Daycare
+	goto_if_eq VAR_RESULT, TRUE, Route5_PokemonDayCare_Legacy
+	specialvar VAR_RESULT, Daycare_GetBreedingStatus
+	goto_if_ne VAR_RESULT, 0, DayCare_DualService
+Route5_PokemonDayCare_Legacy::
 	showmoneybox 0, 0
 	specialvar VAR_RESULT, IsThereMonInRoute5Daycare
 	goto_if_eq VAR_RESULT, TRUE, Route5_PokemonDayCare_EventScript_CheckOnMon

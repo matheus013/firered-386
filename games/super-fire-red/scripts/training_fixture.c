@@ -1,5 +1,7 @@
 // Disposable fixture: native game APIs, actual save write and fresh-instance reload.
 #include "training.h"
+#include "alpha.h"
+#include "constants/battle.h"
 #include "nuzlocke.h"
 #include "new_game.h"
 #include "save.h"
@@ -42,7 +44,7 @@ static void TrainingTestBoot(void)
         CHECK(Nuzlocke_IsHardcore(), 12);
         CHECK(GetNature(&gPlayerParty[0]) == NATURE_MODEST, 13);
         CHECK(IsMonShiny(&gPlayerParty[0]) && GetMonData(&gPlayerParty[0], MON_DATA_PERSONALITY) == 0, 14);
-        CHECK(GetMonData(&gPlayerParty[0], MON_DATA_HP_EV) == 252 && GetMonData(&gPlayerParty[0], MON_DATA_SPATK_IV) == 31, 15);
+        CHECK(GetMonData(&gPlayerParty[0], MON_DATA_HP_EV) == 252 && Training_EffectiveIV(&gPlayerParty[0], STAT_SPATK) == 31 && GetMonData(&gPlayerParty[0], MON_DATA_SPATK_IV) == 15 && Training_EffectiveIV(&gPlayerParty[0], STAT_ATK) == 0 && GetMonData(&gPlayerParty[0], MON_DATA_ATK_IV) == 15, 15);
         Center(MAP_VIRIDIAN_CITY_POKEMON_CENTER_1F);
         CHECK(Training_GetCenterUses() == 3, 16);
         Training_CheckCenter();
@@ -76,6 +78,11 @@ static void TrainingTestBoot(void)
     CHECK(Training_SetEVs(&gPlayerParty[0], evs) && !Training_SetIVs(&gPlayerParty[0], ivs), 21);
     CHECK(ItemId_GetPrice(ITEM_RARE_CANDY) == 4800, 22);
     CHECK(Training_CopyShopStock(stock, buffer) == 2 && buffer[2] == ITEM_NONE, 23);
+    CHECK(!Training_TryRaidReward(ALPHA_SOLO, 1, B_OUTCOME_WON), 61);
+    CHECK(!Training_TryRaidReward(ALPHA_RAID, 3, B_OUTCOME_LOST), 62);
+    CHECK(Training_TryRaidReward(ALPHA_LEGENDARY_RAID, 3, B_OUTCOME_CAUGHT), 63);
+    CHECK(!Training_TryRaidReward(ALPHA_LEGENDARY_RAID, 3, B_OUTCOME_WON), 64);
+    CHECK(BagGetQuantityByItemId(ITEM_GOLD_CAP) == 1, 65);
     FlagSet(FLAG_SYS_GAME_CLEAR);
     CHECK(Training_IsUnlocked() && Training_AreAdvancedEditsUnlocked() && Training_SetNature(&gPlayerParty[0], NATURE_BOLD) && Training_SetIVs(&gPlayerParty[0], ivs), 24);
     FlagClear(FLAG_SYS_GAME_CLEAR);
@@ -95,7 +102,7 @@ static void TrainingTestBoot(void)
     CHECK(!Training_SetNature(&gPlayerParty[0], 25), 34);
     BoxMonToMon(&gPlayerParty[0].box, &restored);
     CHECK(GetNature(&restored) == NATURE_MODEST && IsMonShiny(&restored), 35);
-    CHECK(GetMonData(&restored, MON_DATA_HP_EV) == 252 && GetMonData(&restored, MON_DATA_SPATK_IV) == 31, 36);
+    CHECK(GetMonData(&restored, MON_DATA_HP_EV) == 252 && Training_EffectiveIV(&restored, STAT_SPATK) == 31 && GetMonData(&restored, MON_DATA_SPATK_IV) == 15 && Training_EffectiveIV(&restored, STAT_ATK) == 0 && GetMonData(&restored, MON_DATA_ATK_IV) == 15, 36);
     CreateMon(&gPlayerParty[1], SPECIES_CHARMANDER, 5, 15, FALSE, 0, OT_ID_PLAYER_ID, 0);
     gPlayerPartyCount = 2;
     Nuzlocke_Start();

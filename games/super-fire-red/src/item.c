@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game_settings.h"
 #include "nuzlocke.h"
 #include "gflib.h"
 #include "berry.h"
@@ -611,6 +612,11 @@ u16 SanitizeItemId(u16 itemId)
 
 const u8 * ItemId_GetName(u16 itemId)
 {
+    static const u8 lootPt[][13] = {
+        _("MENTA RAID"), _("TAMPA IV"), _("TAMPA OURO"), _("KIT EV"), _("CÁPS. HAB.")
+    };
+    if (itemId >= ITEM_RAID_MINT && itemId <= ITEM_ABILITY_CAP && GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+        return lootPt[itemId - ITEM_RAID_MINT];
     if (itemId == ITEM_MAGMA_EMBLEM || itemId == ITEM_OLD_SEA_MAP)
         return L10n_GetText(gItems[itemId].name);
     return gItems[SanitizeItemId(itemId)].name;
@@ -641,6 +647,28 @@ u8 ItemId_GetHoldEffectParam(u16 itemId)
 
 const u8 * ItemId_GetDescription(u16 itemId)
 {
+    static const u8 resetEn[][40] = {
+        _("Resets HP EVs\nto zero."),
+        _("Resets Attack EVs\nto zero."),
+        _("Resets Defense EVs\nto zero."),
+        _("Resets Sp. Atk EVs\nto zero."),
+        _("Resets Sp. Def EVs\nto zero."),
+        _("Resets Speed EVs\nto zero.")
+    };
+    static const u8 resetPt[][40] = {
+        _("Zera os EVs\nde HP."),
+        _("Zera os EVs\nde Ataque."),
+        _("Zera os EVs\nde Defesa."),
+        _("Zera os EVs\nde Atq. Esp."),
+        _("Zera os EVs\nde Def. Esp."),
+        _("Zera os EVs\nde Velocidade.")
+    };
+    static const u8 lockEn[] = _("In Bag: stops battle EVs.\nHold to resume training.");
+    static const u8 lockPt[] = _("Bolsa: trava EVs de luta.\nEquipe para liberar.");
+    if (itemId >= ITEM_POMEG_BERRY && itemId <= ITEM_TAMATO_BERRY)
+        return (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? resetPt : resetEn)[itemId - ITEM_POMEG_BERRY];
+    if (itemId == ITEM_LAX_INCENSE && (Nuzlocke_IsHardcore() || FlagGet(FLAG_SYS_GAME_CLEAR)))
+        return GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? lockPt : lockEn;
     return gItems[SanitizeItemId(itemId)].description;
 }
 
@@ -662,11 +690,15 @@ u8 ItemId_GetPocket(u16 itemId)
 
 u8 ItemId_GetType(u16 itemId)
 {
+    if (itemId >= ITEM_POMEG_BERRY && itemId <= ITEM_TAMATO_BERRY)
+        return ITEM_TYPE_PARTY_MENU;
     return gItems[SanitizeItemId(itemId)].type;
 }
 
 ItemUseFunc ItemId_GetFieldFunc(u16 itemId)
 {
+    if (itemId >= ITEM_POMEG_BERRY && itemId <= ITEM_TAMATO_BERRY)
+        return FieldUseFunc_Medicine;
     return gItems[SanitizeItemId(itemId)].fieldUseFunc;
 }
 

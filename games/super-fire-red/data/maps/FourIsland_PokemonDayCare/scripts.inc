@@ -5,6 +5,11 @@ FourIsland_PokemonDayCare_EventScript_DaycareWoman::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
+DayCare_DualService::
+	specialvar VAR_RESULT, Daycare_GetBreedingStatus
+	goto_if_eq VAR_RESULT, 2, FourIsland_EventScript_DaycareEggWaiting
+	goto_if_eq VAR_RESULT, 3, DayCare_QuotaSpent
+	goto_if_eq VAR_RESULT, 4, DayCare_Wait
 	specialvar VAR_RESULT, GetDaycareState
 	goto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, FourIsland_PokemonDayCare_EggWaiting
 	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, FourIsland_PokemonDayCare_OneMonInDaycare
@@ -14,6 +19,25 @@ FourIsland_PokemonDayCare_EventScript_DaycareWoman::
 	msgbox DayCare_Text_FineThenComeAgain
 	release
 	end
+
+DayCare_ShowStatus::
+	special ShowFieldMessageStringVar4
+	waitmessage
+	waitbuttonpress
+	return
+
+DayCare_Wait::
+	call DayCare_ShowStatus
+	goto FourIsland_PokemonDayCare_TwoMonsInDaycare
+
+DayCare_QuotaSpent::
+	call DayCare_ShowStatus
+	msgbox DayCare_Text_IWillKeepDoYouWantIt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, EventScript_ReleaseEnd
+	msgbox DayCare_Text_IllKeepIt
+	clearflag FLAG_PENDING_DAYCARE_EGG
+	special RejectEggFromDayCare
+	goto EventScript_ReleaseEnd
 
 FourIsland_PokemonDayCare_GiveMonToRaise::
 	specialvar VAR_RESULT, CountPartyNonEggMons
@@ -111,8 +135,11 @@ FourIsland_PokemonDayCare_CheckEnoughMoney::
 	end
 
 FourIsland_PokemonDayCare_RetrieveMon::
+	specialvar VAR_RESULT, Daycare_GetBreedingStatus
+	goto_if_eq VAR_0x8006, FALSE, DayCare_SkipMovement
 	applymovement LOCALID_FOUR_ISLAND_DAYCARE_WOMAN, FourIsland_PokemonDayCare_Movement_RetrieveMon
 	waitmovement 0
+DayCare_SkipMovement::
 	specialvar VAR_RESULT, TakePokemonFromDaycare
 	special SubtractMoneyFromVar0x8005
 	playse SE_RS_SHOP

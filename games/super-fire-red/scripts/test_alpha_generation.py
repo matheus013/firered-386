@@ -50,7 +50,7 @@ static u8 CheckEncounter(u16 roll, u8 mode, u8 stars)
     {
         for (i = MON_DATA_HP_IV; i <= MON_DATA_SPDEF_IV; i++)
             if (GetMonData(boss, i) == 31) perfect++;
-        if (perfect < (stars ? stars : 1)) return 4;
+        if (perfect < (mode == ALPHA_LEGENDARY_RAID ? 5 : mode == ALPHA_HORDE ? 3 : stars >= 2 ? 4 : stars ? 3 : 2)) return 4;
     }
     if (mode == ALPHA_HORDE)
     {

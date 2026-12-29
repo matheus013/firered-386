@@ -29,11 +29,18 @@ EventScript_ChoosePCMenu::
 	switch VAR_RESULT
 	case 0, EventScript_AccessPokemonStorage
 	case 1, EventScript_AccessPlayersPC
-	case 2, EventScript_AccessProfOaksPC
-	case 3, EventScript_AccessHallOfFame
-	case 4, EventScript_TurnOffPC
+	case 2, EventScript_RaidTrainingPC
+	case 3, EventScript_AccessProfOaksPC
+	case 4, EventScript_AccessHallOfFame
+	case 5, EventScript_TurnOffPC
 	case SCR_MENU_CANCEL, EventScript_TurnOffPC
 	end
+
+EventScript_RaidTrainingPC::
+	closemessage
+	special OpenTrainingMenu
+	waitstate
+	goto EventScript_TurnOffPC
 
 EventScript_AccessPlayersPC::
 	playse SE_PC_LOGIN

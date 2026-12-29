@@ -3,6 +3,9 @@
 #include "trainer_pokemon_sprites.h"
 #include "gflib.h"
 #include "training.h"
+#include "battle_main.h"
+#include "item.h"
+#include "constants/items.h"
 #include "help_system.h"
 #include "pokemon.h"
 #include "pokemon_summary_screen.h"
@@ -18,21 +21,21 @@
 #include "script.h"
 #include "constants/pokemon.h"
 
-enum { PAGE_PARTY, PAGE_MENU, PAGE_NATURE, PAGE_EVS, PAGE_IVS, PAGE_CONFIRM };
+enum { PAGE_PARTY, PAGE_MENU, PAGE_NATURE, PAGE_EVS, PAGE_IVS, PAGE_CONFIRM, PAGE_ABILITY };
 struct TrainingScreen
 {
     u8 page, slot, cursor, nature, editing;
     u8 values[NUM_STATS];
     u16 spriteId;
     u8 spriteSlot;
-    bool8 applied;
+    bool8 applied, failed;
     bool8 restoreHelp;
 };
 static EWRAM_DATA struct TrainingScreen *sTraining = NULL;
 static void CB2_Training(void);
-enum { UI_TITLE, UI_PARTY, UI_NATURE, UI_EVS, UI_IVS, UI_BACK, UI_SELECT, UI_EDIT, UI_ADJUST, UI_REVIEW, UI_CONFIRM, UI_APPLY, UI_NOHEAL, UI_APPLIED, UI_NEUTRAL, UI_OLDNEW, UI_FREE, UI_UNAVAILABLE, UI_NATUREHELP, UI_MAXEV, UI_MAXIV, UI_PREVIEW, UI_LEVEL, UI_HP, UI_ATTACK, UI_DEFENSE, UI_SPEED, UI_SPATK, UI_SPDEF };
-static const u8 sUi0En[] = _("POKEMON TRAINING");
-static const u8 sUi0Pt[] = _("CENTRO DE TREINO");
+enum { UI_TITLE, UI_PARTY, UI_NATURE, UI_EVS, UI_IVS, UI_ABILITY, UI_SELECT, UI_EDIT, UI_ADJUST, UI_REVIEW, UI_CONFIRM, UI_APPLY, UI_NOHEAL, UI_APPLIED, UI_NEUTRAL, UI_OLDNEW, UI_FREE, UI_UNAVAILABLE, UI_NATUREHELP, UI_MAXEV, UI_MAXIV, UI_PREVIEW, UI_LEVEL, UI_HP, UI_ATTACK, UI_DEFENSE, UI_SPEED, UI_SPATK, UI_SPDEF };
+static const u8 sUi0En[] = _("RAID TRAINING");
+static const u8 sUi0Pt[] = _("TREINO DE RAID");
 static const u8 sUi1En[] = _("SELECT A POKEMON");
 static const u8 sUi1Pt[] = _("ESCOLHA O POKéMON");
 static const u8 sUi2En[] = _("Nature");
@@ -41,12 +44,12 @@ static const u8 sUi3En[] = _("EV training");
 static const u8 sUi3Pt[] = _("Treinar EVs");
 static const u8 sUi4En[] = _("IV training");
 static const u8 sUi4Pt[] = _("Treinar IVs");
-static const u8 sUi5En[] = _("Back");
-static const u8 sUi5Pt[] = _("Voltar");
+static const u8 sUi5En[] = _("Ability");
+static const u8 sUi5Pt[] = _("Habilidade");
 static const u8 sUi6En[] = _("A: SELECT     B: EXIT");
 static const u8 sUi6Pt[] = _("A: ESCOLHER     B: SAIR");
-static const u8 sUi7En[] = _("A: EDIT     B: PARTY");
-static const u8 sUi7Pt[] = _("A: EDITAR     B: EQUIPE");
+static const u8 sUi7En[] = _("A: TRAIN     B: PARTY");
+static const u8 sUi7Pt[] = _("A: TREINAR     B: EQUIPE");
 static const u8 sUi8En[] = _("LEFT/RIGHT: ADJUST  L:0  R:MAX");
 static const u8 sUi8Pt[] = _("ESQ/DIR: AJUSTAR  L:0  R:MAX");
 static const u8 sUi9En[] = _("A: REVIEW     B: CANCEL");
@@ -206,16 +209,101 @@ static void PrintNatureFlavors(u8 nature)
     StringCopy(end, sFlavorNames[disliked][language]);
     PrintAt(4,128,0,10,buffer);
 }
+static u16 TrainingCost(struct Pokemon *mon, u8 kind, u16 *count)
+{
+    u16 gain = 0;
+    u8 i;
+    *count = 1;
+    if (kind == PAGE_ABILITY)
+    {
+        u16 species = GetMonData(mon, MON_DATA_SPECIES);
+        if (!gSpeciesInfo[species].abilities[1] || gSpeciesInfo[species].abilities[0] == gSpeciesInfo[species].abilities[1])
+            return ITEM_NONE;
+        return ITEM_ABILITY_CAP;
+    }
+    if (kind == PAGE_NATURE)
+        return sTraining->nature == GetNature(mon) ? ITEM_NONE : ITEM_RAID_MINT;
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        u8 old = kind == PAGE_EVS ? GetMonData(mon, MON_DATA_HP_EV + i) : Training_EffectiveIV(mon, i);
+        if (kind == PAGE_EVS && sTraining->values[i] > old)
+            gain += sTraining->values[i] - old;
+        else if (kind == PAGE_IVS && sTraining->values[i] != old)
+            gain++;
+    }
+    if (kind == PAGE_EVS)
+    {
+        *count = (gain + 83) / 84;
+        return ITEM_EV_KIT;
+    }
+    if (gain > 1 && CheckBagHasItem(ITEM_GOLD_CAP, 1))
+        return ITEM_GOLD_CAP;
+    *count = gain;
+    return ITEM_IV_CAP;
+}
+
+static bool8 ApplyTraining(struct Pokemon *mon)
+{
+    struct Pokemon copy = *mon;
+    u16 count, item = TrainingCost(mon, sTraining->editing, &count);
+    bool8 ok;
+    if (item == ITEM_NONE || (count && !CheckBagHasItem(item, count)))
+        return FALSE;
+    if (sTraining->editing == PAGE_ABILITY)
+    {
+        u8 ability = !GetMonData(mon, MON_DATA_ABILITY_NUM);
+        ok = Training_CanEdit(mon) && Training_AreAdvancedEditsUnlocked();
+        if (ok)
+            SetMonData(&copy, MON_DATA_ABILITY_NUM, &ability);
+    }
+    else if (sTraining->editing == PAGE_NATURE)
+        ok = Training_SetNature(&copy, sTraining->nature);
+    else if (sTraining->editing == PAGE_EVS)
+        ok = Training_SetEVs(&copy, sTraining->values);
+    else
+        ok = Training_SetIVs(&copy, sTraining->values);
+    if (!ok || (count && !RemoveBagItem(item, count)))
+        return FALSE;
+    *mon = copy;
+    return TRUE;
+}
+
+static void PrintCost(struct Pokemon *mon, u8 kind)
+{
+    static const u8 noChangeEn[] = _("No change");
+    static const u8 noChangePt[] = _("Sem mudança");
+    static const u8 costEn[] = _("Cost");
+    static const u8 costPt[] = _("Custo");
+    u16 count, item = TrainingCost(mon, kind, &count);
+    bool8 pt = GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR;
+    u8 color = count && !CheckBagHasItem(item, count) ? 9 : 8;
+    if (!item)
+    {
+        PrintAt(4,128,0,10,pt ? noChangePt : noChangeEn);
+        return;
+    }
+    PrintAt(4,128,0,10,pt ? costPt : costEn);
+    NumberAt(46,128,count,0,color);
+    PrintAt(68,128,0,color,ItemId_GetName(item));
+    {
+        static const u8 bagEn[] = _("Bag");
+        static const u8 bagPt[] = _("Bolsa");
+        PrintAt(148,128,0,10,pt ? bagPt : bagEn);
+        NumberAt(188,128,BagGetQuantityByItemId(item),0,10);
+    }
+}
+
 static u16 PreviewStat(u8 stat)
 {
-    struct Pokemon preview=gPlayerParty[sTraining->slot];
-    u8 i;
-    u16 nature=0xA500|sTraining->nature;
-    if(sTraining->page==PAGE_NATURE || (sTraining->page==PAGE_CONFIRM && sTraining->editing==PAGE_NATURE))
-        SetMonData(&preview,MON_DATA_TRAINING_NATURE,&nature);
-    else for(i=0;i<NUM_STATS;i++)SetMonData(&preview,((sTraining->page==PAGE_EVS || (sTraining->page==PAGE_CONFIRM && sTraining->editing==PAGE_EVS))?MON_DATA_HP_EV:MON_DATA_HP_IV)+i,&sTraining->values[i]);
-    CalculateMonStats(&preview);
-    return GetMonData(&preview,MON_DATA_MAX_HP+stat);
+    struct Pokemon preview = gPlayerParty[sTraining->slot];
+    u8 kind = sTraining->page == PAGE_CONFIRM ? sTraining->editing : sTraining->page;
+    if (kind == PAGE_NATURE)
+        Training_SetNature(&preview, sTraining->nature);
+    else if (kind == PAGE_IVS)
+        Training_SetIVs(&preview, sTraining->values);
+    else
+        Training_SetEVs(&preview, sTraining->values);
+    return GetMonData(&preview, MON_DATA_MAX_HP + stat);
 }
 static void DrawTraining(void)
 {
@@ -226,6 +314,13 @@ static void DrawTraining(void)
     Panel(0,0,224,19,1,4);
     FillWindowPixelRect(0,5,0,18,224,2);
     PrintAt(7,2,1,2,T(UI_TITLE));
+    if (sTraining->page == PAGE_IVS || (sTraining->page == PAGE_CONFIRM && sTraining->editing == PAGE_IVS))
+    {
+        static const u8 naturalEn[] = _("Birth IV");
+        static const u8 naturalPt[] = _("IV natural");
+        PrintAt(132,2,1,10,GameSettings_GetLanguage()==GAME_LANGUAGE_PTBR ? naturalPt : naturalEn);
+        NumberAt(197,2,GetMonData(mon, MON_DATA_HP_IV + sTraining->cursor),1,5);
+    }
     Panel(0,24,79,103,11,4);
     Panel(85,24,139,103,11,4);
     GetMonData(mon,MON_DATA_NICKNAME,buffer);PrintAt(5,27,11,2,buffer);
@@ -254,10 +349,27 @@ static void DrawTraining(void)
         {
             background=i==sTraining->cursor?6:11;
             Panel(91,31+22*i,127,18,background,i==sTraining->cursor?5:4);
-            PrintAt(98,33+22*i,background,(i==0 || i==2) && !Training_AreAdvancedEditsUnlocked()?10:i==3?10:2,T(UI_NATURE+i));
+            PrintAt(98,33+22*i,background,i!=1 && !Training_AreAdvancedEditsUnlocked()?10:2,T(UI_NATURE+i));
         }
         PrintAt(4,128,0,sTraining->applied?8:10,sTraining->applied?T(UI_APPLIED):!Training_AreAdvancedEditsUnlocked()?(GameSettings_GetLanguage()==GAME_LANGUAGE_PTBR?sAdvancedLockedPt:sAdvancedLockedEn):T(UI_MAXEV));
-        PrintAt(4,140,0,2,T(UI_EDIT));
+        if (sTraining->failed)
+        {
+            static const u8 failEn[] = _("No change or missing raid items.");
+            static const u8 failPt[] = _("Sem mudança ou faltam itens.");
+            PrintAt(4,140,0,9,GameSettings_GetLanguage()==GAME_LANGUAGE_PTBR ? failPt : failEn);
+        }
+        else PrintAt(4,140,0,2,T(UI_EDIT));
+    }
+    else if(sTraining->page==PAGE_CONFIRM && sTraining->editing==PAGE_ABILITY)
+    {
+        u16 species = GetMonData(mon, MON_DATA_SPECIES);
+        u8 slot = GetMonData(mon, MON_DATA_ABILITY_NUM);
+        PrintAt(95,28,11,10,T(UI_CONFIRM));
+        PrintAt(98,51,11,2,gAbilityNames[gSpeciesInfo[species].abilities[slot]]);
+        if (gSpeciesInfo[species].abilities[!slot])
+            PrintAt(98,82,11,8,gAbilityNames[gSpeciesInfo[species].abilities[!slot]]);
+        PrintCost(mon,PAGE_ABILITY);
+        PrintAt(4,140,0,2,T(UI_APPLY));
     }
     else if(sTraining->page==PAGE_NATURE || (sTraining->page==PAGE_CONFIRM && sTraining->editing==PAGE_NATURE))
     {
@@ -274,7 +386,7 @@ static void DrawTraining(void)
                 PrintAt(182,45+i*12,11,2,effect > 0 ? sNatureBoost : sNaturePenalty);
             NumberAt(192,45+i*12,PreviewStat(i),11,effect > 0 ? 8 : effect < 0 ? 9 : 2);
         }
-        if(sTraining->page==PAGE_CONFIRM)PrintAt(4,128,0,10,T(UI_NOHEAL));
+        if(sTraining->page==PAGE_CONFIRM)PrintCost(mon,PAGE_NATURE);
         else PrintNatureFlavors(sTraining->nature);
         PrintAt(4,140,0,2,sTraining->page==PAGE_CONFIRM?T(UI_APPLY):T(UI_NATUREHELP));
     }
@@ -289,7 +401,7 @@ static void DrawTraining(void)
             background=sTraining->page!=PAGE_CONFIRM && i==sTraining->cursor?6:11;
             FillWindowPixelRect(0,background,90,40+i*14,130,14);
             PrintAt(93,39+i*14,background,2,T(sStatIds[i]));
-            old=GetMonData(mon,(kind==PAGE_EVS?MON_DATA_HP_EV:MON_DATA_HP_IV)+i);
+            old=kind==PAGE_EVS?GetMonData(mon,MON_DATA_HP_EV+i):Training_EffectiveIV(mon,i);
             NumberAt(148,39+i*14,old,background,10);
             NumberAt(195,39+i*14,sTraining->values[i],background,old!=sTraining->values[i]?5:2);
             FillWindowPixelRect(0,4,93,51+i*14,122,2);
@@ -299,7 +411,15 @@ static void DrawTraining(void)
         FillWindowPixelRect(0,11,4,107,70,18);
         PrintAt(6,107,11,10,kind==PAGE_EVS?T(UI_FREE):T(UI_PREVIEW));
         NumberAt(25,117,kind==PAGE_EVS?510-total:PreviewStat(sTraining->cursor),11,5);
-        PrintAt(4,128,0,10,sTraining->page==PAGE_CONFIRM?T(UI_NOHEAL):T(UI_ADJUST));
+        if (sTraining->page == PAGE_CONFIRM)
+            PrintCost(mon,kind);
+        else if (kind == PAGE_IVS)
+        {
+            static const u8 ivEn[] = _("L: BASE   R:31   LEFT:0 ATK/SPD");
+            static const u8 ivPt[] = _("L: BASE   R:31   ESQ:0 ATQ/VEL");
+            PrintAt(4,128,0,10,GameSettings_GetLanguage()==GAME_LANGUAGE_PTBR ? ivPt : ivEn);
+        }
+        else PrintAt(4,128,0,10,T(UI_ADJUST));
         PrintAt(4,140,0,2,sTraining->page==PAGE_CONFIRM?T(UI_APPLY):T(UI_REVIEW));
     }
     PutWindowTilemap(0);CopyWindowToVram(0,COPYWIN_FULL);
@@ -386,7 +506,7 @@ static void CB2_Training(void)
     }
     else if (sTraining->page == PAGE_MENU)
     {
-        sTraining->applied = FALSE;
+        sTraining->applied = sTraining->failed = FALSE;
         if (JOY_NEW(B_BUTTON))
         {
             sTraining->page = PAGE_PARTY;
@@ -397,25 +517,31 @@ static void CB2_Training(void)
         if (JOY_NEW(DPAD_DOWN)) sTraining->cursor = (sTraining->cursor + 1) % 4;
         if (JOY_NEW(A_BUTTON))
         {
-            if (sTraining->cursor == 3) sTraining->page = PAGE_PARTY;
+            if (sTraining->cursor == 3)
+            {
+                if (Training_AreAdvancedEditsUnlocked())
+                {
+                    sTraining->editing = PAGE_ABILITY;
+                    sTraining->page = PAGE_CONFIRM;
+                }
+            }
             else if (sTraining->cursor == 1 || Training_AreAdvancedEditsUnlocked())
             {
                 sTraining->page = PAGE_NATURE + sTraining->cursor;
                 sTraining->nature = GetNature(&gPlayerParty[sTraining->slot]);
                 for (i = 0; i < NUM_STATS; i++)
-                    sTraining->values[i] = GetMonData(&gPlayerParty[sTraining->slot], (sTraining->page == PAGE_EVS ? MON_DATA_HP_EV : MON_DATA_HP_IV) + i);
+                    sTraining->values[i] = sTraining->page == PAGE_EVS ? GetMonData(&gPlayerParty[sTraining->slot], MON_DATA_HP_EV + i) : Training_EffectiveIV(&gPlayerParty[sTraining->slot], i);
                 sTraining->cursor = 0;
             }
         }
     }
     else if (sTraining->page == PAGE_CONFIRM)
     {
-        if (JOY_NEW(B_BUTTON)) sTraining->page = sTraining->editing;
+        if (JOY_NEW(B_BUTTON)) sTraining->page = sTraining->editing == PAGE_ABILITY ? PAGE_MENU : sTraining->editing;
         else if (JOY_NEW(A_BUTTON))
         {
-            if (sTraining->editing == PAGE_NATURE) sTraining->applied = Training_SetNature(&gPlayerParty[sTraining->slot], sTraining->nature);
-            else if (sTraining->editing == PAGE_EVS) sTraining->applied = Training_SetEVs(&gPlayerParty[sTraining->slot], sTraining->values);
-            else sTraining->applied = Training_SetIVs(&gPlayerParty[sTraining->slot], sTraining->values);
+            sTraining->applied = ApplyTraining(&gPlayerParty[sTraining->slot]);
+            sTraining->failed = !sTraining->applied;
             sTraining->page = PAGE_MENU;
             sTraining->cursor = Training_AreAdvancedEditsUnlocked() ? 0 : 1;
         }
@@ -439,7 +565,16 @@ static void CB2_Training(void)
             if (sTraining->page == PAGE_EVS && maximum > 510 - total) maximum = 510 - total;
             if (maximum < 0) maximum = 0;
             value = sTraining->values[sTraining->cursor];
-            if (JOY_NEW(DPAD_LEFT)) value -= sTraining->page == PAGE_EVS ? 4 : 1;
+            if (sTraining->page == PAGE_IVS)
+            {
+                if (JOY_NEW(L_BUTTON)) value = GetMonData(&gPlayerParty[sTraining->slot], MON_DATA_HP_IV + sTraining->cursor);
+                if (JOY_NEW(R_BUTTON | DPAD_RIGHT)) value = 31;
+                if (JOY_NEW(DPAD_LEFT) && (sTraining->cursor == STAT_ATK || sTraining->cursor == STAT_SPEED)) value = 0;
+                sTraining->values[sTraining->cursor] = value;
+                DrawTraining();
+                return;
+            }
+            if (JOY_NEW(DPAD_LEFT)) value -= 4;
             if (JOY_NEW(DPAD_RIGHT)) value += sTraining->page == PAGE_EVS ? 4 : 1;
             if (JOY_NEW(L_BUTTON)) value = 0;
             if (JOY_NEW(R_BUTTON)) value = maximum;
@@ -462,7 +597,7 @@ static void Task_StartTraining(u8 taskId)
 
 void OpenTrainingMenu(void)
 {
-    if (!Training_IsUnlocked())
+    if (!gPlayerPartyCount || !Training_IsUnlocked())
     {
         ScriptContext_Enable();
         return;

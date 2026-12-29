@@ -1,6 +1,8 @@
 #define IS_POKEMON_C
 
 #include "global.h"
+#include "training.h"
+#include "alpha.h"
 #include "nuzlocke.h"
 #include "game_settings.h"
 #include "gflib.h"
@@ -2128,17 +2130,17 @@ void CalculateMonStats(struct Pokemon *mon)
 {
     s32 oldMaxHP = GetMonData(mon, MON_DATA_MAX_HP, NULL);
     s32 currentHP = GetMonData(mon, MON_DATA_HP, NULL);
-    s32 hpIV = GetMonData(mon, MON_DATA_HP_IV, NULL);
+    s32 hpIV = Training_EffectiveIV(mon, STAT_HP);
     s32 hpEV = GetMonData(mon, MON_DATA_HP_EV, NULL);
-    s32 attackIV = GetMonData(mon, MON_DATA_ATK_IV, NULL);
+    s32 attackIV = Training_EffectiveIV(mon, STAT_ATK);
     s32 attackEV = GetMonData(mon, MON_DATA_ATK_EV, NULL);
-    s32 defenseIV = GetMonData(mon, MON_DATA_DEF_IV, NULL);
+    s32 defenseIV = Training_EffectiveIV(mon, STAT_DEF);
     s32 defenseEV = GetMonData(mon, MON_DATA_DEF_EV, NULL);
-    s32 speedIV = GetMonData(mon, MON_DATA_SPEED_IV, NULL);
+    s32 speedIV = Training_EffectiveIV(mon, STAT_SPEED);
     s32 speedEV = GetMonData(mon, MON_DATA_SPEED_EV, NULL);
-    s32 spAttackIV = GetMonData(mon, MON_DATA_SPATK_IV, NULL);
+    s32 spAttackIV = Training_EffectiveIV(mon, STAT_SPATK);
     s32 spAttackEV = GetMonData(mon, MON_DATA_SPATK_EV, NULL);
-    s32 spDefenseIV = GetMonData(mon, MON_DATA_SPDEF_IV, NULL);
+    s32 spDefenseIV = Training_EffectiveIV(mon, STAT_SPDEF);
     s32 spDefenseEV = GetMonData(mon, MON_DATA_SPDEF_EV, NULL);
     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
     s32 level = GetLevelFromMonExp(mon);
@@ -4177,6 +4179,38 @@ bool8 ExecuteTableBasedItemEffect(struct Pokemon *mon, u16 item, u8 partyIndex, 
     }                                                                                                   \
 }
 
+// Stop new EV gains at the last useful point. Do not truncate older saves.
+static u16 LimitEVGain(u16 current, u16 total, u16 gain)
+{
+    if (current >= 252 || total >= MAX_TOTAL_EVS)
+        return 0;
+    if (gain > 252 - current)
+        gain = 252 - current;
+    if (gain > MAX_TOTAL_EVS - total)
+        gain = MAX_TOTAL_EVS - total;
+    return gain;
+}
+
+// Berry order differs from the vitamin effect bits.
+static bool8 ResetBerryHasNoEffect(struct Pokemon *mon, u16 item, bool8 apply)
+{
+    static const u8 fields[] = {
+        MON_DATA_HP_EV, MON_DATA_ATK_EV, MON_DATA_DEF_EV,
+        MON_DATA_SPATK_EV, MON_DATA_SPDEF_EV, MON_DATA_SPEED_EV
+    };
+    u8 field = fields[item - ITEM_POMEG_BERRY];
+    u8 zero = 0;
+
+    if (gMain.inBattle || GetMonData(mon, MON_DATA_IS_EGG, NULL) || !GetMonData(mon, field, NULL))
+        return TRUE;
+    if (apply)
+    {
+        SetMonData(mon, field, &zero);
+        CalculateMonStats(mon);
+    }
+    return FALSE;
+}
+
 bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 moveIndex, bool8 usedByAI)
 {
     u32 data;
@@ -4195,6 +4229,9 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
 
     if (Nuzlocke_IsDead(mon))
         return TRUE;
+
+    if (item >= ITEM_POMEG_BERRY && item <= ITEM_TAMATO_BERRY)
+        return ResetBerryHasNoEffect(mon, item, TRUE);
 
     // Get item hold effect
     heldItem = GetMonData(mon, MON_DATA_HELD_ITEM, NULL);
@@ -4411,29 +4448,15 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                     {
                     case 0: // ITEM4_EV_HP
                     case 1: // ITEM4_EV_ATK
-                        evCount = GetMonEVCount(mon);
-
-                        // Has EV increase limit already been reached?
-                        if (evCount >= MAX_TOTAL_EVS)
-                            return TRUE;
                         data = GetMonData(mon, sGetMonDataEVConstants[i], NULL);
-                        if (data < EV_ITEM_RAISE_LIMIT)
-                        {
-                            // Limit the increase
-                            if (data + itemEffect[idx] > EV_ITEM_RAISE_LIMIT)
-                                evDelta = EV_ITEM_RAISE_LIMIT - (data + itemEffect[idx]) + itemEffect[idx];
-                            else
-                                evDelta = itemEffect[idx];
-                            if (evCount + evDelta > MAX_TOTAL_EVS)
-                                evDelta += MAX_TOTAL_EVS - (evCount + evDelta);
-
-                            // Update EVs and stats
-                            data += evDelta;
-                            SetMonData(mon, sGetMonDataEVConstants[i], &data);
-                            CalculateMonStats(mon);
-                            idx++;
-                            retVal = FALSE;
-                        }
+                        evCount = GetMonEVCount(mon);
+                        evDelta = LimitEVGain(data, evCount, itemEffect[idx++]);
+                        if (evDelta == 0)
+                            return TRUE;
+                        data += evDelta;
+                        SetMonData(mon, sGetMonDataEVConstants[i], &data);
+                        CalculateMonStats(mon);
+                        retVal = FALSE;
                         break;
                     case 2: // ITEM4_HEAL_HP
                         // If Revive, update number of times revive has been used
@@ -4618,29 +4641,15 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mov
                     case 1: // ITEM5_EV_SPEED
                     case 2: // ITEM5_EV_SPDEF
                     case 3: // ITEM5_EV_SPATK
-                        evCount = GetMonEVCount(mon);
-                        
-                        // Has EV increase limit already been reached?
-                        if (evCount >= MAX_TOTAL_EVS)
-                            return TRUE;
                         data = GetMonData(mon, sGetMonDataEVConstants[i + 2], NULL);
-                        if (data < EV_ITEM_RAISE_LIMIT)
-                        {
-                            // Limit the increase
-                            if (data + itemEffect[idx] > EV_ITEM_RAISE_LIMIT)
-                                evDelta = EV_ITEM_RAISE_LIMIT - (data + itemEffect[idx]) + itemEffect[idx];
-                            else
-                                evDelta = itemEffect[idx];
-                            if (evCount + evDelta > MAX_TOTAL_EVS)
-                                evDelta += MAX_TOTAL_EVS - (evCount + evDelta);
-                            
-                            // Update EVs and stats
-                            data += evDelta;
-                            SetMonData(mon, sGetMonDataEVConstants[i + 2], &data);
-                            CalculateMonStats(mon);
-                            retVal = FALSE;
-                            idx++;
-                        }
+                        evCount = GetMonEVCount(mon);
+                        evDelta = LimitEVGain(data, evCount, itemEffect[idx++]);
+                        if (evDelta == 0)
+                            return TRUE;
+                        data += evDelta;
+                        SetMonData(mon, sGetMonDataEVConstants[i + 2], &data);
+                        CalculateMonStats(mon);
+                        retVal = FALSE;
                         break;
                     case 4: // ITEM5_PP_MAX
                         data = (GetMonData(mon, MON_DATA_PP_BONUSES, NULL) & gPPUpGetMask[moveIndex]) >> (moveIndex * 2);
@@ -4726,6 +4735,9 @@ bool8 PokemonItemUseNoEffect(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mo
 
     if (Nuzlocke_IsDead(mon))
         return TRUE;
+
+    if (item >= ITEM_POMEG_BERRY && item <= ITEM_TAMATO_BERRY)
+        return ResetBerryHasNoEffect(mon, item, FALSE);
 
     // Get item hold effect
     heldItem = GetMonData(mon, MON_DATA_HELD_ITEM, NULL);
@@ -4883,14 +4895,10 @@ bool8 PokemonItemUseNoEffect(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mo
                     case 1: // ITEM4_EV_ATK
 
                         // Has EV increase limit already been reached?
-                        if (GetMonEVCount(mon) >= MAX_TOTAL_EVS)
-                            return TRUE;
                         data = GetMonData(mon, sGetMonDataEVConstants[i], NULL);
-                        if (data < EV_ITEM_RAISE_LIMIT)
-                        {
-                            idx++;
-                            retVal = FALSE;
-                        }
+                        if (LimitEVGain(data, GetMonEVCount(mon), itemEffect[idx++]) == 0)
+                            return TRUE;
+                        retVal = FALSE;
                         break;
                     case 2: // ITEM4_HEAL_HP
                         if (curEffect & (ITEM4_REVIVE >> 2))
@@ -4967,14 +4975,10 @@ bool8 PokemonItemUseNoEffect(struct Pokemon *mon, u16 item, u8 partyIndex, u8 mo
                     case 1: // ITEM5_EV_SPEED
                     case 2: // ITEM5_EV_SPDEF
                     case 3: // ITEM5_EV_SPATK
-                        if (GetMonEVCount(mon) >= MAX_TOTAL_EVS)
-                            return TRUE;
                         data = GetMonData(mon, sGetMonDataEVConstants[i + 2], NULL);
-                        if (data < EV_ITEM_RAISE_LIMIT)
-                        {
-                            retVal = FALSE;
-                            idx++;
-                        }
+                        if (LimitEVGain(data, GetMonEVCount(mon), itemEffect[idx++]) == 0)
+                            return TRUE;
+                        retVal = FALSE;
                         break;
                     case 4: // ITEM5_PP_MAX
                         data = (GetMonData(mon, MON_DATA_PP_BONUSES, NULL) & gPPUpGetMask[moveIndex]) >> (moveIndex * 2);
@@ -5200,6 +5204,8 @@ const u8 *Battle_PrintStatBoosterEffectMessage(u16 itemId)
 u8 GetNature(struct Pokemon *mon)
 {
     u16 trained = GetMonData(mon, MON_DATA_TRAINING_NATURE);
+    if ((trained & 0xE000) == 0xC000 && (trained & 31) < NUM_NATURES)
+        return trained & 31;
     if ((trained & 0xFF00) == 0xA500 && (trained & 0xFF) < NUM_NATURES)
         return trained & 0xFF;
     return GetMonData(mon, MON_DATA_PERSONALITY, NULL) % NUM_NATURES;
@@ -5714,6 +5720,12 @@ void MonGainEVs(struct Pokemon *mon, u16 defeatedSpecies)
     u8 holdEffect;
     int i;
 
+    // Holding the incense opts this mon back in, even with spare copies in the Bag.
+    if ((Nuzlocke_IsHardcore() || FlagGet(FLAG_SYS_GAME_CLEAR))
+        && CheckBagHasItem(ITEM_LAX_INCENSE, 1)
+        && GetMonData(mon, MON_DATA_HELD_ITEM, NULL) != ITEM_LAX_INCENSE)
+        return;
+
     for (i = 0; i < NUM_STATS; i++)
     {
         evs[i] = GetMonData(mon, MON_DATA_HP_EV + i, NULL);
@@ -5774,16 +5786,9 @@ void MonGainEVs(struct Pokemon *mon, u16 defeatedSpecies)
         if (holdEffect == HOLD_EFFECT_MACHO_BRACE)
             evIncrease *= 2;
 
-        if (totalEVs + (s16)evIncrease > MAX_TOTAL_EVS)
-            evIncrease = ((s16)evIncrease + MAX_TOTAL_EVS) - (totalEVs + evIncrease);
-
-        if (evs[i] + (s16)evIncrease > MAX_PER_STAT_EVS)
-        {
-            int val1 = (s16)evIncrease + MAX_PER_STAT_EVS;
-            int val2 = evs[i] + evIncrease;
-            evIncrease = val1 - val2;
-        }
-
+        evIncrease = LimitEVGain(evs[i], totalEVs, evIncrease);
+        if (evIncrease == 0)
+            continue;
         evs[i] += evIncrease;
         totalEVs += evIncrease;
         SetMonData(mon, MON_DATA_HP_EV + i, &evs[i]);
@@ -6318,8 +6323,15 @@ void ApplyAlphaTraits(struct Pokemon *mon, u8 stars)
     if (!IsMonShiny(mon) && Random() < 65536u * (256 - denominator) / (255 * denominator))
         MakeAlphaShiny(mon, species);
 
-    // Sample IVs without replacement; a wild Alpha has no raid stars.
-    for (i = 0; i < (stars ? stars : 1); i++)
+    // Solos get two, horde leaders and one-star raids three, two-star
+    // and three-star raids four, legendary raids five.
+    if (gAlphaEncounter == ALPHA_LEGENDARY_RAID)
+        stars = 5;
+    else if (gAlphaEncounter == ALPHA_HORDE || stars == 1)
+        stars = 3;
+    else
+        stars = stars ? 4 : 2;
+    for (i = 0; i < stars; i++)
     {
         u8 slot = Random() % (NUM_STATS - i);
         SetMonData(mon, MON_DATA_HP_IV + stats[slot], &perfect);

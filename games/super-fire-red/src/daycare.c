@@ -3,9 +3,12 @@
 #include "data.h"
 #include "battle.h"
 #include "constants/items.h"
+#include "constants/abilities.h"
 #include "mail_data.h"
 #include "pokemon_storage_system.h"
 #include "nuzlocke.h"
+#include "game_settings.h"
+#include "daycare.h"
 #include "event_data.h"
 #include "random.h"
 #include "constants/moves.h"
@@ -56,6 +59,7 @@ struct EggHatchData
 static void ClearDaycareMonMail(struct DayCareMail *mail);
 static void SetInitialEggData(struct Pokemon *mon, u16 species, struct DayCare *daycare);
 static u8 GetDaycareCompatibilityScore(struct DayCare *daycare);
+static void SetPerfectEggSeconds(u16 seconds);
 static void DaycarePrintMonInfo(u8 windowId, u32 daycareSlotId, u8 y);
 
 static void Task_EggHatch(u8 taskID);
@@ -450,6 +454,9 @@ static void StorePokemonInDaycare(struct Pokemon *mon, struct DaycareMon *daycar
 static void StorePokemonInEmptyDaycareSlot(struct Pokemon *mon, struct DayCare *daycare)
 {
     s8 slotId = Daycare_FindEmptySpot(daycare);
+    if (slotId < 0)
+        return;
+    SetPerfectEggSeconds(0);
     StorePokemonInDaycare(mon, &daycare->mons[slotId]);
 }
 
@@ -541,6 +548,9 @@ static u16 TakeSelectedPokemonFromDaycare(struct DaycareMon *daycareMon)
 static u16 TakeSelectedPokemonMonFromDaycareShiftSlots(struct DayCare *daycare, u8 slotId)
 {
     u16 species = TakeSelectedPokemonFromDaycare(&daycare->mons[slotId]);
+    SetPerfectEggSeconds(0);
+    daycare->offspringPersonality = 0;
+    FlagClear(FLAG_PENDING_DAYCARE_EGG);
     ShiftDaycareSlots(daycare);
     return species;
 }
@@ -681,79 +691,153 @@ static u16 GetEggSpecies(u16 species)
 
     return species;
 }
-//
-//static s32 GetSlotToInheritNature(struct DayCare *daycare)
-//{
-//    u32 species[DAYCARE_MON_COUNT];
-//    s32 i;
-//    s32 dittoCount;
-//    s32 slot = -1;
-//
-//    // search for female gender
-//    for (i = 0; i < DAYCARE_MON_COUNT; i++)
-//    {
-//        if (GetBoxMonGender(&daycare->mons[i].mon) == MON_FEMALE)
-//            slot = i;
-//    }
-//
-//    // search for ditto
-//    for (dittoCount = 0, i = 0; i < DAYCARE_MON_COUNT; i++)
-//    {
-//        species[i] = GetBoxMonData(&daycare->mons[i].mon, MON_DATA_SPECIES);
-//        if (species[i] == SPECIES_DITTO)
-//            dittoCount++, slot = i;
-//    }
-//
-//    // coin flip on ...two Dittos
-//    if (dittoCount == 2)
-//    {
-//        if (Random() >= USHRT_MAX / 2)
-//            slot = 0;
-//        else
-//            slot = 1;
-//    }
-//
-//    // nature inheritance only if holds everstone
-//    if (GetBoxMonData(&daycare->mons[slot].mon, MON_DATA_HELD_ITEM) != ITEM_EVERSTONE
-//        || Random() >= USHRT_MAX / 2)
-//    {
-//        return -1;
-//    }
-//
-//    return slot;
-//}
+
+// ChallengeSave's two reserved settings bytes are outside the gameplay counters.
+// A marker rejects uninitialized values on older saves. No save offsets change.
+#define PERFECT_EGG_SECONDS 3600
+#define EGG_TIMER_TAG 0xA000
+#define EGG_TIMER_MASK 0x0FFF
+
+static u16 PerfectEggSeconds(void)
+{
+    const u8 *bytes = gSaveBlock2Ptr->challenge.settingsReserved;
+    u16 value = bytes[0] | (bytes[1] << 8);
+    if ((value & ~EGG_TIMER_MASK) != EGG_TIMER_TAG || (value & EGG_TIMER_MASK) > PERFECT_EGG_SECONDS)
+        return 0;
+    return value & EGG_TIMER_MASK;
+}
+
+static void SetPerfectEggSeconds(u16 seconds)
+{
+    u8 *bytes = gSaveBlock2Ptr->challenge.settingsReserved;
+    bytes[0] = seconds;
+    bytes[1] = (EGG_TIMER_TAG | seconds) >> 8;
+}
+
+static bool8 SmartBreedingUnlocked(void)
+{
+    return Nuzlocke_IsHardcore() ? Nuzlocke_IsActive() : FlagGet(FLAG_SYS_GAME_CLEAR);
+}
+
+static bool8 DaycareAreaSpent(void)
+{
+    u8 area;
+    if (!Nuzlocke_IsActive())
+        return FALSE;
+    area = GetCurrentRegionMapSectionId();
+    return (gSaveBlock2Ptr->challenge.encounters[area / 8] & (1 << (area % 8))) != 0;
+}
+
+// A vitamin selects the holder's exact IV, including zero. The first deposited
+// parent wins a tie. Macho Brace transfers all six, otherwise vitamins lock five.
+static u8 PlanBreedingIVs(struct DayCare *daycare, u8 *values)
+{
+    static const u16 vitamins[NUM_STATS] = {
+        ITEM_HP_UP, ITEM_PROTEIN, ITEM_IRON, ITEM_CARBOS, ITEM_CALCIUM, ITEM_ZINC
+    };
+    u16 first = GetBoxMonData(&daycare->mons[0].mon, MON_DATA_HELD_ITEM);
+    u16 second = GetBoxMonData(&daycare->mons[1].mon, MON_DATA_HELD_ITEM);
+    u8 stat, weakest = NUM_STATS;
+    bool8 usedVitamin = FALSE;
+    for (stat = 0; stat < NUM_STATS; stat++)
+    {
+        u8 a = GetBoxMonData(&daycare->mons[0].mon, MON_DATA_HP_IV + stat);
+        u8 b = GetBoxMonData(&daycare->mons[1].mon, MON_DATA_HP_IV + stat);
+        if (first == vitamins[stat] || second == vitamins[stat])
+        {
+            values[stat] = first == vitamins[stat] ? a : b;
+            usedVitamin = TRUE;
+        }
+        else
+        {
+            values[stat] = a > b ? a : b;
+            if (weakest == NUM_STATS || values[stat] < values[weakest])
+                weakest = stat;
+        }
+    }
+    if (first == ITEM_MACHO_BRACE || second == ITEM_MACHO_BRACE)
+        return (1u << NUM_STATS) - 1;
+    return usedVitamin ? ((1u << NUM_STATS) - 1) ^ (1u << weakest) : 0;
+}
+
+static bool8 IsPerfectPair(struct DayCare *daycare)
+{
+    u8 ivs[NUM_STATS], i;
+    if (PlanBreedingIVs(daycare, ivs) != (1u << NUM_STATS) - 1)
+        return FALSE;
+    for (i = 0; i < NUM_STATS; i++)
+        if (ivs[i] != MAX_PER_STAT_IVS)
+            return FALSE;
+    return TRUE;
+}
+
+static bool8 PerfectEggLocked(struct DayCare *daycare)
+{
+    return SmartBreedingUnlocked() && IsPerfectPair(daycare) && PerfectEggSeconds() < PERFECT_EGG_SECONDS;
+}
 
 static void _TriggerPendingDaycareEgg(struct DayCare *daycare)
 {
-//    s32 natureSlot;
-//    s32 natureTries = 0;
-//
-//    SeedRng2(gMain.vblankCounter2);
-//    natureSlot = GetSlotToInheritNature(daycare);
-//
-//    if (natureSlot < 0)
-//    {
-//        daycare->offspringPersonality = (Random2() << 0x10) | ((Random() % 0xfffe) + 1);
-//    }
-//    else
-//    {
-//        u8 wantedNature = GetNatureFromPersonality(GetBoxMonData(&daycare->mons[natureSlot].mon, MON_DATA_PERSONALITY, NULL));
-//        u32 personality;
-//
-//        do
-//        {
-//            personality = (Random2() << 0x10) | (Random());
-//            if (wantedNature == GetNatureFromPersonality(personality) && personality != 0)
-//                break; // we found a personality with the same nature
-//
-//            natureTries++;
-//        } while (natureTries <= 2400);
-//
-//        daycare->offspringPersonality = personality;
-//    }
-
     daycare->offspringPersonality = ((Random()) % 0xFFFE) + 1;
     FlagSet(FLAG_PENDING_DAYCARE_EGG);
+}
+
+void Daycare_TickPerfectEgg(void)
+{
+    struct DayCare *daycare;
+    u16 seconds;
+    if (gSaveBlock1Ptr == NULL || gSaveBlock2Ptr == NULL || !SmartBreedingUnlocked())
+        return;
+    daycare = &gSaveBlock1Ptr->daycare;
+    if (!daycare->mons[0].mon.hasSpecies || !daycare->mons[1].mon.hasSpecies
+        || !IsPerfectPair(daycare) || !GetDaycareCompatibilityScore(daycare))
+        return;
+    seconds = PerfectEggSeconds();
+    if (seconds < PERFECT_EGG_SECONDS)
+        SetPerfectEggSeconds(++seconds);
+    if (seconds == PERFECT_EGG_SECONDS && !daycare->offspringPersonality)
+        _TriggerPendingDaycareEgg(daycare);
+}
+
+// Route 5 and its branches must still allow retrieval of legacy single deposits.
+// Codes: 0 legacy, 1 dual service, 2 collect, 3 local quota spent, 4 incubating.
+static const u8 sBreedWaitPt[] = _("Ovo com 6 IVs no máximo.\nFaltam ");
+static const u8 sBreedWaitEn[] = _("Six perfect IVs.\nTime left: ");
+static const u8 sBreedMinutesPt[] = _(" min de jogo.");
+static const u8 sBreedMinutesEn[] = _(" min of play.");
+static const u8 sBreedSpentPt[] = _("Encontro local já usado.\nTente outra creche.");
+static const u8 sBreedSpentEn[] = _("Area encounter already used.\nTry another Day Care.");
+static const u8 sBreedQuotaPt[] = _("Aceitar o ovo usa o encontro\ndesta área.");
+static const u8 sBreedQuotaEn[] = _("Accepting the Egg uses\nthis area's encounter.");
+
+u16 Daycare_GetBreedingStatus(void)
+{
+    struct DayCare *daycare = &gSaveBlock1Ptr->daycare;
+    bool8 pt = GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR;
+    gSpecialVar_0x8006 = GetCurrentRegionMapSectionId() == MAPSEC_FOUR_ISLAND;
+    if (!SmartBreedingUnlocked())
+        return 0;
+    if (CountPokemonInDaycare(daycare) == DAYCARE_MON_COUNT && PerfectEggLocked(daycare)
+        && GetDaycareCompatibilityScore(daycare))
+    {
+        u16 minutes = (PERFECT_EGG_SECONDS - PerfectEggSeconds() + 59) / 60;
+        u8 *end = StringCopy(gStringVar4, pt ? sBreedWaitPt : sBreedWaitEn);
+        end = ConvertIntToDecimalStringN(end, minutes, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringCopy(end, pt ? sBreedMinutesPt : sBreedMinutesEn);
+        return 4;
+    }
+    if (daycare->offspringPersonality)
+    {
+        if (DaycareAreaSpent())
+        {
+            StringCopy(gStringVar4, pt ? sBreedSpentPt : sBreedSpentEn);
+            return 3;
+        }
+        if (Nuzlocke_IsActive())
+            StringCopy(gStringVar4, pt ? sBreedQuotaPt : sBreedQuotaEn);
+        return 2;
+    }
+    return 1;
 }
 
 static void _TriggerPendingDaycareMaleEgg(struct DayCare *daycare)
@@ -772,86 +856,52 @@ static void TriggerPendingDaycareMaleEgg(void)
     _TriggerPendingDaycareMaleEgg(&gSaveBlock1Ptr->daycare);
 }
 
-// Removes the selected index from the given IV list and shifts the remaining
-// elements to the left.
-static void RemoveIVIndexFromList(u8 *ivs, u8 selectedIv)
-{
-    s32 i, j;
-    u8 temp[NUM_STATS];
-
-    ivs[selectedIv] = 0xFF;
-    for (i = 0; i < NUM_STATS; i++)
-    {
-        temp[i] = ivs[i];
-    }
-
-    j = 0;
-    for (i = 0; i < NUM_STATS; i++)
-    {
-        if (temp[i] != 0xFF)
-            ivs[j++] = temp[i];
-    }
-}
-
 static void InheritIVs(struct Pokemon *egg, struct DayCare *daycare)
 {
-    u8 i;
-    u8 selectedIvs[INHERITED_IV_COUNT];
-    u8 availableIVs[NUM_STATS];
-    u8 whichParent[NELEMS(selectedIvs)];
-    u8 iv;
-
-    // Initialize a list of IV indices.
-    for (i = 0; i < NUM_STATS; i++)
+    u8 stat, mask = 0;
+    u8 ivs[NUM_STATS];
+    bool8 perfect = TRUE;
+    if (SmartBreedingUnlocked())
+        mask = PlanBreedingIVs(daycare, ivs);
+    if (!mask)
     {
-        availableIVs[i] = i;
-    }
-
-    // Select the 3 IVs that will be inherited.
-    for (i = 0; i < NELEMS(selectedIvs); i++)
-    {
-        // Randomly pick an IV from the available list and stop from being chosen again.
-        selectedIvs[i] = availableIVs[Random() % (NUM_STATS - i)];
-        RemoveIVIndexFromList(availableIVs, selectedIvs[i]);
-    }
-
-    // Determine which parent each of the selected IVs should inherit from.
-    for (i = 0; i < NELEMS(selectedIvs); i++)
-    {
-        whichParent[i] = Random() % DAYCARE_MON_COUNT;
-    }
-
-    // Set each of inherited IVs on the egg mon.
-    for (i = 0; i < NELEMS(selectedIvs); i++)
-    {
-        switch (selectedIvs[i])
+        // The original three-stat lottery, sampling without replacement.
+        u8 available[NUM_STATS];
+        u8 i;
+        for (i = 0; i < NUM_STATS; i++)
+            available[i] = i;
+        for (i = 0; i < INHERITED_IV_COUNT; i++)
         {
-            case 0:
-                iv = GetBoxMonData(&daycare->mons[whichParent[i]].mon, MON_DATA_HP_IV);
-                SetMonData(egg, MON_DATA_HP_IV, &iv);
-                break;
-            case 1:
-                iv = GetBoxMonData(&daycare->mons[whichParent[i]].mon, MON_DATA_ATK_IV);
-                SetMonData(egg, MON_DATA_ATK_IV, &iv);
-                break;
-            case 2:
-                iv = GetBoxMonData(&daycare->mons[whichParent[i]].mon, MON_DATA_DEF_IV);
-                SetMonData(egg, MON_DATA_DEF_IV, &iv);
-                break;
-            case 3:
-                iv = GetBoxMonData(&daycare->mons[whichParent[i]].mon, MON_DATA_SPEED_IV);
-                SetMonData(egg, MON_DATA_SPEED_IV, &iv);
-                break;
-            case 4:
-                iv = GetBoxMonData(&daycare->mons[whichParent[i]].mon, MON_DATA_SPATK_IV);
-                SetMonData(egg, MON_DATA_SPATK_IV, &iv);
-                break;
-            case 5:
-                iv = GetBoxMonData(&daycare->mons[whichParent[i]].mon, MON_DATA_SPDEF_IV);
-                SetMonData(egg, MON_DATA_SPDEF_IV, &iv);
-                break;
+            u8 index = Random() % (NUM_STATS - i);
+            u8 parent = Random() % DAYCARE_MON_COUNT;
+            stat = available[index];
+            available[index] = available[NUM_STATS - 1 - i];
+            ivs[stat] = GetBoxMonData(&daycare->mons[parent].mon, MON_DATA_HP_IV + stat);
+            mask |= 1u << stat;
         }
     }
+    for (stat = 0; stat < NUM_STATS; stat++)
+    {
+        if (!(mask & (1u << stat)))
+            ivs[stat] = GetMonData(egg, MON_DATA_HP_IV + stat);
+        if (ivs[stat] != MAX_PER_STAT_IVS)
+            perfect = FALSE;
+    }
+    // Reserve 6x31 for a completed perfect pairing. Only reroll a random
+    // slot, never a guaranteed vitamin, parent or inherited IV.
+    if (perfect && mask != (1u << NUM_STATS) - 1)
+    {
+        for (stat = 0; stat < NUM_STATS; stat++)
+        {
+            if (!(mask & (1u << stat)))
+            {
+                ivs[stat] = Random() % MAX_PER_STAT_IVS;
+                break;
+            }
+        }
+    }
+    for (stat = 0; stat < NUM_STATS; stat++)
+        SetMonData(egg, MON_DATA_HP_IV + stat, &ivs[stat]);
 }
 
 // Counts the number of egg moves a pokemon learns and stores the moves in
@@ -980,6 +1030,7 @@ static void BuildEggMoveset(struct Pokemon *egg, struct BoxPokemon *father, stru
 
 static void RemoveEggFromDayCare(struct DayCare *daycare)
 {
+    SetPerfectEggSeconds(0);
     daycare->offspringPersonality = 0;
     daycare->stepCounter = 0;
 }
@@ -1072,6 +1123,9 @@ static void _GiveEggFromDaycare(struct DayCare *daycare)
     u8 parentSlots[DAYCARE_MON_COUNT];
     bool8 isEgg;
 
+    if (!daycare->offspringPersonality || CalculatePlayerPartyCount() >= PARTY_SIZE
+        || DaycareAreaSpent() || PerfectEggLocked(daycare) || !GetDaycareCompatibilityScore(daycare))
+        return;
     species = DetermineEggSpeciesAndParentSlots(daycare, parentSlots);
     AlterEggSpeciesWithIncenseItem(&species, daycare);
     SetInitialEggData(&egg, species, daycare);
@@ -1086,6 +1140,11 @@ static void _GiveEggFromDaycare(struct DayCare *daycare)
     gPlayerParty[PARTY_SIZE - 1] = egg;
     CompactPartySlots();
     CalculatePlayerPartyCount();
+    if (Nuzlocke_IsActive())
+    {
+        u8 area = GetCurrentRegionMapSectionId();
+        gSaveBlock2Ptr->challenge.encounters[area / 8] |= 1 << (area % 8);
+    }
     RemoveEggFromDayCare(daycare);
 }
 
@@ -1123,14 +1182,39 @@ static void SetInitialEggData(struct Pokemon *mon, u16 species, struct DayCare *
     u8 metLevel;
     u8 language;
 
-    personality = daycare->offspringPersonality | (Random() << 16);
+    personality = daycare->offspringPersonality | ((u32)Random() << 16);
+    if (SmartBreedingUnlocked())
+    {
+        u8 i;
+        for (i = 0; i < DAYCARE_MON_COUNT; i++)
+        {
+            struct BoxPokemon *parent = &daycare->mons[i].mon;
+            if (GetBoxMonData(parent, MON_DATA_HELD_ITEM) == ITEM_EVERSTONE)
+            {
+                // Preserve the lower half (gender/ability) and high byte
+                // (shiny status at 1/256). Every 25 consecutive candidates
+                // contains one of each Nature because 65536 and 25 are coprime.
+                u8 nature = GetBoxMonData(parent, MON_DATA_PERSONALITY) % NUM_NATURES;
+                u32 step = ((personality >> 16) & 0xFF) < 232 ? 0x10000u : -0x10000u;
+                while (personality % NUM_NATURES != nature)
+                    personality += step;
+                break;
+            }
+        }
+    }
     CreateMon(mon, species, EGG_HATCH_LEVEL, USE_RANDOM_IVS, TRUE, personality, OT_ID_PLAYER_ID, 0);
     metLevel = 0;
     ball = ITEM_POKE_BALL;
     language = LANGUAGE_JAPANESE;
     SetMonData(mon, MON_DATA_POKEBALL, &ball);
     SetMonData(mon, MON_DATA_NICKNAME, sJapaneseEggNickname);
-    SetMonData(mon, MON_DATA_FRIENDSHIP, &gSpeciesInfo[species].eggCycles);
+    if (SmartBreedingUnlocked())
+    {
+        u8 cycles = 255;
+        SetMonData(mon, MON_DATA_FRIENDSHIP, &cycles);
+    }
+    else
+        SetMonData(mon, MON_DATA_FRIENDSHIP, &gSpeciesInfo[species].eggCycles);
     SetMonData(mon, MON_DATA_MET_LEVEL, &metLevel);
     SetMonData(mon, MON_DATA_LANGUAGE, &language);
 }
@@ -1151,39 +1235,55 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
     }
 
     // Check if an egg should be produced
-    if (daycare->offspringPersonality == 0 && validEggs == DAYCARE_MON_COUNT && (daycare->mons[1].steps & 0xFF) == 0xFF)
+    if (daycare->offspringPersonality == 0 && validEggs == DAYCARE_MON_COUNT
+        && (daycare->mons[1].steps & 0xFF) == 0xFF && !PerfectEggLocked(daycare))
     {
         u8 compatibility = GetDaycareCompatibilityScore(daycare);
-        if (compatibility > (Random() * 100u) / USHRT_MAX)
+        if (compatibility && (SmartBreedingUnlocked() || compatibility > (Random() * 100u) / USHRT_MAX))
             TriggerPendingDaycareEgg();
     }
 
-    // Hatch Egg
-    if (++daycare->stepCounter == 255)
+    // Original eggs count 0..120 cycles. Smart eggs use 128..255 as a
+    // per-egg step counter so withdrawing a second egg never resets the first.
+    daycare->stepCounter++;
+    for (i = 0; i < gPlayerPartyCount; i++)
     {
-        u32 steps;
-
-        for (i = 0; i < gPlayerPartyCount; i++)
+        struct Pokemon *egg = &gPlayerParty[i];
+        u8 steps;
+        if (!egg->box.isEgg || egg->box.isBadEgg)
+            continue;
+        steps = GetMonData(egg, MON_DATA_FRIENDSHIP);
+        if (steps >= 128)
         {
-            if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
-                continue;
-            if (GetMonData(&gPlayerParty[i], MON_DATA_SANITY_IS_BAD_EGG))
-                continue;
-
-            steps = GetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP);
-            if (steps != 0)
+            u8 j, rate = 1;
+            for (j = 0; j < gPlayerPartyCount; j++)
             {
-                steps -= 1;
-                SetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP, &steps);
+                struct Pokemon *mon = &gPlayerParty[j];
+                if (!mon->box.isEgg && !mon->box.isBadEgg && mon->hp
+                    && GetMonAbility(mon) == ABILITY_FLAME_BODY)
+                {
+                    rate = 2;
+                    break;
+                }
             }
-            else // hatch the egg
+            if (steps >= 128 + rate)
             {
-                gSpecialVar_0x8004 = i;
-                return TRUE;
+                steps -= rate;
+                SetMonData(egg, MON_DATA_FRIENDSHIP, &steps);
+                continue;
             }
         }
+        else if (daycare->stepCounter != 255)
+            continue;
+        else if (steps)
+        {
+            steps--;
+            SetMonData(egg, MON_DATA_FRIENDSHIP, &steps);
+            continue;
+        }
+        gSpecialVar_0x8004 = i;
+        return TRUE;
     }
-
     return FALSE; // no hatching
 }
 
@@ -1285,6 +1385,13 @@ static u8 GetDaycareCompatibilityScore(struct DayCare *daycare)
     {
         u32 personality;
 
+        if (Nuzlocke_IsHardcore())
+        {
+            struct Pokemon parent = {0};
+            parent.box = daycare->mons[i].mon;
+            if (Nuzlocke_IsDead(&parent))
+                return PARENTS_INCOMPATIBLE;
+        }
         species[i] = GetBoxMonData(&daycare->mons[i].mon, MON_DATA_SPECIES);
         trainerIds[i] = GetBoxMonData(&daycare->mons[i].mon, MON_DATA_OT_ID);
         personality = GetBoxMonData(&daycare->mons[i].mon, MON_DATA_PERSONALITY);

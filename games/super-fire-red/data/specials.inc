@@ -468,4 +468,5 @@ gSpecials::
 	def_special IsHoennSafariHabitat
 	def_special FillHoennSafariFeeder
 	def_special Nuzlocke_PreviewEncounter
+	def_special Daycare_GetBreedingStatus
 gSpecialsEnd::
