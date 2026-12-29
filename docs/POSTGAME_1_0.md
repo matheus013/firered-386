@@ -1,6 +1,6 @@
 # Pokémon G World — O último boletim
 
-Proposta de dez agentes de design para a 1.0. A primeira investigação de Slateport já está na branch. Os demais eventos continuam em planejamento. O objetivo é dar ao jogador motivos para viajar, resolver problemas e usar a equipe que criou, mesmo com a Pokédex completa. A campanha das três regiões permanece prioritária.
+Proposta de dez agentes de design para a 1.0. Os três boletins e a homenagem já estão na branch. O roteiro planejado abaixo inclui alternativas ainda pendentes. O objetivo é dar ao jogador motivos para viajar, resolver problemas e usar a equipe que criou, mesmo com a Pokédex completa. A campanha das três regiões permanece prioritária.
 
 ## Disponível na etapa 79
 
@@ -50,4 +50,10 @@ Depois do desfecho, o jogador escolhe entre duas ocorrências exibidas no balcã
 
 Após resolver a investigação de Slateport e curar Ampharos, converse no primeiro andar do farol. Consulte a pista no segundo e transmita o sinal na ordem inversa no terceiro. O prêmio único é de dois Full Heals. A etapa anterior agora encaminha o jogador a Olivine.
 
-Os testes isolados test_olivine_bulletin.py e test_last_bulletin.py passaram em inglês e português, 13 casos por missão e idioma. A verificação inclui respostas incorretas, recarga e retomada do prêmio pendente. O percurso contínuo de Pallet ainda precisa chegar ao farol. A ordem é fixa nesta versão. Vermilion, a alternativa de combate e as missões repetíveis continuam pendentes.
+Os testes isolados test_olivine_bulletin.py e test_last_bulletin.py passaram em inglês e português, 13 casos por missão e idioma. A verificação inclui respostas incorretas, recarga e retomada do prêmio pendente. O percurso contínuo de Pallet ainda precisa chegar ao farol. A ordem é fixa nesta versão. A alternativa de combate e as missões repetíveis continuam pendentes.
+
+## Etapa 81 — Vermilion e Goldenrod
+
+Com Slateport e Olivine concluídos, leia a placa do porto em Vermilion (34,18), ouça o senhor (17,9) e volte à placa para identificar o cargueiro. Após o resgate, fale com o guia no primeiro andar da torre de rádio de Goldenrod. A homenagem pode ser ouvida novamente. O PP Max é entregue uma vez e continua disponível se a mochila estiver cheia.
+
+A sequência implementada é linear. As escolhas de parceiro, as raids alternativas e a rotação de contratos permanecem no planejamento. O acesso usa os marcos da expansão descritos na etapa 79. A validação da narrativa completa desde Pallet permanece pendente.

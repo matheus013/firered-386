@@ -68,6 +68,8 @@ VermilionCity_EventScript_Woman::
 	end
 
 VermilionCity_EventScript_OldMan1::
+	goto_if_eq VAR_VERMILION_BULLETIN, 1, HarborClock_Witness
+	goto_if_eq VAR_VERMILION_BULLETIN, 2, HarborClock_Witness
 	lock
 	faceplayer
 	goto_if_eq VAR_MAP_SCENE_VERMILION_CITY, 3, VermilionCity_EventScript_OldMan1SSAnneLeft
@@ -295,6 +297,46 @@ VermilionCity_EventScript_GymSign::
 	releaseall
 	end
 
+HarborClock_Witness:
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	msgbox HarborClock_Text_Witness, MSGBOX_DEFAULT
+	setvar VAR_VERMILION_BULLETIN, 2
+	release
+	end
+
 VermilionCity_EventScript_HarborSign::
+	goto_if_ne VAR_SLATEPORT_BULLETIN, 6, HarborClock_Sign
+	goto_if_ne VAR_OLIVINE_BULLETIN, 4, HarborClock_Sign
+	goto_if_questlog EventScript_ReleaseEnd
+	goto_if_eq VAR_VERMILION_BULLETIN, 5, HarborClock_Sign
+	lockall
+	goto_if_ge VAR_VERMILION_BULLETIN, 3, HarborClock_Radio
+	goto_if_eq VAR_VERMILION_BULLETIN, 2, HarborClock_Identify
+	setvar VAR_VERMILION_BULLETIN, 1
+	msgbox HarborClock_Text_Log, MSGBOX_DEFAULT
+	goto HarborClock_End
+
+HarborClock_Identify:
+	msgbox HarborClock_Text_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, HarborClock_Miss
+	msgbox HarborClock_Text_Confirm, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, HarborClock_End
+	setvar VAR_VERMILION_BULLETIN, 3
+	msgbox HarborClock_Text_Rescue, MSGBOX_DEFAULT
+	goto HarborClock_End
+
+HarborClock_Miss:
+	msgbox HarborClock_Text_Miss, MSGBOX_DEFAULT
+	goto HarborClock_End
+
+HarborClock_Radio:
+	msgbox HarborClock_Text_Visit, MSGBOX_DEFAULT
+HarborClock_End:
+	releaseall
+	end
+
+HarborClock_Sign:
 	msgbox VermilionCity_Text_VermilionHarbor, MSGBOX_SIGN
 	end

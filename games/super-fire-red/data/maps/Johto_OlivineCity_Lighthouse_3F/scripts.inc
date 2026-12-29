@@ -115,7 +115,7 @@ LightEcho_Text_Confirm::
 	.string "One long flash. Should\nwe send two short ones?$"
 
 LightEcho_Text_Success::
-	.string "One long, two short! The ship\nspotted the light!\pThe crew sent you two\nFULL HEALS.$"
+	.string "One long, two short! The ship\nspotted the light!\pThe crew sent you two\nFULL HEALS.\pRead the notice on the sign\nat VERMILION HARBOR.$"
 
 LightEcho_Text_Retry::
 	.string "No reply. Check the signal\non 2F and reverse it.$"

@@ -13,6 +13,17 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'HarborClock_Text_Log': 'PORTO DE VERMILION\nUm navio saiu da rota!\\pVERMELHO saiu às 6. AZUL, às 8.\\pPergunte ao senhor ao norte\ndo porto sobre a chamada.',
+    'HarborClock_Text_Witness': 'Ouvi a chamada às 11.\nJá navegavam há três horas!\\pUse o rádio na placa do\nPORTO DE VERMILION.',
+    'HarborClock_Text_Ask': 'VERMELHO saiu às 6. AZUL, às 8.\nSocorrer o VERMELHO?',
+    'HarborClock_Text_Confirm': 'Mandar o rebocador ao AZUL?',
+    'HarborClock_Text_Miss': 'VERMELHO está bem. Desconte\nas horas no mar da hora da\\lchamada.',
+    'HarborClock_Text_Rescue': 'AZUL voltou ao porto!\nO rádio dele estava com defeito.\\pVisite a RÁDIO GOLDENROD no\n1F para o último boletim.',
+    'HarborClock_Text_Visit': 'AZUL está a salvo! Visite o\n1F da TORRE DE RÁDIO GOLDENROD.',
+    'HarborClock_Text_Tribute': 'RÁDIO GOLDENROD\nÚltimo boletim!\\pUm rádio com defeito repetia\no código da boia de SLATEPORT.\\pOLIVINE iluminou o caminho.\nO AZUL chegou a VERMILION.\\pTrês portos agradecem\na você, {PLAYER}!',
+    'HarborClock_Text_Award': 'As três tripulações mandaram\num PP Máx. para você!',
+    'HarborClock_Text_Full': 'Abra espaço para um PP Máx.\ne volte para pegar o prêmio.',
+    'HarborClock_Text_Play': 'Ouvir de novo a homenagem\ndos três portos?',
     'LightEcho_Text_Offer': 'Um navio sumiu na neblina!\nAjude AMPHAROS a guiá-lo?',
     'LightEcho_Text_Listen': 'Peça ao vigia do 2F o sinal\nenviado pelo navio.',
     'LightEcho_Text_Upstairs': 'Ajude o faroleiro no 3F\na responder ao navio.',
@@ -20,7 +31,7 @@ PT = {
     'LightEcho_Text_Code': 'Dois pulsos curtos, um longo.\nFoi o navio!\\pPeça ao faroleiro no 3F que\ninverta a ordem dos pulsos.',
     'LightEcho_Text_Ask': 'AMPHAROS deve começar\ncom um pulso curto?',
     'LightEcho_Text_Confirm': 'Um pulso longo. Enviar\ndois curtos agora?',
-    'LightEcho_Text_Success': 'Um longo, dois curtos!\nO navio viu a luz!\\pVocê recebeu duas Curas\nTotais da equipe.',
+    'LightEcho_Text_Success': 'Um longo, dois curtos!\nO navio viu a luz!\\pVocê recebeu duas Curas\nTotais da equipe.\\pLeia o aviso na placa do\nPORTO DE VERMILION.',
     'LightEcho_Text_Retry': 'Sem resposta. Confira o\nsinal no 2F e inverta a ordem.',
     'LightEcho_Text_Full': 'Navio a salvo! Abra espaço\npara duas Curas Totais e volte.',
     'Bulletin_Text_Intro': 'A boia está aqui, desligada.\nQuem envia o sinal dela?\\pAjude SILVER a achar a origem?',
@@ -2020,7 +2031,7 @@ def english(game=GAME):
     for path in paths:
         text = path.read_text(encoding='utf-8')
         for label, body in re.findall(r'^(\w+_Text_\w+|\w+Museum_\dF_\w+_Text)::\n((?:[ \t]*\.string "[^"]*"\n?)+)', text, re.M):
-            if path.parent.name == 'VermilionCity' and not label.startswith('VermilionCity_Text_RegionSailor'):
+            if path.parent.name == 'VermilionCity' and not label.startswith(('VermilionCity_Text_RegionSailor', 'HarborClock_Text_')):
                 continue
             en = ''.join(re.findall(r'\.string "([^"]*)"', body)).replace('\\n', '\n')
             out[label] = en[:-1] if en.endswith('$') else en

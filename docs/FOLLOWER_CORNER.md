@@ -398,3 +398,7 @@ Caterpie, Metapod, Butterfree, Weedle, Kakuna, Beedrill, Wurmple, Silcoon, Beaut
 ## Etapa 80 — Spinarak e Ariados
 
 114/386 espécies (29,5%) com poses direcionais e 272 restantes. O banco spiders passou antes e depois no mGBA, com 16 amostras de movimento por espécie. As 16 comparações de PNG mostram diferenças. As laterais usam espelhamento. O gerador scripts/gallery_campaign80.py incorpora os pares disponíveis em output/f80pre e output/f80post.
+
+## Etapa 81 — Venonat e Venomoth
+
+116/386 espécies (30,1%) com poses direcionais e 270 restantes. O banco moths usa TWIRL no solo e GLIDE em voo, com laterais espelhadas. As 16 comparações de imagem mudaram. O gerador da galeria agrupa as etapas 80 e 81.
