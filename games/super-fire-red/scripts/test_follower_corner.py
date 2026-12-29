@@ -104,9 +104,10 @@ GARDEN = 'oddish gloom vileplume bellossom bellsprout weepinbell victreebel hopp
 BUGS = 'caterpie metapod butterfree weedle kakuna beedrill wurmple silcoon beautifly cascoon dustox'.split()
 SPIDERS = ["spinarak", "ariados"]
 LADYBUGS = ["ledyba", "ledian"]
+MUSHROOMS = ["paras", "parasect"]
 MOTHS = ["venonat", "venomoth"]
 WINGED_BUGS = LADYBUGS + ["venomoth", "butterfree", "beedrill", "beautifly", "dustox"]
-TWIRL = SPIDERS + [name for name in BUGS + MOTHS if name not in WINGED_BUGS] + GARDEN + ['cleffa', 'clefable', 'igglybuff', 'clefairy', 'jigglypuff', 'wigglytuff']
+TWIRL = SPIDERS + MUSHROOMS + [name for name in BUGS + MOTHS if name not in WINGED_BUGS] + GARDEN + ['cleffa', 'clefable', 'igglybuff', 'clefairy', 'jigglypuff', 'wigglytuff']
 SPAR = ['machop', 'machoke', 'poliwrath', 'cubone']
 WADDLERS = ["togepi", "psyduck", "slowpoke", "slowbro", "seel"]
 POUNCERS = [n for n in ROUTE_FAMILIES if n != "pidgeotto"] + ["eevee", "vaporeon", "jolteon", "flareon", "espeon", "umbreon", "meowth", "nidoran_f", "nidoran_m", "nidorino"]
@@ -123,6 +124,7 @@ BANKS = {
     'ladybugs': LADYBUGS,
     'spiders': SPIDERS,
     'moths': MOTHS,
+    'mushrooms': MUSHROOMS,
 }
 
 
@@ -368,7 +370,7 @@ def check_corner(row, out, bank, baseline, icon):
         if baseline and bank in WINGED_BUGS:
             assert samples[i] == [-i, 22 - i - int(i < 6 or i >= 10), int(i >= 8), 8], (i, samples[i])
             continue
-        if baseline and bank in STARTERS + FAMILIES + ROUTE_FAMILIES + GARDEN + BUGS + SPIDERS + MOTHS:
+        if baseline and bank in STARTERS + FAMILIES + ROUTE_FAMILIES + GARDEN + BUGS + SPIDERS + MOTHS + MUSHROOMS:
             assert samples[i] == [-i, 22 - i - int(9 <= i <= 14), int(0 < i <= 8), 8], (i, samples[i])
             continue
         if icon:
