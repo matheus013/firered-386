@@ -493,14 +493,14 @@
 #define FLAG_HOENN_TRICK_MAZE     0x140
 #define FLAG_HOENN_SAFARI_RELIEF 0x141
 #define FLAG_HOENN_FIERY_RESEARCH 0x142
-#define FLAG_0x143               0x143
+#define FLAG_ALPH_TABLET         0x143
 #define FLAG_0x144               0x144
 #define FLAG_0x145               0x145
-#define FLAG_0x146               0x146
-#define FLAG_0x147               0x147
-#define FLAG_0x148               0x148
-#define FLAG_0x149               0x149
-#define FLAG_0x14A               0x14A
+#define FLAG_ALPH_GLYPH_1           0x146
+#define FLAG_ALPH_GLYPH_2           0x147
+#define FLAG_ALPH_GLYPH_3           0x148
+#define FLAG_ALPH_GLYPH_4           0x149
+#define FLAG_ALPH_ARCHIVE        0x14A
 #define FLAG_0x14B               0x14B
 #define FLAG_0x14C               0x14C
 #define FLAG_0x14D               0x14D
@@ -1384,7 +1384,7 @@
 #define FLAG_HIDDEN_ITEM_HOENN_ROUTE109_ETHER (FLAG_HIDDEN_ITEMS_START + 195)
 #define FLAG_HIDDEN_ITEM_HOENN_ROUTE109_HEART_SCALE_2 (FLAG_HIDDEN_ITEMS_START + 196)
 #define FLAG_HIDDEN_ITEM_HOENN_ROUTE109_HEART_SCALE_3 (FLAG_HIDDEN_ITEMS_START + 197)
-#define FLAG_UNUSED_0x4AE               0x4AE // Unused Flag
+#define FLAG_SLAB_STUDY                 0x4AE
 #define FLAG_UNUSED_0x4AF               0x4AF // Unused Flag
 
 // Boss clear flags, 1200

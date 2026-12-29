@@ -1,5 +1,61 @@
 # Interiores de Johto e Hoenn
 
+## Revisão de interiores e enigmas
+
+O levantamento usa os tipos de mapa do G World. Há 149 interiores em Johto
+e 196 em Hoenn. Todos os 345 têm ao menos um evento de objeto, cenário ou
+coordenada. Antes da revisão, 15 não tinham nenhum desses eventos.
+
+| Subsolo | Com evento local | Só passagem | Total |
+|---|---:|---:|---:|
+| Johto | 26 | 27 | 53 |
+| Hoenn | 48 | 27 | 75 |
+
+As 54 passagens têm pelo menos duas saídas ou conexões registradas.
+O [teste de cobertura](../../scripts/test_interior_notes.py) também compara
+a conectividade da malha de colisão com e sem os objetos nos 31 mapas com novos objetos.
+Ele não simula elevação, correntes, requisitos de história ou todas as ações de campo.
+Os mapas salvos em Git são a referência. Ao reimportar bases antigas, rode
+o teste para detectar perda dos novos objetos.
+
+### Percursos e descobertas
+
+- **Dragon’s Den.** Quem hesitar na entrevista pode consultar o cais
+  junto à porta e voltar ao ancião. O novo ramo preserva o prêmio único.
+- **Seafloor Cavern.** A sala 8 permite testar a interpretação do medidor
+  antes da válvula da sala 9. A resposta não avança a história por si só.
+  Após liberar a saída de vapor, a engenheira aponta para o registro Magma.
+
+- **Alph.** Leia os dois portões e examine a placa no laboratório. O pesquisador
+  pede a terceira linha da sequência. As quatro câmaras de palavras guardam
+  fragmentos independentes. Confirme a cópia de cada palavra e volte ao
+  laboratório para ganhar uma Star Piece uma vez. A ordem é livre e as
+  passagens continuam abertas. Se a mochila estiver cheia, volte depois.
+- **Rota 47.** Placas e um montanhista identificam os três patamares da
+  Cliff Edge Cave. Em Union Cave há uma pista para os dois acessos a Alph.
+- **Hoenn.** A pista da Altering Cave ajuda a resolver a pergunta na sala
+  de Steven. No fundo de Scorched Slab, resolva o enigma da sombra para
+  receber uma Sun Stone. O registro Magma acompanha a entrega das cartas
+  e a inspeção da válvula, mantendo a retirada tardia do emblema.
+- **Edificações.** Há bilhetes nos cinco corredores da Liga, orientações
+  nos subsolos de Lavaridge e Sootopolis e pistas no esconderijo Rocket e
+  na Radio Tower. As esculturas do museu de Lilycove têm descrições distintas.
+
+### Testes pontuais
+
+No mGBA, `test_slab_study.py` passou em 14 cenários em inglês e 14 em PT-BR,
+incluindo respostas certas e erradas, as quatro inscrições, a placa restaurada
+e revisitas com recompensa recebida. Os estados são preparados separadamente.
+O teste não percorre as quatro câmaras em sequência no mesmo save nem força
+a mochila cheia. `test_alph_chambers.py` confirmou oito percursos e
+`test_minor_caves.py` confirmou cinco. A suíte das torres prepara a cura
+de Ampharos antes de testar o quiz de Olivine.
+
+Outros percursos aprovados durante a revisão incluem Ice Path, Whirl Islands,
+Slowpoke Well, Granite Cave, Union Cave, Sealed Chamber, selos dos Regis,
+Trick House, ginásios, Liga de Hoenn, Trainer Hill e Safari de Johto.
+O conjunto é uma amostra com pontos de partida preparados.
+
 Cada percurso usa uma cópia descartável da compilação de GBA no mGBA.
 Os testes preparam a posição inicial, o idioma, a equipe e o inventário.
 Quando o ponto de partida é a rua, o teste atravessa portas e escadas
@@ -40,7 +96,7 @@ A geografia dos esconderijos cobre oito mapas Magma e três Aqua. A missão se c
 | test_dragon_broadcast.py | Nove cenários por idioma, incluindo recompensa e retomada. Não cobre a viagem inteira de Goldenrod a Blackthorn. |
 | test_sky_relay.py | Oito cenários por idioma com erro, nova tentativa, prêmio e recarga. Posições preparadas em cada cidade. |
 | test_regi_seals.py | Três sequências por idioma com erro e acerto. O teste separado de batalhas prepara selos abertos. |
-| test_minor_caves.py | Entrada e retorno na Altering Cave de Hoenn pela Rota 103 e na Scorched Slab pela Rota 120 com Surf. |
+| test_minor_caves.py | Altering Cave pela Rota 103, Scorched Slab pela Rota 120 com Surf e três entradas da Rota 47. |
 | test_follower_affection.py | Sete casos de amizade. Os 27 sprites direcionais viram durante o cumprimento duplo a partir de 220 de amizade. |
 | test_trainer_hill.py | Do portão da Rota 40 de Johto até o telhado e de volta em 204 comandos. Quatro duplas em PT-BR com atributos aumentados para o teste, registro do prêmio e uma unidade de Leftovers. Faltam cronômetro, elevador, pátio e revanche. |
 | test_hoenn_legends.py --sky | 19 cenários por idioma para Rayquaza, Latios e Latias. A subida de Sky Pillar desde a Rota 131 e o retorno também passaram em 298 comandos. |
@@ -186,7 +242,7 @@ Os acompanhantes receberam 14 animações de nado e 13 de pulsação suave com d
 |---|---|---|
 | `test_alph.py` | Portões das rotas 32 e 36, laboratório, subsolo e dois acessos de Union Cave. | Os marcadores usam as rotas vizinhas. |
 | `test_alph_surf.py` | 236 comandos da Rota 33 até as duas clareiras via Union Cave e de volta com Surf. | Repelente e treinadores inativos. |
-| `test_alph_chambers.py` | Quatro percursos pelas salas de inscrições até o subsolo e quatro retornos pela porta de entrada. | As portas internas ficam abertas. Faltam os quebra-cabeças, recompensas e encontros. |
+| `test_alph_chambers.py` | Quatro percursos pelas salas de inscrições até o subsolo e quatro retornos pela porta de entrada. | Portas abertas. Inscrições e prêmio testados em `test_slab_study.py`. |
 | `test_burned_tower.py` | 175 comandos do ginásio à queda no piso central e de volta pela escada lateral. | O buraco fica aberto antes dos eventos de história. |
 | `test_bell_tower.py` | 493 comandos da rua até o telhado e de volta pelas salas dos sábios, Bellchime Trail e nove andares. | Telhado diurno, sem eventos de história. A entrada fica no anexo dos sábios. |
 | `test_johto_tower_save.py` | Gravação, reinicialização, leitura da memória flash e saída no B1F da Burned Tower, no 8F da Bell Tower e na quarta sala de inscrições. | Um ponto por local. |

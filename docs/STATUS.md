@@ -1,6 +1,6 @@
 # 1. Progresso por área
 
-Etapa 99. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). Geografia mede cobertura do catálogo da etapa 98 e conexão dos mapas registrados. Os percentuais não certificam equivalência visual ou travessia integral. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
+Etapa 100. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). Geografia mede cobertura do catálogo da etapa 98 e conexão dos mapas registrados. Os percentuais não certificam equivalência visual ou travessia integral. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
 
 | Área | Progresso | Status |
 |---|---:|:---:|
@@ -9,8 +9,8 @@ Etapa 99. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JO
 | Geografia de Johto | 100%¹ | 🟢 |
 | Geografia de Hoenn | 100%¹ | 🟢 |
 | Conexões entre regiões | 92% | 🟢 |
-| Interiores e edificações | 85% | 🟡 |
-| Cavernas e puzzles | 85% | 🟡 |
+| Interiores e edificações | 100%³ | 🟢 |
+| Cavernas e puzzles | 100%⁴ | 🟢 |
 | História de Kanto | 95% | 🟢 |
 | História de Johto | 100%² | 🟢 |
 | História de Hoenn | 100%² | 🟢 |
@@ -34,6 +34,10 @@ Etapa 99. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JO
 | Preparação da release 1.0 | 65% | 🟡 |
 
 🟢 90–100% · 🟡 60–89% · 🔴 abaixo de 60% · 🟣 adiado por decisão de projeto.
+
+³ [Cobertura dos interiores registrados](map-audits/region-interiors.md) de Johto e Hoenn. 345/345 têm interações locais. A contagem não avalia cada serviço, decoração ou percurso de Kanto.
+
+⁴ [Catálogo da expansão](PUZZLES.md) em Johto e Hoenn. A auditoria estrutural cobre 128/128 áreas subterrâneas e 49/49 pontos de exploração, com testes pontuais no mGBA. O percentual mede a cobertura desse escopo. A estimativa histórica de 85% não era uma contagem. Não há certificação da campanha completa ou de todos os estados opcionais.
 
 ² Cobertura de implementação dos estados numerados do roteiro do G World. Johto tem 4/4 avanços e Hoenn 19/19. Esta métrica substitui as estimativas históricas de 70% e 75%. Os [100 mapas da expansão recente](REGIONAL_EVENTS.md) têm scripts de interação, incluindo serviços e pistas. A validação integral no mesmo save continua pendente. Não há percentual validado para a totalidade dos eventos opcionais nas 604 áreas.
 

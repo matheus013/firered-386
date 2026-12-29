@@ -33,9 +33,18 @@ Seafloor_Full::
 	end
 
 Seafloor_Clear::
+	goto_if_eq VAR_HOENN_STORY, 11, Seafloor_FollowTracks
 	msgbox Seafloor_Text_Clear, MSGBOX_DEFAULT
 	release
 	end
+
+Seafloor_FollowTracks::
+	msgbox Seafloor_Text_FollowTracks, MSGBOX_DEFAULT
+	release
+	end
+
+Seafloor_Text_FollowTracks::
+	.string "The vent is clear! Follow the\ntracks on JAGGED PASS.\pCheck the shipping log inside\nthe MAGMA hideout.$"
 
 Seafloor_Text_Valve::
 	.string "Two valves, RED and BLUE.\nShould I open the RED one?$"

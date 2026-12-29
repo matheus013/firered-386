@@ -41,4 +41,4 @@ Hoenn_LilycoveCity_LilycoveMuseum_2F_BirdSculpture::
 	end
 
 Hoenn_LilycoveCity_LilycoveMuseum_2F_BirdSculpture_Text::
-	.string "The wings are polished brass.\nThey mirror the gallery.$"
+	.string "The artist traced the wings\nof birds above LILYCOVE port.$"

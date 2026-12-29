@@ -1,4 +1,4 @@
-"""Climb three Johto towers from the street, try both quiz answers, walk back."""
+"""Climb three Johto towers and try both quizzes and the restored lighthouse quiz."""
 import argparse
 from pathlib import Path
 from unittest.mock import patch
@@ -85,6 +85,9 @@ def main():
     setup = '#include "game_settings.h"\n' + driver.SETUP
     setup = driver.replace_once(setup, '    WarpIntoMap();', '''
     WarpIntoMap();
+    // Before the remedy is delivered, Jasmine gives directions instead of a quiz.
+    if (gPilotCase == 3 || gPilotCase == 6)
+        VarSet(VAR_0x40F8, 3);
     GameSettings_SetLanguage(LANGUAGE_TEST);
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;''')
     setup = setup.replace('LANGUAGE_TEST', 'GAME_LANGUAGE_PTBR' if args.ptbr else 'GAME_LANGUAGE_EN')

@@ -20,6 +20,8 @@ CASES = [
     (CRATE, 12, 13),
     (CRATE, 13, 13),  # continue the save made in case 5
     (LOG, 13, 13),
+    (LOG, 14, 14),
+    (LOG, 19, 19),
 ]
 
 VALVE = ('MAP_HOENN_MAGMA_HIDEOUT_4F', 12, 22)
@@ -91,7 +93,7 @@ def main():
     if not args.depths:
         check += """
             gPilotResult[9] = BagGetQuantityByItemId(ITEM_MAGMA_EMBLEM);
-            if (gPilotResult[9] != (gPilotCase == 2 || gPilotCase == 3 || gPilotCase == 7))
+            if (gPilotResult[9] != (gPilotCase == 2 || gPilotCase == 3 || gPilotCase >= 7))
                 gPilotResult[7] = 11;
 """
     hook = driver.replace_once(hook, anchor, check+anchor)

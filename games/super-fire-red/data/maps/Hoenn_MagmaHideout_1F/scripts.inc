@@ -18,6 +18,8 @@ Magma_LogWait::
 	end
 
 Magma_LogDone::
+	goto_if_gt VAR_HOENN_STORY, 13, Magma_LogReturned
+	goto_if_eq VAR_HOENN_STORY, 13, Magma_LogValve
 	msgbox Magma_Text_LogDone, MSGBOX_DEFAULT
 Magma_LogEmblem:
 	@ The log advances the story even if the Key Items pocket is full.
@@ -39,3 +41,16 @@ Magma_Text_LogFound::
 
 Magma_Text_LogDone::
 	.string "Follow the crate to the cave\nnortheast of LILYCOVE.$"
+
+Magma_LogReturned::
+	msgbox Magma_Text_Returned, MSGBOX_DEFAULT
+	goto Magma_LogEmblem
+
+Magma_LogValve::
+	msgbox Magma_Text_Valve, MSGBOX_DEFAULT
+	goto Magma_LogEmblem
+
+Magma_Text_Valve::
+	.string "STERN has the charts.\nCheck the valve on 4F.$"
+Magma_Text_Returned::
+	.string "Charts returned to STERN.\nValve inspection complete.$"

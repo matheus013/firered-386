@@ -40,8 +40,14 @@ class RegionalKeepsakes(unittest.TestCase):
                       'goto_if_ge VAR_HOENN_STORY, 12, Magma_LogDone\n'
                       'setvar VAR_HOENN_STORY, 12\nplayse SE_DING_DONG\n'
                       'msgbox Magma_Text_LogFound, MSGBOX_DEFAULT\ngoto Magma_LogEmblem', MAGMA)
-        self.assertIn('Magma_LogDone::\nmsgbox Magma_Text_LogDone, MSGBOX_DEFAULT\n'
+        self.assertIn('Magma_LogDone::\n'
+                      'goto_if_gt VAR_HOENN_STORY, 13, Magma_LogReturned\n'
+                      'goto_if_eq VAR_HOENN_STORY, 13, Magma_LogValve\n'
+                      'msgbox Magma_Text_LogDone, MSGBOX_DEFAULT\n'
                       'Magma_LogEmblem:', MAGMA)
+        for stage in ('Valve', 'Returned'):
+            self.assertIn(f'Magma_Log{stage}::\nmsgbox Magma_Text_{stage}, MSGBOX_DEFAULT\n'
+                          'goto Magma_LogEmblem', MAGMA)
 
     def test_diary_preserves_mew_and_ferry(self):
         self.assertIn('PokemonMansion_3F_EventScript_DiaryFeb6th::\n'

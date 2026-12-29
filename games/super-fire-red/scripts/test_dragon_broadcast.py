@@ -19,22 +19,24 @@ INTERACT = """
     if (sCoastFrames < 640)
     {
         if (sCoastFrames == 101)
-            gPilotKeys = gPilotCase == 1 || (gPilotCase >= 4 && gPilotCase <= 6) ? DPAD_UP : DPAD_RIGHT;
+            gPilotKeys = gPilotCase == 1 || gPilotCase >= 10 || (gPilotCase >= 4 && gPilotCase <= 6) ? DPAD_UP : DPAD_RIGHT;
         if (sCoastFrames == 125)
             gPilotKeys = A_BUTTON;
         if (sCoastFrames == 290)
             gPilotShot = 81;
         if (!field && sCoastFrames >= 310 && sCoastFrames % 12 == 0)
-            gPilotKeys = gPilotCase == 4 ? B_BUTTON : A_BUTTON;
+            gPilotKeys = (gPilotCase == 4 || gPilotCase == 11) ? B_BUTTON : A_BUTTON;
         return;
     }
 """
 CHECK = """
-            static const u8 states[] = {0, 0, 1, 1, 2, 2, 3, 3, 1};
+            static const u8 states[] = {0, 0, 1, 1, 2, 2, 3, 3, 1, 2, 1};
             gPilotResult[8] = VarGet(VAR_0x402F);
             gPilotResult[9] = BagGetQuantityByItemId(ITEM_DRAGON_FANG);
-            if (gPilotResult[8] != states[gPilotCase-1] || gPilotResult[9] != (gPilotCase == 5 || gPilotCase == 6))
+            if (gPilotResult[8] != states[gPilotCase-1] || gPilotResult[9] != (gPilotCase == 5 || gPilotCase == 6 || gPilotCase == 10))
                 gPilotResult[7] = 15;
+            if (FlagGet(FLAG_0x14B) != (gPilotCase == 4 || gPilotCase == 11))
+                gPilotResult[7] = 16;
             if (gPilotCase == 5)
             {
                 SaveMapView();
@@ -71,6 +73,7 @@ def main():
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
     VarSet(VAR_0x402D, 3);
     if ((gPilotCase >= 4 && gPilotCase <= 5) || gPilotCase == 9) VarSet(VAR_0x402F, 1);
+    if (gPilotCase >= 10) { VarSet(VAR_0x402F, 1); FlagSet(FLAG_0x14B); }
     if (gPilotCase == 7) VarSet(VAR_0x402F, 2);
     if (gPilotCase == 8) VarSet(VAR_0x402F, 3);
 """.replace('TEST_LANGUAGE', 'GAME_LANGUAGE_PTBR' if args.ptbr else 'GAME_LANGUAGE_EN'))
@@ -80,7 +83,7 @@ def main():
 }
 """
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
-        run_paths(build, out, [[m] for m in (SHRINE, HOST, HOST, SHRINE, SHRINE, SHRINE, HOST, HOST, HOST)])
+        run_paths(build, out, [[m] for m in (SHRINE, HOST, HOST, SHRINE, SHRINE, SHRINE, HOST, HOST, HOST, SHRINE, SHRINE)])
 
 
 if __name__ == '__main__':

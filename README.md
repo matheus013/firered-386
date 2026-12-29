@@ -6,7 +6,7 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 
 **Comece um novo jogo.** A v0.6.0 é a última publicação da série anterior. A tabela acompanha o desenvolvimento na `main`.
 
-## Andamento por módulo · etapa 99
+## Andamento por módulo · etapa 100
 
 [Progresso por área](docs/STATUS.md)
 
@@ -14,6 +14,7 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 |---|---|---|
 | Campanha contínua | 1 de 8 insígnias, Helix Fossil e chegada a Cerulean na partida da etapa 79 | Backlog com balanceamento |
 | Mapas | [604 mapas conectados](docs/GEOGRAPHY.md), 1.616 saídas e 91/91 referências com destino | Validar terreno e eventos na campanha contínua |
+| Interiores e cavernas | [345 interiores com eventos e 128 áreas subterrâneas](docs/map-audits/region-interiors.md) em Johto e Hoenn | [49 pontos de exploração](docs/PUZZLES.md) com testes pontuais. Falta o percurso contínuo |
 | História | 4 etapas de Johto, 19 de Hoenn e [epílogo em Goldenrod](docs/REGIONAL_EVENTS.md) | Créditos e recarga após a cerimônia de Johto |
 | Eventos regionais | [100/100 mapas novos com interações](docs/REGIONAL_EVENTS.md), quatro investigações e um recado no Mt. Silver | Percurso integral no mesmo save |
 | Pós-jogo | Puzzle da Devon, boletins, contratos de Alphas e raids | Completar os ciclos após a campanha |
