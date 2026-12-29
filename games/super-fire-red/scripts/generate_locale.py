@@ -102,13 +102,17 @@ for en,pt in overrides.items():rows[en]={'en':en,'pt':pt,'sources':rows.get(en,{
 # Region pilot maps: reviewed texts are map dialogue, wrapped like the other map rows.
 for en,pt in json.loads((folder/'region_pilot_ptbr.json').read_text(encoding='utf-8')).items():rows[en]={'en':en,'pt':pt,'sources':['data/maps/region_pilot'],'reviewed':True}
 accepted={};skipped=[]
+def decode_game_text(literal):
+ # The game uses \p for a page break, which is not a Python escape.
+ return ast.literal_eval(re.sub(r'\\(\\|p)',lambda m: r'\\p' if m[1]=='p' else m[0],literal))
+
 direct_pt=set()
 for path in (root/'games/super-fire-red/src').rglob('*.c'):
  source=path.read_text(encoding='utf-8')
  for match in re.finditer(r'\b\w+Pt\[\]\s*=\s*_\(\s*("(?:[^"\\]|\\.)*")\s*\)',source):
-  direct_pt.add(ast.literal_eval(match[1]))
+  direct_pt.add(decode_game_text(match[1]))
  for block in re.findall(r'\b\w+Pt\[\]\[\d+\]\s*=\s*\{(.*?)\};',source,re.S):
-  direct_pt.update(ast.literal_eval(value) for value in re.findall(r'_\(\s*("(?:[^"\\]|\\.)*")\s*\)',block))
+  direct_pt.update(decode_game_text(value) for value in re.findall(r'_\(\s*("(?:[^"\\]|\\.)*")\s*\)',block))
 def clean(pt,en):
  # SentencePiece word markers (U+2581) leaked into the machine draft; restore plain spacing.
  pt=re.sub(r' {2,}',' ',pt.replace('▁',' '))
