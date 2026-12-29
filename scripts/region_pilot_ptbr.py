@@ -13,6 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'LeagueBook_Text_Register': 'Assinar como CAMPEÃO de HOENN, {PLAYER}?',
+    'LeagueBook_Text_Tower': 'CAMPEÃO de HOENN: {PLAYER}\\pFale com o DJ no 5F da TORRE DE RÁDIO de GOLDENROD.',
+    'LeagueBook_Text_Final': 'CAMPEÃO de HOENN: {PLAYER}\\pJOHTO e HOENN ouviram sua vitória na mesma frequência!',
+    'LeagueBook_Text_Harbor': 'Inscrições suspensas.\\pAjude o comboio a chegar a SLATEPORT. Peça pistas a BIRCH.',
+    'LeagueBook_Text_Missing': 'Vença os quatro membros da ELITE e WALLACE primeiro.',
+    'LeagueCast_Text_Sign': 'Assine no terminal ao fundo do SALÃO DA FAMA de HOENN!',
+    'LeagueCast_Text_Ready': 'As duas regiões estão ouvindo! Anunciar sua vitória agora?',
+    'LeagueCast_Text_Static': 'Chiado! Veja o sinal ROCKET no B3F sob MAHOGANY.',
     'Shell_Text_Start': 'Um OVO esquentou à noite!\nLevar as notas ao PROF. ELM?',
     'Shell_Text_Notes': 'A casca tem triângulos azuis e vermelhos. Lembre disso!\\pVou mandar o OVO ao laboratório de NEW BARK.',
     'Shell_Text_Study': 'ELM: É o relatório sobre o\nOVO da ROTA 30?',
