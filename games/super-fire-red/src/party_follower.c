@@ -47,6 +47,7 @@ static const u8 sFieldGraphics[] = {
 };
 
 #include "data/follower_starters.h"
+#include "data/follower_families.h"
 
 static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
 {
@@ -56,6 +57,16 @@ static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
         return &sJohtoStarters[icon - SPECIES_CHIKORITA];
     if (icon >= SPECIES_TREECKO && icon <= SPECIES_SWAMPERT)
         return &sHoennStarters[icon - SPECIES_TREECKO];
+    if (icon >= SPECIES_PICHU && icon <= SPECIES_TOGETIC)
+        return &sNursery[icon - SPECIES_PICHU];
+    if (icon >= SPECIES_EEVEE && icon <= SPECIES_FLAREON)
+        return &sStoneEvolutions[icon - SPECIES_EEVEE];
+    if (icon >= SPECIES_ESPEON && icon <= SPECIES_UMBREON)
+        return &sFriendshipEvolutions[icon - SPECIES_ESPEON];
+    if (icon == SPECIES_RAICHU)
+        return &sThunder[icon - SPECIES_RAICHU];
+    if (icon == SPECIES_CLEFABLE)
+        return &sMoon[icon - SPECIES_CLEFABLE];
     if (icon >= ARRAY_COUNT(sFieldGraphics) || !sFieldGraphics[icon])
         return NULL;
     return GetObjectEventGraphicsInfo(sFieldGraphics[icon]);
@@ -268,7 +279,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_FARFETCHD] = MOTION_PERCH,
     [SPECIES_DODRIO] = MOTION_PERCH,
     [SPECIES_DELIBIRD] = MOTION_PERCH,
-    [SPECIES_TOGETIC] = MOTION_PERCH,
     [SPECIES_PELIPPER] = MOTION_PERCH,
     [SPECIES_ALTARIA] = MOTION_PERCH,
     [SPECIES_SKARMORY] = MOTION_PERCH,
@@ -284,7 +294,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_BLISSEY] = MOTION_GREET,
     [SPECIES_AMPHAROS] = MOTION_GREET,
     [SPECIES_FLAAFFY] = MOTION_GREET,
-    [SPECIES_CLEFABLE] = MOTION_GREET,
     [SPECIES_NIDORINA] = MOTION_GREET,
     [SPECIES_LICKITUNG] = MOTION_GREET,
     [SPECIES_EXEGGUTOR] = MOTION_GREET,
@@ -369,9 +378,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_SNORUNT] = MOTION_SHIVER,
     [SPECIES_SMOOCHUM] = MOTION_SHIVER,
     [SPECIES_ELEKID] = MOTION_SHIVER,
-    [SPECIES_CLEFFA] = MOTION_SHIVER,
-    [SPECIES_IGGLYBUFF] = MOTION_SHIVER,
-    [SPECIES_TOGEPI] = MOTION_SHIVER,
     [SPECIES_MAGBY] = MOTION_SHIVER,
     [SPECIES_VENONAT] = MOTION_SHIVER,
     [SPECIES_SHROOMISH] = MOTION_SHIVER,
@@ -397,8 +403,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_CLOYSTER] = MOTION_ROCK,
     [SPECIES_PLUSLE] = MOTION_SCURRY,
     [SPECIES_MINUN] = MOTION_SCURRY,
-    [SPECIES_PICHU] = MOTION_SCURRY,
-    [SPECIES_RAICHU] = MOTION_SCURRY,
     [SPECIES_SENTRET] = MOTION_SCURRY,
     [SPECIES_FURRET] = MOTION_SCURRY,
     [SPECIES_SANDSHREW] = MOTION_SCURRY,
@@ -505,12 +509,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_ELECTRIKE] = MOTION_TROT,
     [SPECIES_MANECTRIC] = MOTION_TROT,
     [SPECIES_ABSOL] = MOTION_TROT,
-    [SPECIES_EEVEE] = MOTION_STRETCH,
-    [SPECIES_VAPOREON] = MOTION_STRETCH,
-    [SPECIES_JOLTEON] = MOTION_STRETCH,
-    [SPECIES_FLAREON] = MOTION_STRETCH,
-    [SPECIES_ESPEON] = MOTION_STRETCH,
-    [SPECIES_UMBREON] = MOTION_STRETCH,
     [SPECIES_VULPIX] = MOTION_STRETCH,
     [SPECIES_NINETALES] = MOTION_STRETCH,
     [SPECIES_SKITTY] = MOTION_STRETCH,
@@ -598,7 +596,9 @@ static void DrawBirdHop(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 static bool8 IsFieldTwirl(u16 species)
 {
     return species == SPECIES_CLEFAIRY || species == SPECIES_JIGGLYPUFF
-        || species == SPECIES_WIGGLYTUFF;
+        || species == SPECIES_WIGGLYTUFF
+        || species == SPECIES_CLEFFA || species == SPECIES_CLEFABLE
+        || species == SPECIES_IGGLYBUFF;
 }
 
 // A single twirl, using four existing views rather than rotating the bitmap.
@@ -630,7 +630,10 @@ static bool8 IsFieldPouncer(u16 species)
         || (species >= SPECIES_CHIKORITA && species <= SPECIES_MEGANIUM)
         || (species >= SPECIES_TREECKO && species <= SPECIES_SCEPTILE)
         || species == SPECIES_MEOWTH || species == SPECIES_NIDORAN_F
-        || species == SPECIES_NIDORAN_M || species == SPECIES_NIDORINO;
+        || species == SPECIES_NIDORAN_M || species == SPECIES_NIDORINO
+        || species == SPECIES_EEVEE || species == SPECIES_VAPOREON
+        || species == SPECIES_JOLTEON || species == SPECIES_FLAREON
+        || species == SPECIES_ESPEON || species == SPECIES_UMBREON;
 }
 
 // A curious companion peeks to one side, pauses, then springs back.
@@ -689,7 +692,8 @@ static bool8 IsFieldWaddler(u16 species)
         || (species >= SPECIES_TOTODILE && species <= SPECIES_FERALIGATR)
         || (species >= SPECIES_MUDKIP && species <= SPECIES_SWAMPERT)
         || species == SPECIES_PSYDUCK || species == SPECIES_SLOWPOKE
-        || species == SPECIES_SLOWBRO || species == SPECIES_SEEL;
+        || species == SPECIES_SLOWBRO || species == SPECIES_SEEL
+        || species == SPECIES_TOGEPI;
 }
 
 // Two slow weight shifts with a pause on each foot. Never move the trail.
@@ -720,7 +724,8 @@ static void DrawIdleWaddle(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 static bool8 IsFieldGlider(u16 species)
 {
     return species == SPECIES_CHARIZARD || species == SPECIES_LAPRAS || species == SPECIES_KABUTO
-        || species == SPECIES_OMANYTE || species == SPECIES_VOLTORB;
+        || species == SPECIES_OMANYTE || species == SPECIES_VOLTORB
+        || species == SPECIES_TOGETIC;
 }
 
 // Glide to each side of the trail, turning back before the return stroke.
@@ -749,7 +754,8 @@ static bool8 IsFieldHopper(u16 species)
         || (species >= SPECIES_CYNDAQUIL && species <= SPECIES_TYPHLOSION)
         || (species >= SPECIES_TORCHIC && species <= SPECIES_BLAZIKEN)
         || species == SPECIES_PIKACHU || species == SPECIES_CHANSEY
-        || species == SPECIES_KANGASKHAN || species == SPECIES_DODUO;
+        || species == SPECIES_KANGASKHAN || species == SPECIES_DODUO
+        || species == SPECIES_PICHU || species == SPECIES_RAICHU;
 }
 
 // Look to the right, bound sideways and spring back with a smaller hop.

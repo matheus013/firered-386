@@ -98,13 +98,14 @@ GRASS = ['bulbasaur', 'ivysaur', 'venusaur'] + ['chikorita', 'bayleef', 'meganiu
 FIRE = ['charmander', 'charmeleon'] + ['cyndaquil', 'quilava', 'typhlosion', 'torchic', 'combusken', 'blaziken']
 WATER = ['squirtle', 'wartortle', 'blastoise'] + ['totodile', 'croconaw', 'feraligatr', 'mudkip', 'marshtomp', 'swampert']
 STARTERS = GRASS + FIRE + WATER + ['charizard']
-TWIRL = ['clefairy', 'jigglypuff', 'wigglytuff']
+FAMILIES = 'togepi togetic pichu raichu cleffa clefable igglybuff eevee vaporeon jolteon flareon espeon umbreon'.split()
+TWIRL = ['cleffa', 'clefable', 'igglybuff', 'clefairy', 'jigglypuff', 'wigglytuff']
 SPAR = ['machop', 'machoke', 'poliwrath', 'cubone']
-WADDLERS = ["psyduck", "slowpoke", "slowbro", "seel"]
-POUNCERS = ["meowth", "nidoran_f", "nidoran_m", "nidorino"]
+WADDLERS = ["togepi", "psyduck", "slowpoke", "slowbro", "seel"]
+POUNCERS = ["eevee", "vaporeon", "jolteon", "flareon", "espeon", "umbreon", "meowth", "nidoran_f", "nidoran_m", "nidorino"]
 BIRDS = ["pidgey", "pidgeot", "fearow", "spearow"]
-GLIDE = ["lapras", "omanyte", "kabuto", "voltorb"]
-HOPPERS = ["pikachu", "chansey", "kangaskhan", "doduo"]
+GLIDE = ["togetic", "lapras", "omanyte", "kabuto", "voltorb"]
+HOPPERS = ["pichu", "raichu", "pikachu", "chansey", "kangaskhan", "doduo"]
 
 def check_bound(row, out, species, direction, baseline, glance):
     def pose(x, y):
@@ -155,7 +156,7 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     facing, dx, dy = DIRECTIONS[direction]
     steps.append((facing, 'POS', map_id, 5+dx, 7+dy, 0))
     species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_SENTRET' if icon else 'SPECIES_PIKACHU'
-    batch = bank == 'new-starters'
+    batch = bank in ('new-starters', 'families')
     if bank:
         species = 'SPECIES_' + bank.upper()
     if bird:
@@ -163,7 +164,7 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     if twirl or peek or spar or waddle or bound:
         species = 'SPECIES_' + (twirl or peek or spar or waddle or bound).upper()
     if batch:
-        names = [name for group in (GRASS, FIRE, WATER) for name in group[-6:]]
+        names = FAMILIES if bank == 'families' else [name for group in (GRASS, FIRE, WATER) for name in group[-6:]]
         ids = ', '.join('SPECIES_' + name.upper() for name in names)
         species = 'sCornerRoster[gPilotCase - 1]'
     setup = journey.SETUP.replace('SPECIES_BLASTOISE', species)
@@ -345,7 +346,7 @@ def check_corner(row, out, bank, baseline, icon):
     for i in range(16):
         if i % 2 == 0:
             assert (out / f'corner-case1-step{i}.png').stat().st_size > 0
-        if bank in STARTERS and baseline:
+        if baseline and bank in STARTERS + FAMILIES:
             assert samples[i] == [-i, 22 - i - int(9 <= i <= 14), int(0 < i <= 8), 8], (i, samples[i])
             continue
         if icon:
@@ -408,7 +409,7 @@ if __name__ == '__main__':
     parser.add_argument('--bound', choices=HOPPERS + GLIDE + BIRDS)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     parser.add_argument('--glance', action='store_true', help='Verify the second 80 frames of --bound')
-    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS + WADDLERS + TWIRL + SPAR + STARTERS + ['new-starters'], help='Check directional movement into a bend')
+    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS + WADDLERS + TWIRL + SPAR + STARTERS + ['new-starters', 'families'], help='Check directional movement into a bend')
     args = parser.parse_args()
     if args.bank and any((args.bound, args.icon, args.idle, args.greeting, args.bird, args.hover,
                           args.twirl, args.peek, args.spar, args.waddle)):
