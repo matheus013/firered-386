@@ -1,5 +1,11 @@
 # Passos e curvas do acompanhante em terra
 
+## Famílias de Johto e Hoenn
+
+As 18 espécies das famílias de Chikorita, Cyndaquil, Totodile, Treecko, Torchic e Mudkip ganharam 54 poses. As três regiões somam 54 espécies direcionais e 332 representadas por ícones. As poses usam 16 × 16 pixels, perfil espelhado e a paleta de cada ícone. Faltam quadros independentes para os pés.
+
+O teste `test_follower_corner.py --bank new-starters` verificou 576 amostras antes e depois. Sentret teve 16 amostras de regressão. A compactação da tabela e a retirada de animação obsoleta pouparam 9.644 bytes em relação à primeira implementação deste lote.
+
 ## Famílias de Kanto
 
 As nove formas dos iniciais de Kanto agora têm sprites direcionais. Ivysaur, Venusaur, Charmeleon, Charizard, Wartortle e Blastoise acrescentaram 18 poses. A cobertura chegou a 36 de 386 espécies (350 com ícones). O mGBA registrou 192 amostras em 12 execuções na curva de Dewford, mais 16 para verificar Cyndaquil. Os perfis usam espelhamento e os pés ainda não têm quadros separados.

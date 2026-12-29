@@ -19,7 +19,7 @@ Mew em Faraway Island, Jirachi em Mossdeep e Deoxys em Birth Island completam os
 [Missão do farol, diário do navio e Trick House](docs/map-audits/region-interiors.md#farol-diário-de-bordo-e-trick-house) estão em desenvolvimento após a prévia.
 A branch inclui [Alphas, hordas e raids](docs/RAIDS_HORDAS_ALPHA.md), a lenda de Azalea, o posto da Rota 121 e [novos eventos em Ecruteak e Fiery Path](docs/map-audits/region-interiors.md#ecruteak-e-fiery-path). Após a Liga, raids lendárias garantem um dos 17 lendários no nível 85.
 A [Safari Zone de Hoenn e a transmissão entre as regiões](docs/map-audits/region-interiors.md#safari-zone-de-hoenn-e-boletim-costeiro) agora incluem comedouros, bicicleta nos trilhos, Rock Smash e uma missão de resgate entre Goldenrod, Olivine e Mossdeep.
-O [resgate de Olivine a Mossdeep](docs/map-audits/region-interiors.md#resgate-pela-rota-124) passou em 412 passos contínuos com repelente. O transmissor reserva liga os esconderijos Rocket, Magma e Aqua.
+O [resgate de Olivine a Mossdeep](docs/map-audits/region-interiors.md#resgate-pela-rota-124) passou em 412 passos contínuos com repelente. A [missão do transmissor](docs/map-audits/region-interiors.md#transmissor-reserva) passou em 2.195 passos contínuos pelos esconderijos Rocket, Magma e Aqua. O estudo do Ovo Misterioso liga os laboratórios de Elm e Birch.
 
 Os testes usam cópias locais e a versão publicada permanece em separado.
 
@@ -27,7 +27,7 @@ Os testes usam cópias locais e a versão publicada permanece em separado.
 |---|---|---|
 | [Memória e mapas](docs/MULTIREGION_ROADMAP.md#capacidade-para-os-próximos-interiores) | 12.492 bytes de EWRAM estática livres. Os novos interiores de Johto usam o grupo 46. | A Ajuda requer um bloco temporário de 16 KiB no heap. Quatro casos de restauração no mGBA. |
 | [Serviços e interiores](docs/map-audits/region-interiors.md) | Sete ginásios com puzzles e corredor livre em Olivine, Devon e lojas de departamentos | Compras, retornos e saves em locais específicos no mGBA. Elm e Birch indicam a outra região e compartilham pistas de Jirachi e Mew. Ainda faltam eventos de história. |
-| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 36 com sprites direcionais de campo e 350 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
+| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 54 com sprites direcionais de campo e 332 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
 | [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.416 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
 
 | Marco | Estado | Critério de conclusão |
@@ -83,7 +83,7 @@ No Windows, execute pela raiz com `wsl -d Ubuntu -u root -- make -C games/super-
 
 [Ver a prévia v0.6.0-preview.1](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0-preview.1). Inicie um novo jogo. Não use saves de prévias anteriores. Para continuar uma partida da mesma versão, mantenha o mesmo nome-base para a ROM e o save.
 
-O patch IPS exige FireRed USA 1.0 com SHA-1 `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc`.
+O empacotador usa IPS para imagens de 16 MiB e BPS para imagens de 32 MiB. Para gerar o BPS, instale a versão de linha de comando do [Floating IPS](https://github.com/Alcaro/Flips) como `flips` no PATH. Ele também reaplica o patch para conferir o resultado. A base para ambos é FireRed USA 1.0 com SHA-1 `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc`.
 
 Idioma selecionável em **OPTIONS: ENGLISH / PT-BR**. O português está em beta: 7.865 entradas traduzidas, com 1.202 substituições revisadas, incluindo as 354 descrições de golpes e 288 de itens. Menus, habilidades, mensagens de batalha, Centros Pokémon e diálogos iniciais foram revisados. Muitos diálogos secundários ainda vêm do rascunho automático. Nomes de Pokémon, golpes, habilidades e naturezas permanecem em inglês; caracteres sem suporte na fonte são simplificados. [Revisão, exemplos e testes do PT-BR](docs/PTBR_REVIEW.md).
 

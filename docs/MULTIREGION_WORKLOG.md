@@ -2949,3 +2949,10 @@ A branch chegou a 504 mapas de expansão com o [boletim e a Safari Zone](map-aud
 - [Percurso pelo farol e Rota 124](map-audits/region-interiors.md#resgate-pela-rota-124) em 412 passos. A correção da altura do píer também entrou no instalador de Lilycove. A viagem começou com pré-requisitos preparados e não avaliou batalhas.
 - [Transmissor reserva](map-audits/region-interiors.md#transmissor-reserva) em Mahogany e Hoenn. A localização chegou a 10.058 entradas. Seis evoluções receberam poses direcionais.
 - Build local com 16.768.820 bytes usados, 95,24% de EWRAM e 91,02% de IWRAM. Inicialização por 900 quadros. Auditoria de mapas sem mudanças de IDs. Suíte regional com 58 testes aprovados e dois pulados, mais sete testes aprovados no contêiner.
+
+## Transmissor, Ovo Misterioso e famílias iniciais
+
+- [Missão contínua do transmissor](map-audits/region-interiors.md#transmissor-reserva) e [estudo do ovo](map-audits/region-interiors.md#ovo-misterioso). O trecho isolado de Mahogany ao porto de Lilycove também passou em 351 passos.
+- Acompanhantes direcionais em 54 das 386 espécies. Localização com 10.068 entradas. Auditoria com 48 grupos e 761 posições de layout preservados.
+- A build usa 16.778.080 bytes, 95,24% de EWRAM e 91,02% de IWRAM. O Makefile completa a imagem até 32 MiB. A inicialização passou em 900 quadros. A suíte regional teve 58 testes aprovados e dois ignorados, mais sete aprovados no contêiner.
+- Com Floating IPS ff216a75, o BPS local de 2.127.834 bytes reconstruiu a imagem expandida. O IPS foi conferido em uma imagem de teste de 16 MiB com um byte alterado. Nenhuma release publicada.

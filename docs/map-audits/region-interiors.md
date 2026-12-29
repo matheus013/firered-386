@@ -375,4 +375,10 @@ Em `test_rescue_journey.py`, a partida em frente ao farol já inclui Liga, bolet
 
 ## Transmissor reserva
 
-Após derrotar o administrador da Radio Tower e abrir a válvula Aqua, investigue o transmissor no B3F da base Rocket de Mahogany. Ajuste o receptor no 4F da base Magma de 93,1 para 91,3 MHz. No cais do B2F Aqua, retire o ímã para desligar o sinal. O jogador recebe Magnet uma vez. Foram 26 cenas preparadas em dois idiomas e 15 regressões. A viagem completa entre os esconderijos ainda precisa de teste.
+Após derrotar o administrador da Radio Tower e abrir a válvula Aqua, investigue o transmissor no B3F da base Rocket de Mahogany. Ajuste o receptor no 4F da base Magma de 93,1 para 91,3 MHz. No cais do B2F Aqua, retire o ímã para desligar o sinal. O jogador recebe Magnet uma vez. Foram 26 cenas preparadas em dois idiomas e 15 regressões. O teste `test_transmitter_journey.py` percorreu 2.195 passos em uma execução no mGBA. O jogador saiu do B3F Rocket, cruzou a Rota 42, Ecruteak, as Rotas 38 e 39 e embarcou em Olivine. Passou por Lilycove e Slateport, seguiu pelas Rotas 110, 111 e 112 e usou o teleférico para chegar à base Magma pelo Jagged Pass. Voltou a Slateport, embarcou para Lilycove e usou Surf até a base Aqua. O teste verificou as etapas 0 a 3, um Magnet e movimento após a entrega.
+
+A partida foi preparada com os eventos anteriores concluídos, Surf, repelente, Liga e treinadores vencidos. O teste não reposicionou o jogador durante a missão. Falta repetir com encontros e batalhas.
+
+## Ovo Misterioso
+
+Depois de vencer Silver, aceite o pedido do Sr. Pokémon na Rota 30 e procure Elm em New Bark. Após vencer May em Hoenn, consulte Birch em Littleroot. Volte a Elm com uma vaga na equipe para receber o ovo de Togepi. O estudo é opcional. A equipe cheia permite nova tentativa. As 24 cenas de `test_mystery_egg.py` e 14 regressões incluem persistência após recarregar. Faltam a viagem contínua e a eclosão.
