@@ -1118,8 +1118,25 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         if (IsFieldBird(sprite->sIcon))
         {
             u8 lift = (remaining < 8 ? remaining : 16 - remaining) / 2;
-            sprite->y -= lift > 3 ? 3 : lift;
-            turnAt = 8;
+            if (sprite->sIcon == SPECIES_SPEAROW)
+            {
+                // Short, late wingbeat. Pivot as the feet leave the trail.
+                turnAt = 6;
+                sprite->y -= (remaining >= 3 && remaining <= 9)
+                    + (remaining >= 5 && remaining <= 7);
+            }
+            else if (sprite->sIcon == SPECIES_FEAROW)
+            {
+                // Lead the bend and hold a level bank on extended wings.
+                turnAt = 10;
+                sprite->y -= (remaining >= 2 && remaining <= 14)
+                    + (remaining >= 4 && remaining <= 12);
+            }
+            else
+            {
+                sprite->y -= lift > 3 ? 3 : lift;
+                turnAt = 8;
+            }
         }
         else if (IsFieldGlider(sprite->sIcon))
         {

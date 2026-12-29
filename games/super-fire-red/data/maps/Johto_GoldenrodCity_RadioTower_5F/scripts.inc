@@ -236,6 +236,11 @@ LeagueCast_Check::
 	setvar VAR_HOENN_STORY, 19
 LeagueCast_Replay:
 	msgbox LeagueBook_Text_Final, MSGBOX_DEFAULT
+	goto_if_eq VAR_REGIONAL_REPORTS, 1, Homecoming_NeedBirch
+	goto_if_eq VAR_REGIONAL_REPORTS, 2, Homecoming_NeedElm
+	goto_if_eq VAR_REGIONAL_REPORTS, 3, Homecoming_Both
+	goto_if_ge VAR_REGIONAL_REPORTS, 4, Homecoming_After
+	msgbox RadioDesk_Text_Labs, MSGBOX_DEFAULT
 LeagueCast_End:
 	release
 	end

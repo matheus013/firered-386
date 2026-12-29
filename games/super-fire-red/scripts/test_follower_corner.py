@@ -127,6 +127,7 @@ BANKS = {
     'moths': MOTHS,
     'mushrooms': MUSHROOMS,
     'skaters': SKATERS,
+    'sparrows': ['spearow', 'fearow'],
 }
 
 
@@ -408,6 +409,17 @@ def check_corner(row, out, bank, baseline, icon):
         elif bank == "charizard" or bank in GLIDE:
             turn = 4 if baseline else 8
             rise = (int(2 <= i <= 14) + int(6 <= i <= 10)) if baseline else int(4 <= i <= 12)
+        elif bank in ('spearow', 'fearow'):
+            rise = int(2 <= i <= 14) + int(6 <= i <= 10)
+            if baseline:
+                turn = 8
+                rise += min(i // 2, (16-i) // 2, 3)
+            elif bank == 'spearow':
+                turn = 6
+                rise += max(0, 2 - abs(i - 6) // 2)
+            else:
+                turn = 10
+                rise += min(i // 2, (16-i) // 2, 2)
         elif bank:
             rise = int(2 <= i <= 14) + int(6 <= i <= 10)
             turn = 4 if baseline else 8

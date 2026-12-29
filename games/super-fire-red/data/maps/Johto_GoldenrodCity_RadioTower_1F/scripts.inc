@@ -29,11 +29,12 @@ HarborClock_Done:
 	release
 	end
 RadioDesk_CheckReports:
-	goto_if_lt VAR_HOENN_STORY, 19, HarborClock_Done
+	goto_if_lt VAR_HOENN_STORY, 18, HarborClock_Done
 	goto_if_ge VAR_REGIONAL_REPORTS, 4, HarborClock_Done
 	release
 	goto HarborClock_Guide
 HarborClock_Guide:
+	goto_if_eq VAR_HOENN_STORY, 18, RadioDesk_Broadcast
 	goto_if_lt VAR_HOENN_STORY, 19, RadioDesk_Default
 	goto_if_eq VAR_REGIONAL_REPORTS, 0, RadioDesk_Labs
 	goto_if_eq VAR_REGIONAL_REPORTS, 1, RadioDesk_Birch
@@ -45,6 +46,9 @@ HarborClock_Guide:
 	goto_if_lt VAR_SLATEPORT_BULLETIN, 6, RadioDesk_Dock
 	goto_if_lt VAR_OLIVINE_BULLETIN, 4, RadioDesk_Light
 	goto RadioDesk_Port
+RadioDesk_Broadcast:
+	msgbox ElmRadio_Text_Hint, MSGBOX_NPC
+	end
 RadioDesk_Default:
 	msgbox Johto_GoldenrodCity_RadioTower_1F_Text_Hint, MSGBOX_NPC
 	end
