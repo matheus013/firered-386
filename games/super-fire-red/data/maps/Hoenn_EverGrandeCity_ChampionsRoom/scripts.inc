@@ -14,4 +14,4 @@ Hoenn_EverGrandeCity_ChampionsRoom_Intro:
 	.string "I am WALLACE. Let us begin!$"
 
 Hoenn_EverGrandeCity_ChampionsRoom_Loss:
-	.string "You are the champion of HOENN!$"
+	.string "You won our duel! Check your\nrecord at the HALL OF FAME.$"

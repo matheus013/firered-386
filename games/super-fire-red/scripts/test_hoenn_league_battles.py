@@ -5,6 +5,7 @@ import re
 from unittest.mock import patch
 import test_dewford_journey as driver
 from test_hoenn_league import CITY, plan
+from test_hoenn_gym_battles import GYMS
 from test_sea_routes import run_cases
 
 
@@ -34,6 +35,9 @@ def main():
                 SetMonData(mon, MON_DATA_SPEED, &power);
             }
         }""")
+    # The register now checks eight gym victories as well as the five battles below.
+    flags = "\n".join(f"        FlagSet(GetTrainerFlagId({gym[3]}));" for gym in GYMS)
+    setup = driver.replace_once(setup, "            VarSet(VAR_HOENN_STORY, 17);", flags + "\n            VarSet(VAR_HOENN_STORY, 17);")
     hook = driver.replace_once(driver.HOOK, "            gPilotResult[8]++;", """
             if (gPilotResult[8] >= 5 || !(gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
             {

@@ -108,17 +108,25 @@ Hoenn_MauvilleCity_Gym_Done:
 HoennGym_Wattson::
 	goto_if_questlog EventScript_ReleaseEnd
 	goto_if_defeated TRAINER_LEADER_WATTSON, HoennGym_Wattson_After
-	trainerbattle_double TRAINER_LEADER_WATTSON, HoennGym_Text_Intro, HoennGym_Text_Loss, HoennGym_Text_Pair, HoennGym_Wattson_Won
+	trainerbattle_double TRAINER_LEADER_WATTSON, HoennGym_Wattson_Intro, HoennGym_Wattson_Loss, HoennGym_Text_Pair, HoennGym_Wattson_Won
 	end
 
 HoennGym_Wattson_Won:
 	msgbox HoennGym_Text_Wattson, MSGBOX_DEFAULT
+	call HoennGym_CheckEight
 	releaseall
 	end
 
 HoennGym_Wattson_After:
-	msgbox HoennGym_Text_Wattson, MSGBOX_NPC
+	msgbox HoennGym_Wattson_Text_After, MSGBOX_NPC
 	end
 
 HoennGym_Text_Wattson::
-	.string "DYNAMO BADGE recorded!\pShow your eight wins at\nEVER GRANDE.$"
+	.string "DYNAMO BADGE recorded!$"
+
+HoennGym_Wattson_Intro::
+	.string "Two sparks make a circuit!\nLet's light up MAUVILLE!$"
+HoennGym_Wattson_Loss::
+	.string "What a shock!$"
+HoennGym_Wattson_Text_After::
+	.string "I still laugh when a switch\nlights up the wrong room!$"

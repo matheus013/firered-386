@@ -89,7 +89,7 @@ JohtoGym_Chuck::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	goto_if_defeated TRAINER_JOHTO_CHUCK, JohtoGym_Chuck_Won
+	goto_if_defeated TRAINER_JOHTO_CHUCK, JohtoGym_Chuck_After
 	trainerbattle_double TRAINER_JOHTO_CHUCK, JohtoGym_Chuck_Text_Start, JohtoGym_Chuck_Text_Lost, JohtoGym_Text_Pair, JohtoGym_Chuck_Won
 	end
 
@@ -98,9 +98,16 @@ JohtoGym_Chuck_Won::
 	release
 	end
 
+JohtoGym_Chuck_After::
+	msgbox JohtoGym_Chuck_Text_After, MSGBOX_DEFAULT
+	release
+	end
+
 JohtoGym_Chuck_Text_Start::
-	.string "CHUCK: Show me how your\npartners fight together!$"
+	.string "My fists make waves.\nCan you take two at once?$"
 JohtoGym_Chuck_Text_Lost::
-	.string "CHUCK: Well played!$"
+	.string "What a counter!$"
+JohtoGym_Chuck_Text_After::
+	.string "I train by the sea. Every wave\nmakes me reset my stance.$"
 JohtoGym_Chuck_Text_Badge::
 	.string "CHUCK: You earned the\nSTORM BADGE!$"

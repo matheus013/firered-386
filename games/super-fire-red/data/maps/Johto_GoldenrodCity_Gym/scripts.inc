@@ -68,7 +68,7 @@ JohtoGym_Whitney::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	goto_if_defeated TRAINER_JOHTO_WHITNEY, JohtoGym_Whitney_Won
+	goto_if_defeated TRAINER_JOHTO_WHITNEY, JohtoGym_Whitney_After
 	trainerbattle_double TRAINER_JOHTO_WHITNEY, JohtoGym_Whitney_Text_Start, JohtoGym_Whitney_Text_Lost, JohtoGym_Text_Pair, JohtoGym_Whitney_Won
 	end
 
@@ -77,9 +77,16 @@ JohtoGym_Whitney_Won::
 	release
 	end
 
+JohtoGym_Whitney_After::
+	msgbox JohtoGym_Whitney_Text_After, MSGBOX_DEFAULT
+	release
+	end
+
 JohtoGym_Whitney_Text_Start::
-	.string "WHITNEY: Show me how your\npartners fight together!$"
+	.string "Two cute faces! Which one\nwill you watch first?$"
 JohtoGym_Whitney_Text_Lost::
-	.string "WHITNEY: Well played!$"
+	.string "Hey! I was winning!$"
+JohtoGym_Whitney_Text_After::
+	.string "I might call the RADIO TOWER\nand ask for a victory song.$"
 JohtoGym_Whitney_Text_Badge::
 	.string "WHITNEY: You earned the\nPLAIN BADGE!$"

@@ -87,7 +87,7 @@ JohtoGym_Falkner::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	goto_if_defeated TRAINER_JOHTO_FALKNER, JohtoGym_Falkner_Won
+	goto_if_defeated TRAINER_JOHTO_FALKNER, JohtoGym_Falkner_After
 	trainerbattle_double TRAINER_JOHTO_FALKNER, JohtoGym_Falkner_Text_Start, JohtoGym_Falkner_Text_Lost, JohtoGym_Text_Pair, JohtoGym_Falkner_Won
 	end
 
@@ -96,10 +96,17 @@ JohtoGym_Falkner_Won::
 	release
 	end
 
+JohtoGym_Falkner_After::
+	msgbox JohtoGym_Falkner_Text_After, MSGBOX_DEFAULT
+	release
+	end
+
 JohtoGym_Falkner_Text_Start::
-	.string "FALKNER: Show me how your\npartners fight together!$"
+	.string "Watch the sky! My birds\nfly in formation.$"
 JohtoGym_Falkner_Text_Lost::
-	.string "FALKNER: Well played!$"
+	.string "What a landing!$"
+JohtoGym_Falkner_Text_After::
+	.string "Look down from the lifts.\nSee how the paths line up?$"
 JohtoGym_Falkner_Text_Badge::
 	.string "FALKNER: You earned the\nZEPHYR BADGE!$"
 JohtoGym_Text_Pair::

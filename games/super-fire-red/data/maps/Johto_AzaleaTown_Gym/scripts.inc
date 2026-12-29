@@ -319,7 +319,7 @@ JohtoGym_Bugsy::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	goto_if_defeated TRAINER_JOHTO_BUGSY, JohtoGym_Bugsy_Won
+	goto_if_defeated TRAINER_JOHTO_BUGSY, JohtoGym_Bugsy_After
 	trainerbattle_double TRAINER_JOHTO_BUGSY, JohtoGym_Bugsy_Text_Start, JohtoGym_Bugsy_Text_Lost, JohtoGym_Text_Pair, JohtoGym_Bugsy_Won
 	end
 
@@ -328,9 +328,16 @@ JohtoGym_Bugsy_Won::
 	release
 	end
 
+JohtoGym_Bugsy_After::
+	msgbox JohtoGym_Bugsy_Text_After, MSGBOX_DEFAULT
+	release
+	end
+
 JohtoGym_Bugsy_Text_Start::
-	.string "BUGSY: Show me how your\npartners fight together!$"
+	.string "A single thread can hold\na whole team together.$"
 JohtoGym_Bugsy_Text_Lost::
-	.string "BUGSY: Well played!$"
+	.string "My web fell apart!$"
+JohtoGym_Bugsy_Text_After::
+	.string "In ILEX FOREST I study how\nbugs warn each other.$"
 JohtoGym_Bugsy_Text_Badge::
 	.string "BUGSY: You earned the\nHIVE BADGE!$"

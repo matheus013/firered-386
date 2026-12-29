@@ -353,7 +353,7 @@ JohtoGym_Clair::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	goto_if_defeated TRAINER_JOHTO_CLAIR, JohtoGym_Clair_Won
+	goto_if_defeated TRAINER_JOHTO_CLAIR, JohtoGym_Clair_After
 	trainerbattle_double TRAINER_JOHTO_CLAIR, JohtoGym_Clair_Text_Start, JohtoGym_Clair_Text_Lost, JohtoGym_Text_Pair, JohtoGym_Clair_Won
 	end
 
@@ -362,9 +362,16 @@ JohtoGym_Clair_Won::
 	release
 	end
 
+JohtoGym_Clair_After::
+	msgbox JohtoGym_Clair_Text_After, MSGBOX_DEFAULT
+	release
+	end
+
 JohtoGym_Clair_Text_Start::
-	.string "CLAIR: Show me how your\npartners fight together!$"
+	.string "My dragons answer to me.\nWill your pair stand firm?$"
 JohtoGym_Clair_Text_Lost::
-	.string "CLAIR: Well played!$"
+	.string "I concede.$"
+JohtoGym_Clair_Text_After::
+	.string "ELM's lab tracks your wins.\nThen ask at the ROUTE 26 gate.$"
 JohtoGym_Clair_Text_Badge::
 	.string "CLAIR: You earned the\nRISING BADGE!$"

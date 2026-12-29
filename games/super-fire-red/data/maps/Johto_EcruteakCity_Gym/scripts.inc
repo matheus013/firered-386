@@ -10,7 +10,7 @@ JohtoGym_Morty::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	goto_if_defeated TRAINER_JOHTO_MORTY, JohtoGym_Morty_Won
+	goto_if_defeated TRAINER_JOHTO_MORTY, JohtoGym_Morty_After
 	trainerbattle_double TRAINER_JOHTO_MORTY, JohtoGym_Morty_Text_Start, JohtoGym_Morty_Text_Lost, JohtoGym_Text_Pair, JohtoGym_Morty_Won
 	end
 
@@ -19,9 +19,16 @@ JohtoGym_Morty_Won::
 	release
 	end
 
+JohtoGym_Morty_After::
+	msgbox JohtoGym_Morty_Text_After, MSGBOX_DEFAULT
+	release
+	end
+
 JohtoGym_Morty_Text_Start::
-	.string "MORTY: Show me how your\npartners fight together!$"
+	.string "Two shadows in the fog.\nWhich one moves first?$"
 JohtoGym_Morty_Text_Lost::
-	.string "MORTY: Well played!$"
+	.string "The mist has lifted.$"
+JohtoGym_Morty_Text_After::
+	.string "At BURNED TOWER, listen for\nfootsteps below the floor.$"
 JohtoGym_Morty_Text_Badge::
 	.string "MORTY: You earned the\nFOG BADGE!$"
