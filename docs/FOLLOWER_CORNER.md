@@ -346,3 +346,7 @@ Lapras, Kabuto, Omanyte e Voltorb viram a oito pixels do destino e sobem um pixe
 ## Bote nas curvas
 
 Meowth, Nidoran♀, Nidoran♂ e Nidorino começam a virar a nove pixels do destino e ganham até dois pixels de altura. Foram verificadas 16 amostras por espécie e Pikachu serviu de controle. As 27 folhas direcionais já existentes foram mantidas.
+
+## Passos alternados nas curvas
+
+Psyduck, Slowpoke, Slowbro e Seel viram a oito pixels do destino e fazem dois movimentos de um pixel com apoio no meio da curva. A trajetória permanece igual. O mGBA verificou 16 amostras por espécie, com Meowth como controle. A cobertura segue em 27 folhas direcionais.

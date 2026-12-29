@@ -2926,3 +2926,7 @@ A [missão do farol, o diário de bordo e a Trick House](map-audits/region-inter
 ## Poço Slowpoke, Rota 121 e encontros especiais
 
 O percurso de Ampharos passou em 590 comandos contínuos após a correção das Rotas 40 e 41. A expansão chegou a 496 mapas. Consulte [interiores](map-audits/region-interiors.md), [seguidores](FOLLOWER_CORNER.md) e [testes de Alpha, hordas e raids](RAIDS_HORDAS_ALPHA.md). A prévia v0.6.0-preview.1 permanece inalterada.
+
+## Fiery Path, Ecruteak e persistência dos Alphas
+
+A expansão registra 222 mapas de Johto e 275 de Hoenn. Foram validados o [retorno do marinheiro e a travessia da Rota 112](map-audits/region-interiors.md#ecruteak-e-fiery-path), a [persistência dos Alphas](RAIDS_HORDAS_ALPHA.md#persistência-no-pc-e-na-evolução) e os passos de quatro seguidores. A compilação integrada iniciou no mGBA por 900 quadros. Dos 60 testes regionais, 58 passaram e dois foram ignorados. A prévia publicada permanece inalterada.

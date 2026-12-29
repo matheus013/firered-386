@@ -30,7 +30,13 @@ Testes em `games/super-fire-red/scripts` usam cópias descartáveis compiladas e
 | `test_raid_invite.py` | 8 cenários em português e inglês, com aceitação e recusa no Hardcore. |
 | `test_summary_alpha.py` | 10 telas comparadas, incluindo Alpha shiny. |
 
-Os sorteios forçados validam regras de geração. Ainda falta medir frequências em uma campanha longa e verificar a marca após salvar, recarregar, depositar e evoluir.
+Os sorteios forçados validam regras de geração. Ainda falta medir frequências em uma campanha longa.
+
+### Persistência no PC e na evolução
+
+O teste `test_alpha_save.py` usa três Pikachu preparados no mGBA. Com a equipe cheia, a rotina de entrega envia os três ao PC. O teste grava o save, reinicia o emulador e retira os Pokémon pelas rotinas de armazenamento. A cena de evolução transforma o Alpha shiny em Raichu com o alvo calculado para Thunder Stone. Após salvar e reiniciar novamente, o teste confirma as espécies na equipe e as vagas livres no PC.
+
+A marca, o brilho, os seis IVs, a personalidade e o treinador original foram idênticos nas três leituras. O Alpha shiny manteve três IVs perfeitos, o Alpha comum manteve um e o controle continuou sem marca. O teste usa a memória flash emulada e chama as rotinas diretamente. A navegação manual nos menus, trocas e reprodução ficam fora dessa verificação.
 
 ## Estudo original de design
 

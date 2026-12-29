@@ -349,3 +349,8 @@ O mGBA cobriu três transições preparadas em `test_fossil_dig.py` e cinco cen�
 - `test_ampharos_walk.py` saiu da rua do farol, subiu ao 3F, atravessou as Rotas 40 e 41 por Surf, encontrou a herbalista em Cianwood e retornou pelo mar para entregar o remédio e sair do farol. O mGBA confirmou os estados 1, 2 e 3 da missão em 590 comandos direcionais, sem teleporte após o posicionamento inicial. Repel ativo e treinadores de rota já vencidos. Corrigidas as barreiras de colisão que sobraram dos antigos pontos de transição marítima.
 - Em Azalea, fale com o montanhista em casa, escute o Slowpoke no B1F do poço e volte para receber três Net Balls. Nove cenas por idioma, incluindo bolsa cheia e revisita.
 - Na Rota 121, o posto Safari recebe mantimentos após o resgate de Slateport. O pesquisador entrega um Full Restore uma vez. Duas saídas e cinco cenas de atendimento testadas. A reserva de Hoenn permanece fechada.
+
+## Ecruteak e Fiery Path
+
+- Em Ecruteak, entre na casa em (19, 40). O pai de um marinheiro acompanha as quatro etapas do farol de Olivine. Quando o filho retorna, ele oferece uma Thunder Stone. Seis cenários por idioma cobrem progresso, mochila cheia e revisita. A reinstalação das casas preserva as missões de Azalea, Cianwood e Ecruteak.
+- A Fiery Path conecta as duas entradas da Rota 112. O pesquisador indica o Monte Chimney e oferece uma Fire Stone após essa etapa. Cinco cenários em português verificam a recompensa. Em uma execução contínua no mGBA, `test_fiery_walk.py` saiu da entrada sul, alcançou o lado norte no passo 46 e voltou ao início no passo 92. A posição inicial foi preparada com Repel e treinadores vencidos.
