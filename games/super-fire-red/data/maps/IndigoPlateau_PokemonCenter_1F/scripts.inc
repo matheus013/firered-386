@@ -35,6 +35,8 @@ IndigoPlateau_PokemonCenter_1F_EventScript_SeviiIslandComplete::
 	end
 
 IndigoPlateau_PokemonCenter_1F_EventScript_GymGuy::
+	goto_if_ge VAR_JOHTO_STORY, 3, JohtoLeague_Return
+IndigoPlateau_GymAdvice::
 	msgbox IndigoPlateau_PokemonCenter_1F_Text_GymGuyAdvice, MSGBOX_NPC
 	end
 

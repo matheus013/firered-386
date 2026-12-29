@@ -228,6 +228,14 @@ LeagueCast_Sign::
 
 LeagueCast_Check::
 	goto_if_lt VAR_0x40FD, 3, LeagueCast_Static
+	goto_if_not_defeated TRAINER_JOHTO_FALKNER, JohtoRecord_VIOLET
+	goto_if_not_defeated TRAINER_JOHTO_BUGSY, JohtoRecord_AZALEA
+	goto_if_not_defeated TRAINER_JOHTO_WHITNEY, JohtoRecord_GOLDENROD
+	goto_if_not_defeated TRAINER_JOHTO_MORTY, JohtoRecord_ECRUTEAK
+	goto_if_not_defeated TRAINER_JOHTO_CHUCK, JohtoRecord_CIANWOOD
+	goto_if_not_defeated TRAINER_JOHTO_JASMINE, JohtoRecord_OLIVINE
+	goto_if_not_defeated TRAINER_JOHTO_PRYCE, JohtoRecord_MAHOGANY
+	goto_if_not_defeated TRAINER_JOHTO_CLAIR, JohtoRecord_BLACKTHORN
 	msgbox LeagueCast_Text_Ready, MSGBOX_YESNO
 	goto_if_ne VAR_RESULT, YES, LeagueCast_End
 	closemessage
@@ -299,3 +307,59 @@ LeagueCast_Text_Ready::
 
 LeagueCast_Text_Static::
 	.string "Static again! Check the ROCKET\nrelay under MAHOGANY, B3F.$"
+
+JohtoRecord_VIOLET:
+	msgbox JohtoRecord_Text_VIOLET, MSGBOX_DEFAULT
+	goto LeagueCast_End
+
+JohtoRecord_Text_VIOLET::
+	.string "Your JOHTO record is missing\nthe VIOLET GYM win.$"
+
+JohtoRecord_AZALEA:
+	msgbox JohtoRecord_Text_AZALEA, MSGBOX_DEFAULT
+	goto LeagueCast_End
+
+JohtoRecord_Text_AZALEA::
+	.string "Your JOHTO record is missing\nthe AZALEA GYM win.$"
+
+JohtoRecord_GOLDENROD:
+	msgbox JohtoRecord_Text_GOLDENROD, MSGBOX_DEFAULT
+	goto LeagueCast_End
+
+JohtoRecord_Text_GOLDENROD::
+	.string "Your JOHTO record is missing\nthe GOLDENROD GYM win.$"
+
+JohtoRecord_ECRUTEAK:
+	msgbox JohtoRecord_Text_ECRUTEAK, MSGBOX_DEFAULT
+	goto LeagueCast_End
+
+JohtoRecord_Text_ECRUTEAK::
+	.string "Your JOHTO record is missing\nthe ECRUTEAK GYM win.$"
+
+JohtoRecord_CIANWOOD:
+	msgbox JohtoRecord_Text_CIANWOOD, MSGBOX_DEFAULT
+	goto LeagueCast_End
+
+JohtoRecord_Text_CIANWOOD::
+	.string "Your JOHTO record is missing\nthe CIANWOOD GYM win.$"
+
+JohtoRecord_OLIVINE:
+	msgbox JohtoRecord_Text_OLIVINE, MSGBOX_DEFAULT
+	goto LeagueCast_End
+
+JohtoRecord_Text_OLIVINE::
+	.string "Your JOHTO record is missing\nthe OLIVINE GYM win.$"
+
+JohtoRecord_MAHOGANY:
+	msgbox JohtoRecord_Text_MAHOGANY, MSGBOX_DEFAULT
+	goto LeagueCast_End
+
+JohtoRecord_Text_MAHOGANY::
+	.string "Your JOHTO record is missing\nthe MAHOGANY GYM win.$"
+
+JohtoRecord_BLACKTHORN:
+	msgbox JohtoRecord_Text_BLACKTHORN, MSGBOX_DEFAULT
+	goto LeagueCast_End
+
+JohtoRecord_Text_BLACKTHORN::
+	.string "Your JOHTO record is missing\nthe BLACKTHORN GYM win.$"

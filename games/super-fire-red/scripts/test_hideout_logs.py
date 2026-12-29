@@ -6,7 +6,7 @@ from unittest.mock import patch
 import test_dewford_journey as driver
 from test_victory_road import run_paths
 
-from test_hoenn_beacon import INPUT, BOOT
+from test_hoenn_beacon import BOOT
 
 from test_jagged_pass import MAGMA, AQUA
 
@@ -33,6 +33,26 @@ DEPTHS = [
     (DOCK, 15, 15),  # continue on the second basement floor
     (VALVE, 15, 15),
 ]
+
+# The Magma Emblem adds fanfare and a second bag confirmation after the log.
+# Keep dismissing pages until field controls actually return.
+INPUT = """
+    if (sCoastIndex == sStops[gPilotCase - 1] + 1)
+    {
+        if (sCoastFrames == 1) gPilotKeys = step->keys;
+        if (sCoastFrames == 25) gPilotKeys = A_BUTTON;
+        if (sCoastFrames == 165)
+        {
+            if (field) gPilotResult[7] = 4;
+            gPilotShot = 21;
+        }
+        if (sCoastFrames == 190) gPilotKeys = B_BUTTON;
+        if (sCoastFrames == 320) gPilotShot = 22;
+        if (!field && sCoastFrames >= 360 && sCoastFrames % 12 == 0)
+            gPilotKeys = B_BUTTON;
+        if (sCoastFrames <= 500 || !field) return;
+    }
+"""
 
 CHECK = """
             static const u8 expected[] = {STATES};
@@ -62,17 +82,28 @@ def main():
     out.mkdir(exist_ok=True)
     paths = [[start, ('UP', *start)] for start, _, _ in cases]
     hook = '#include "event_data.h"\n#include "save.h"\n'
+    hook += '#include "item.h"\n#include "constants/items.h"\n'
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook += driver.replace_once(driver.HOOK, anchor, INPUT+anchor)
     hook = driver.replace_once(hook, '    SetMainCallback2(CB2_NewGame);', BOOT)
     anchor = '            gPilotResult[0] = sCoastIndex;'
     check = CHECK.replace('STATES', ', '.join(str(end) for _, _, end in cases))
+    if not args.depths:
+        check += """
+            gPilotResult[9] = BagGetQuantityByItemId(ITEM_MAGMA_EMBLEM);
+            if (gPilotResult[9] != (gPilotCase == 2 || gPilotCase == 3 || gPilotCase == 7))
+                gPilotResult[7] = 11;
+"""
     hook = driver.replace_once(hook, anchor, check+anchor)
     setup = '#include "game_settings.h"\n' + driver.SETUP
+    if not args.depths:
+        setup = '#include "item.h"\n#include "constants/items.h"\n' + setup
     states = ', '.join(str(start) for _, start, _ in cases)
     config = '    static const u8 starts[] = {' + states + '};\n'
     config += '    VarSet(VAR_HOENN_STORY, starts[gPilotCase-1]);\n'
     config += '    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;\n'
+    if not args.depths:
+        config += '    if (gPilotCase == 3) AddBagItem(ITEM_MAGMA_EMBLEM, 1);\n'
     if args.ptbr:
         config += '    GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);\n'
     setup = driver.replace_once(setup, '    WarpIntoMap();', '    WarpIntoMap();\n    {\n' + config + '    }')

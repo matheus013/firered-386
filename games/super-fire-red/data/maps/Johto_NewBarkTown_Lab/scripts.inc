@@ -202,10 +202,12 @@ Johto_NewBarkTown_Lab_EventScript_Object5_Unavailable::
 	end
 
 Johto_NewBarkTown_Lab_EventScript_Sign0::
+	goto_if_ge VAR_JOHTO_STORY, 3, ElmGym_PC
 	msgbox Johto_NewBarkTown_Lab_Text_PCUsedForResearch, MSGBOX_SIGN
 	end
 
 Johto_NewBarkTown_Lab_EventScript_Sign1::
+	goto_if_ge VAR_JOHTO_STORY, 3, ElmGym_PC
 	msgbox Johto_NewBarkTown_Lab_Text_PCUsedForResearch, MSGBOX_SIGN
 	end
 
@@ -613,3 +615,86 @@ Homecoming_ElmMatch:
 	setvar VAR_REGIONAL_REPORTS, 3
 	release
 	end
+
+@ Both lab terminals display Elm's badge report without hiding research hints.
+ElmGym_PC:
+	goto_if_questlog EventScript_ReleaseEnd
+	lockall
+	goto_if_not_defeated TRAINER_JOHTO_FALKNER, ElmGym_Falkner
+	goto_if_not_defeated TRAINER_JOHTO_BUGSY, ElmGym_Bugsy
+	goto_if_not_defeated TRAINER_JOHTO_WHITNEY, ElmGym_Whitney
+	goto_if_not_defeated TRAINER_JOHTO_MORTY, ElmGym_Morty
+	goto_if_not_defeated TRAINER_JOHTO_CHUCK, ElmGym_Chuck
+	goto_if_not_defeated TRAINER_JOHTO_JASMINE, ElmGym_Jasmine
+	goto_if_not_defeated TRAINER_JOHTO_PRYCE, ElmGym_Pryce
+	goto_if_not_defeated TRAINER_JOHTO_CLAIR, ElmGym_Clair
+	msgbox ElmGym_Text_Complete, MSGBOX_DEFAULT
+	releaseall
+	end
+
+ElmGym_Falkner::
+	msgbox ElmGym_Text_Falkner, MSGBOX_DEFAULT
+	releaseall
+	end
+
+ElmGym_Text_Falkner::
+	.string "ELM: Visit the VIOLET\nGYM. Challenge FALKNER!$"
+
+ElmGym_Bugsy::
+	msgbox ElmGym_Text_Bugsy, MSGBOX_DEFAULT
+	releaseall
+	end
+
+ElmGym_Text_Bugsy::
+	.string "ELM: Visit the AZALEA\nGYM. Challenge BUGSY!$"
+
+ElmGym_Whitney::
+	msgbox ElmGym_Text_Whitney, MSGBOX_DEFAULT
+	releaseall
+	end
+
+ElmGym_Text_Whitney::
+	.string "ELM: Visit the GOLDENROD\nGYM. Challenge WHITNEY!$"
+
+ElmGym_Morty::
+	msgbox ElmGym_Text_Morty, MSGBOX_DEFAULT
+	releaseall
+	end
+
+ElmGym_Text_Morty::
+	.string "ELM: Visit the ECRUTEAK\nGYM. Challenge MORTY!$"
+
+ElmGym_Chuck::
+	msgbox ElmGym_Text_Chuck, MSGBOX_DEFAULT
+	releaseall
+	end
+
+ElmGym_Text_Chuck::
+	.string "ELM: Visit the CIANWOOD\nGYM. Challenge CHUCK!$"
+
+ElmGym_Jasmine::
+	msgbox ElmGym_Text_Jasmine, MSGBOX_DEFAULT
+	releaseall
+	end
+
+ElmGym_Text_Jasmine::
+	.string "ELM: Visit the OLIVINE\nGYM. Challenge JASMINE!$"
+
+ElmGym_Pryce::
+	msgbox ElmGym_Text_Pryce, MSGBOX_DEFAULT
+	releaseall
+	end
+
+ElmGym_Text_Pryce::
+	.string "ELM: Visit the MAHOGANY\nGYM. Challenge PRYCE!$"
+
+ElmGym_Clair::
+	msgbox ElmGym_Text_Clair, MSGBOX_DEFAULT
+	releaseall
+	end
+
+ElmGym_Text_Clair::
+	.string "ELM: Visit the BLACKTHORN\nGYM. Challenge CLAIR!$"
+
+ElmGym_Text_Complete::
+	.string "ELM: All eight JOHTO BADGES!\pYour partners have grown so\nmuch since NEW BARK TOWN!$"

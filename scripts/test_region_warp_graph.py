@@ -5,6 +5,11 @@ import struct
 from pathlib import Path
 import unittest
 
+if __package__:
+    from .test_johto_connectivity import attributes
+else:
+    from test_johto_connectivity import attributes
+
 
 DATA = Path(__file__).resolve().parents[1] / 'games/super-fire-red/data'
 PREFIXES = ('Johto_', 'Hoenn_')
@@ -31,6 +36,31 @@ def check_slot_count(label, entries):
 
 
 class RegionWarps(unittest.TestCase):
+    def test_street_side_of_doors(self):
+        """A registered door needs a free tile south of it before UP can fire."""
+        tiles = dict(attributes('gTileset_'))
+        checked = 0
+        for area in self.maps.values():
+            layout = self.layouts[area['layout']]
+            width = layout['width']
+            data = (DATA.parent / layout['blockdata_filepath']).read_bytes()
+            fixed = {(o['x'], o['y']) for o in area['object_events']
+                     if str(o['flag']) == '0' and not (o['movement_range_x'] or o['movement_range_y'])}
+            for warp in area['warp_events']:
+                x, y = warp['x'], warp['y']
+                tile = struct.unpack_from('<H', data, 2 * (y * width + x))[0] & 1023
+                behavior = (tiles[layout['primary_tileset']][tile] if tile < 640
+                            else tiles[layout['secondary_tileset']][tile - 640])
+                if behavior != 0x69:  # MB_WARP_DOOR
+                    continue
+                with self.subTest(area=area['name'], door=(x, y)):
+                    checked += 1
+                    self.assertLess(y + 1, layout['height'])
+                    south = struct.unpack_from('<H', data, 2 * ((y + 1) * width + x))[0]
+                    self.assertFalse(south & 0xC00, 'solid doorstep')
+                    self.assertNotIn((x, y + 1), fixed, 'permanent NPC on doorstep')
+        self.assertGreaterEqual(checked, 201)
+
     def test_ampharos_surf_corridor(self):
         # Old water warps used invisible walls behind the arrow tiles.
         # The new edge connection must stay reachable across all nine lanes.

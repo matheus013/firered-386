@@ -314,3 +314,23 @@ AzaleaLift_11_11::
 	end
 
 	.purgem azalea_glide
+
+JohtoGym_Bugsy::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_JOHTO_BUGSY, JohtoGym_Bugsy_Won
+	trainerbattle_double TRAINER_JOHTO_BUGSY, JohtoGym_Bugsy_Text_Start, JohtoGym_Bugsy_Text_Lost, JohtoGym_Text_Pair, JohtoGym_Bugsy_Won
+	end
+
+JohtoGym_Bugsy_Won::
+	msgbox JohtoGym_Bugsy_Text_Badge, MSGBOX_DEFAULT
+	release
+	end
+
+JohtoGym_Bugsy_Text_Start::
+	.string "BUGSY: Show me how your\npartners fight together!$"
+JohtoGym_Bugsy_Text_Lost::
+	.string "BUGSY: Well played!$"
+JohtoGym_Bugsy_Text_Badge::
+	.string "BUGSY: You earned the\nHIVE BADGE!$"

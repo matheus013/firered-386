@@ -93,6 +93,24 @@ class HoennConnectivity(unittest.TestCase):
             grids[m['id']] = w, h, struct.unpack(f'<{w*h}H', data)
 
         graph = {key: set() for key in maps}
+        # Faraway Island is linked by NPC scripts rather than border/door events.
+        # Check both the boarding NPC and the actual destination, including return.
+        harbor = 'MAP_HOENN_SLATEPORT_CITY_HARBOR'
+        island = 'MAP_HOENN_FARAWAY_ISLAND_ENTRANCE'
+        for source, label, sx, sy, dest, x, y in (
+            (harbor, 'Faraway_Board', 16, 11, island, 13, 38),
+            (island, 'Faraway_Return', 13, 39, harbor, 16, 12),
+        ):
+            area = maps[source]
+            self.assertIn((label, sx, sy), [(o['script'], o['x'], o['y']) for o in area['object_events']])
+            script = (GAME / 'data/maps' / area['name'] / 'scripts.inc').read_text(encoding='utf8')
+            body = script.split(label + '::', 1)[1].split('\n\n', 1)[0]
+            self.assertIn(f'warp {dest}, {x}, {y}', [line.strip() for line in body.splitlines()])
+            width, height, grid = grids[dest]
+            self.assertTrue(0 <= x < width and 0 <= y < height)
+            self.assertFalse(grid[y * width + x] & 0xC00)
+            self.assertNotIn((x, y), [(o['x'], o['y']) for o in maps[dest]['object_events']])
+            graph[source].add(dest)
         borders, blocked = set(), set()
         warp_count = 0
         for key, m in maps.items():
@@ -146,6 +164,11 @@ class HoennConnectivity(unittest.TestCase):
                 }:
                     self.assertEqual((dest, index), ('MAP_HOENN_SEAFLOOR_CAVERN_ENTRANCE', 0))
                     self.assertEqual(target[index]['dest_map'], 'MAP_HOENN_SEAFLOOR_CAVERN_ROOM1')
+                elif (key, warp['x'], warp['y']) == ('MAP_HOENN_AQUA_HIDEOUT_B2F', 32, 20):
+                    # The dock pad joins the entrance maze rather than returning to the dock.
+                    self.assertEqual((dest, index), ('MAP_HOENN_AQUA_HIDEOUT_B1F', 4))
+                    self.assertEqual((target[index]['dest_map'], int(target[index]['dest_warp_id'])),
+                                     (dest, 7))
                 else:
                     self.assertEqual(target[index]['dest_map'], key, (key, warp))
                 graph[key].add(dest)

@@ -13,6 +13,14 @@ from test_ever_grande import cross_victory_road
 from test_olivine_broadcast import CUT, johto
 from test_johto_relay import HOST
 
+# This fixture starts after both regional circuits, before the title is recorded.
+REGIONAL_LEADERS = (
+    'LEADER_ROXANNE', 'LEADER_BRAWLY', 'LEADER_WATTSON', 'LEADER_FLANNERY',
+    'LEADER_NORMAN', 'LEADER_WINONA', 'LEADER_TATE_LIZA', 'LEADER_JUAN',
+    'JOHTO_FALKNER', 'JOHTO_BUGSY', 'JOHTO_WHITNEY', 'JOHTO_MORTY',
+    'JOHTO_CHUCK', 'JOHTO_JASMINE', 'JOHTO_PRYCE', 'JOHTO_CLAIR',
+)
+
 
 def hoenn():
     path = [HALL]
@@ -132,7 +140,8 @@ def main():
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook = '#include "event_data.h"\n' + driver.replace_once(driver.HOOK, anchor, CUT+talk+anchor)
     hook = driver.replace_once(hook, 'sCoastIdle < 30', 'sCoastIdle < 18')
-    flags = '\n'.join(f'    FlagSet(GetTrainerFlagId(TRAINER_{name}));' for name in TEAM)
+    flags = '\n'.join(f'    FlagSet(GetTrainerFlagId(TRAINER_{name}));'
+                      for name in (*REGIONAL_LEADERS, *TEAM))
     setup = '#include "item.h"\n#include "game_settings.h"\n' + driver.SETUP.rstrip().removesuffix('}') + PREP.replace('@WINS', flags)
     print('Steps:', len(path)-1, 'Ferry:', board, 'DJ:', dj, flush=True)
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):

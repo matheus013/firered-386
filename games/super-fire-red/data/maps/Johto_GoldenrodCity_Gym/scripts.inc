@@ -63,3 +63,23 @@ Johto_GoldenrodCity_Gym_Text_Hint::
 
 Johto_GoldenrodCity_Gym_Text_Open::
 	.string "The path to the podium\nis clear!$"
+
+JohtoGym_Whitney::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_JOHTO_WHITNEY, JohtoGym_Whitney_Won
+	trainerbattle_double TRAINER_JOHTO_WHITNEY, JohtoGym_Whitney_Text_Start, JohtoGym_Whitney_Text_Lost, JohtoGym_Text_Pair, JohtoGym_Whitney_Won
+	end
+
+JohtoGym_Whitney_Won::
+	msgbox JohtoGym_Whitney_Text_Badge, MSGBOX_DEFAULT
+	release
+	end
+
+JohtoGym_Whitney_Text_Start::
+	.string "WHITNEY: Show me how your\npartners fight together!$"
+JohtoGym_Whitney_Text_Lost::
+	.string "WHITNEY: Well played!$"
+JohtoGym_Whitney_Text_Badge::
+	.string "WHITNEY: You earned the\nPLAIN BADGE!$"

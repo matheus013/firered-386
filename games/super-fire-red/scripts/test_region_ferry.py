@@ -1,4 +1,4 @@
-"""Talk to the Vermilion sailor, check both landings and walk away on cancel."""
+"""Take both regional ferries out of Vermilion and back, plus cancellation and gates."""
 from pathlib import Path
 from unittest.mock import patch
 import argparse
@@ -6,6 +6,15 @@ import test_dewford_journey as driver
 from test_victory_road import run_paths
 
 INPUT = """
+    // Turn towards the return sailor after landing. Littleroot needs one step west.
+    if (((gPilotCase == 1 && sCoastIndex == sStops[0] + 3)
+         || (gPilotCase == 2 && sCoastIndex == sStops[1] + 2)) && sCoastFrames <= 300)
+    {
+        if (sCoastFrames == 1) gPilotKeys = DPAD_UP;
+        if (sCoastFrames == 20 || sCoastFrames == 240) gPilotKeys = A_BUTTON;
+        if (sCoastFrames == 180) gPilotShot = 22;
+        return;
+    }
     if (sCoastIndex == sStops[gPilotCase - 1] + 1 && sCoastFrames <= 300)
     {
         if (sCoastFrames == 1) gPilotKeys = DPAD_LEFT;
@@ -34,6 +43,11 @@ def main():
     cancel = [origin,('DOWN','MAP_VERMILION_CITY',23,31)]
     paths = [[origin,('LEFT','MAP_HOENN_LITTLEROOT_TOWN',11,14)],
              [origin,('LEFT','MAP_JOHTO_NEW_BARK_TOWN',24,13)],cancel,cancel,cancel]
+    if not args.baseline:
+        paths[0].append(('LEFT', 'MAP_HOENN_LITTLEROOT_TOWN', 10, 14))
+        for route in paths[:2]:
+            route.extend([('UP', 'MAP_VERMILION_CITY', 23, 32),
+                          ('UP', 'MAP_VERMILION_CITY', 23, 31)])
     anchor = '    if (arrived && field && surf == step->surfing)'
     keys = INPUT
     if args.baseline:

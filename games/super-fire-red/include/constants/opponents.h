@@ -41,6 +41,7 @@
 #define TRAINER_EXPERT_F                          36
 #define TRAINER_RS_YOUNGSTER                      37
 #define TRAINER_RS_CHAMPION                       38
+#define TRAINER_LEADER_JUAN                       TRAINER_RS_CHAMPION
 #define TRAINER_RS_FISHERMAN                      39
 #define TRAINER_CYCLING_TRIATHLETE_M              40
 #define TRAINER_CYCLING_TRIATHLETE_F              41
@@ -1081,7 +1082,16 @@
 #define TRAINER_JOHTO_HILL_3                            1014
 #define TRAINER_JOHTO_HILL_4                            1015
 
-#define NUM_TRAINERS                             1016
+#define TRAINER_JOHTO_FALKNER                    1016
+#define TRAINER_JOHTO_BUGSY                      1017
+#define TRAINER_JOHTO_WHITNEY                    1018
+#define TRAINER_JOHTO_MORTY                      1019
+#define TRAINER_JOHTO_CHUCK                      1020
+#define TRAINER_JOHTO_JASMINE                    1021
+#define TRAINER_JOHTO_PRYCE                      1022
+#define TRAINER_JOHTO_CLAIR                      1023
+
+#define NUM_TRAINERS                             1024
 #define MAX_TRAINERS_COUNT                       768
 // Ids from MAX_TRAINERS_COUNT up keep their flags in EXTRA_TRAINER_FLAGS_START, then EXTRA_TRAINER_FLAGS_2_START
 // (constants/flags.h); NUM_TRAINERS must fit in MAX_TRAINERS_COUNT + 216 + 67 = 1051, checked in battle_setup.c.

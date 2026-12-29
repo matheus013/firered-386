@@ -82,3 +82,25 @@ Johto_VioletCity_Gym_Switch2Row1::
 	setmetatile 10, 7, 0x2e6, 0
 	setmetatile 12, 9, 0x2e6, 0
 	return
+
+JohtoGym_Falkner::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_JOHTO_FALKNER, JohtoGym_Falkner_Won
+	trainerbattle_double TRAINER_JOHTO_FALKNER, JohtoGym_Falkner_Text_Start, JohtoGym_Falkner_Text_Lost, JohtoGym_Text_Pair, JohtoGym_Falkner_Won
+	end
+
+JohtoGym_Falkner_Won::
+	msgbox JohtoGym_Falkner_Text_Badge, MSGBOX_DEFAULT
+	release
+	end
+
+JohtoGym_Falkner_Text_Start::
+	.string "FALKNER: Show me how your\npartners fight together!$"
+JohtoGym_Falkner_Text_Lost::
+	.string "FALKNER: Well played!$"
+JohtoGym_Falkner_Text_Badge::
+	.string "FALKNER: You earned the\nZEPHYR BADGE!$"
+JohtoGym_Text_Pair::
+	.string "Bring two POKéMON ready\nto battle!$"

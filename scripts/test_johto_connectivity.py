@@ -17,12 +17,14 @@ ROAD = ['MAP_JOHTO_' + name for name in (
     'GATE_ROUTE31_VIOLET_CITY', 'VIOLET_CITY')]
 
 
-def attributes():
+def attributes(prefix='gTileset_JohtoPilot'):
     folder = GAME / 'src/data/tilesets'
     files = dict(re.findall(r'const u32 (\w+)\[\] = INCBIN_U32\("([^"]+)"',
                             (folder / 'metatiles.h').read_text()))
-    for name, body in re.findall(r'const struct Tileset (gTileset_JohtoPilot\w+) =\s*\{(.*?)\};',
+    for name, body in re.findall(r'const struct Tileset (gTileset_\w+) =\s*\{(.*?)\};',
                                  (folder / 'headers.h').read_text(), re.S):
+        if not name.startswith(prefix):
+            continue
         symbol = re.search(r'\.metatileAttributes = (\w+)', body)[1]
         yield name, [v & 0x1ff for v, in struct.iter_unpack('<I', (GAME / files[symbol]).read_bytes())]
 

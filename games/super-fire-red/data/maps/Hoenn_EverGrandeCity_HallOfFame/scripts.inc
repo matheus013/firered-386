@@ -7,6 +7,14 @@ LeagueBook_Inspect::
 	goto_if_ge VAR_HOENN_STORY, 19, LeagueBook_Final
 	goto_if_eq VAR_HOENN_STORY, 18, LeagueBook_Tower
 	goto_if_lt VAR_HOENN_STORY, 17, LeagueBook_Harbor
+	goto_if_not_defeated TRAINER_LEADER_ROXANNE, HoennRecord_RUSTBORO
+	goto_if_not_defeated TRAINER_LEADER_BRAWLY, HoennRecord_DEWFORD
+	goto_if_not_defeated TRAINER_LEADER_WATTSON, HoennRecord_MAUVILLE
+	goto_if_not_defeated TRAINER_LEADER_FLANNERY, HoennRecord_LAVARIDGE
+	goto_if_not_defeated TRAINER_LEADER_NORMAN, HoennRecord_PETALBURG
+	goto_if_not_defeated TRAINER_LEADER_WINONA, HoennRecord_FORTREE
+	goto_if_not_defeated TRAINER_LEADER_TATE_LIZA, HoennRecord_MOSSDEEP
+	goto_if_not_defeated TRAINER_LEADER_JUAN, HoennRecord_SOOTOPOLIS
 	goto_if_not_defeated TRAINER_ELITE_FOUR_SIDNEY, LeagueBook_Missing
 	goto_if_not_defeated TRAINER_ELITE_FOUR_PHOEBE, LeagueBook_Missing
 	goto_if_not_defeated TRAINER_ELITE_FOUR_GLACIA, LeagueBook_Missing
@@ -134,3 +142,59 @@ Homecoming_Text_Sea::
 
 Homecoming_Text_After::
 	.string "Father and daughter called\ntogether from OLIVINE!\pYour dedication is in the\nHOENN HALL OF FAME.$"
+
+HoennRecord_RUSTBORO:
+	msgbox HoennRecord_Text_RUSTBORO, MSGBOX_DEFAULT
+	goto LeagueBook_End
+
+HoennRecord_Text_RUSTBORO::
+	.string "Your HOENN record is missing\nthe RUSTBORO GYM win.$"
+
+HoennRecord_DEWFORD:
+	msgbox HoennRecord_Text_DEWFORD, MSGBOX_DEFAULT
+	goto LeagueBook_End
+
+HoennRecord_Text_DEWFORD::
+	.string "Your HOENN record is missing\nthe DEWFORD GYM win.$"
+
+HoennRecord_MAUVILLE:
+	msgbox HoennRecord_Text_MAUVILLE, MSGBOX_DEFAULT
+	goto LeagueBook_End
+
+HoennRecord_Text_MAUVILLE::
+	.string "Your HOENN record is missing\nthe MAUVILLE GYM win.$"
+
+HoennRecord_LAVARIDGE:
+	msgbox HoennRecord_Text_LAVARIDGE, MSGBOX_DEFAULT
+	goto LeagueBook_End
+
+HoennRecord_Text_LAVARIDGE::
+	.string "Your HOENN record is missing\nthe LAVARIDGE GYM win.$"
+
+HoennRecord_PETALBURG:
+	msgbox HoennRecord_Text_PETALBURG, MSGBOX_DEFAULT
+	goto LeagueBook_End
+
+HoennRecord_Text_PETALBURG::
+	.string "Your HOENN record is missing\nthe PETALBURG GYM win.$"
+
+HoennRecord_FORTREE:
+	msgbox HoennRecord_Text_FORTREE, MSGBOX_DEFAULT
+	goto LeagueBook_End
+
+HoennRecord_Text_FORTREE::
+	.string "Your HOENN record is missing\nthe FORTREE GYM win.$"
+
+HoennRecord_MOSSDEEP:
+	msgbox HoennRecord_Text_MOSSDEEP, MSGBOX_DEFAULT
+	goto LeagueBook_End
+
+HoennRecord_Text_MOSSDEEP::
+	.string "Your HOENN record is missing\nthe MOSSDEEP GYM win.$"
+
+HoennRecord_SOOTOPOLIS:
+	msgbox HoennRecord_Text_SOOTOPOLIS, MSGBOX_DEFAULT
+	goto LeagueBook_End
+
+HoennRecord_Text_SOOTOPOLIS::
+	.string "Your HOENN record is missing\nthe SOOTOPOLIS GYM win.$"

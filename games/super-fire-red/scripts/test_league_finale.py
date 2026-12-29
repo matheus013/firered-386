@@ -11,6 +11,7 @@ from test_victory_road import run_paths
 
 HALL = (CITY + '_HALL_OF_FAME', 7, 5)
 SCENES = (HALL, HOST, HALL, HALL, HOST, HOST, HALL, HOST, HOST, HALL, HALL, HOST)
+SCENES += (HALL,) * 8 + (HOST,) * 8
 TALK = """
     if (sCoastFrames == 1 && !field)
     {
@@ -29,14 +30,43 @@ TALK = """
         return;
     }
 """
+LEADERS = """
+        static const u16 leaders[] = {
+            TRAINER_LEADER_ROXANNE,
+            TRAINER_LEADER_BRAWLY,
+            TRAINER_LEADER_WATTSON,
+            TRAINER_LEADER_FLANNERY,
+            TRAINER_LEADER_NORMAN,
+            TRAINER_LEADER_WINONA,
+            TRAINER_LEADER_TATE_LIZA,
+            TRAINER_LEADER_JUAN,
+            TRAINER_JOHTO_FALKNER,
+            TRAINER_JOHTO_BUGSY,
+            TRAINER_JOHTO_WHITNEY,
+            TRAINER_JOHTO_MORTY,
+            TRAINER_JOHTO_CHUCK,
+            TRAINER_JOHTO_JASMINE,
+            TRAINER_JOHTO_PRYCE,
+            TRAINER_JOHTO_CLAIR,
+        };
+"""
 PREP = """
     {
+""" + LEADERS + """
+        u8 i;
         static const u8 initial[] = {17,18,16,17,18,19,17,18,18,18,19,17};
         VarSet(VAR_0x402D, 3);
         VarSet(VAR_0x402F, 3);
         VarSet(VAR_0x40FC, 4);
         VarSet(VAR_0x40FD, gPilotCase == 2 ? 0 : gPilotCase == 9 ? 2 : 3);
-        VarSet(VAR_HOENN_STORY, initial[gPilotCase-1]);
+        VarSet(VAR_HOENN_STORY, gPilotCase <= 12 ? initial[gPilotCase-1] : (gPilotCase <= 20 ? 17 : 18));
+        for (i = 0; i < ARRAY_COUNT(leaders); i++)
+        {
+            if (gPilotCase == i + 13)
+                FlagClear(GetTrainerFlagId(leaders[i]));
+            else
+                FlagSet(GetTrainerFlagId(leaders[i]));
+        }
         FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
         FlagSet(GetTrainerFlagId(TRAINER_ELITE_FOUR_SIDNEY));
         FlagSet(GetTrainerFlagId(TRAINER_ELITE_FOUR_PHOEBE));
@@ -49,8 +79,16 @@ PREP = """
 """
 CHECK = """
             static const u8 states[] = {18,18,16,17,19,19,17,18,18,18,19,17};
-            if (VarGet(VAR_HOENN_STORY) != states[gPilotCase-1])
+            if (VarGet(VAR_HOENN_STORY) != (gPilotCase <= 12 ? states[gPilotCase-1] : (gPilotCase <= 20 ? 17 : 18)))
                 gPilotResult[7] = 15;
+            if (gPilotCase == 6)
+            {
+""" + LEADERS + """
+                unsigned i;
+                for (i = 0; i < ARRAY_COUNT(leaders); i++)
+                    if (!FlagGet(GetTrainerFlagId(leaders[i])))
+                        gPilotResult[7] = 17;
+            }
             if (gPilotCase == 5)
             {
                 SaveMapView();
@@ -71,7 +109,7 @@ def main():
         parser.error('Use a disposable compiled build')
     out = build / ('finale75pre' if args.before else 'finale75pt' if args.ptbr else 'finale75en')
     out.mkdir(exist_ok=True)
-    hook = '#include "save.h"\n#include "item.h"\n#include "constants/items.h"\n#include "event_data.h"\n'
+    hook = '#include "battle_setup.h"\n#include "save.h"\n#include "item.h"\n#include "constants/items.h"\n#include "event_data.h"\n'
     hook += driver.replace_once(driver.HOOK, '    SetMainCallback2(CB2_NewGame);', BOOT)
     marker = '            gPilotResult[0] = sCoastIndex;'
     if not args.before:
@@ -83,6 +121,13 @@ def main():
         setup += '    GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);\n'
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup + '}\n'):
         run_paths(build, out, [[start] for start in (SCENES[:2] if args.before else SCENES)])
+
+
+    if not args.before:
+        for first in (13, 21):
+            hints = {(out / f'sea-case{i}-step19.png').read_bytes() for i in range(first, first + 8)}
+            if len(hints) != 8:
+                raise RuntimeError(f'Missing badge messages not distinct for group {first}')
 
 
 if __name__ == '__main__':

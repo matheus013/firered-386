@@ -84,3 +84,23 @@ Johto_CianwoodCity_Gym_Switch3Row0::
 	setmetatile 5, 4, 0x2ea, 0
 	setmetatile 6, 4, 0x2ea, 0
 	return
+
+JohtoGym_Chuck::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_JOHTO_CHUCK, JohtoGym_Chuck_Won
+	trainerbattle_double TRAINER_JOHTO_CHUCK, JohtoGym_Chuck_Text_Start, JohtoGym_Chuck_Text_Lost, JohtoGym_Text_Pair, JohtoGym_Chuck_Won
+	end
+
+JohtoGym_Chuck_Won::
+	msgbox JohtoGym_Chuck_Text_Badge, MSGBOX_DEFAULT
+	release
+	end
+
+JohtoGym_Chuck_Text_Start::
+	.string "CHUCK: Show me how your\npartners fight together!$"
+JohtoGym_Chuck_Text_Lost::
+	.string "CHUCK: Well played!$"
+JohtoGym_Chuck_Text_Badge::
+	.string "CHUCK: You earned the\nSTORM BADGE!$"

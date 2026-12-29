@@ -104,3 +104,21 @@ Hoenn_MauvilleCity_Gym_Draw:
 Hoenn_MauvilleCity_Gym_Done:
 	releaseall
 	end
+
+HoennGym_Wattson::
+	goto_if_questlog EventScript_ReleaseEnd
+	goto_if_defeated TRAINER_LEADER_WATTSON, HoennGym_Wattson_After
+	trainerbattle_double TRAINER_LEADER_WATTSON, HoennGym_Text_Intro, HoennGym_Text_Loss, HoennGym_Text_Pair, HoennGym_Wattson_Won
+	end
+
+HoennGym_Wattson_Won:
+	msgbox HoennGym_Text_Wattson, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennGym_Wattson_After:
+	msgbox HoennGym_Text_Wattson, MSGBOX_NPC
+	end
+
+HoennGym_Text_Wattson::
+	.string "DYNAMO BADGE recorded!\pShow your eight wins at\nEVER GRANDE.$"

@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import test_dewford_journey as driver
 from test_victory_road import run_paths
+from test_hoenn_beacon import BOOT
 
 VIOLET = ('MAP_JOHTO_VIOLET_CITY', 27, 25)
 MUSEUM = ('MAP_HOENN_SLATEPORT_CITY_OCEANIC_MUSEUM_1F', 2, 8)
@@ -101,7 +102,7 @@ INPUT = """
             }
             else if (!field || FlagGet(violet ? FLAG_UNUSED_0x4AF : FLAG_0x145) != (accept || replay))
                 gPilotResult[7] = 5;
-            if (CheckBagHasItem(ITEM_DIVE_BALL, 3) != (violet && accept))
+            if (BagGetQuantityByItemId(ITEM_DIVE_BALL) != (violet && (accept || replay) ? 3 : 0))
                 gPilotResult[7] = 6;
         }
         return;
@@ -144,8 +145,8 @@ CONFIG = """
         VarSet(VAR_0x402E, 0);
         VarSet(VAR_HOENN_STORY, gPilotCase >= 21 ? 8 : 7);
     }
-    if (gPilotCase == 3 || gPilotCase == 8 || gPilotCase == 11 || gPilotCase == 12) FlagSet(FLAG_UNUSED_0x4AF);
-    if (gPilotCase == 6 || (gPilotCase >= 9 && gPilotCase <= 10)) FlagSet(FLAG_0x145);
+    if (gPilotCase == 8 || gPilotCase == 11 || gPilotCase == 12) FlagSet(FLAG_UNUSED_0x4AF);
+    if (gPilotCase >= 9 && gPilotCase <= 10) FlagSet(FLAG_0x145);
 """
 
 
@@ -162,6 +163,19 @@ def main():
     paths = [[start, ('RIGHT' if start == VIOLET else 'UP', *start)] for start in starts]
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook = '#include "battle_setup.h"\n#include "item.h"\n#include "event_data.h"\n#include "constants/items.h"\n' + driver.replace_once(driver.HOOK, anchor, INPUT + anchor)
+    # Reset the emulated machine and load the flash save instead of granting
+    # the "already collected" flag in the setup for cases 3 and 6.
+    boot = BOOT.replace("gPilotCase == 6", "gPilotCase == 3 || gPilotCase == 6")
+    hook = '#include "save.h"\n' + driver.replace_once(hook, '    SetMainCallback2(CB2_NewGame);', boot)
+    marker = '            gPilotResult[0] = sCoastIndex;'
+    hook = driver.replace_once(hook, marker, """
+            if (gPilotCase == 2 || gPilotCase == 5)
+            {
+                SaveMapView();
+                if (TrySavingData(SAVE_NORMAL) != SAVE_STATUS_OK)
+                    gPilotResult[7] = 14;
+            }
+""" + marker)
     setup = '#include "game_settings.h"\n' + driver.SETUP
     setup = setup.rstrip().removesuffix('}') + CONFIG + '}\n'
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):

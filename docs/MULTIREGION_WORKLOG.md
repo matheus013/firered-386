@@ -3119,3 +3119,14 @@ A galeria scripts/gallery_campaign96.py usa as capturas locais before96, after96
 ### Revisão das etapas 91 a 96
 
 Execute `python -B scripts/gallery_night96.py` com as pastas de capturas das seis etapas em output. O Chrome abriu output/galeria91-96.html com 91 espécies distintas, 728 pares de quadros e 61 imagens de diálogos em seis capítulos. Cada espécie é comparada na etapa em que mudou. Os números não medem a conclusão de todas as animações nem o progresso geral da campanha.
+
+
+## Etapa 97 · Líderes e Ligas regionais
+
+As 16 vitórias em dupla contam como insígnias nos scripts. Juan ocupa o ginásio de Sootopolis e Wallace continua na Liga. O livro de Hoenn exige os oito líderes, o comboio e a Liga. A transmissão final de Goldenrod verifica os oito líderes de Johto. Os computadores do laboratório de Elm indicam pendências sem interromper os relatórios. O guia de Johto liga a recepção ao Planalto Índigo após Kanto, Silver e os oito líderes.
+
+A auditoria encontrou dois acessos bloqueados por NPCs. Ambos foram liberados. Veja [geografia](GEOGRAPHY.md), [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). As equipes são provisórias. A campanha contínua permanece na [issue 25](https://github.com/matheus013/pokemon-g-world/issues/25).
+
+O mGBA passou em 28 cenários do registro e da transmissão, com recarga das 16 vitórias, 10 dos computadores de Elm, 14 dos relatórios e 7 da passagem para o Planalto. Os cenários usam estados preparados. A cerimônia de Johto ainda precisa de validação em jogo. A galeria local gerada por scripts/gallery_campaign97.py reúne 40 capturas.
+
+61 testes Python passaram. A versão GBA iniciou por 900 quadros. Windows e Linux passaram em seis testes nativos cada, com manifestos vinculados ao SHA-256 GBA 8e46ae01b160328e26ed449a0f5ba1bab61fc71c8f4414cafe73ea12cbe0c4db. Esses testes não verificam as campanhas completas no PC.

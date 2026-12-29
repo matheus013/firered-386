@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## Etapa 97 · Líderes e Ligas regionais
+
+As 16 vitórias em dupla contam como insígnias nos scripts. Juan ocupa o ginásio de Sootopolis e Wallace continua na Liga. O livro de Hoenn exige os oito líderes, o comboio e a Liga. A transmissão final de Goldenrod verifica os oito líderes de Johto. Os computadores do laboratório de Elm indicam pendências sem interromper os relatórios. O guia de Johto liga a recepção ao Planalto Índigo após Kanto, Silver e os oito líderes.
+
+A auditoria encontrou dois acessos bloqueados por NPCs. Ambos foram liberados. Veja [geografia](GEOGRAPHY.md), [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). As equipes são provisórias. A campanha contínua permanece na [issue 25](https://github.com/matheus013/pokemon-g-world/issues/25).
+
+
 ## Pokémon G World · etapa 87 em desenvolvimento
 
 - O [pacote local Merrp](MERRP.md) fornece seis quadros de 32×32 para cada uma das 386 espécies, incluindo as que já tinham folhas de 16×16. O perfil leste espelha o oeste.
