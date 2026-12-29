@@ -7,6 +7,8 @@ Hoenn_SlateportCity_SternsShipyard_2F_Navigator::
 	goto_if_eq VAR_HOENN_STORY, 6, Hoenn_Beacon_Check
 	goto_if_eq VAR_HOENN_STORY, 7, Hoenn_Scouts_Sailor
 	goto_if_eq VAR_HOENN_STORY, 8, Hoenn_Scouts_Hiker
+	goto_if_eq VAR_HOENN_STORY, 9, Hoenn_Survey_Summit
+	goto_if_eq VAR_HOENN_STORY, 10, Hoenn_Survey_Vent
 	msgbox Hoenn_SlateportCity_SternsShipyard_2F_Text_Navigator, MSGBOX_NPC
 	end
 
@@ -127,6 +129,7 @@ Hoenn_Scouts_Magma::
 Hoenn_Scouts_MagmaWon::
 	setvar VAR_HOENN_STORY, 9
 	msgbox Hoenn_Scouts_Text_Safe, MSGBOX_DEFAULT
+	msgbox Hoenn_Survey_Text_Summit, MSGBOX_DEFAULT
 	release
 	end
 
@@ -143,8 +146,24 @@ Hoenn_Scouts_Busy::
 	end
 
 Hoenn_Scouts_Safe::
+	goto_if_eq VAR_HOENN_STORY, 9, Hoenn_Survey_Summit
+	goto_if_eq VAR_HOENN_STORY, 10, Hoenn_Survey_Vent
 	msgbox Hoenn_Scouts_Text_Safe, MSGBOX_NPC
 	end
+
+Hoenn_Survey_Summit::
+	msgbox Hoenn_Survey_Text_Summit, MSGBOX_NPC
+	end
+
+Hoenn_Survey_Vent::
+	msgbox Hoenn_Survey_Text_Vent, MSGBOX_NPC
+	end
+
+Hoenn_Survey_Text_Summit::
+	.string "Take the ROUTE 112 cable car\nto the top of MT. CHIMNEY.\pAsk the scientist there to\ncheck the pressure first.$"
+
+Hoenn_Survey_Text_Vent::
+	.string "With the pressure readings,\ndive on ROUTE 128.\pFind the engineer deep in\nSEAFLOOR CAVERN.$"
 
 Hoenn_Scouts_Text_Sailor::
 	.string "That sailor on the left had\nthe decoy beacon!$"

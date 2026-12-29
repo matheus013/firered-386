@@ -1,6 +1,42 @@
-# Eventos regionais · etapa 99
+# Eventos regionais · etapa 101
 
 O inventário acompanha as 100 áreas que entraram na etapa 98. As 32 de Johto e as 68 de Hoenn têm pelo menos uma interação vinculada a um script. Inclui serviços, diálogos e pistas compartilhadas. Uma área com atendimento ou uma página de diário não equivale a uma missão independente.
+
+## O elo com Pallet
+
+Antes de vencer a Liga de Kanto, a TV da casa do jogador mantém o filme original. Depois da vitória, assista de frente para a tela. O boletim indica a partida em Vermilion e permite começar por New Bark ou Littleroot. Consultar a TV não altera o progresso, os prêmios ou a ordem de viagem.
+
+| Situação | Próximo destino |
+|---|---|
+| Johto e Hoenn em andamento | Lobby da Battle Tower em Ecruteak e balcões no andar superior dos Centros de Hoenn |
+| Título de Johto primeiro | Rota 101 se ainda não iniciou Hoenn ou atendimento nos Centros de Hoenn |
+| Registro de Hoenn assinado | DJ no 5º andar da Radio Tower de Goldenrod |
+| Transmissão de Hoenn concluída, Johto pendente | Guia em Ecruteak |
+| Dois títulos regionais | Assistentes de Elm e Birch. A TV indica qual relatório falta |
+| Dois relatórios recebidos | Terminal no Hall da Fama de Ever Grande para escolher a homenagem |
+| Homenagem escolhida | Repórter no 6º andar da loja de Goldenrod para as investigações opcionais |
+| Transmissão conjunta concluída | Volte a Pallet. A cena na TV muda conforme a dedicação ao farol ou aos marinheiros |
+
+## Orientação e capturas
+
+- Oak explica a experiência para a equipe na entrega do pacote. Na Rota 15, o assistente oferece um Lucky Egg por 50 espécies nacionais, uma única vez. O marcador anterior continua válido.
+- Em Ecruteak, o guia acompanha os dois confrontos Rocket antes de retomar as pistas do farol. Em Slateport, após a vitória sobre Magma, use o teleférico na Rota 112 para obter as medições no Mt. Chimney antes de mergulhar na Rota 128.
+- A placa no porto de Olivine e o marinheiro da praia explicam o embarque para Lilycove. A visita ao S.S. Aqua é independente.
+- No Hardcore ativo, o National Park compartilha a tentativa com a Rota 35. Sair do parque não libera outra captura. O concurso verifica a área e a espécie antes de oferecer a partida. Latios e Jirachi compartilham a cota de Mossdeep. Cancelar a confirmação conserva a tentativa.
+
+## Evidências da etapa 101
+
+Os scripts ficam em `games/super-fire-red/scripts`. Os cenários de mGBA usam cópias descartáveis e estados preparados.
+
+| Teste | Resultado |
+|---|---|
+| test_story_links.py | 19 cenários por idioma, incluindo o filme inicial, as duas ordens de conclusão e os dois desfechos |
+| test_oak_bridge.py | 10 por idioma, incluindo 49 e 50 espécies, recusa, mochila cheia e recarga |
+| test_capture_notices.py | 15 por idioma. O teste simula o consumo sem captura pelo início de batalha, verifica a cota e recarrega o save |
+| test_dispatch.py | 67 cenários em PT-BR, inclusive os dois confrontos pendentes e as leituras de pressão |
+| test_native.py | Seis casos em Windows e seis em Linux, com importação e recarga de uma cópia do save |
+
+Para reproduzir a galeria, rode o script atual `test_story_links.py --capture PASTA --ptbr` em duas cópias compiladas, uma do commit 225f0b83 e outra atual. Passe os dois diretórios `story-pt` a `--render ANTES DEPOIS galeria.html`. A galeria compara 12 diálogos. A validação integral das campanhas no mesmo save continua no backlog de balanceamento.
 
 ## Onde começar
 
@@ -105,7 +141,7 @@ O teste test_dispatch.py passou em 61 cenários no mGBA, com estados de entrada 
 | [Johto_MtSilver_MountainSide](../games/super-fire-red/data/maps/Johto_MtSilver_MountainSide/map.json) | `SilverTrail` |
 | [Johto_MtSilver_Snow](../games/super-fire-red/data/maps/Johto_MtSilver_Snow/map.json) | `SilverBell` |
 | [Johto_NationalPark](../games/super-fire-red/data/maps/Johto_NationalPark/map.json) | `Park_Judge`, `Park_Butterfree`, `Park_Pinsir`, `Park_Scyther` |
-| [Johto_OlivineCity_PortInside](../games/super-fire-red/data/maps/Johto_OlivineCity_PortInside/map.json) | `Johto_OlivineCity_PortInside_Talk` |
+| [Johto_OlivineCity_PortInside](../games/super-fire-red/data/maps/Johto_OlivineCity_PortInside/map.json) | `Johto_OlivineCity_PortInside_Talk`, `OlivinePort_Notice` |
 | [Johto_SSAqua_1F_Corridor](../games/super-fire-red/data/maps/Johto_SSAqua_1F_Corridor/map.json) | `AquaBoard_1F` |
 | [Johto_SSAqua_1F_Room1](../games/super-fire-red/data/maps/Johto_SSAqua_1F_Room1/map.json) | `AquaCabin_Guide` |
 | [Johto_SSAqua_1F_Room2](../games/super-fire-red/data/maps/Johto_SSAqua_1F_Room2/map.json) | `AquaTalk_1F_Room2` |

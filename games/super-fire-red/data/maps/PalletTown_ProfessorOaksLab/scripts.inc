@@ -659,6 +659,7 @@ PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene::
 	setflag FLAG_EXP_SHARE_UNLOCKED
 	clearflag FLAG_EXP_SHARE_DISABLED
 	giveitem ITEM_EXP_SHARE
+	msgbox Oak_TeamExp, MSGBOX_DEFAULT
 	setvar VAR_MAP_SCENE_POKEMON_CENTER_TEALA, 1
 	msgbox PalletTown_ProfessorOaksLab_Text_OakCatchMonsForDataTakeThese
 	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedFivePokeBalls, ITEM_POKE_BALL, 5
@@ -1317,3 +1318,6 @@ PalletTown_ProfessorOaksLab_EventScript_RightSignAlt::
 	msgbox PalletTown_ProfessorOaksLab_Text_AllMonTypesHaveStrongAndWeakPoints
 	releaseall
 	end
+
+Oak_TeamExp::
+	.string "EXP. SHARE is on! Your whole\nteam can earn EXP.\pUse it in KEY ITEMS to switch\nit off or back on.$"

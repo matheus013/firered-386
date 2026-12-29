@@ -61,6 +61,29 @@ bool8 Nuzlocke_IsActive(void)
     return Nuzlocke_IsHardcore() && gSaveBlock2Ptr->challenge.started;
 }
 
+static bool8 EncounterUsed(u8 area)
+{
+    return (gSaveBlock2Ptr->challenge.encounters[area / 8] & (1 << (area % 8))) != 0;
+}
+
+static bool8 SpeciesCaught(u16 species)
+{
+    return GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT);
+}
+
+// Read-only field preview. SPECIES_NONE lets the contest judge check the area.
+// 0 = unrestricted, 1 = available, 2 = area spent, 3 = duplicate.
+u16 Nuzlocke_PreviewEncounter(void)
+{
+    if (!Nuzlocke_IsActive())
+        return 0;
+    if (EncounterUsed(GetCurrentRegionMapSectionId()))
+        return 2;
+    if (gSpecialVar_0x8004 != SPECIES_NONE && SpeciesCaught(gSpecialVar_0x8004))
+        return 3;
+    return 1;
+}
+
 void Nuzlocke_OnBattleStart(void)
 {
     u8 area;
@@ -74,11 +97,11 @@ void Nuzlocke_OnBattleStart(void)
     sCanCatch = FALSE;
     species = GetMonData(&gEnemyParty[gAlphaEncounter == ALPHA_HORDE ? HORDE_LEADER_SLOT : 0], MON_DATA_SPECIES);
     // Already caught species do not consume a new area's eligible encounter.
-    if (species == SPECIES_NONE || GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
+    if (species == SPECIES_NONE || SpeciesCaught(species))
         return;
 
     area = GetCurrentRegionMapSectionId();
-    if (!(gSaveBlock2Ptr->challenge.encounters[area / 8] & (1 << (area % 8))))
+    if (!EncounterUsed(area))
     {
         gSaveBlock2Ptr->challenge.encounters[area / 8] |= 1 << (area % 8);
         sCanCatch = TRUE;

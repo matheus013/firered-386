@@ -120,7 +120,7 @@ DispatchReplay::
 	end
 
 DispatchReplayMsg::
-	.string "OLIVINE boats are back. The\nfalse calls have stopped.\pSTEVEN tracked the ash trail.\nThree stones sang at sea.\pTwo regions heard your story.\nThis is GOLDENROD signing off.$"
+	.string "OLIVINE boats are back. The\nfalse calls have stopped.\pSTEVEN tracked the ash trail.\nThree stones sang at sea.\pKANTO heard us! Watch the TV\nat home in PALLET TOWN.$"
 DispatchTravel::
 	goto_if_questlog EventScript_ReleaseEnd
 	lockall

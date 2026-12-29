@@ -46,6 +46,8 @@ Comet_Wish::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	goto_if_unset FLAG_0x8F9, Comet_Clouds
+	setvar VAR_0x8004, SPECIES_JIRACHI
+	call Mossdeep_Preview
 	msgbox Comet_Text_Wish, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, HoennStone_End
 	specialvar VAR_RESULT, IsPlayerPartyAndPokemonStorageFull

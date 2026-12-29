@@ -467,4 +467,5 @@ gSpecials::
 	def_special DeclineRaid
 	def_special IsHoennSafariHabitat
 	def_special FillHoennSafariFeeder
+	def_special Nuzlocke_PreviewEncounter
 gSpecialsEnd::

@@ -33,7 +33,8 @@ CENTERS = [json.loads(path.read_bytes())['id']
            for path in sorted((driver.GAME/'data/maps').glob('Hoenn_*Pokemon*_2F/map.json'))]
 assert len(CENTERS) == 16
 CASES.extend((CENTERS[i % len(CENTERS)], 12, 6) for i in range(20))
-CASES.extend([CASES[32]] * 6)
+CASES.extend([CASES[32]] * 10)
+CASES.extend([('MAP_HOENN_SLATEPORT_CITY_STERNS_SHIPYARD_2F', 8, 5)] * 2)
 SETUP = """
     if (gPilotCase == 34) AddBagItem(ITEM_PP_MAX, 999);
     if (gPilotCase == 35) AddBagItem(ITEM_RARE_CANDY, 999);
@@ -51,13 +52,19 @@ SETUP = """
     VarSet(VAR_0x40CC, gPilotCase == 12 ? 5 : 6);
     if (gPilotCase >= 36 && gPilotCase < 56)
         VarSet(VAR_HOENN_STORY, gPilotCase - 36);
-    if (gPilotCase >= 56)
+    if (gPilotCase >= 56 && gPilotCase <= 65)
     {
         VarSet(VAR_JOHTO_STORY, gPilotCase == 56 ? 2 : gPilotCase == 60 ? 3 : 4);
-        VarSet(VAR_0x402D, gPilotCase == 57 ? 0 : 3);
-        VarSet(VAR_0x40F8, gPilotCase == 58 ? 0 : 3);
+        VarSet(VAR_0x402D, gPilotCase == 57 ? 0 : gPilotCase == 62 ? 1 : gPilotCase == 63 ? 2 : 3);
+        VarSet(VAR_0x40F8, gPilotCase == 58 || gPilotCase == 64 ? 0 : 3);
         VarSet(VAR_0x40FD, gPilotCase == 59 ? 0 : 3);
+        if (gPilotCase != 64) FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_SCOUT));
+        else FlagClear(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_SCOUT));
+        if (gPilotCase < 64) FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
+        else FlagClear(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
     }
+    if (gPilotCase >= 66)
+        VarSet(VAR_HOENN_STORY, gPilotCase == 66 ? 9 : 10);
     gSaveBlock2Ptr->optionsTextSpeed = 2;
     GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);
 """
@@ -128,7 +135,7 @@ def main():
         run_paths(build, out, [[start, ('UP', *start)] for start in CASES])
     if len({(out/f'sea-case{i}-step20.png').read_bytes() for i in range(7, 14)}) != 7:
         raise RuntimeError('Expected seven distinct epilogue hints')
-    for label, cases in [('Johto', range(56, 62)), ('Hoenn', (36,40,42,46,47,51,53,54,55))]:
+    for label, cases in [('Johto', range(56, 66)), ('Shipyard', (66, 67)), ('Hoenn', (36,40,42,46,47,51,53,54,55))]:
         if len({(out/f'sea-case{i}-step20.png').read_bytes() for i in cases}) != len(cases):
             raise RuntimeError(f'Repeated {label} hint at a story boundary')
 

@@ -13,14 +13,18 @@ Johto_OlivineCity_PortInside_Talk::
 	msgbox AquaPulse_First, MSGBOX_DEFAULT
 	goto AquaPulse_Exit
 AquaPulse_Tour:
-	msgbox Johto_OlivineCity_PortInside_TalkText, MSGBOX_DEFAULT
+	call OlivineDeck_Guide
 	goto AquaPulse_Exit
 AquaPulse_Beacon:
-	msgbox Johto_OlivineCity_PortInside_TalkText, MSGBOX_NPC
-	end
+	lock
+	faceplayer
+	goto AquaPulse_Tour
 
-Johto_OlivineCity_PortInside_TalkText::
-	.string "S.S. AQUA is open for tours.\nLILYCOVE ferry on the beach.$"
+OlivinePort_Notice::
+	lockall
+	call OlivineDeck_Guide
+	releaseall
+	end
 
 @ 0 = not started, 1 = search, 2 = sailor heard, 3 = witness found,
 @ 4 = captain confirmed, 5 = reward delivered.

@@ -74,7 +74,7 @@ JohtoLeague_Text_Back::
 	.string "Return to the JOHTO gate\non ROUTE 26?$"
 
 JohtoLeague_Text_Won::
-	.string "Your eight JOHTO BADGES shine!\p{PLAYER}, your JOHTO team is now\nin the HALL OF FAME!$"
+	.string "Your eight JOHTO BADGES shine!\p{PLAYER}, your JOHTO team is now\nin the HALL OF FAME!\pThe TV at home in PALLET has\nthe next regional bulletin.$"
 
 Crossing_West::
 	goto_if_questlog EventScript_ReleaseEnd

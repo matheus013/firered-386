@@ -1,6 +1,6 @@
 # 1. Progresso por área
 
-Etapa 100. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). Geografia mede cobertura do catálogo da etapa 98 e conexão dos mapas registrados. Os percentuais não certificam equivalência visual ou travessia integral. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
+Etapa 101. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). Geografia mede cobertura do catálogo da etapa 98 e conexão dos mapas registrados. Os percentuais não certificam equivalência visual ou travessia integral. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
 
 | Área | Progresso | Status |
 |---|---:|:---:|
@@ -14,7 +14,7 @@ Etapa 100. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](J
 | História de Kanto | 95% | 🟢 |
 | História de Johto | 100%² | 🟢 |
 | História de Hoenn | 100%² | 🟢 |
-| Integração das campanhas | 80% | 🟡 |
+| Integração das campanhas | 100%⁵ | 🟢 |
 | Eventos de lendários | 90% | 🟢 |
 | Distribuição dos 386 Pokémon | 100% | 🟢 |
 | Ginásios e Liga | 85% | 🟡 |
@@ -34,6 +34,8 @@ Etapa 100. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](J
 | Preparação da release 1.0 | 65% | 🟡 |
 
 🟢 90–100% · 🟡 60–89% · 🔴 abaixo de 60% · 🟣 adiado por decisão de projeto.
+
+⁵ [Integração narrativa prevista](REGIONAL_EVENTS.md). Implementados o embarque, as orientações regionais, a entrega dos dois relatórios e o retorno a Pallet nas duas homenagens. Os cenários preparados não medem a conclusão no mesmo save.
 
 ³ [Cobertura dos interiores registrados](map-audits/region-interiors.md) de Johto e Hoenn. 345/345 têm interações locais. A contagem não avalia cada serviço, decoração ou percurso de Kanto.
 

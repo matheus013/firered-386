@@ -9,6 +9,7 @@
 struct Pokemon;
 bool8 Nuzlocke_IsHardcore(void);
 bool8 Nuzlocke_IsActive(void);
+u16 Nuzlocke_PreviewEncounter(void);
 void Nuzlocke_ChooseMode(u8 mode);
 void Nuzlocke_Start(void);
 void Nuzlocke_OnBattleStart(void);

@@ -8,6 +8,7 @@ Johto_OlivineCity_OnTransition:
 	end
 
 Johto_OlivineCity_EventScript_Object1::
+	goto_if_questlog EventScript_ReleaseEnd
 	goto_if_unset FLAG_SYS_GAME_CLEAR, OlivineDeck_Local
 	goto_if_lt VAR_0x40FC, 3, OlivineDeck_Local
 	lock
@@ -22,7 +23,10 @@ OlivineDeck_Text_Board::
 	.string "The beacon is shining! Sail to\nLILYCOVE for free?$"
 
 OlivineDeck_Local:
-	msgbox Johto_OlivineCity_Text_Sailor2, MSGBOX_NPC
+	lock
+	faceplayer
+	call OlivineDeck_Guide
+	release
 	end
 
 Johto_OlivineCity_EventScript_Object2::
@@ -66,19 +70,6 @@ Johto_OlivineCity_EventScript_Sign4::
 	msgbox Johto_OlivineCity_Text_CafeSign, MSGBOX_SIGN
 	end
 
-@ HNS_modern data/maps/OlivineCity/scripts.inc: OlivineCity_Text_Sailor2
-Johto_OlivineCity_Text_Sailor2::
-	.string "The league has Jasmine\n"
-	.string "pegged as the sixth\l"
-	.string "strongest Gym Leader!\p"
-	.string "Hah! That's a load of crud.\p"
-	.string "There's no way Pryce could\n"
-	.string "hurt Jasmine's Steel-type\l"
-	.string "Pokémon!\p"
-	.string "Bureaucracy if you ask me.\p"
-	.string "She's something to be feared,\n"
-	.string "that's for sure!$"
-
 @ HNS_modern data/maps/OlivineCity/scripts.inc: OlivineCity_Text_Sailor1
 Johto_OlivineCity_Text_Sailor1::
 	.string "Dark roads are dangerous\n"
@@ -117,3 +108,65 @@ Johto_OlivineCity_Text_CafeSign::
 	.string "Olivine Cafe\n"
 	.string "Where Strong Sailors Enjoy\l"
 	.string "Hearty Meals of Strength$"
+
+@ Shared by the beach, the port notice and the return line in Hoenn.
+@ Never change quest state merely by checking sailing conditions.
+OlivineDeck_Guide::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, OlivineDeck_League
+	goto_if_ge VAR_0x40FC, 3, OlivineDeck_Open
+	goto_if_eq VAR_0x40FC, 2, OlivineDeck_Light
+	goto_if_eq VAR_0x40FC, 1, OlivineDeck_Radio
+	goto_if_lt VAR_0x402D, 2, OlivineDeck_Relay
+	goto_if_eq VAR_0x402F, 1, OlivineDeck_Den
+	goto_if_lt VAR_0x402F, 3, OlivineDeck_Radio
+	goto_if_lt VAR_HOENN_STORY, 17, OlivineDeck_Convoy
+	msgbox CoastDJ_Text_Request, MSGBOX_DEFAULT
+	return
+
+OlivineDeck_Light:
+	goto_if_eq VAR_0x40F8, 1, OlivineDeck_Medicine
+	msgbox BeaconDJ_Text_Tower, MSGBOX_DEFAULT
+	return
+
+OlivineDeck_Medicine:
+	msgbox BeaconCare_Text_Request, MSGBOX_DEFAULT
+	return
+
+OlivineDeck_Den:
+	msgbox DragonRadio_Text_Repeat, MSGBOX_DEFAULT
+	return
+
+OlivineDeck_League:
+	msgbox OlivineDeck_Text_League, MSGBOX_DEFAULT
+	return
+
+OlivineDeck_Text_League::
+	.string "The OLIVINE to LILYCOVE ferry\nneeds League clearance.\pWin the KANTO League first.$"
+
+OlivineDeck_Open:
+	msgbox OlivineDeck_Text_Open, MSGBOX_DEFAULT
+	return
+
+OlivineDeck_Text_Open::
+	.string "S.S. AQUA tours are open.\nFor LILYCOVE, ask on the beach.$"
+
+OlivineDeck_Relay:
+	msgbox OlivineDeck_Text_Relay, MSGBOX_DEFAULT
+	return
+
+OlivineDeck_Text_Relay::
+	.string "We need a radio link. Check\nthe shop basement in MAHOGANY.$"
+
+OlivineDeck_Radio:
+	msgbox OlivineDeck_Text_Radio, MSGBOX_DEFAULT
+	return
+
+OlivineDeck_Text_Radio::
+	.string "Find the DJ on 5F of the\nGOLDENROD RADIO TOWER.$"
+
+OlivineDeck_Convoy:
+	msgbox OlivineDeck_Text_Convoy, MSGBOX_DEFAULT
+	return
+
+OlivineDeck_Text_Convoy::
+	.string "Help the HOENN fleet first.\pAsk on 2F of the LILYCOVE\nPOKéMON CENTER.$"
