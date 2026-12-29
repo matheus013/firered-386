@@ -3,6 +3,7 @@
 #include "trainer_pokemon_sprites.h"
 #include "gflib.h"
 #include "training.h"
+#include "help_system.h"
 #include "pokemon.h"
 #include "pokemon_summary_screen.h"
 #include "menu.h"
@@ -25,6 +26,7 @@ struct TrainingScreen
     u16 spriteId;
     u8 spriteSlot;
     bool8 applied;
+    bool8 restoreHelp;
 };
 static EWRAM_DATA struct TrainingScreen *sTraining = NULL;
 static void CB2_Training(void);
@@ -306,6 +308,8 @@ static void ExitTraining(void)
     SetVBlankCallback(NULL);
     if(sTraining->spriteId<MAX_SPRITES)FreeAndDestroyMonPicSprite(sTraining->spriteId);
     FreeAllSpritePalettes();
+    if (sTraining->restoreHelp)
+        HelpSystem_Enable();
     Free(sTraining);
     sTraining = NULL;
     FreeAllWindowBuffers();
@@ -330,6 +334,9 @@ static void CB2_Training(void)
             SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
             return;
         }
+        // The editor uses L/R for minimum and maximum values.
+        sTraining->restoreHelp = gHelpSystemEnabled;
+        HelpSystem_Disable();
         sTraining->spriteId=0xFFFF;
         SetVBlankCallback(NULL);
         SetHBlankCallback(NULL);
