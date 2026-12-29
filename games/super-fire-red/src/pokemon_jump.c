@@ -3221,8 +3221,8 @@ static void EraseMessage(void)
     switch (sPokemonJumpGfx->mainState)
     {
     case 0:
+        // HandlePlayAgainInput already removed the yes/no window.
         ClearMessageWindow();
-        DestroyYesNoMenu();
         CopyBgTilemapBufferToVram(BG_INTERFACE);
         sPokemonJumpGfx->mainState++;
         break;

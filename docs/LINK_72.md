@@ -79,4 +79,8 @@ python3 scripts/test_native_lan.py output/pc/linux/pokemon-g-world /caminho/qa.s
 
 Nos dois sistemas, os três pares encerraram as partidas e executaram o retorno ao mapa. As duas builds passaram também nos seis testes de inicialização, modos e save e nas verificações de Pokédex EN e PT-BR. Ao acrescentar `--drop` ao comando de Pokémon Jump, o convidado encerra no quadro 1.600. O anfitrião fecha por desconexão e as duas cópias de save permanecem idênticas às preparadas. O teste não cobre reconexão automática.
 
-As capturas LAN da galeria usam a execução Linux anterior ao ajuste de leitura de variáveis de ambiente no Windows. O teste de Jump ainda registra o aviso `Attempted to CpuFastSet to NULL` durante a transição de saída em Linux. O retorno passou, mas a origem do aviso ainda merece revisão.
+As capturas LAN da galeria usam a execução Linux anterior ao ajuste de leitura de variáveis de ambiente no Windows.
+
+## Revisão 130
+
+O depurador localizou o aviso de destino nulo em EraseMessage. A confirmação já removia a janela Sim/Não em Menu_ProcessInputNoWrapClearOnChoose. A remoção duplicada saiu de pokemon_jump.c. O teste agora falha se a mensagem de CpuFastSet retornar. Repetimos os três minijogos no Windows e Linux, com retorno ao mapa, além da interrupção do convidado em Jump. Foram usados dois processos locais por plataforma.

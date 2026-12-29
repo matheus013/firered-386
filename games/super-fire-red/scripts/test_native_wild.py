@@ -1,4 +1,8 @@
-"""Native battle screenshots. Build in WSL with --prepare, run on target with --run."""
+"""Build in WSL with --prepare, run on target with --run.
+
+Repeat both steps with --reserve after the standard --stage after test to
+check invalid switching. Its return cursor is compared with normal B cancel.
+"""
 import argparse
 import hashlib
 import json
@@ -7,7 +11,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 GAME = Path(__file__).resolve().parents[1]
 BOOT = r"""
@@ -51,11 +55,47 @@ static void WildBoot(void)
 """
 
 
-def capture(exe, frames, menu):
+def capture_party_detail(exe, start, reserve):
+    """Only a party with a second slot can try to switch in the active mon."""
+    events = [(start, 0x80), (start+20, 1), (start+180, 1), (start+230, 1)]
+    name = 'already-active' if reserve else 'summary'
+    capture(exe, start+360, name, events)
+    events += [(start+400, 2), (start+550, 2)]
+    if not reserve:
+        events.append((start+680, 2))
+    capture(exe, start+900, name+'-return', events)
+    verify_detail(exe.parent, reserve)
+
+
+def verify_detail(folder, reserve):
+    name = 'already-active' if reserve else 'summary'
+    with Image.open(folder / (name+'.png')) as shot:
+        frame = shot.convert('RGB')
+    if reserve:
+        # The warning replaces the party footer with two lines of dark text.
+        for y in (530, 594):
+            line = frame.crop((185, y, 550, y+40))
+            colors = line.getcolors(line.width * line.height)
+            if not any(rgb == (98, 98, 98) and count > 500 for count, rgb in colors):
+                raise ValueError('Missing line of the already-active warning')
+    else:
+        colors = frame.getcolors(frame.width * frame.height)
+        if not any(rgb == (255, 246, 238) and count > 150000 for count, rgb in colors):
+            raise ValueError('Summary not visible')
+    base = folder.parent if reserve else folder
+    with Image.open(base / 'party-return.png') as ref, Image.open(folder / (name+'-return.png')) as actual:
+        diff = ImageChops.difference(ref.convert('RGB'), actual.convert('RGB'))
+        if diff.crop((160,496,1120,670)).getbbox():
+            raise ValueError(f'{name}: party cursor not restored')
+    print('PASS', name, folder)
+
+
+def capture(exe, frames, menu, events=()):
     with tempfile.TemporaryDirectory() as tmp:
         snapshot = Path(tmp)/'battle.bmp'
         keys = Path(tmp)/'keys.txt'
-        keys.write_text('450 454 1\n' + (f'{frames-80} {frames-76} 1\n' if menu=='moves' else ''))
+        sequence = [(450, 1), *events]
+        keys.write_text(''.join(f'{frame} {frame+4} {button:x}\n' for frame, button in sequence))
         env = dict(os.environ, SDL_VIDEODRIVER='dummy',SDL_AUDIODRIVER='dummy',
                    FIRERED_PC_TEST_FRAMES=str(frames),FIRERED_PC_TEST_FAST='1',
                    FIRERED_PC_SAVE_DIR=tmp,FIRERED_PC_SCREENSHOT=str(snapshot),
@@ -67,6 +107,30 @@ def capture(exe, frames, menu):
             if shot.convert('RGB').getcolors(15) is not None:
                 raise ValueError('Empty frame')
             shot.save(exe.parent/(menu+'.png'))
+
+
+def verify_submenus(folder):
+    # Both runs start on Fight. After B, only the two cursor cells may change.
+    bounds = (160, 496, 1120, 670)
+    with Image.open(folder / 'actions.png') as shot:
+        panel = shot.convert('RGB').crop(bounds)
+    cursor = (516, 40, 540, 80)
+    for menu, color, target in [
+        ('bag', (255, 255, 205), (740, 40, 764, 80)),
+        ('party', (57, 139, 139), (516, 104, 540, 144)),
+    ]:
+        with Image.open(folder / (menu + '.png')) as shot:
+            # Check the item list background or striped team grid.
+            colors = shot.convert('RGB').getcolors(shot.width * shot.height)
+            if not any(rgb == color and count > 100000 for count, rgb in colors):
+                raise ValueError(f'{menu}: submenu not visible')
+        with Image.open(folder / (menu + '-return.png')) as shot:
+            returned = shot.convert('RGB').crop(bounds)
+        expected = panel.copy()
+        expected.paste(panel.crop(target), cursor)
+        expected.paste(panel.crop(cursor), target)
+        if ImageChops.difference(expected, returned).getbbox():
+            raise ValueError(f'{menu}: cancellation did not restore menu and cursor')
 
 
 def verify_panels(folder, stage):
@@ -101,17 +165,39 @@ if __name__=='__main__':
     parser.add_argument('--frames',type=int,default=1500)
     parser.add_argument('--prepare',action='store_true')
     parser.add_argument('--run',action='store_true')
+    parser.add_argument('--reserve',action='store_true',help='Add a reserve to test invalid switching')
+    parser.add_argument('--language', choices=['en','ptbr'], default='ptbr')
     args=parser.parse_args()
+    if args.reserve and args.stage != 'after':
+        parser.error('--reserve requires --stage after')
     suffix='.exe' if args.platform=='windows' else ''
-    folder=GAME/'output/native-wild'/args.stage/args.platform
+    folder=GAME/('output/native-wild-en' if args.language == 'en' else 'output/native-wild')/args.stage/args.platform
+    if args.reserve:
+        folder = folder / 'reserve'
     folder.mkdir(parents=True,exist_ok=True)
     exe=folder/('battle-probe'+suffix)
     if args.prepare:
         from test_native_dex import prepare, CACHE
-        prepare(args.platform,exe,CACHE/('native-'+args.platform)/('pokemon-g-world'+suffix),BOOT,'WildBoot')
+        boot = BOOT if args.language == 'ptbr' else BOOT.replace('GAME_LANGUAGE_PTBR', 'GAME_LANGUAGE_EN')
+        if args.reserve:
+            boot = boot.replace('CalculatePlayerPartyCount();',
+                'CreateMon(&gPlayerParty[1],SPECIES_PIKACHU,45,31,TRUE,234,OT_ID_PLAYER_ID,0);\n'
+                '    CalculatePlayerPartyCount();')
+        prepare(args.platform,exe,CACHE/('native-'+args.platform)/('pokemon-g-world'+suffix),boot,'WildBoot')
     if args.run:
         if hashlib.sha256(exe.read_bytes()).hexdigest() != json.loads(exe.with_suffix('.json').read_text())[1]:
             raise ValueError('Native probe changed')
-        for menu in ('actions','moves'):
-            capture(exe,args.frames,menu)
+        if args.reserve:
+            capture_party_detail(exe, args.frames, True)
+            raise SystemExit
+        capture(exe, args.frames, 'actions')
+        capture(exe, args.frames, 'moves', [(args.frames-80, 1)])
         verify_panels(folder,args.stage)
+        if args.stage == 'after':
+            for menu, direction in [('bag', 0x10), ('party', 0x80)]:
+                events = [(args.frames, direction), (args.frames+20, 1)]
+                capture(exe, args.frames+180, menu, events)
+                capture(exe, args.frames+360, menu+'-return', events+[(args.frames+200, 2)])
+            verify_submenus(folder)
+            print('PASS bag and party cancellation', folder)
+            capture_party_detail(exe, args.frames, False)

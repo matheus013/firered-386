@@ -63,6 +63,7 @@ def run(exe, save, mode, frames, base, drop=False):
                 assert "Native smoke test completed: 1600" in log
             assert (base/str(i)/"firered-386.sav").read_bytes() == fixture(save, 85 if mode == 2 else 25)
             continue
+        assert 'Attempted to CpuFastSet to NULL' not in log, 'Invalid window cleanup'
         if frames >= (3000, 5000, 4000)[mode-1]:
             assert "LAN: closed at tick" in log and "LAN: field return" in log
         assert 'Soft Reset' not in log and (base/str(i)/'screen.bmp').exists()
