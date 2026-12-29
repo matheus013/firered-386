@@ -59,6 +59,30 @@ SDL_Texture *sdlTexture;
 #ifdef FIRERED_DESKTOP
 #include "pixel_hd.h"
 static int sFrameScale = 1;
+
+// Swap only after successful allocation. A failed switch leaves the frame intact.
+static bool SetFrameScale(int scale)
+{
+    if (!sdlRenderer || (scale != 1 && scale != 2 && scale != 4))
+        return false;
+    SDL_Texture *next = SDL_CreateTexture(sdlRenderer, SDL_PIXELFORMAT_ARGB8888,
+        SDL_TEXTUREACCESS_STREAMING, MAX_RENDER_WIDTH * scale, DISPLAY_HEIGHT * scale);
+    if (!next)
+        return false;
+    if (SDL_SetTextureScaleMode(next, scale == 1 ? SDL_ScaleModeNearest : SDL_ScaleModeLinear) < 0
+        || SDL_SetTextureBlendMode(next, SDL_BLENDMODE_NONE) < 0)
+    {
+        SDL_DestroyTexture(next);
+        return false;
+    }
+    if (sdlTexture)
+        SDL_DestroyTexture(sdlTexture);
+    sdlTexture = next;
+    sFrameScale = scale;
+    SDL_SetWindowTitle(sdlWindow, scale == 4 ? "Pokémon G World · HD 4x" :
+                       scale == 2 ? "Pokémon G World · HD 2x" : "Pokémon G World");
+    return true;
+}
 #endif
 #if defined(FIRERED_DESKTOP)
 #define MAX_BORDER_BACKGROUNDS 15
@@ -420,24 +444,14 @@ int main(int argc, char **argv)
         // toggled at runtime without recreating the texture.
 #ifdef FIRERED_DESKTOP
         const char *hd = SDL_getenv("FIRERED_HD");
-        int requestedScale = hd && !SDL_strcmp(hd, "4") ? 4 : 2;
-        if (hd && (!SDL_strcmp(hd, "1") || requestedScale == 4))
-        {
-            sdlTexture = SDL_CreateTexture(sdlRenderer, SDL_PIXELFORMAT_ARGB8888,
-                                            SDL_TEXTUREACCESS_STREAMING,
-                                            MAX_RENDER_WIDTH * requestedScale, DISPLAY_HEIGHT * requestedScale);
-            if (sdlTexture)
-            {
-                sFrameScale = requestedScale;
-                SDL_SetTextureScaleMode(sdlTexture, SDL_ScaleModeLinear);
-            }
-        }
-        if (!sdlTexture)
+        int requestedScale = hd && !SDL_strcmp(hd, "4") ? 4 :
+                             hd && (!SDL_strcmp(hd, "1") || !SDL_strcmp(hd, "2")) ? 2 : 1;
+        if (!SetFrameScale(requestedScale) && requestedScale != 1)
+            SetFrameScale(1);
+#else
+        sdlTexture = SDL_CreateTexture(sdlRenderer, SDL_PIXELFORMAT_ARGB8888,
+                                       SDL_TEXTUREACCESS_STREAMING, MAX_RENDER_WIDTH, DISPLAY_HEIGHT);
 #endif
-        sdlTexture = SDL_CreateTexture(sdlRenderer,
-                                       SDL_PIXELFORMAT_ARGB8888,
-                                       SDL_TEXTUREACCESS_STREAMING,
-                                       MAX_RENDER_WIDTH, DISPLAY_HEIGHT);
         if (sdlTexture == NULL)
         {
             DBGPRINTF("Texture could not be created! SDL_Error: %s\n", SDL_GetError());
@@ -1695,6 +1709,12 @@ void ProcessEvents(void)
         case SDL_KEYDOWN:
             switch (event.key.keysym.sym)
             {
+#ifdef FIRERED_DESKTOP
+            case SDLK_F6:
+                if (!event.key.repeat && !SetFrameScale(sFrameScale == 4 ? 1 : sFrameScale * 2))
+                    SDL_Log("Display filter unchanged: %s", SDL_GetError());
+                break;
+#endif
             HANDLE_KEYDOWN(A_BUTTON)
             HANDLE_KEYDOWN(B_BUTTON)
             HANDLE_KEYDOWN(START_BUTTON)
