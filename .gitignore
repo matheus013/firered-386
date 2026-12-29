@@ -6,7 +6,4 @@ __pycache__/
 *.sa1
 *.sa2
 *.sgm
-/emulator/build-mac/
-/emulator/VisualBoyAdvance-mac
-/emulator/tests/build-18/
-/emulator/tests/test-results/
+/emulator/

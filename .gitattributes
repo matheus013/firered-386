@@ -6,7 +6,6 @@ Makefile text eol=lf
 
 games/super-fire-red/** -text -whitespace
 
-emulator/** -text -whitespace
 
 # Hack tooling kept inside games/super-fire-red/ (overrides the decomp rule above).
 games/super-fire-red/hack.mk text eol=lf
