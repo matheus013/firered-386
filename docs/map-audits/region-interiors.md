@@ -365,4 +365,14 @@ O mGBA percorreu os seis habitats, entrou na casa de descanso e voltou ao posto 
 
 **Boletim costeiro.** Após a transmissão sobre Dragon’s Den e o resgate de Slateport, fale com o cientista no 2F do Centro Espacial de Mossdeep e o DJ no 5F da Radio Tower de Goldenrod. A resposta correta rende um PP Max uma vez. Dez cenas por idioma verificaram os estados da missão, erro, mochila cheia e recarga após o prêmio. A viagem entre as regiões ainda precisa de teste contínuo.
 
-**Navio na neblina.** Depois do PP Max, fale com o responsável no 3F do farol de Olivine. Se Ampharos ainda estiver doente, entregue o remédio primeiro. Confirme os dois sinais e volte ao cientista no 2F de Mossdeep para receber um Max Elixir. Se a mochila estiver cheia, libere espaço e fale com ele outra vez. Em `test_coast_beacon.py`, dez cenas preparadas por idioma cobrem recusa, tratamento, resgate, repetição, falta de espaço e recarga do save. A travessia completa ainda precisa de validação.
+**Navio na neblina.** Depois do PP Max, fale com o responsável no 3F do farol de Olivine. Se Ampharos ainda estiver doente, entregue o remédio primeiro. Confirme os dois sinais e volte ao cientista no 2F de Mossdeep para receber um Max Elixir. Se a mochila estiver cheia, libere espaço e fale com ele outra vez. Em `test_coast_beacon.py`, dez cenas preparadas por idioma cobrem recusa, tratamento, resgate, repetição, falta de espaço e recarga do save. Veja abaixo o trecho contínuo validado.
+
+## Resgate pela Rota 124
+
+Após os sinais de Ampharos, fale com o marinheiro a oeste do farol. A balsa gratuita leva ao porto de Lilycove. Siga para leste e use Surf na Rota 124 até Mossdeep. Para voltar a Johto, recuse a passagem para Slateport no porto de Lilycove e aceite a próxima oferta.
+
+Em `test_rescue_journey.py`, a partida em frente ao farol já inclui Liga, boletim, tratamento, Surf, repelente e treinadores vencidos. O mGBA percorreu 412 passos sem reposicionamento pelo teste. Confirmou as etapas 2, 3 e 4, um Max Elixir e movimento depois da entrega. A transição de altura em (35,33) bloqueava a praia. O teste `test_olivine_ferry.py` cobre os dois sentidos dessa passagem, a linha de retorno, Slateport, cancelamento e pré-requisitos.
+
+## Transmissor reserva
+
+Após derrotar o administrador da Radio Tower e abrir a válvula Aqua, investigue o transmissor no B3F da base Rocket de Mahogany. Ajuste o receptor no 4F da base Magma de 93,1 para 91,3 MHz. No cais do B2F Aqua, retire o ímã para desligar o sinal. O jogador recebe Magnet uma vez. Foram 26 cenas preparadas em dois idiomas e 15 regressões. A viagem completa entre os esconderijos ainda precisa de teste.

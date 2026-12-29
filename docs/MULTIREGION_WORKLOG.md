@@ -2943,3 +2943,9 @@ A branch chegou a 504 mapas de expansão com o [boletim e a Safari Zone](map-aud
 - O mGBA repetiu o circuito de 464 comandos. Testes separados de bicicleta, duração da isca e Rock Smash cobriram trilho, rampa e batalhas com Geodude e Shuckle. A interface passou a exibir “BOLAS SAFARI” e “Restam 29”. Doze casos de saída em Johto, sul de Hoenn e casa de descanso verificaram o menu e os resultados simulados de tempo e bolas.
 - Os [acompanhantes](FOLLOWER_CORNER.md) chegaram a 30 espécies direcionais. Restam 356 com ícone. A auditoria de IDs preservou 48 grupos e 761 posições de layout. A geração dos guias conferiu 601 tabelas de métodos e 200 mapas de encontros.
 - Build local com 16.764.796 bytes de ROM usados, EWRAM em 95,24% e IWRAM em 91,02%. Inicialização de 900 quadros. O teste de inicialização não valida a campanha.
+
+## Balsa Olivine–Lilycove e transmissor reserva
+
+- [Percurso pelo farol e Rota 124](map-audits/region-interiors.md#resgate-pela-rota-124) em 412 passos. A correção da altura do píer também entrou no instalador de Lilycove. A viagem começou com pré-requisitos preparados e não avaliou batalhas.
+- [Transmissor reserva](map-audits/region-interiors.md#transmissor-reserva) em Mahogany e Hoenn. A localização chegou a 10.058 entradas. Seis evoluções receberam poses direcionais.
+- Build local com 16.768.820 bytes usados, 95,24% de EWRAM e 91,02% de IWRAM. Inicialização por 900 quadros. Auditoria de mapas sem mudanças de IDs. Suíte regional com 58 testes aprovados e dois pulados, mais sete testes aprovados no contêiner.
