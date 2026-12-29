@@ -420,14 +420,15 @@ int main(int argc, char **argv)
         // toggled at runtime without recreating the texture.
 #ifdef FIRERED_DESKTOP
         const char *hd = SDL_getenv("FIRERED_HD");
-        if (hd && SDL_strcmp(hd, "1") == 0)
+        int requestedScale = hd && !SDL_strcmp(hd, "4") ? 4 : 2;
+        if (hd && (!SDL_strcmp(hd, "1") || requestedScale == 4))
         {
             sdlTexture = SDL_CreateTexture(sdlRenderer, SDL_PIXELFORMAT_ARGB8888,
                                             SDL_TEXTUREACCESS_STREAMING,
-                                            MAX_RENDER_WIDTH * 2, DISPLAY_HEIGHT * 2);
+                                            MAX_RENDER_WIDTH * requestedScale, DISPLAY_HEIGHT * requestedScale);
             if (sdlTexture)
             {
-                sFrameScale = 2;
+                sFrameScale = requestedScale;
                 SDL_SetTextureScaleMode(sdlTexture, SDL_ScaleModeLinear);
             }
         }
@@ -569,29 +570,15 @@ int main(int argc, char **argv)
                         SDL_GetRendererOutputSize(sdlRenderer, &outputWidth, &outputHeight);
                         int gameHeight;
                         int gameWidth;
-                        if (sPlatformSettings[PLATFORM_SETTING_INTEGER_SCALE])
-                        {
-                            int scale = outputWidth / gRenderWidth;
-                            if (outputHeight / DISPLAY_HEIGHT < scale)
-                                scale = outputHeight / DISPLAY_HEIGHT;
-                            if (scale < 1)
-                                scale = 1;
-                            gameWidth = gRenderWidth * scale;
-                            gameHeight = DISPLAY_HEIGHT * scale;
-                        }
-                        else
-                        {
-                            // Follow the rendered aspect rather than a fixed 3:2
-                            // so the widened frame is not squeezed back to it.
-                            gameHeight = outputHeight * 8 / 9;
-                            gameWidth = gameHeight * gRenderWidth / DISPLAY_HEIGHT;
-                        }
+                        FitGameViewport(outputWidth, outputHeight, gRenderWidth, DISPLAY_HEIGHT,
+                                        sPlatformSettings[PLATFORM_SETTING_INTEGER_SCALE],
+                                        &gameWidth, &gameHeight);
                         SDL_Rect gameViewport = {(outputWidth - gameWidth) / 2,
                                                  (outputHeight - gameHeight) / 2,
                                                  gameWidth, gameHeight};
                         SDL_Rect frameSrc = {0, 0, gRenderWidth * sFrameScale, DISPLAY_HEIGHT * sFrameScale};
                         SDL_RenderCopy(sdlRenderer, sdlTexture, &frameSrc, &gameViewport);
-                        if (sPlatformSettings[PLATFORM_SETTING_BORDER] && sdlBorderTexture != NULL)
+                        if (gameWidth > 2 && gameHeight > 2 && sPlatformSettings[PLATFORM_SETTING_BORDER] && sdlBorderTexture != NULL)
                         {
                             SDL_Rect borderSource = {141, 18, 1000, 683};
                             int innerWidth = gameViewport.w - 2;
@@ -1855,12 +1842,14 @@ void VDraw(SDL_Texture *texture)
     // of the (wider) texture rather than the whole thing.
     SDL_Rect frameRect = {0, 0, gRenderWidth, DISPLAY_HEIGHT};
 #ifdef FIRERED_DESKTOP
-    if (sFrameScale == 2)
+    if (sFrameScale > 1)
     {
-        static uint32_t enlarged[MAX_RENDER_WIDTH * DISPLAY_HEIGHT * 4];
+        static uint32_t enlarged[MAX_RENDER_WIDTH * DISPLAY_HEIGHT * 16];
         HdFrame(image, enlarged, gRenderWidth, DISPLAY_HEIGHT);
-        frameRect.w *= 2;
-        frameRect.h *= 2;
+        if (sFrameScale == 4)
+            HdDoubleInPlace(enlarged, gRenderWidth * 2, DISPLAY_HEIGHT * 2);
+        frameRect.w *= sFrameScale;
+        frameRect.h *= sFrameScale;
         SDL_UpdateTexture(texture, &frameRect, enlarged, frameRect.w * sizeof(Uint32));
     }
     else
