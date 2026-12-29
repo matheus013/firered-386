@@ -1,4 +1,4 @@
-# Revisão de game design do Super FireRed
+# Revisão de game design do Pokémon G World
 
 Cinco revisores analisaram código, mapas, dados e textos. A classificação considera a consequência se o cenário ocorrer. A coluna de evidência distingue o que o código demonstra do que precisa de teste. Os testes de navegação da expansão não validam estes cenários.
 

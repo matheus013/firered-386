@@ -1,4 +1,4 @@
-# Plano de remaster para desktop em Godot — Super FireRed
+# Plano de remaster para desktop em Godot — Pokémon G World
 
 Rascunho de 12/11/2026. **Decisão do usuário: o remaster é feito em Godot.**
 

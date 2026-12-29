@@ -1,6 +1,6 @@
 # Coleção, randomizer, economia e pós-jogo
 
-Auditoria estática de Super FireRed. Referências relativas a games/super-fire-red, exceto docs e README na raiz. Nenhum P0 encontrado. Testes propostos ainda não executados no emulador.
+Auditoria estática de Pokémon G World. Referências relativas a games/super-fire-red, exceto docs e README na raiz. Nenhum P0 encontrado. Testes propostos ainda não executados no emulador.
 
 | ID | Criticidade | Evidência e impacto | Melhoria e critério de aceite |
 |---|---|---|---|

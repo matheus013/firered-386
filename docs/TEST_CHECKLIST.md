@@ -1,4 +1,4 @@
-# Checklist de testes — FireRed 386
+# Checklist de testes — Pokémon G World
 
 **A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
 

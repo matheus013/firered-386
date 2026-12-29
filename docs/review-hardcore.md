@@ -1,6 +1,6 @@
 # Revisão de design do Hardcore e dos recursos
 
-Auditoria estática do Super FireRed. Caminhos relativos a `games/super-fire-red`, salvo README da raiz. A contagem dos mapas veio dos arquivos locais. Os cenários de jogo abaixo são testes propostos. Nenhum P0 confirmado.
+Auditoria estática do Pokémon G World. Caminhos relativos a `games/super-fire-red`, salvo README da raiz. A contagem dos mapas veio dos arquivos locais. Os cenários de jogo abaixo são testes propostos. Nenhum P0 confirmado.
 
 | ID | Criticidade | Evidência e impacto | Melhoria e critério de aceite |
 |---|---|---|---|

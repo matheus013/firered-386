@@ -7,7 +7,7 @@ make -C games/super-fire-red -f hack.mk gba
 make -C games/super-fire-red -f hack.mk pc
 ```
 
-`make -C games/super-fire-red -f hack.mk` sem argumento equivale a `make -C games/super-fire-red -f hack.mk gba`; `make -C games/super-fire-red -f hack.mk native` equivale a `make -C games/super-fire-red -f hack.mk pc`. A ROM fica em `games/super-fire-red/output/firered-386-dev.gba`. O executável fica em `games/super-fire-red/output/pc/windows/firered-386.exe` ou `games/super-fire-red/output/pc/linux/firered-386`.
+`make -C games/super-fire-red -f hack.mk` sem argumento equivale a `make -C games/super-fire-red -f hack.mk gba`; `make -C games/super-fire-red -f hack.mk native` equivale a `make -C games/super-fire-red -f hack.mk pc`. A ROM fica em `games/super-fire-red/output/pokemon-g-world-dev.gba`. O executável fica em `games/super-fire-red/output/pc/windows/pokemon-g-world.exe` ou `games/super-fire-red/output/pc/linux/pokemon-g-world`.
 
 A versão PC é um **port nativo experimental**: compila os fontes C da engine para x86 de 32 bits e usa SDL2 para janela, entrada e áudio, com renderização da plataforma em C. Não inclui um interpretador de CPU ARM nem exige abrir uma ROM em tempo de execução. O build GBA é usado como etapa intermediária para gerar os mesmos recursos gráficos, de áudio e scripts.
 
@@ -48,7 +48,7 @@ No Windows, mantenha `SDL2.dll` ao lado do executável. No Linux, instale o runt
 
 O port herda suporte a controle XInput no Windows. Compatibilidade com controles físicos e qualidade do áudio precisam de validação manual.
 
-Saves e configurações ficam no diretório retornado por SDL_GetPrefPath, sob `matheus013/firered-386`, separados dos saves de emuladores. `FIRERED_PC_SAVE_DIR` permite escolher um diretório existente. O compilador verifica tamanhos e offsets essenciais do save. A memória adicional usada pelo deslocamento dos blocos de save é reservada explicitamente no host.
+O nome dos executáveis mudou para `pokemon-g-world`. O identificador interno foi preservado para manter os caminhos de dados. Saves e configurações ficam no diretório retornado por SDL_GetPrefPath, sob `matheus013/firered-386`, separados dos saves de emuladores. `FIRERED_PC_SAVE_DIR` permite escolher um diretório existente. O compilador verifica tamanhos e offsets essenciais do save. A memória adicional usada pelo deslocamento dos blocos de save é reservada explicitamente no host.
 
 Para importar um save, use uma cópia chamada `firered-386.sav`; a compatibilidade completa entre versões e plataformas ainda não foi validada.
 
@@ -99,7 +99,7 @@ $env:FIRERED_HD = '1'
 & '.\games\super-fire-red\output\pc\windows\firered-386.exe'
 ```
 
-No Linux, use `FIRERED_HD=1 games/super-fire-red/output/pc/linux/firered-386`.
+No Linux, use `FIRERED_HD=1 games/super-fire-red/output/pc/linux/pokemon-g-world`.
 Com a variável ausente ou em 0, o port usa a apresentação clássica.
 
 O filtro trata a imagem após a composição dos sprites, fundos e textos. A CPU

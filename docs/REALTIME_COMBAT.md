@@ -1,4 +1,4 @@
-# Combate em tempo real no Super FireRed
+# Combate em tempo real no Pokémon G World
 
 ## Backlog sem previsão de implementação
 

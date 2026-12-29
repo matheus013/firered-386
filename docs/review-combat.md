@@ -1,6 +1,6 @@
 # Revisão de combate e dificuldade
 
-Análise estática de Super FireRed. Caminhos relativos a games/super-fire-red. A prioridade descreve impacto potencial. Não foram simuladas vitórias, nem alterados times. Reservar ajustes de balanceamento para depois da expansão.
+Análise estática de Pokémon G World. Caminhos relativos a games/super-fire-red. A prioridade descreve impacto potencial. Não foram simuladas vitórias, nem alterados times. Reservar ajustes de balanceamento para depois da expansão.
 
 | ID | Criticidade | Evidência e consequência | Melhoria e critério de teste |
 |---|---|---|---|

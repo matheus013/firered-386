@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## Em desenvolvimento após v0.6.0-preview.1
+
+- O projeto passou a se chamar **Pokémon G World**. O nome anterior permanece nos arquivos das prévias já publicadas.
+- Seis áreas de captura e uma casa de descanso abriram na Rota 121. O boletim conecta a Radio Tower ao Centro Espacial.
+- O guia inclui as tabelas da expansão. As 27 espécies com folhas direcionais têm movimentos próprios nas curvas.
+
 ## Integração de Johto e Hoenn na main
 
 **A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.

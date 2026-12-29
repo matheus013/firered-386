@@ -350,3 +350,7 @@ Meowth, Nidoran♀, Nidoran♂ e Nidorino começam a virar a nove pixels do dest
 ## Passos alternados nas curvas
 
 Psyduck, Slowpoke, Slowbro e Seel viram a oito pixels do destino e fazem dois movimentos de um pixel com apoio no meio da curva. A trajetória permanece igual. O mGBA verificou 16 amostras por espécie, com Meowth como controle. A cobertura segue em 27 folhas direcionais.
+
+## Curvas das últimas sete folhas disponíveis
+
+Clefairy, Jigglypuff e Wigglytuff flutuam ao virar a dez pixels do destino. Machop, Machoke, Poliwrath e Cubone apoiam o pé e tomam impulso aos oito pixels. O teste no mGBA registrou 160 amostras entre sete espécies, duas referências anteriores e Psyduck como controle. As 27 espécies com folhas direcionais agora têm perfis de curva em sete grupos. As demais 359 usam ícones.

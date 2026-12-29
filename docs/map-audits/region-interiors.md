@@ -348,9 +348,17 @@ O mGBA cobriu três transições preparadas em `test_fossil_dig.py` e cinco cen�
 
 - `test_ampharos_walk.py` saiu da rua do farol, subiu ao 3F, atravessou as Rotas 40 e 41 por Surf, encontrou a herbalista em Cianwood e retornou pelo mar para entregar o remédio e sair do farol. O mGBA confirmou os estados 1, 2 e 3 da missão em 590 comandos direcionais, sem teleporte após o posicionamento inicial. Repel ativo e treinadores de rota já vencidos. Corrigidas as barreiras de colisão que sobraram dos antigos pontos de transição marítima.
 - Em Azalea, fale com o montanhista em casa, escute o Slowpoke no B1F do poço e volte para receber três Net Balls. Nove cenas por idioma, incluindo bolsa cheia e revisita.
-- Na Rota 121, o posto Safari recebe mantimentos após o resgate de Slateport. O pesquisador entrega um Full Restore uma vez. Duas saídas e cinco cenas de atendimento testadas. A reserva de Hoenn permanece fechada.
+- Na Rota 121, o posto Safari recebe mantimentos após o resgate de Slateport. O pesquisador entrega um Full Restore uma vez. Duas saídas e cinco cenas de atendimento testadas. A reserva abriu na etapa descrita abaixo.
 
 ## Ecruteak e Fiery Path
 
 - Em Ecruteak, entre na casa em (19, 40). O pai de um marinheiro acompanha as quatro etapas do farol de Olivine. Quando o filho retorna, ele oferece uma Thunder Stone. Seis cenários por idioma cobrem progresso, mochila cheia e revisita. A reinstalação das casas preserva as missões de Azalea, Cianwood e Ecruteak.
 - A Fiery Path conecta as duas entradas da Rota 112. O pesquisador indica o Monte Chimney e oferece uma Fire Stone após essa etapa. Cinco cenários em português verificam a recompensa. Em uma execução contínua no mGBA, `test_fiery_walk.py` saiu da entrada sul, alcançou o lado norte no passo 46 e voltou ao início no passo 92. A posição inicial foi preparada com Repel e treinadores vencidos.
+
+## Safari Zone de Hoenn e boletim costeiro
+
+**Rota 121.** Use a saída da esquerda no posto. A entrada é gratuita, com 30 Safari Balls e 600 passos compartilhados pelos seis habitats. A casa de descanso faz parte do percurso. Consulte as [tabelas por área](../ENCOUNTERS.md). Comedouros, trilhos especiais de bicicleta e Rock Smash ainda estão pendentes.
+
+O mGBA percorreu os seis habitats, entrou na casa de descanso e voltou ao posto em 464 comandos contínuos, sem cobrança. Em uma execução separada, um Natu de encontro natural entrou na equipe com 26 bolas restantes. Os testes de retirada, limite de passos e fim das bolas cobriram quatro cenários em cada uma das reservas de Johto e Hoenn.
+
+**Boletim costeiro.** Após a transmissão sobre Dragon’s Den e o resgate de Slateport, fale com o cientista no 2F do Centro Espacial de Mossdeep e o DJ no 5F da Radio Tower de Goldenrod. A resposta correta rende um PP Max uma vez. Dez cenas por idioma verificaram os estados da missão, erro, mochila cheia e recarga após o prêmio. A viagem entre as regiões ainda precisa de teste contínuo.

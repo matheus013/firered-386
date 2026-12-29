@@ -1,4 +1,4 @@
-# Diário de trabalho: Johto e Hoenn no Super FireRed
+# Diário de trabalho: Johto e Hoenn no Pokémon G World
 
 Registro cronológico de tudo o que foi feito na branch `codex/firered-johto-hoenn`:
 o que mudou, por quê, como foi verificado e o que ficou pendente. O plano e os
@@ -2930,3 +2930,9 @@ O percurso de Ampharos passou em 590 comandos contínuos após a correção das 
 ## Fiery Path, Ecruteak e persistência dos Alphas
 
 A expansão registra 222 mapas de Johto e 275 de Hoenn. Foram validados o [retorno do marinheiro e a travessia da Rota 112](map-audits/region-interiors.md#ecruteak-e-fiery-path), a [persistência dos Alphas](RAIDS_HORDAS_ALPHA.md#persistência-no-pc-e-na-evolução) e os passos de quatro seguidores. A compilação integrada iniciou no mGBA por 900 quadros. Dos 60 testes regionais, 58 passaram e dois foram ignorados. A prévia publicada permanece inalterada.
+
+## Pokémon G World e abertura da Safari Zone de Hoenn
+
+O projeto passou a se chamar Pokémon G World e o repositório mudou para `matheus013/pokemon-g-world`. Os caminhos internos dos saves e configurações do PC permanecem iguais. O nome novo aparece na abertura e na seleção de modo. A meta da versão 1.0 são as três regiões iniciais. Depois será acrescentada uma região por expansão.
+
+A branch chegou a 504 mapas de expansão com o [boletim e a Safari Zone](map-audits/region-interiors.md#safari-zone-de-hoenn-e-boletim-costeiro). O guia passou a ler também as 76 tabelas regionais. A compilação GBA foi verificada no mGBA. Dos 60 testes regionais, 58 passaram e dois foram ignorados.

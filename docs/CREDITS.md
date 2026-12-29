@@ -52,6 +52,6 @@ por interação, em vez de usar o gatilho de Cherrygrove.
 como `graphics/trainers/front_pics/wally.png` e `palettes/wally.pal`, e os times
 `sParty_Rival_{Chikorita,Cyndaquil,Totodile}5`. Mantém espécies, golpes e itens;
 níveis +40 para o pós-Liga. A adaptação usa as regras de duplas e treino do
-Super FireRed. A situação de licença e os créditos são os mesmos de HNS acima.
+Pokémon G World. A situação de licença e os créditos são os mesmos de HNS acima.
 Arquivos instalados: `graphics/trainers/front_pics/johto_silver.png`,
 `graphics/trainers/palettes/johto_silver.pal` e `hack-data/region_pilot_trainers.json`.
