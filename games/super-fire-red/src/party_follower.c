@@ -1250,6 +1250,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     bool8 gliding = FALSE;
     bool8 waddling = FALSE;
     bool8 planting = FALSE;
+    bool8 grounded = FALSE;
     if (remaining && remaining <= 16 && directional && (sprite->sFromX || sprite->sFromY) && !dot)
     {
         if (IsFieldBird(sprite->sIcon))
@@ -1317,10 +1318,31 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         }
         else if (HasPartnerFrames(sprite->sIcon))
         {
-            // Plant through the pivot, then push off along the second leg.
-            // Distance keeps both beats visible at walking and running speeds.
+            // Drive the partner sheet from travel distance, even when running.
+            u8 gait = motionIcon < ARRAY_COUNT(sIconMotion) ? sIconMotion[motionIcon] : MOTION_NONE;
             turnAt = 8;
             stride = (remaining >= 10 && remaining <= 14) || (remaining >= 2 && remaining <= 6);
+            if (gait == MOTION_SLITHER)
+            {
+                // Carry a single wave through the turn without a walking bounce.
+                grounded = TRUE;
+                turnAt = 10;
+                stride = remaining >= 4 && remaining <= 12;
+            }
+            else if (gait == MOTION_BRACE || gait == MOTION_STOMP)
+            {
+                // Settle the weight before rotating, then lift on the push-off.
+                grounded = TRUE;
+                turnAt = 6;
+                stride = (remaining >= 11 && remaining <= 14) || (remaining >= 2 && remaining <= 5);
+                sprite->y -= stride;
+            }
+            else if (gait == MOTION_BREEZE || gait == MOTION_LEAP)
+            {
+                // Glide through the apex or tuck the feet at the top of a hop.
+                turnAt = gait == MOTION_BREEZE ? 10 : 7;
+                stride = remaining >= 5 && remaining <= 11;
+            }
         }
     }
 
@@ -1401,7 +1423,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
             sprite->y -= (remaining >= 2 && remaining <= 6) || (remaining >= 10 && remaining <= 14);
         else if (gliding)
             sprite->y -= remaining >= 4 && remaining <= 12;
-        else
+        else if (!grounded)
         {
             if (remaining >= 2 && remaining <= 14)
                 sprite->y--;

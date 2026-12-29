@@ -182,3 +182,7 @@ Ajuste de distância e paletas normal e shiny do pacote local. GBA inicializado 
 ## Etapa 89 · Pistas regionais e curvas
 
 Violet e Slateport receberam 11 pistas bilíngues. Acompanhantes de 32×32 sincronizam a passada com a curva.
+
+## Etapa 90 · Memórias de Johto e Hoenn
+
+Entrevista opcional em Violet com três Dive Balls e uma homenagem assinável ao comboio de Slateport. Novas curvas para acompanhantes terrestres, pesados, planadores e saltadores. Galeria com reprodução lenta.

@@ -2,8 +2,32 @@ Hoenn_SlateportCity_OceanicMuseum_1F_MapScripts::
 	.byte 0
 
 Hoenn_SlateportCity_OceanicMuseum_1F_WhirlpoolExperiment::
+	goto_if_lt VAR_HOENN_STORY, 17, ReefPlaque_Exhibit
+	goto_if_set FLAG_0x145, ReefPlaque_Signed
+	goto_if_questlog EventScript_ReleaseEnd
+	lockall
+	msgbox ReefPlaque_Text_Offer, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, ReefPlaque_Leave
+	setflag FLAG_0x145
+	msgbox ReefPlaque_Text_Signed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+ReefPlaque_Leave:
+	releaseall
+ReefPlaque_Exhibit:
 	msgbox Hoenn_SlateportCity_OceanicMuseum_1F_WhirlpoolExperiment_Text, MSGBOX_SIGN
 	end
+
+ReefPlaque_Signed:
+	msgbox ReefPlaque_Text_Signed, MSGBOX_SIGN
+	end
+
+ReefPlaque_Text_Offer::
+	.string "A plaque by the whirlpool!\pTo the one who brought our\nconvoy home through the fog.\pSign your name?$"
+
+ReefPlaque_Text_Signed::
+	.string "A swirl of foam marks the reef.\pTwo flashes in the mist.\nEvery ship came home.\pOur thanks to {PLAYER}!\nFrom the last ship's crew.$"
 
 Hoenn_SlateportCity_OceanicMuseum_1F_WhirlpoolExperiment_Text::
 	.string "A swirl of foam traces the\ncurrent around a reef.$"

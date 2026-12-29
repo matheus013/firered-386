@@ -3050,3 +3050,12 @@ As cinco pistas de Violet acompanham o rádio até o Lake of Rage. As seis de Sl
 Execute `python -B scripts/gallery_campaign89.py` com as capturas locais de output/test88 e output/test89. São 16 pares de quadros de seis espécies no mGBA em Dewford. A galeria não valida todos os terrenos. [Referências e backlog](GITHUB_REFERENCES.md).
 
 Testes pontuais da etapa 89 passaram para a inicialização de 900 quadros no GBA e seis casos em cada port nativo (Windows e Linux). SHA-256 do GBA nos dois manifestos `6ec76e209129a2e89f420c10b2d3f7674103ed3c862ff3b25772fa64d071416a`. As verificações dos diálogos foram estáticas.
+
+## Etapa 90 · Memórias de Johto e Hoenn
+
+- Violet. Após restaurar a rádio, vencer o administrador e capturar o Gyarados vermelho, converse com o aluno. A entrevista concede três Dive Balls uma vez. Recusa e falta de espaço permitem repetir. A transmissão usa 0x4AF, reservado mesmo com o nome FLAG_UNUSED_0x4AF.
+- Museu Oceânico de Slateport. A partir do estágio 17, interaja com a placa no térreo (2,7). Assinar muda o texto da placa e a reação externa de um morador. Reservado 0x145. As escolhas são independentes.
+- Referências de cenário [Radio Tower em Crystal](https://github.com/pret/pokecrystal/blob/master/maps/RadioTower5F.asm) e [Slateport em Emerald](https://github.com/pret/pokeemerald/blob/master/data/maps/SlateportCity/scripts.inc). Os eventos foram escritos para os estados do G World. Os movimentos usam as folhas locais do Merrp e os grupos de movimento existentes.
+- Testes pontuais com `python -B -m unittest scripts.test_violet_broadcast scripts.test_reef_plaque scripts.test_stern_watch scripts.test_check_partner_sheet` passaram em 12 casos. A cobertura dos eventos é por script. Ainda falta reproduzir as escolhas e recarregar o save em jogo.
+- Galeria com `python -B scripts/gallery_campaign90.py`, usando output/before90 e output/after90 locais. O mGBA gerou oito pares por espécie em Dewford. 48 dos 80 pares diferem, com o quadro inicial preservado para as dez espécies. Reprodução lenta para inspeção, sem representar a taxa de quadros real.
+- GBA iniciado por 900 quadros. Windows e Linux passaram em seis casos cada. Os dois manifestos apontam para a ROM SHA-256 `06beb5520d8255069ff4c4117143aacff5f752e1bb4fa9c28c3407fb1e26b703`. Campanhas e balanceamento continuam no backlog.

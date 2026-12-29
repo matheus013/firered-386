@@ -6,7 +6,7 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 
 **Comece um novo jogo.** A v0.6.0 é a última publicação da série anterior. A tabela acompanha o desenvolvimento na `main`.
 
-## Andamento por módulo · etapa 89
+## Andamento por módulo · etapa 90
 
 [Progresso por área](docs/STATUS.md)
 
@@ -14,7 +14,7 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 |---|---|---|
 | Campanha contínua | 1 de 8 insígnias, Helix Fossil e chegada a Cerulean na partida da etapa 79 | Backlog com balanceamento |
 | Mapas | 222 em Johto e 282 em Hoenn, incluindo interiores | Percorrer as conexões e os interiores |
-| História | Pistas em Violet e Slateport em EN e PT-BR | Conferir diálogos no jogo |
+| História | Entrevista em Violet e placa no Museu Oceânico em EN e PT-BR | Conferir diálogos no jogo |
 | Pós-jogo | Puzzle da Devon, boletins, contratos de Alphas e raids | Completar os ciclos após a campanha |
 | Acompanhantes | [Pacote local](docs/MERRP.md) com 386/386 espécies em 32×32 (100%) | Revisar outras direções, terrenos e formas |
 | GBA | Inicialização validada por 900 quadros | Campanhas Normal e Hardcore completas |

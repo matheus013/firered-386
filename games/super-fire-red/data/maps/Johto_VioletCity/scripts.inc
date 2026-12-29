@@ -18,6 +18,29 @@ Johto_VioletCity_EventScript_Object1::
 	goto_if_eq VAR_0x402D, 2, VioletRadio_Studio
 	goto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, VioletRadio_Distress
 	goto_if_eq VAR_0x402E, 0, VioletRadio_Lake
+	@ 0x4AF records the class broadcast independently of the lake and relay.
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_set FLAG_UNUSED_0x4AF, VioletRadio_Replay
+	msgbox VioletRadio_Text_Interview, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, VioletRadio_End
+	giveitem ITEM_DIVE_BALL, 3
+	goto_if_eq VAR_RESULT, FALSE, VioletRadio_Full
+	setflag FLAG_UNUSED_0x4AF
+	msgbox VioletRadio_Text_OnAir, MSGBOX_DEFAULT
+VioletRadio_End:
+	release
+	end
+
+VioletRadio_Replay:
+	msgbox VioletRadio_Text_Replay, MSGBOX_DEFAULT
+	goto VioletRadio_End
+
+VioletRadio_Full:
+	msgbox VioletRadio_Text_Full, MSGBOX_DEFAULT
+	goto VioletRadio_End
+
 VioletRadio_Academy:
 	msgbox Johto_VioletCity_Text_Boy, MSGBOX_NPC
 	end
@@ -61,6 +84,21 @@ VioletRadio_Text_Distress::
 VioletRadio_Text_Lake::
 	.string "The DJ just read a letter\nfrom the LAKE OF RAGE!\p"
 	.string "An old man on the south shore\nsaw something in the water.$"
+
+VioletRadio_Text_Interview::
+	.string "You caught the red GYARADOS!\nWe saved you a gift.\p"
+	.string "Can we tell your story on\nour school radio show?$"
+
+VioletRadio_Text_Full::
+	.string "Make room for three DIVE BALLS.\nWe can record later!$"
+
+VioletRadio_Text_OnAir::
+	.string "You're on the air, VIOLET!\p"
+	.string "The red GYARADOS is safe.\nSo are the fishers on the lake!$"
+
+VioletRadio_Text_Replay::
+	.string "A fisher heard our show and\nsent us a recording.\p"
+	.string "Listen! Just the waves.\nNo more static!$"
 
 Johto_VioletCity_EventScript_Object2::
 	msgbox Johto_VioletCity_Text_Gramps, MSGBOX_NPC

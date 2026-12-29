@@ -59,8 +59,25 @@ Hoenn_SlateportCity_EventScript_Object2::
 	end
 
 Hoenn_SlateportCity_EventScript_Object3::
+	goto_if_lt VAR_HOENN_STORY, 17, ReefPlaque_Childhood
+	@ FLAG_0x145 records the signed plaque at the OCEANIC MUSEUM.
+	goto_if_set FLAG_0x145, ReefPlaque_Family
+	msgbox ReefPlaque_Text_Invite, MSGBOX_NPC
+	end
+
+ReefPlaque_Childhood:
 	msgbox Hoenn_SlateportCity_Text_VisitedMuseumOften, MSGBOX_NPC
 	end
+
+ReefPlaque_Family:
+	msgbox ReefPlaque_Text_Family, MSGBOX_NPC
+	end
+
+ReefPlaque_Text_Invite::
+	.string "My son was on the last ship.\nHe made a plaque for you!\pLook by the whirlpool on 1F\nof the OCEANIC MUSEUM.$"
+
+ReefPlaque_Text_Family::
+	.string "My son saw your signature!\pNow he takes his daughter to\nthe MUSEUM, just like I did.$"
 
 Hoenn_SlateportCity_EventScript_Object5::
 	msgbox Hoenn_SlateportCity_Text_SeaweedFullOfLife, MSGBOX_NPC
