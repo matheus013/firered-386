@@ -17,6 +17,7 @@
 #include "menu_indicators.h"
 #include "text_window.h"
 #include "fame_checker.h"
+#include "game_settings.h"
 #include "strings.h"
 #include "constants/event_objects.h"
 
@@ -635,6 +636,47 @@ void UseFameChecker(MainCallback savedCallback)
     SetMainCallback2(MainCB2_LoadFameChecker);
 }
 
+static void DrawFameCheckerHeadingPt(void)
+{
+    // GUIA DE FAMA, one column per byte, top pixel in bit zero. Padding
+    // supplies the left/right neighbors for the original one-pixel outline.
+    static const u8 columns[] = {
+        0, 0,
+        0x3E, 0x41, 0x49, 0x49, 0x3A, 0, // G
+        0x3F, 0x40, 0x40, 0x40, 0x3F, 0, // U
+        0x41, 0x41, 0x7F, 0x41, 0x41, 0, // I
+        0x7E, 0x09, 0x09, 0x09, 0x7E, 0, // A
+        0, 0, 0,
+        0x7F, 0x41, 0x41, 0x41, 0x3E, 0, // D
+        0x7F, 0x49, 0x49, 0x49, 0x41, 0, // E
+        0, 0, 0,
+        0x7F, 0x09, 0x09, 0x09, 0x01, 0, // F
+        0x7E, 0x09, 0x09, 0x09, 0x7E, 0, // A
+        0x7F, 0x02, 0x0C, 0x02, 0x7F, 0, // M
+        0x7E, 0x09, 0x09, 0x09, 0x7E, 0, // A
+        0, 0
+    };
+    volatile u16 *tiles = (volatile u16 *)BG_CHAR_ADDR(3);
+    u32 x, y;
+
+    // BG3 tilemap uses tiles 16..24 and 32..40 exclusively for this title.
+    for (x = 4; x < 72; x++)
+    {
+        u32 i = x - 3;
+        u32 ink = columns[i] << 1;
+        u32 edge = (ink << 1) | (ink >> 1) | ((columns[i - 1] | columns[i + 1]) << 1);
+        u32 shift = (x & 3) * 4;
+        for (y = 4; y <= 12; y++)
+        {
+            u32 bit = 1u << (y - 4);
+            u32 color = (ink & bit) ? 7 : (edge & bit) ? 6 : 5;
+            u32 tile = 16 + (y / 8) * 16 + x / 8;
+            u32 index = tile * 16 + (y & 7) * 2 + (x & 7) / 4;
+            tiles[index] = (tiles[index] & ~(15u << shift)) | (color << shift);
+        }
+    }
+}
+
 static void MainCB2_LoadFameChecker(void)
 {
     switch (gMain.state)
@@ -673,6 +715,8 @@ static void MainCB2_LoadFameChecker(void)
         case 4:
             if (IsDma3ManagerBusyWithBgCopy() != TRUE)
             {
+                if (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+                    DrawFameCheckerHeadingPt();
                 ShowBg(0);
                 ShowBg(1);
                 ShowBg(2);

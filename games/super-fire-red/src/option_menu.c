@@ -1,4 +1,10 @@
 #include "global.h"
+#ifdef FIRERED_DESKTOP
+#include "platform.h"
+#define OPTION_STEP 10
+#else
+#define OPTION_STEP 11
+#endif
 #include "game_settings.h"
 #include "localization.h"
 #include "nuzlocke.h"
@@ -27,6 +33,9 @@ enum
     MENUITEM_BUTTONMODE,
     MENUITEM_FRAMETYPE,
     MENUITEM_LANGUAGE,
+#ifdef FIRERED_DESKTOP
+    MENUITEM_GAME_SPEED,
+#endif
     MENUITEM_CANCEL,
     MENUITEM_COUNT
 };
@@ -135,7 +144,18 @@ static const struct BgTemplate sOptionMenuBgTemplates[] =
 };
 
 static const u16 sOptionMenuPalette[] = INCBIN_U16("graphics/misc/option_menu.gbapal");
-static const u16 sOptionMenuItemCounts[MENUITEM_COUNT] = {3, 2, 2, 2, 3, 10, 2, 0};
+static const u16 sOptionMenuItemCounts[MENUITEM_COUNT] = {
+    3, 2, 2, 2, 3, 10, 2,
+#ifdef FIRERED_DESKTOP
+    10,
+#endif
+    0
+};
+#ifdef FIRERED_DESKTOP
+static const u8 sText_GameSpeed[] = _("GAME SPEED");
+static const u8 sText_GameSpeedPt[] = _("VELOCIDADE");
+static const u8 sText_Times[] = _("x");
+#endif
 static const u8 sText_Language[] = _("LANGUAGE");
 static const u8 sText_English[] = _("EN");
 static const u8 sText_Portuguese[] = _("PT-BR");
@@ -150,6 +170,9 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_BUTTONMODE]  = gText_ButtonMode,
     [MENUITEM_FRAMETYPE]   = gText_Frame,
     [MENUITEM_LANGUAGE]    = sText_Language,
+#ifdef FIRERED_DESKTOP
+    [MENUITEM_GAME_SPEED] = sText_GameSpeed,
+#endif
     [MENUITEM_CANCEL]      = gText_OptionMenuCancel,
 };
 
@@ -223,6 +246,9 @@ void CB2_OptionsMenuFromStartMenu(void)
     sOptionMenuPtr->option[MENUITEM_FRAMETYPE] = gSaveBlock2Ptr->optionsWindowFrameType;
     sOptionMenuPtr->option[MENUITEM_LANGUAGE] = GameSettings_GetLanguage();
     
+#ifdef FIRERED_DESKTOP
+    sOptionMenuPtr->option[MENUITEM_GAME_SPEED] = Platform_GetSetting(PLATFORM_SETTING_FAST_FORWARD);
+#endif
     for (i = 0; i < MENUITEM_COUNT - 1; i++)
     {
         if (sOptionMenuPtr->option[i] > (sOptionMenuItemCounts[i]) - 1)
@@ -495,8 +521,13 @@ static void BufferOptionMenuString(u8 selection)
     
     memcpy(dst, sOptionMenuTextColor, 3);
     x = 0x82;
-    y = 11 * selection + 2;
+    y = OPTION_STEP * selection + 2;
+#ifdef FIRERED_DESKTOP
+    // Only erase this row's ink. The font buffer includes transparent leading.
+    FillWindowPixelRect(1, 1, x, y + 3, 0x46, OPTION_STEP);
+#else
     FillWindowPixelRect(1, 1, x, y, 0x46, GetFontAttribute(FONT_SMALL, FONTATTR_MAX_LETTER_HEIGHT));
+#endif
 
     switch (selection)
     {
@@ -521,6 +552,13 @@ static void BufferOptionMenuString(u8 selection)
         StringAppendN(str, buf, 3);
         AddTextPrinterParameterized3(1, FONT_SMALL, x, y, dst, -1, str);
         break;
+#ifdef FIRERED_DESKTOP
+    case MENUITEM_GAME_SPEED:
+        ConvertIntToDecimalStringN(str, sOptionMenuPtr->option[selection] + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringAppend(str, sText_Times);
+        AddTextPrinterParameterized3(1, FONT_SMALL, x, y, dst, -1, str);
+        break;
+#endif
     case MENUITEM_LANGUAGE:
         AddTextPrinterParameterized3(1,FONT_SMALL,x,y,dst,-1,sLanguageOptions[sOptionMenuPtr->option[selection]]);
         break;
@@ -536,6 +574,9 @@ static void CloseAndSaveOptionMenu(u8 taskId)
     gFieldCallback = FieldCB_DefaultWarpExit;
     SetMainCallback2(gMain.savedCallback);
     FreeAllWindowBuffers();
+#ifdef FIRERED_DESKTOP
+    Platform_SetSetting(PLATFORM_SETTING_FAST_FORWARD, sOptionMenuPtr->option[MENUITEM_GAME_SPEED]);
+#endif
     gSaveBlock2Ptr->optionsTextSpeed = sOptionMenuPtr->option[MENUITEM_TEXTSPEED];
     gSaveBlock2Ptr->optionsBattleSceneOff = sOptionMenuPtr->option[MENUITEM_BATTLESCENE];
     gSaveBlock2Ptr->optionsBattleStyle = Nuzlocke_IsHardcore() ? OPTIONS_BATTLE_STYLE_SET : sOptionMenuPtr->option[MENUITEM_BATTLESTYLE];
@@ -587,7 +628,15 @@ static void LoadOptionMenuItemNames(void)
     FillWindowPixelBuffer(1, PIXEL_FILL(1));
     for (i = 0; i < MENUITEM_COUNT; i++)
     {
-        AddTextPrinterParameterized(WIN_OPTIONS, FONT_SMALL, sOptionMenuItemsNames[i], 8, 11 * i + 2, TEXT_SKIP_DRAW, NULL);
+        const u8 *label = sOptionMenuItemsNames[i];
+#ifdef FIRERED_DESKTOP
+        static const u8 colors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+        if (i == MENUITEM_GAME_SPEED && GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+            label = sText_GameSpeedPt;
+        AddTextPrinterParameterized3(WIN_OPTIONS, FONT_SMALL, 8, OPTION_STEP * i + 2, colors, TEXT_SKIP_DRAW, label);
+#else
+        AddTextPrinterParameterized(WIN_OPTIONS, FONT_SMALL, label, 8, OPTION_STEP * i + 2, TEXT_SKIP_DRAW, NULL);
+#endif
     }
 }
 
@@ -596,13 +645,17 @@ static void UpdateSettingSelectionDisplay(u16 selection)
     u16 maxLetterHeight, y;
     u8 i;
     // Keep focus visible even when the display washes out the highlight band.
-    FillWindowPixelRect(WIN_OPTIONS, TEXT_COLOR_WHITE, 0, 0, 7, 11 * MENUITEM_COUNT + 2);
+    FillWindowPixelRect(WIN_OPTIONS, TEXT_COLOR_WHITE, 0, 0, 7, OPTION_STEP * MENUITEM_COUNT + 2);
     for (i = 0; i < 4; i++)
-        FillWindowPixelRect(WIN_OPTIONS, TEXT_COLOR_BLUE, 2 + i, 11 * selection + 4 + i, 1, 7 - 2 * i);
+        FillWindowPixelRect(WIN_OPTIONS, TEXT_COLOR_BLUE, 2 + i, OPTION_STEP * selection + 4 + i, 1, 7 - 2 * i);
     CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
     
     maxLetterHeight = GetFontAttribute(FONT_SMALL, FONTATTR_MAX_LETTER_HEIGHT);
-    y = selection * 11 + 0x3A;
+    y = selection * OPTION_STEP + 0x3A;
+#ifdef FIRERED_DESKTOP
+    y += 3;
+    maxLetterHeight = OPTION_STEP;
+#endif
     SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(y, y + maxLetterHeight));
     SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(0x10, 0xE0));
 }

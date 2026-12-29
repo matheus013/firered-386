@@ -2,7 +2,7 @@
 
 Explore Kanto, Johto e Hoenn no mesmo save de FireRed. Monte uma equipe entre 386 espécies, enfrente treinadores em duplas e viaje entre regiões para resolver investigações, buscar Alphas e disputar raids.
 
-**Desenvolvimento na `main` · etapa 109 · GBA e PC nativo.** Comece um jogo novo. Saves e estados de emulador de versões anteriores são incompatíveis. A [v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) é a última versão da série anterior. As mudanças abaixo descrevem o código atual.
+**Desenvolvimento na `main` · etapa 110 · GBA e PC nativo.** Comece um jogo novo. Saves e estados de emulador de versões anteriores são incompatíveis. A [v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) é a última versão da série anterior. As mudanças abaixo descrevem o código atual.
 
 [Progresso](#progresso-por-área) · [Mudanças da ROM](#mudanças-da-rom) · [Roadmap](#roadmap) · [Documentação](docs/INDEX.md) · [Histórico](docs/CHANGELOG.md) · [Issues](https://github.com/matheus013/pokemon-g-world/issues)
 
@@ -116,7 +116,7 @@ Nas hordas, dois guardas precedem o líder capturável. As raids são individuai
 | PT-BR · 88% | Idioma no início e em Opções. 10.761 substituições revisadas em 12.246 chaves. Pokédex com 386/386 descrições revisadas, 273 categorias, altura em metros e peso em kg. | As 6.191 pendências do catálogo foram tratadas. Falta validar todas as telas em contexto. A fonte simplifica alguns acentos. [Auditoria](docs/ETAPA_107.md). |
 | Sprites · 100% | 386 espécies com poses direcionais de 32×32 no pacote local. Cinco NPCs recoloridos, grama, setas e ícones atualizados. Exp. Share e funções dos itens seguem as regras do G World. | [Origem e créditos de Merrp](docs/MERRP.md). O pacote local é necessário para reproduzir o visual. |
 | Animações · 100% do conjunto testado | Acompanhante do primeiro lugar, curvas, reações, formas e efeitos de terreno. 416 folhas, 386 curvas e 48 cenários de terreno, forma e clima. | Observar posicionamento em outros percursos. [Bateria visual](docs/ETAPA_104.md). |
-| Gráficos · 100% do conjunto testado | PC com saída original, 2× e 4× via F6. Renderização 3840×2160 em alvo Direct3D 11 na RTX 4070 Ti. | O teste 4K usou uma cena fixa em monitor 1080p. Desempenho sustentado em outras GPUs continua em aberto. |
+| Gráficos · 100% do conjunto testado | PC com saída original, 2× e 4× via F6. Em Opções → Velocidade, selecione de 1× a 10×. As teclas 1–9 e 0 mudam a velocidade. Espaço ou RT acelera temporariamente para 10×. Renderização 3840×2160 em alvo Direct3D 11 na RTX 4070 Ti. | O teste 4K usou uma cena fixa em monitor 1080p. Desempenho sustentado em outras GPUs continua em aberto. |
 
 **Acompanhantes e itens.** A paleta acompanha a variante comum ou shiny. O pacote inclui 27 variantes extras de Unown e três formas climáticas de Castform. A interação com B + A tem reações a poças, areia, grama, gelo e locais específicos. A grama tem cinco quadros e as setas brancas e douradas têm oito. São 375 identificadores de itens compartilhados, com ícone próprio para os oito HMs. O Emblema Magma e o Mapa Antigo podem ser recuperados se a entrega ficar pendente, sem impedir a continuação da história. [Créditos dos recursos](docs/CREDITS.md).
 
@@ -128,7 +128,7 @@ A ROM GBA e o PC nativo compartilham fontes. As builds nativas de Windows e Linu
 
 | Ordem | Entrega | Progresso de referência | Critério para encerrar |
 |---|---|---|---|
-| 1 | Interface e português | 85% e 88% | [Telas secundárias e filtros](docs/UI_UX_109.md) · [#72](https://github.com/matheus013/pokemon-g-world/issues/72) · Conferir eventos em contexto e sessões de link. |
+| 1 | Interface e português | 85% e 88% | [Interface, controle e missões](docs/UI_UX_110.md) · [#72](https://github.com/matheus013/pokemon-g-world/issues/72) · Validar minijogos sem fio e variantes de eventos. [Teste de cabo](docs/LINK_72.md). |
 | 2 | Safari, raids, hordas e Alphas | 95% e 90% | Ampliar os testes de captura do PC para outras áreas Safari e saves de campanha. |
 | 3 | Refinamento das três regiões | 100% do roteiro principal | Corrigir pistas, revisitas, diálogos e missões opcionais ainda nas [issues abertas](https://github.com/matheus013/pokemon-g-world/issues). |
 | 4 | Sistemas, modos e conveniência | 90–95% por área | Rever limites, serviços, revanches e persistência dos modos. |

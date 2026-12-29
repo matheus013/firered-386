@@ -35,7 +35,7 @@ extern void EnterPokeStorage(u8 boxOption);
 static void AuditReturn(void) {}
 static void AuditStart(void)
 {
-    static const u8 name[] = _("TEST");
+    static const u8 name[] = _("WWWWWWW");
     if (!(gMain.heldKeys & SELECT_BUTTON)) return;
     SetSaveBlocksPointers();
     StringCopy(gSaveBlock2Ptr->playerName,name);
@@ -51,7 +51,9 @@ static void AuditStart(void)
     // Exercise the twelve-character limit on both lines of the profile.
     gSaveBlock1Ptr->easyChatProfile[0] = EC_WORD_ENCYCLOPEDIA;
     gSaveBlock1Ptr->easyChatProfile[2] = EC_WORD_ENCYCLOPEDIA;
-    if ((gMain.heldKeys & (R_BUTTON | A_BUTTON)) == (R_BUTTON | A_BUTTON))
+    if ((gMain.heldKeys & (L_BUTTON | B_BUTTON)) == (L_BUTTON | B_BUTTON))
+        DoEasyChatScreen(EASY_CHAT_TYPE_BATTLE_START, gSaveBlock1Ptr->easyChatBattleStart, AuditReturn);
+    else if ((gMain.heldKeys & (R_BUTTON | A_BUTTON)) == (R_BUTTON | A_BUTTON))
     {
         struct Mail *mail = &gSaveBlock1Ptr->mail[0];
         int i;
@@ -156,7 +158,7 @@ def main():
         (work/"probe.c").write_text(RUN)
         subprocess.run(["gcc","-O2","-I",GAME/"scripts","probe.c","-o","probe","-lmgba","-lpng"],cwd=work,check=True)
         screens = {"help":0, "chat":128, "name":64, "card":136, "tv":2, "storage":1,
-                   "mail":257, "slots":258, "offline":513, "hall":512, "fame":32, "credits":256}
+                   "greeting":514, "mail":257, "slots":258, "offline":513, "hall":512, "fame":32, "credits":256}
         if len(sys.argv) > 1:
             screens = {k:screens[k] for k in sys.argv[1:]}
         for screen,i in screens.items():

@@ -45,8 +45,15 @@ No Windows, mantenha `SDL2.dll` ao lado do executável. No Linux, instale o runt
 | Start | Enter |
 | Select | Barra invertida |
 | L / R | A / S |
+| Velocidade 1× a 9× | 1 a 9 na fileira superior |
+| Velocidade 10× | 0 na fileira superior |
+| Aceleração temporária até 10× | Segurar Espaço ou RT no Windows |
+| Ajuda dos controles | F1 |
+| Alternar filtro 1×, 2× ou 4× | F6 |
 
-O port herda suporte a controle XInput no Windows. Compatibilidade com controles físicos e qualidade do áudio precisam de validação manual.
+Em **Opções → Velocidade**, use esquerda ou direita e saia do menu para aplicar. A janela mostra o multiplicador ativo. Ao soltar Espaço ou RT, a velocidade volta à seleção anterior. Cada sessão começa em 1×. A taxa efetiva depende da máquina e da cena. O controle de velocidade existe apenas no PC.
+
+O controle Xbox 360 foi reconhecido via XInput no Windows. A validação de outros modelos, de todos os fluxos e da qualidade do áudio em velocidades altas permanece parcial.
 
 O nome dos executáveis mudou para `pokemon-g-world`. O identificador interno foi preservado para manter os caminhos de dados. Saves e configurações ficam no diretório retornado por SDL_GetPrefPath, sob `matheus013/firered-386`, separados dos saves de emuladores. `FIRERED_PC_SAVE_DIR` permite escolher um diretório existente. O compilador verifica tamanhos e offsets essenciais do save. A memória adicional usada pelo deslocamento dos blocos de save é reservada explicitamente no host.
 

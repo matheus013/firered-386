@@ -67,6 +67,13 @@ def journey():
     path = [TECH]
     path.extend((key, room, x, y, surf)
                 for key, _, room, x, y, surf in descent_steps[len(descent_steps)//2:])
+    # The relocated stairs at (3,21) are north of the sign at (2,22).
+    # Approach from the south, then step east off the paired B1F landing.
+    sign = path.index(("LEFT", "MAP_JOHTO_ROCKET_HIDEOUT_B2F", 2, 22, 0))
+    path[sign:sign+3] = [
+        ("UP", "MAP_JOHTO_ROCKET_HIDEOUT_B2F", 3, 21, 0),
+        ("RIGHT", "MAP_JOHTO_ROCKET_HIDEOUT_B1F", 22, 20, 0),
+    ]
     johto, boarding = west()
     assert path[-1][1:4] == johto[0]
     stops = {'OLIVINE': len(path) - 1 + boarding}
@@ -140,7 +147,10 @@ TALK = """
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
-    build = parser.parse_args().build.resolve()
+    parser.add_argument("--language",choices=("en","ptbr"),default="ptbr")
+    parser.add_argument("--long-name",action="store_true")
+    args = parser.parse_args()
+    build = args.build.resolve()
     if build == driver.GAME or not (build/'pokefirered.elf').exists() or driver.ACTIVE:
         parser.error('Use a disposable compiled build with DEWFORD_ACTIVE unset')
     out = build/'signal'
@@ -155,6 +165,10 @@ def main():
     hook = driver.replace_once(hook, 'sCoastIdle < 30', 'sCoastIdle < 18')
     setup = '#include "game_settings.h"\n' + driver.SETUP.rstrip().removesuffix('}') + PREP
     print(len(path)-1, stops, flush=True)
+    if args.language == "en":
+        setup = driver.replace_once(setup, "GAME_LANGUAGE_PTBR", "GAME_LANGUAGE_EN")
+    if args.long_name:
+        hook = driver.replace_once(hook, '_("TEST")', '_("WWWWWWW")')
     with patch.object(driver,'HOOK',hook), patch.object(driver,'SETUP',setup):
         run_paths(build, out, [path], checkpoints=True, timeout=420)
     print('PASS continuous transmitter mission and Magnet reward')

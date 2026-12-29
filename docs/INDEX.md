@@ -1,5 +1,9 @@
 # Pokémon G World
 
+## Etapa 110
+
+[Velocidade, interface e missões](UI_UX_110.md) · [Duas instâncias por cabo](LINK_72.md)
+
 ## Etapa 109
 
 [Interfaces secundárias, filtros e perfil](UI_UX_109.md)

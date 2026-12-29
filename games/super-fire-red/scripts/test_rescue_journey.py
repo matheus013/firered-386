@@ -86,7 +86,10 @@ INPUT = """
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
-    build = parser.parse_args().build.resolve()
+    parser.add_argument("--language",choices=("en","ptbr"),default="ptbr")
+    parser.add_argument("--long-name",action="store_true")
+    args = parser.parse_args()
+    build = args.build.resolve()
     if build == driver.GAME or not (build/'pokefirered.elf').exists() or driver.ACTIVE:
         parser.error('Use a disposable build with DEWFORD_ACTIVE unset')
     out = build/'rescue'
@@ -97,6 +100,10 @@ def main():
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook += driver.replace_once(driver.HOOK, anchor, inputs + anchor)
     setup = '#include "game_settings.h"\n' + driver.SETUP.rstrip().removesuffix('}') + PREP + '}\n'
+    if args.language == "en":
+        setup = driver.replace_once(setup, "GAME_LANGUAGE_PTBR", "GAME_LANGUAGE_EN")
+    if args.long_name:
+        hook = driver.replace_once(hook, '_("TEST")', '_("WWWWWWW")')
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
         run_paths(build, out, [path], checkpoints=True)
     print('PASS continuous rescue', len(path)-1, 'steps including ferry, Surf and reward')

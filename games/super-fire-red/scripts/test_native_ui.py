@@ -11,7 +11,7 @@ from test_help_chat_ui import BOOT, GAME
 from test_native_dex import prepare, digest
 
 INPUTS = {"card":136, "storage":1, "name":64, "chat":128, "mail":257,
-          "slots":258, "offline":513}
+          "slots":258, "offline":513, "greeting":514, "fame":32}
 
 # Use the same entry points as mGBA. Never access a player's save directory.
 BOOT_NATIVE = """

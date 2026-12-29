@@ -59,6 +59,17 @@ SDL_Texture *sdlTexture;
 #ifdef FIRERED_DESKTOP
 #include "pixel_hd.h"
 static int sFrameScale = 1;
+static int sDisplaySpeed = 1;
+static SDL_atomic_t sDesktopSpeed;
+static SDL_atomic_t sTriggerHeld;
+
+static void UpdateWindowTitle(void)
+{
+    char title[160];
+    SDL_snprintf(title, sizeof(title), "Pokémon G World · %dx%s · F1 Controls / Controles",
+        sDisplaySpeed, sFrameScale == 4 ? " · HD 4x" : sFrameScale == 2 ? " · HD 2x" : "");
+    SDL_SetWindowTitle(sdlWindow, title);
+}
 
 // Swap only after successful allocation. A failed switch leaves the frame intact.
 static bool SetFrameScale(int scale)
@@ -79,9 +90,7 @@ static bool SetFrameScale(int scale)
         SDL_DestroyTexture(sdlTexture);
     sdlTexture = next;
     sFrameScale = scale;
-    SDL_SetWindowTitle(sdlWindow, scale == 4 ? "Pokémon G World · HD 4x · F1 Controls / Controles" :
-                       scale == 2 ? "Pokémon G World · HD 2x · F1 Controls / Controles" :
-                                    "Pokémon G World · F1 Controls / Controles");
+    UpdateWindowTitle();
     return true;
 }
 #endif
@@ -525,8 +534,19 @@ int main(int argc, char **argv)
 
         if (!paused)
         {
-            // Fast-forward setting: 0 = 1x .. 3 = 4x game speed.
+#ifdef FIRERED_DESKTOP
+            // Only the SDL thread changes the clock and window title.
+            int speed = speedUp || SDL_AtomicGet(&sTriggerHeld) ? 10 : 1 + SDL_AtomicGet(&sDesktopSpeed);
+            if (speed != sDisplaySpeed)
+            {
+                sDisplaySpeed = speed;
+                UpdateWindowTitle();
+                if (sdlAudioDevice) SDL_ClearQueuedAudio(sdlAudioDevice);
+            }
+            timeScale = speed;
+#else
             timeScale = 1.0 + sPlatformSettings[PLATFORM_SETTING_FAST_FORWARD];
+#endif
             if (testLimit && SDL_getenv("FIRERED_PC_TEST_FAST")) timeScale = 64.0;
             double dt = fixedTimestep / timeScale;
 
@@ -1219,11 +1239,22 @@ void Platform_SetBorderBackground(u8 selection)
 
 u8 Platform_GetSetting(enum PlatformSetting setting)
 {
+#ifdef FIRERED_DESKTOP
+    if (setting == PLATFORM_SETTING_FAST_FORWARD)
+        return SDL_AtomicGet(&sDesktopSpeed);
+#endif
     return sPlatformSettings[setting];
 }
 
 void Platform_SetSetting(enum PlatformSetting setting, u8 value)
 {
+#ifdef FIRERED_DESKTOP
+    if (setting == PLATFORM_SETTING_FAST_FORWARD)
+    {
+        SDL_AtomicSet(&sDesktopSpeed, value > 9 ? 9 : value);
+        return;
+    }
+#endif
     sPlatformSettings[setting] = value;
     // A speed chosen in the SET tab is the deliberate one, so it also becomes
     // what the R2 toggle restores and what gets written to the config.
@@ -1610,6 +1641,12 @@ void ProcessEvents(void)
         case SDL_QUIT:
             isRunning = false;
             break;
+#ifdef FIRERED_DESKTOP
+        case SDL_WINDOWEVENT:
+            if (event.window.event == SDL_WINDOWEVENT_FOCUS_LOST)
+                speedUp = false;
+            break;
+#endif
 #ifdef __ANDROID__
         case SDL_WINDOWEVENT:
             if (event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED
@@ -1683,13 +1720,7 @@ void ProcessEvents(void)
             HANDLE_KEYUP(DPAD_LEFT)
             HANDLE_KEYUP(DPAD_RIGHT)
             case SDLK_SPACE:
-                if (speedUp)
-                {
-                    speedUp = false;
-                    timeScale = 1.0;
-                    SDL_ClearQueuedAudio(sdlAudioDevice);
-                    SDL_PauseAudioDevice(sdlAudioDevice, 0);
-                }
+                speedUp = false;
                 break;
             }
             break;
@@ -1716,13 +1747,7 @@ void ProcessEvents(void)
                 {
                     // A modal dialog can consume key releases while it owns focus.
                     keyboardKeys = 0;
-                    if (speedUp)
-                    {
-                        speedUp = false;
-                        timeScale = 1.0;
-                        SDL_ClearQueuedAudio(sdlAudioDevice);
-                        SDL_PauseAudioDevice(sdlAudioDevice, 0);
-                    }
+                    speedUp = false;
                     if (SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION,
                         "Pokémon G World · Controls / Controles",
                         "Keyboard / Teclado\n"
@@ -1731,17 +1756,27 @@ void ProcessEvents(void)
                         "A / S    L / R\n"
                         "Enter    Start\n"
                         "\\    Select\n\n"
+                        "1-9, 0    Speed / Velocidade 1x-10x\n"
+                        "Space / Espaco    10x (hold / segure)\n"
                         "Ctrl + P    Pause / Pausa\n"
                         "F6    Filter / Filtro    1x, 2x, 4x\n"
 #ifdef _WIN32
                         "\nXbox (XInput)\n"
                         "A / X    A / B\n"
                         "LB / RB    L / R\n"
-                        "Start / Back    Start / Select\n"
+                        "Start / Back    Start / Select\nRT    10x (hold / segure)\n"
 #endif
                         , sdlWindow) < 0)
                         SDL_Log("Controls dialog unavailable: %s", SDL_GetError());
                 }
+                break;
+            case SDLK_0:
+            case SDLK_1: case SDLK_2: case SDLK_3:
+            case SDLK_4: case SDLK_5: case SDLK_6:
+            case SDLK_7: case SDLK_8: case SDLK_9:
+                if (!event.key.repeat)
+                    Platform_SetSetting(PLATFORM_SETTING_FAST_FORWARD,
+                        event.key.keysym.sym == SDLK_0 ? 9 : event.key.keysym.sym - SDLK_1);
                 break;
             case SDLK_F6:
                 if (!event.key.repeat && !SetFrameScale(sFrameScale == 4 ? 1 : sFrameScale * 2))
@@ -1780,12 +1815,7 @@ void ProcessEvents(void)
                 }
                 break;
             case SDLK_SPACE:
-                if (!speedUp)
-                {
-                    speedUp = true;
-                    timeScale = 5.0;
-                    SDL_PauseAudioDevice(sdlAudioDevice, 1);
-                }
+                speedUp = true;
                 break;
             }
             break;
@@ -1827,25 +1857,10 @@ u16 GetXInputKeys()
         if (yAxis >  STICK_THRESHOLD) xinputKeys |= DPAD_UP;
 
 
-        /* Speedup */
-        // Note: 'speedup' variable is only (un)set on keyboard input
-        double oldTimeScale = timeScale;
-        timeScale = (state.Gamepad.bRightTrigger > 0x80 || speedUp) ? 5.0 : 1.0;
-
-        if (oldTimeScale != timeScale)
-        {
-            if (timeScale > 1.0)
-            {
-                SDL_PauseAudioDevice(sdlAudioDevice, 1);
-            }
-            else
-            {
-                SDL_ClearQueuedAudio(sdlAudioDevice);
-                SDL_PauseAudioDevice(sdlAudioDevice, 0);
-            }
-        }
     }
-
+#ifdef FIRERED_DESKTOP
+    SDL_AtomicSet(&sTriggerHeld, dwResult == ERROR_SUCCESS && state.Gamepad.bRightTrigger > 0x80);
+#endif
     return xinputKeys;
 }
 #endif // _WIN32

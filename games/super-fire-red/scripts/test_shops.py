@@ -15,7 +15,7 @@ for path in sorted((game/'data/maps').glob('*/scripts.inc')):
   m=json.loads((path.parent/'map.json').read_text())
   warp=m['warp_events'][0] if m['warp_events'] else {'x':8,'y':6}
   catalogs.append({'map':m['id'],'stock':stock,'x':warp['x'],'y':max(1,warp['y']-1)})
-assert len(catalogs)==23
+assert len(catalogs)==69, f"Review the shop catalog count: {len(catalogs)}"
 (out/'catalogs.json').write_text(json.dumps(catalogs,indent=2)+'\n')
 hook='''
 #include "new_game.h"
@@ -84,7 +84,7 @@ main=main.replace('static void InitMainCallbacks(void)\n{',hook+'\nstatic void I
 (test/'src/main.c').write_text(main)
 world=(game/'src/overworld.c').read_text().replace('    NewGameInitData();\n    ResetInitialPlayerAvatarState();','    NewGameInitData();\n    ShopTestSetup();\n    ResetInitialPlayerAvatarState();').replace('#include "global.h"','#include "global.h"\nextern void ShopTestSetup(void);')
 (test/'src/overworld.c').write_text(world)
-scripts=(game/'data/event_scripts.s').read_text()+'\nShopTest_Event::\n\tlockall\n\tcallnative ShopTestOpen\n\twaitstate\n\treleaseall\n\tend\n'
+scripts=(test/'data/event_scripts.s').read_text()+'\nShopTest_Event::\n\tlockall\n\tcallnative ShopTestOpen\n\twaitstate\n\treleaseall\n\tend\n'
 (test/'data/event_scripts.s').write_text(scripts)
 shop=(root/'.build/shop-before-fix.c' if args.before_fix else game/'src/shop.c').read_text()
 access='sShopData.itemList[i]' if args.before_fix else 'GetShopItemId(i)'
