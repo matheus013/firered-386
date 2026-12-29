@@ -45,3 +45,9 @@ Depois do desfecho, o jogador escolhe entre duas ocorrências exibidas no balcã
 3. **Persistência.** Registrar etapa, variante, portos concluídos e prêmio pendente. Entregar só se houver espaço e marcar o recebimento na mesma interação. Salvar e reiniciar após cada etapa. Verificar que não se perdem pistas ao viajar. Priorizar scripts e tabelas em ROM. A build da etapa 78 usou 95,24% de EWRAM e 91,02% de IWRAM. Comparar o mapa de memória após cada entrega.
 4. **Ampliação.** Só após passar o teste de ritmo, adicionar Olivine, Vermilion, homenagem, contratos e variantes. Deixar as placas da Devon por último. Se faltar tempo, preservar a história e as duas formas de resolução antes de acrescentar atividades opcionais.
 5. **Aceite.** Jogar desde Pallet no mesmo save, concluir os três finais, resolver os boletins sem capturar, repetir uma ocorrência por outra via e carregar novamente. Testes isolados de scripts não substituem esse percurso.
+
+## Etapa 80 — Farol de Olivine
+
+Após resolver a investigação de Slateport e curar Ampharos, converse no primeiro andar do farol. Consulte a pista no segundo e transmita o sinal na ordem inversa no terceiro. O prêmio único é de dois Full Heals. A etapa anterior agora encaminha o jogador a Olivine.
+
+Os testes isolados test_olivine_bulletin.py e test_last_bulletin.py passaram em inglês e português, 13 casos por missão e idioma. A verificação inclui respostas incorretas, recarga e retomada do prêmio pendente. O percurso contínuo de Pallet ainda precisa chegar ao farol. A ordem é fixa nesta versão. Vermilion, a alternativa de combate e as missões repetíveis continuam pendentes.

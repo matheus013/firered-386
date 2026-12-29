@@ -128,3 +128,11 @@ python3 -B test_pewter_continue.py /tmp/all65 /host/output/center79.sav
 ```
 
 O replay cobre a terceira tentativa a partir do Centro de Viridian. As duas primeiras foram conduzidas separadamente na mesma partida. O save local para continuar é output/pewter79.sav. Brock, o restante de Kanto e as duas expansões permanecem pendentes nesta partida.
+
+## Etapa 80 — Brock e Mt. Moon
+
+Mesmo save de Pallet no modo Normal, na build GBA da etapa 79. Derrotamos Liam, capturamos Bellsprout na Rota 2, treinamos com encontros selvagens e usamos o editor de EVs de Pewter. A quinta tentativa contra Brock começou com Wartortle e Butterfree no nível 18. A vitória registrou a primeira insígnia. A equipe tinha também Bellsprout, Pidgeotto, Dustox e Beedrill.
+
+Seguimos pela Rota 3, salvamos no Centro da Rota 4 e derrotamos o Rocket em Mt. Moon B2F. O teste foi pausado no caminho de volta após recuperar a equipe, numa batalha em Mt. Moon 1F. O checkpoint nativo output/route480.sav é anterior à caverna. O estado local de emulação em /tmp/run80 requer a mesma ROM. Miguel, fóssil e Cerulean seguem pendentes. Nenhum teleporte ou edição do save.
+
+Uma cópia do save com a insígnia no ginásio foi importada no PC para testar gravação e reinício. Esses testes separados não provam que a campanha foi percorrida no port.

@@ -394,3 +394,7 @@ Caterpie, Metapod, Butterfree, Weedle, Kakuna, Beedrill, Wurmple, Silcoon, Beaut
 ## Etapa 79 — Ledyba e Ledian
 
 112/386 espécies (29,0%) com poses direcionais. Restam 274. Banco ladybugs no mGBA com poses laterais espelhadas. Os 16 pares de capturas diferem. O script scripts/gallery_campaign79.py usa arquivos locais e inclui também a comparação do editor de EVs, a campanha e o boletim em cenários separados.
+
+## Etapa 80 — Spinarak e Ariados
+
+114/386 espécies (29,5%) com poses direcionais e 272 restantes. O banco spiders passou antes e depois no mGBA, com 16 amostras de movimento por espécie. As 16 comparações de PNG mostram diferenças. As laterais usam espelhamento. O gerador scripts/gallery_campaign80.py incorpora os pares disponíveis em output/f80pre e output/f80post.
