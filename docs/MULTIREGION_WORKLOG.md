@@ -3056,6 +3056,12 @@ Testes pontuais da etapa 89 passaram para a inicialização de 900 quadros no GB
 - Violet. Após restaurar a rádio, vencer o administrador e capturar o Gyarados vermelho, converse com o aluno. A entrevista concede três Dive Balls uma vez. Recusa e falta de espaço permitem repetir. A transmissão usa 0x4AF, reservado mesmo com o nome FLAG_UNUSED_0x4AF.
 - Museu Oceânico de Slateport. A partir do estágio 17, interaja com a placa no térreo (2,7). Assinar muda o texto da placa e a reação externa de um morador. Reservado 0x145. As escolhas são independentes.
 - Referências de cenário [Radio Tower em Crystal](https://github.com/pret/pokecrystal/blob/master/maps/RadioTower5F.asm) e [Slateport em Emerald](https://github.com/pret/pokeemerald/blob/master/data/maps/SlateportCity/scripts.inc). Os eventos foram escritos para os estados do G World. Os movimentos usam as folhas locais do Merrp e os grupos de movimento existentes.
-- Testes pontuais com `python -B -m unittest scripts.test_violet_broadcast scripts.test_reef_plaque scripts.test_stern_watch scripts.test_check_partner_sheet` passaram em 12 casos. A cobertura dos eventos é por script. Ainda falta reproduzir as escolhas e recarregar o save em jogo.
+- Testes pontuais com `python -B -m unittest scripts.test_violet_broadcast scripts.test_reef_plaque scripts.test_stern_watch scripts.test_check_partner_sheet` passaram em 12 casos. Além das verificações por script, os dois eventos foram exercitados no mGBA conforme abaixo.
 - Galeria com `python -B scripts/gallery_campaign90.py`, usando output/before90 e output/after90 locais. O mGBA gerou oito pares por espécie em Dewford. 48 dos 80 pares diferem, com o quadro inicial preservado para as dez espécies. Reprodução lenta para inspeção, sem representar a taxa de quadros real.
 - GBA iniciado por 900 quadros. Windows e Linux passaram em seis casos cada. Os dois manifestos apontam para a ROM SHA-256 `06beb5520d8255069ff4c4117143aacff5f752e1bb4fa9c28c3407fb1e26b703`. Campanhas e balanceamento continuam no backlog.
+
+### Escolhas no mGBA
+
+Em uma cópia de compilação descartável, execute `python3 -B games/super-fire-red/scripts/test_regional_memories.py /caminho/da/copia`. Este teste instrumenta o jogo. Seis casos passaram em PT-BR, com recusa, aceite e retorno já marcado em cada local. O teste abre a conversa, verifica o controle ao sair, a flag e a presença de três Dive Balls somente no aceite de Violet. O ponto de interação do aluno fica a oeste, em (27,25). A posição ao sul fica na água.
+
+Os estados foram preparados separadamente. Ainda falta verificar a persistência após reiniciar com um save real. Para incluir as seis capturas adicionais na galeria, copie os PNGs de memories-pt para output/mem90 antes de executar o gerador.

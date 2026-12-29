@@ -5,6 +5,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from gallery_campaign77 import picture
+
 OUT = Path(__file__).resolve().parents[1] / "output"
 SPECIES = ("dratini", "dragonair", "ekans", "arbok", "seviper", "dunsparce",
            "onix", "steelix", "rayquaza", "azurill")
@@ -31,13 +33,25 @@ def collect():
     return data
 
 
+def story():
+    if not (OUT / "mem90").is_dir():
+        return ""
+    panels = ["<h2>Encontros em PT-BR</h2><p>Estados preparados no mGBA · A última coluna simula um retorno.</p>"]
+    for title, first in (("Violet · Entrevista", 2), ("Slateport · Museu Oceânico", 5)):
+        panels.append(f"<h3>{title}</h3><section>")
+        for label, case, step in (("Convite", first, 20), ("Aceite", first, 21), ("Retorno", first + 1, 22)):
+            panels.append(picture(label, f"mem90/sea-case{case}-step{step}"))
+        panels.append("</section>")
+    return "".join(panels)
+
+
 PAGE = """<!doctype html><html lang="pt-BR"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>G World · Curvas em Dewford</title>
 <style>
 body{margin:3% auto;max-width:1160px;background:#0c1721;color:#e8f3ff;font:17px system-ui;padding:0 3%}
 p,figcaption{color:#77eacf}section{display:flex;gap:2%}figure{width:49%;margin:0}
-img{width:100%;image-rendering:pixelated;border-radius:8px;margin:10px 0}
+img{width:100%;height:auto;image-rendering:pixelated;border-radius:8px;margin:10px 0}
 button,select{color:inherit;background:#173044;border:1px solid #5984a2;border-radius:8px;
 font:inherit;padding:9px;margin:3px}button:hover,button[aria-pressed=true]{color:#102130;background:#77eacf}
 </style>
@@ -48,7 +62,7 @@ font:inherit;padding:9px;margin:3px}button:hover,button[aria-pressed=true]{color
 <div id="steps"></div><p id="info"></p>
 Use as setas para comparar quadros. A reprodução lenta usa um quadro a cada dois capturados.
 <script>
-const data=DATA_JSON, picker=document.querySelector("select"), images=document.querySelectorAll("img");
+const data=DATA_JSON, picker=document.querySelector("select"), images=document.querySelectorAll("section:first-of-type img");
 const play=document.querySelector("#play"), steps=document.querySelector("#steps");
 let frame=3, timer=null;
 for(const name of Object.keys(data))picker.add(new Option(name,name));
@@ -72,10 +86,10 @@ document.onkeydown=e=>{
  pause();show(frame+(e.key==="ArrowRight"?1:-1));
 };
 show(frame);
-</script></html>"""
+</script>STORY_HTML</html>"""
 
 
 if __name__ == "__main__":
     data = collect()
-    (OUT / "galeria90.html").write_text(PAGE.replace("DATA_JSON", json.dumps(data)), encoding="utf8")
+    (OUT / "galeria90.html").write_text(PAGE.replace("STORY_HTML", story()).replace("DATA_JSON", json.dumps(data)), encoding="utf8")
     print(sum(f["changed"] for frames in data.values() for f in frames), "changed pairs")

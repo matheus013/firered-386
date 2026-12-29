@@ -1,0 +1,71 @@
+"""Probe the optional Violet and Slateport choices in a disposable mGBA build."""
+import argparse
+from pathlib import Path
+from unittest.mock import patch
+
+import test_dewford_journey as driver
+from test_victory_road import run_paths
+
+VIOLET = ('MAP_JOHTO_VIOLET_CITY', 27, 25)
+MUSEUM = ('MAP_HOENN_SLATEPORT_CITY_OCEANIC_MUSEUM_1F', 2, 8)
+
+INPUT = """
+    if (sCoastIndex == sStops[gPilotCase - 1] + 1 && sCoastFrames <= 1050)
+    {
+        bool8 violet = gPilotCase <= 3;
+        bool8 accept = gPilotCase == 2 || gPilotCase == 5;
+        bool8 replay = gPilotCase == 3 || gPilotCase == 6;
+        if (sCoastFrames == 1) gPilotKeys = step->keys;
+        if (sCoastFrames == 25) gPilotKeys = A_BUTTON;
+        if (sCoastFrames == 155)
+        {
+            if (field) gPilotResult[7] = 7;
+            gPilotShot = 23;
+        }
+        if (sCoastFrames == 170 || (!violet && sCoastFrames == 320)) gPilotKeys = A_BUTTON;
+        if (sCoastFrames == 465) gPilotShot = 21;
+        if (!replay && sCoastFrames == 490) gPilotKeys = accept ? A_BUTTON : B_BUTTON;
+        if (sCoastFrames == 620) gPilotShot = 22;
+        if (!field && sCoastFrames >= 640 && sCoastFrames % 15 == 0) gPilotKeys = B_BUTTON;
+        if (sCoastFrames == 1050)
+        {
+            if (!field || FlagGet(violet ? FLAG_UNUSED_0x4AF : FLAG_0x145) != (accept || replay))
+                gPilotResult[7] = 5;
+            if (CheckBagHasItem(ITEM_DIVE_BALL, 3) != (violet && accept))
+                gPilotResult[7] = 6;
+        }
+        return;
+    }
+"""
+
+CONFIG = """
+    gSaveBlock2Ptr->optionsTextSpeed = 2;
+    GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);
+    VarSet(VAR_JOHTO_STORY, 3);
+    VarSet(VAR_0x402D, 3);
+    VarSet(VAR_0x402E, 1);
+    FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
+    VarSet(VAR_HOENN_STORY, 17);
+    if (gPilotCase == 3) FlagSet(FLAG_UNUSED_0x4AF);
+    if (gPilotCase == 6) FlagSet(FLAG_0x145);
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('build', type=Path)
+    build = parser.parse_args().build.resolve()
+    if build == driver.GAME or not (build/'pokefirered.elf').exists() or driver.ACTIVE:
+        parser.error('Provide a disposable compiled build')
+    (build/'memories-pt').mkdir(exist_ok=True)
+    paths = [[start, ('RIGHT' if start == VIOLET else 'UP', *start)] for start in [VIOLET]*3 + [MUSEUM]*3]
+    anchor = '    if (arrived && field && surf == step->surfing)'
+    hook = '#include "item.h"\n#include "event_data.h"\n#include "constants/items.h"\n' + driver.replace_once(driver.HOOK, anchor, INPUT + anchor)
+    setup = '#include "game_settings.h"\n' + driver.SETUP
+    setup = setup.rstrip().removesuffix('}') + CONFIG + '}\n'
+    with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
+        run_paths(build, build/'memories-pt', paths)
+
+
+if __name__ == '__main__':
+    main()
