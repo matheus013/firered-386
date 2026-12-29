@@ -2974,3 +2974,7 @@ A branch chegou a 504 mapas de expansão com o [boletim e a Safari Zone](map-aud
 - [Cobertura da campanha](CAMPAIGN_TEST_RESULTS.md) em três partidas. Repetição de 74.462 quadros aprovada na build anterior e na integrada. Testes de Johto e Hoenn com equipes preparadas, sem repelente, totalizando 29 batalhas. Nenhum bloqueio confirmado nesses trechos. Falta concluir Kanto e seguir com o mesmo save.
 - Vinte espécies de sete famílias de tipo Planta. Cobertura direcional de 99 espécies. A galeria local incluiu 86 capturas e o histórico reuniu 675. Nenhuma das 761 imagens estava totalmente preta.
 - Build com 16.799.996 bytes de ROM usados, EWRAM em 95,24% e IWRAM em 91,02%. A auditoria preservou os IDs de mapa. A suíte regional passou em 58 casos com dois pulados, mais sete no contêiner.
+
+## Etapa 78 — Floresta, acompanhantes e pós-jogo
+
+Build de produção com 249.660 bytes de EWRAM, 29.824 de IWRAM e 16.805.072 de ROM. Boot de 900 quadros aprovado. [Campanha](CAMPAIGN_TEST_RESULTS.md) até a floresta com Continue real e [110 acompanhantes direcionais](FOLLOWER_CORNER.md). O [plano de pós-jogo](POSTGAME_1_0.md) reúne dez análises de design. Nenhum evento novo desse plano entrou na ROM.

@@ -1,0 +1,41 @@
+# Pokémon G World — O último boletim
+
+Proposta de dez agentes de design para a 1.0. Os eventos abaixo ainda não estão implementados. O objetivo é dar ao jogador motivos para viajar, resolver problemas e usar a equipe que criou, mesmo com a Pokédex completa. A campanha das três regiões permanece prioritária.
+
+## A primeira sessão
+
+Ao sair do porto, um marinheiro entrega um recado de Goldenrod. “A boia de Slateport voltou a transmitir. Mas a boia está aqui, desligada.” O jogador abre o último boletim com o atendente de qualquer porto participante. O texto informa a cidade, uma pista e a opção de pedir uma dica direta.
+
+Em Slateport, duas placas mostram horários de saída e um código pintado na doca. O jogador compara o código com o boletim e identifica o barco que precisa de ajuda. Uma resposta errada revela outra pista. A seguir escolhe como ajudar.
+
+- **Investigar com Silver.** Sintonizar a frequência certa comparando três sequências de símbolos. Cada tentativa indica quais posições estão certas. Som opcional e nenhuma prova cronometrada.
+- **Proteger a doca com May.** Ativar uma raid anunciada em um ponto fixo. Vitória ou captura resolve a ocorrência. Uma derrota conserva as pistas e permite trocar de abordagem, respeitando as consequências do Hardcore.
+
+O rádio anuncia o resultado e cita o parceiro escolhido. A outra abordagem continua disponível nas repetições. A primeira resolução libera os boletins de Olivine e Vermilion. Após os três portos, Goldenrod revela a origem do sinal e transmite uma homenagem. O jogador pode ouvir novamente os relatos concluídos.
+
+## Escopo e decisões das dez análises
+
+| Frente | Decisão para a 1.0 | Condição de aceite |
+|---|---|---|
+| 1. História | Três boletins ligados à boia falsa, um por porto. Olivine investiga um farol apagado e Vermilion identifica um cargueiro desviado. | A trama original do resgate permanece intacta. Balsa e recarga preservam a etapa. |
+| 2. Acompanhantes | Protótipo opcional na Devon. O parceiro ocupa a placa anterior enquanto o jogador pisa na próxima. Alavanca de reinício. | Funciona com ícone ou sprite, inclusive após curvas. Cortar da estreia se exigir nova sala ou bloquear saída. |
+| 3. Torneios | Adiar a Copa de Aluguel de três rodadas. Manter a equipe do jogador na estreia. | Antes de incluir, testar restauração integral da equipe, itens e regras de desmaio. |
+| 4. Alphas e raids | Contratos no posto da Rota 121 apontam para um Alpha ou uma raid em local definido. Sem aguardar sorteio selvagem. | Concluir por vitória com cota de captura esgotada. Acesso às raids atuais preservado. |
+| 5. Economia | Primeiro sucesso por porto dá escolha entre consumíveis disponíveis em Celadon. Repetições dão uma unidade comum. Homenagem única como reconhecimento. | Conferir estoque, revenda, mochila cheia e recarga. Não distribuir itens-chave ou alterar Rare Candy. |
+| 6. Modos | Mostrar risco e disponibilidade de captura antes de confirmar. Pistas independentes de espécie e de áudio. | Normal e Hardcore, com e sem Randomizer, três sementes por combinação, duplicatas e cota usada. |
+| 7. Exploração | Pistas visuais, sintonia e histórico do último boletim nos portos. | As duas ordens após Slateport funcionam. Sem relógio real, internet ou áudio obrigatório. |
+| 8. Rivais | May e Silver reagem à escolha no desfecho. Adiar a corrida na Rota 22 até revisar conflitos com o rival. | Conferir as duas escolhas e o diálogo após sair e voltar. |
+| 9. Persistência | Auditar os títulos e reservar estado de missão independente. | Testar cada combinação de títulos e impedir desbloqueio prematuro. |
+| 10. Ritmo | Começar com uma ocorrência completa em Slateport. | Meta de teste com dez pessoas. Pelo menos oito encontram o objetivo em dez minutos sem guia. Ainda sem medição. |
+
+## O que muda ao repetir
+
+Depois do desfecho, o jogador escolhe entre duas ocorrências exibidas no balcão. Alternar porto e pista após a conclusão, sem exigir espera diária. Usar duas variantes escritas por porto. Em Olivine, por exemplo, uma pista aponta ao farol pela ordem dos flashes e outra usa as bandeiras dos barcos. O jogador pode recusar sem punição. A oferta permanece a mesma ao recarregar. Nenhum prêmio é necessário para terminar outra região.
+
+## Ordem de implementação
+
+1. **Títulos.** Kanto já registra FLAG_SYS_GAME_CLEAR. VAR_JOHTO_STORY e VAR_HOENN_STORY são variáveis dos pilotos. Em Hoenn_EverGrandeCity_ChampionsRoom/scripts.inc o retorno da vitória sobre Wallace remove o objeto. Verificar flags de treinadores e os finais reais antes de reservar dois bits explícitos para Johto e Hoenn. Não presumir uma terceira Liga independente. Liberar o epílogo somente com os três finais confirmados. Não alterar as raids liberadas após Kanto.
+2. **Fluxo mínimo.** Criar boletim, pista, escolha e conclusão de Slateport em mapas existentes, com textos em inglês e português. Reaproveitar o atendimento nos portos. Provar em mGBA sem teleporte, inclusive com derrota e troca de abordagem.
+3. **Persistência.** Registrar etapa, variante, portos concluídos e prêmio pendente. Entregar só se houver espaço e marcar o recebimento na mesma interação. Salvar e reiniciar após cada etapa. Verificar que não se perdem pistas ao viajar. Priorizar scripts e tabelas em ROM. A build da etapa 78 usou 95,24% de EWRAM e 91,02% de IWRAM. Comparar o mapa de memória após cada entrega.
+4. **Ampliação.** Só após passar o teste de ritmo, adicionar Olivine, Vermilion, homenagem, contratos e variantes. Deixar as placas da Devon por último. Se faltar tempo, preservar a história e as duas formas de resolução antes de acrescentar atividades opcionais.
+5. **Aceite.** Jogar desde Pallet no mesmo save, concluir os três finais, resolver os boletins sem capturar, repetir uma ocorrência por outra via e carregar novamente. Testes isolados de scripts não substituem esse percurso.

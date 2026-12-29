@@ -6,6 +6,8 @@
 
 A meta da [versão 1.0](docs/MULTIREGION_ROADMAP.md) é reunir Kanto, Johto e Hoenn com as três campanhas completas. Depois da 1.0, cada expansão regional acrescentará uma região por vez. A próxima região ainda está em aberto.
 
+[Plano de pós-jogo da 1.0](docs/POSTGAME_1_0.md) — O último boletim, exploração e contratos opcionais em estudo.
+
 ## Johto e Hoenn em desenvolvimento
 
 [Índice da documentação](docs/INDEX.md) · [Histórico](docs/CHANGELOG.md) · [Testes pendentes](docs/TEST_CHECKLIST.md)
