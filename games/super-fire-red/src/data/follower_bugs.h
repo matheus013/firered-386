@@ -532,3 +532,60 @@ static const struct ObjectEventGraphicsInfo sParasFamily[] = {
     [SPECIES_PARAS - SPECIES_PARAS] = {.paletteTag = TAG_NONE, .images = sParasFollowerImages},
     [SPECIES_PARASECT - SPECIES_PARAS] = {.paletteTag = TAG_NONE, .images = sParasectFollowerImages},
 };
+
+static const u32 sSurskitFollowerTiles[3][32] = {
+    {
+        0x00000000, 0x00000000, 0xf0000000, 0xf0000000, 0xff000000, 0x9f000000, 0x999f0000, 0x5555f000,
+        0x00000000, 0x00000000, 0x0000000f, 0x000000f9, 0x00000ff8, 0x00000f89, 0x00000f88, 0x000f4455,
+        0x55535f00, 0x55aaf4f0, 0x444f0f4e, 0xee4e00ee, 0x00e5e000, 0x000e5e00, 0x0000ee00, 0x00000000,
+        0x00f45355, 0x0f44aa55, 0xe4f0f444, 0xee00e4ee, 0x000e5e00, 0x00e5e000, 0x00ee0000, 0x00000000,
+    },
+    {
+        0x00000000, 0x00000000, 0xf0000000, 0xf0000000, 0xff000000, 0x9f000000, 0x999f0000, 0x5555f000,
+        0x00000000, 0x00000000, 0x0000000f, 0x000000f9, 0x00000ff8, 0x00000f89, 0x00000f88, 0x000f4455,
+        0x55555f00, 0x5555f4f0, 0x444f0f4e, 0xee4e00ee, 0x00e5e000, 0x000e5e00, 0x0000ee00, 0x00000000,
+        0x00f44555, 0x0f444455, 0xe4f0f444, 0xee00e4ee, 0x000e5e00, 0x00e5e000, 0x00ee0000, 0x00000000,
+    },
+    {
+        0x00000000, 0x00000000, 0x00000000, 0xf0000000, 0xff000000, 0x99f00000, 0x999f0000, 0x5555f000,
+        0x00000000, 0x00000000, 0x000000ff, 0x000000f9, 0x000000f8, 0x00000f89, 0x0000f889, 0x000f4455,
+        0x5535f000, 0x55aaf000, 0x444f4f00, 0xeee0e5e0, 0x00000e5e, 0x000000ee, 0x00000000, 0x00000000,
+        0x0ff44455, 0xe44f4445, 0xee0e4f44, 0x0e4e0e4e, 0x0ee00e4e, 0x0000e5e0, 0x0000ee00, 0x00000000,
+    },
+};
+static const struct SpriteFrameImage sSurskitFollowerImages[] = {
+    {(const u8 *)sSurskitFollowerTiles[0], sizeof(sSurskitFollowerTiles[0])},
+    {(const u8 *)sSurskitFollowerTiles[1], sizeof(sSurskitFollowerTiles[1])},
+    {(const u8 *)sSurskitFollowerTiles[2], sizeof(sSurskitFollowerTiles[2])},
+};
+
+static const u32 sMasquerainFollowerTiles[3][32] = {
+    {
+        0x00000000, 0x000000f0, 0xf0000f7f, 0xcf00f73f, 0xcf0f377f, 0xcff6637f, 0xccf6637f, 0xcccf337f,
+        0x00000000, 0x0f000000, 0xf7f0000f, 0xf37f00fc, 0xf773f0f8, 0xf7366ffc, 0xf7366f8c, 0xf733f88c,
+        0xc3cf73f0, 0x6fcfff00, 0x66f8ce00, 0x6fe8ce00, 0x8feee000, 0xec8e0000, 0x0eee0000, 0x00000000,
+        0x0f37f83c, 0x00fff8f6, 0x0ec8f866, 0x0e8eef66, 0x00eeef88, 0x0000ec8e, 0x0000eee0, 0x00000000,
+    },
+    {
+        0x00000000, 0x000000f0, 0xf0000f7f, 0xcf00f73f, 0xcf0f377f, 0xcff6637f, 0xccf6637f, 0xcccf337f,
+        0x00000000, 0x0f000000, 0xf7f0000f, 0xf37f00fc, 0xf773f0f8, 0xf7366ffc, 0xf7366f8c, 0xf733f88c,
+        0xcccf73f0, 0xcccfff00, 0xccf8ce00, 0xcfe8ce00, 0x8feee000, 0xec8e0000, 0x0eee0000, 0x00000000,
+        0x0f37f88c, 0x00fff88c, 0x0ec8f88c, 0x0e8eef88, 0x00eeef88, 0x0000ec8e, 0x0000eee0, 0x00000000,
+    },
+    {
+        0x00000000, 0x00000000, 0x0f000000, 0xfcf00000, 0xfcf0ff00, 0xfccf73f0, 0x8cccf7f0, 0x88cccff0,
+        0x00000000, 0x000ff000, 0x00f73f00, 0x00f377f0, 0x00f6637f, 0x00f6637f, 0x00f3337f, 0x00f7733f,
+        0x88cc3f00, 0x8866ff00, 0x88666f00, 0xf866f000, 0x8fee0000, 0x8e000000, 0xe0000000, 0x00000000,
+        0x000f777f, 0x000effff, 0x00ec88ef, 0x00eeec0e, 0x000000ec, 0x00000ecc, 0x00000eee, 0x00000000,
+    },
+};
+static const struct SpriteFrameImage sMasquerainFollowerImages[] = {
+    {(const u8 *)sMasquerainFollowerTiles[0], sizeof(sMasquerainFollowerTiles[0])},
+    {(const u8 *)sMasquerainFollowerTiles[1], sizeof(sMasquerainFollowerTiles[1])},
+    {(const u8 *)sMasquerainFollowerTiles[2], sizeof(sMasquerainFollowerTiles[2])},
+};
+
+static const struct ObjectEventGraphicsInfo sSurskitFamily[] = {
+    [SPECIES_SURSKIT - SPECIES_SURSKIT] = {.paletteTag = TAG_NONE, .images = sSurskitFollowerImages},
+    [SPECIES_MASQUERAIN - SPECIES_SURSKIT] = {.paletteTag = TAG_NONE, .images = sMasquerainFollowerImages},
+};

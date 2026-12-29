@@ -24,7 +24,36 @@ LeagueBook_End:
 	end
 
 LeagueBook_Final:
-	msgbox LeagueBook_Text_Final, MSGBOX_DEFAULT
+
+	goto_if_eq VAR_REGIONAL_REPORTS, 5, Homecoming_Sea
+	goto_if_eq VAR_REGIONAL_REPORTS, 4, Homecoming_Light
+	goto_if_eq VAR_REGIONAL_REPORTS, 3, Homecoming_Dedicate
+	goto_if_eq VAR_REGIONAL_REPORTS, 2, Homecoming_HallElm
+	goto_if_eq VAR_REGIONAL_REPORTS, 1, Homecoming_HallBirch
+	msgbox Homecoming_Text_Start, MSGBOX_DEFAULT
+	goto LeagueBook_End
+
+Homecoming_HallElm:
+	msgbox Homecoming_Text_NeedElm, MSGBOX_DEFAULT
+	goto LeagueBook_End
+Homecoming_HallBirch:
+	msgbox Homecoming_Text_NeedBirch, MSGBOX_DEFAULT
+	goto LeagueBook_End
+
+Homecoming_Dedicate:
+	msgbox Homecoming_Text_Offer, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Homecoming_AskShip
+	setvar VAR_REGIONAL_REPORTS, 4
+Homecoming_Light:
+	msgbox Homecoming_Text_Light, MSGBOX_DEFAULT
+	goto LeagueBook_End
+
+Homecoming_AskShip:
+	msgbox Homecoming_Text_Ship, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, LeagueBook_End
+	setvar VAR_REGIONAL_REPORTS, 5
+Homecoming_Sea:
+	msgbox Homecoming_Text_Sea, MSGBOX_DEFAULT
 	goto LeagueBook_End
 
 LeagueBook_Harbor:
@@ -49,3 +78,59 @@ LeagueBook_Text_Harbor::
 
 LeagueBook_Text_Missing::
 	.string "Defeat all four ELITE FOUR\nmembers and WALLACE first.$"
+
+Homecoming_NeedElm::
+	msgbox Homecoming_Text_NeedElm, MSGBOX_DEFAULT
+	release
+	end
+Homecoming_NeedBirch::
+	msgbox Homecoming_Text_NeedBirch, MSGBOX_DEFAULT
+	release
+	end
+Homecoming_After::
+	msgbox Homecoming_Text_After, MSGBOX_DEFAULT
+	release
+	end
+Homecoming_Both::
+	msgbox Homecoming_Text_Both, MSGBOX_DEFAULT
+	release
+	end
+
+Homecoming_Text_ElmLog::
+	.string "ELM found this in the radio log.\nA child in OLIVINE wrote it.\pI kept the lamp on until Dad\ncame home. Take this to BIRCH's\laide in LITTLEROOT TOWN.$"
+
+Homecoming_Text_BirchLog::
+	.string "BIRCH saved a sailor's last\ncall from the fog.\pI can see my little girl's\nlamp! Ask ELM's aide in\lNEW BARK TOWN who lit it.$"
+
+Homecoming_Text_ElmMatch::
+	.string "The girl who kept her lamp on\nlived in OLIVINE!\pHer father was on that ship.\nTake both logs to the HOENN\lHALL OF FAME terminal.$"
+
+Homecoming_Text_BirchMatch::
+	.string "The sailor who saw the lamp\nwas her father!\pWe have both halves now.\nTake them to the HOENN\lHALL OF FAME terminal.$"
+
+Homecoming_Text_NeedElm::
+	.string "Find ELM's aide at the lab\nin NEW BARK TOWN.$"
+
+Homecoming_Text_NeedBirch::
+	.string "Find BIRCH's aide at the lab\nin LITTLEROOT TOWN.$"
+
+Homecoming_Text_Both::
+	.string "Visit the terminal in the\nHOENN HALL OF FAME.$"
+
+Homecoming_Text_Start::
+	.string "HOENN CHAMPION: {PLAYER}\pTwo voices answered your call!\nAsk the aides at the labs in\lNEW BARK and LITTLEROOT.$"
+
+Homecoming_Text_Offer::
+	.string "Honor the lighthouse crew?$"
+
+Homecoming_Text_Ship::
+	.string "Honor the sailors instead?$"
+
+Homecoming_Text_Light::
+	.string "{PLAYER} honors the keepers\nwho lit the way home.\pA child waves from OLIVINE.\nHer father is home at last.$"
+
+Homecoming_Text_Sea::
+	.string "{PLAYER} honors the sailors\nwho brought the crew home.\pA child waves from OLIVINE.\nHer father is home at last.$"
+
+Homecoming_Text_After::
+	.string "Father and daughter called\ntogether from OLIVINE!\pYour dedication is in the\nHOENN HALL OF FAME.$"

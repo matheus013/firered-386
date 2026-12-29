@@ -9,6 +9,7 @@ Johto_NewBarkTown_Lab_EventScript_Object0::
 	goto_if_unset FLAG_GOT_JOHTO_AIDE_POTION, Johto_NewBarkTown_Lab_EventScript_Object0_Potion
 	goto_if_lt VAR_JOHTO_STORY, 3, Johto_NewBarkTown_Lab_EventScript_Object0_Busy
 	goto_if_unset FLAG_GOT_JOHTO_AIDE_BALLS, Johto_NewBarkTown_Lab_EventScript_Object0_Balls
+	goto_if_ge VAR_HOENN_STORY, 19, Homecoming_Elm
 	goto_if_ge VAR_HOENN_STORY, 17, LeagueGuide
 Johto_NewBarkTown_Lab_EventScript_Object0_Busy::
 	msgbox Johto_NewBarkTown_Lab_Text_AideAlwaysBusy, MSGBOX_DEFAULT
@@ -595,3 +596,20 @@ Shell_Text_Full::
 
 Shell_Text_Received::
 	.string "You received the EGG!\pELM: Carry it with you. It can\nhear your footsteps!$"
+
+Homecoming_Elm::
+	goto_if_questlog EventScript_ReleaseEnd
+	goto_if_ge VAR_REGIONAL_REPORTS, 4, Homecoming_After
+	goto_if_eq VAR_REGIONAL_REPORTS, 3, Homecoming_Both
+	goto_if_eq VAR_REGIONAL_REPORTS, 1, Homecoming_NeedBirch
+	goto_if_eq VAR_REGIONAL_REPORTS, 2, Homecoming_ElmMatch
+	msgbox Homecoming_Text_ElmLog, MSGBOX_DEFAULT
+	setvar VAR_REGIONAL_REPORTS, 1
+	release
+	end
+
+Homecoming_ElmMatch:
+	msgbox Homecoming_Text_ElmMatch, MSGBOX_DEFAULT
+	setvar VAR_REGIONAL_REPORTS, 3
+	release
+	end

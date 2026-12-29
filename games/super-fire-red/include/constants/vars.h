@@ -265,7 +265,9 @@
 #define CONTRACT_ALPHA_DONE        3
 #define CONTRACT_RAID_DONE         4
 #define VAR_0x40C9                 0x40C9
+#define VAR_REGIONAL_REPORTS       VAR_0x40C9
 #define VAR_0x40CA                 0x40CA
+#define VAR_DEVON_PARTNER_TEST     VAR_0x40CA
 #define VAR_0x40CB                 0x40CB
 #define VAR_0x40CC                 0x40CC
 #define VAR_0x40CD                 0x40CD

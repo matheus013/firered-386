@@ -10,6 +10,10 @@
 #include "pokemon_icon.h"
 #include "script.h"
 #include "constants/map_types.h"
+#include "constants/maps.h"
+#include "event_data.h"
+#include "constants/songs.h"
+#include "sound.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/event_objects.h"
 #include "constants/species.h"
@@ -68,6 +72,8 @@ static const struct ObjectEventGraphicsInfo *BugGraphics(u16 icon)
         return &sSpinarakFamily[icon - SPECIES_SPINARAK];
     if (icon >= SPECIES_WURMPLE && icon <= SPECIES_DUSTOX)
         return &sWurmpleFamily[icon - SPECIES_WURMPLE];
+    if (icon >= SPECIES_SURSKIT && icon <= SPECIES_MASQUERAIN)
+        return &sSurskitFamily[icon - SPECIES_SURSKIT];
     return NULL;
 }
 
@@ -75,7 +81,7 @@ static bool8 IsWingedBug(u16 species)
 {
     return species == SPECIES_BUTTERFREE || species == SPECIES_BEEDRILL || species == SPECIES_VENOMOTH
         || species == SPECIES_BEAUTIFLY || species == SPECIES_DUSTOX
-        || species == SPECIES_LEDYBA || species == SPECIES_LEDIAN;
+        || species == SPECIES_LEDYBA || species == SPECIES_LEDIAN || species == SPECIES_MASQUERAIN;
 }
 
 static const struct ObjectEventGraphicsInfo *GardenGraphics(u16 icon)
@@ -169,6 +175,12 @@ static u8 IdleTick(const struct Sprite *sprite)
     return (sprite->sPose & 31) | ((sprite->sPose >> 6) & 0xE0);
 }
 
+static bool8 IsDevonLab(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_RUSTBORO_CITY_DEVON_CORP_2F)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_RUSTBORO_CITY_DEVON_CORP_2F);
+}
+
 static u16 GetWalkingIcon(bool8 gameplay)
 {
     u16 species;
@@ -182,7 +194,7 @@ static u16 GetWalkingIcon(bool8 gameplay)
         || !gSprites[gPlayerAvatar.spriteId].inUse || gSprites[gPlayerAvatar.spriteId].invisible)
         return SPECIES_NONE;
     type = GetCurrentMapType();
-    if (type != MAP_TYPE_TOWN && type != MAP_TYPE_CITY && type != MAP_TYPE_ROUTE)
+    if (type != MAP_TYPE_TOWN && type != MAP_TYPE_CITY && type != MAP_TYPE_ROUTE && !IsDevonLab())
         return SPECIES_NONE;
     species = GetMonData(&gPlayerParty[0], MON_DATA_SPECIES_OR_EGG);
     if (!species || species >= SPECIES_EGG)
@@ -391,7 +403,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_HUNTAIL] = MOTION_DRIFT,
     [SPECIES_GOREBYSS] = MOTION_DRIFT,
     [SPECIES_KYOGRE] = MOTION_DRIFT,
-    [SPECIES_SURSKIT] = MOTION_DRIFT,
     [SPECIES_DITTO] = MOTION_PULSE,
     [SPECIES_GRIMER] = MOTION_PULSE,
     [SPECIES_MUK] = MOTION_PULSE,
@@ -561,7 +572,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_SWABLU] = FLIGHT_GLIDE,
     [SPECIES_YANMA] = FLIGHT_FLUTTER,
     [SPECIES_NINJASK] = FLIGHT_FLUTTER,
-    [SPECIES_MASQUERAIN] = FLIGHT_FLUTTER,
     [SPECIES_VOLBEAT] = FLIGHT_FLUTTER,
     [SPECIES_ILLUMISE] = FLIGHT_FLUTTER,
 };
@@ -1291,6 +1301,27 @@ static void EaseEaveOffset(struct Sprite *sprite, s16 remaining)
     }
 }
 
+// The three workstations on the bottom row serve as paired switches.
+// Only count a visible follower after the player finishes a full tile step.
+static void CheckDevonPair(const struct Sprite *sprite)
+{
+    static const s8 seats[] = {6, 14, 10};
+    static const s8 partners[] = {5, 15, 11};
+    u16 stage;
+
+    if (sprite->sLeaderY != MAP_OFFSET + 8 || sprite->sTrailY != MAP_OFFSET + 8 || !IsDevonLab())
+        return;
+    stage = VarGet(VAR_DEVON_PARTNER_TEST);
+    if (stage < 1 || stage > ARRAY_COUNT(seats))
+        return;
+    if (sprite->sLeaderX == MAP_OFFSET + seats[stage - 1]
+        && sprite->sTrailX == MAP_OFFSET + partners[stage - 1])
+    {
+        VarSet(VAR_DEVON_PARTNER_TEST, stage + 1);
+        PlaySE(SE_PIN);
+    }
+}
+
 void UpdatePartyFollower(bool8 gameplay)
 {
     u16 icon = GetWalkingIcon(gameplay);
@@ -1358,4 +1389,6 @@ void UpdatePartyFollower(bool8 gameplay)
     sprite->subpriority = leader->subpriority + 1;
     EaseEaveOffset(sprite, remaining);
     DrawFollower(sprite, remaining);
+    if (remaining == 0)
+        CheckDevonPair(sprite);
 }

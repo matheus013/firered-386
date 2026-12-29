@@ -23,12 +23,29 @@ HarborClock_Full:
 	goto HarborClock_Done
 HarborClock_Replay:
 	msgbox HarborClock_Text_Play, MSGBOX_YESNO
-	goto_if_ne VAR_RESULT, YES, HarborClock_Done
+	goto_if_ne VAR_RESULT, YES, RadioDesk_CheckReports
 	msgbox HarborClock_Text_Tribute, MSGBOX_DEFAULT
 HarborClock_Done:
 	release
 	end
+RadioDesk_CheckReports:
+	goto_if_lt VAR_HOENN_STORY, 19, HarborClock_Done
+	goto_if_ge VAR_REGIONAL_REPORTS, 4, HarborClock_Done
+	release
+	goto HarborClock_Guide
 HarborClock_Guide:
+	goto_if_lt VAR_HOENN_STORY, 19, RadioDesk_Default
+	goto_if_eq VAR_REGIONAL_REPORTS, 0, RadioDesk_Labs
+	goto_if_eq VAR_REGIONAL_REPORTS, 1, RadioDesk_Birch
+	goto_if_eq VAR_REGIONAL_REPORTS, 2, RadioDesk_Elm
+	goto_if_eq VAR_REGIONAL_REPORTS, 3, RadioDesk_Hall
+	goto_if_unset FLAG_SYS_GAME_CLEAR, RadioDesk_Default
+	goto_if_lt VAR_0x40FD, 3, RadioDesk_Default
+	goto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, RadioDesk_Default
+	goto_if_lt VAR_SLATEPORT_BULLETIN, 6, RadioDesk_Dock
+	goto_if_lt VAR_OLIVINE_BULLETIN, 4, RadioDesk_Light
+	goto RadioDesk_Port
+RadioDesk_Default:
 	msgbox Johto_GoldenrodCity_RadioTower_1F_Text_Hint, MSGBOX_NPC
 	end
 
@@ -46,3 +63,52 @@ HarborClock_Text_Full::
 
 HarborClock_Text_Play::
 	.string "Play the tribute from\nthe three ports again?$"
+
+RadioDesk_Labs:
+	msgbox RadioDesk_Text_Labs, MSGBOX_NPC
+	end
+
+RadioDesk_Text_Labs::
+	.string "The aides at ELM and BIRCH labs\nhave reports for you.$"
+
+RadioDesk_Birch:
+	msgbox RadioDesk_Text_Birch, MSGBOX_NPC
+	end
+
+RadioDesk_Text_Birch::
+	.string "Visit the aide in the LAB\nin LITTLEROOT TOWN.$"
+
+RadioDesk_Elm:
+	msgbox RadioDesk_Text_Elm, MSGBOX_NPC
+	end
+
+RadioDesk_Text_Elm::
+	.string "Visit the aide in the LAB\nin NEW BARK TOWN.$"
+
+RadioDesk_Hall:
+	msgbox RadioDesk_Text_Hall, MSGBOX_NPC
+	end
+
+RadioDesk_Text_Hall::
+	.string "Take both reports to the\nHOENN HALL OF FAME.$"
+
+RadioDesk_Dock:
+	msgbox RadioDesk_Text_Dock, MSGBOX_NPC
+	end
+
+RadioDesk_Text_Dock::
+	.string "Ask the pilot on the second\nfloor of SLATEPORT SHIPYARD.$"
+
+RadioDesk_Light:
+	msgbox RadioDesk_Text_Light, MSGBOX_NPC
+	end
+
+RadioDesk_Text_Light::
+	.string "Check on AMPHAROS at the\nOLIVINE LIGHTHOUSE.$"
+
+RadioDesk_Port:
+	msgbox RadioDesk_Text_Port, MSGBOX_NPC
+	end
+
+RadioDesk_Text_Port::
+	.string "Read the sign at the harbor\nin VERMILION CITY.$"
