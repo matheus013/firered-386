@@ -2968,3 +2968,9 @@ A branch chegou a 504 mapas de expansão com o [boletim e a Safari Zone](map-aud
 - [Travessia pelo porto de Lilycove](map-audits/region-interiors.md#do-hall-da-fama-a-goldenrod) em 1.449 comandos sem reposicionar o personagem. A preparação inicial incluiu vitórias e pré-requisitos. A etapa do DJ passou a indicar a base correspondente ao progresso do transmissor.
 - Doze espécies com poses direcionais, total de 79. Localização com 10.078 entradas. A auditoria preservou 48 grupos e 761 posições de layout.
 - ROM com 16.790.852 bytes usados, EWRAM em 95,24% e IWRAM em 91,02%. Inicialização de 900 quadros. A suíte regional passou em 58 casos com dois pulados, além de sete no contêiner.
+
+## Partida nova em Pallet e saídas de Vermilion com encontros ativos
+
+- [Cobertura da campanha](CAMPAIGN_TEST_RESULTS.md) em três partidas. Repetição de 74.462 quadros aprovada na build anterior e na integrada. Testes de Johto e Hoenn com equipes preparadas, sem repelente, totalizando 29 batalhas. Nenhum bloqueio confirmado nesses trechos. Falta concluir Kanto e seguir com o mesmo save.
+- Vinte espécies de sete famílias de tipo Planta. Cobertura direcional de 99 espécies. A galeria local incluiu 86 capturas e o histórico reuniu 675. Nenhuma das 761 imagens estava totalmente preta.
+- Build com 16.799.996 bytes de ROM usados, EWRAM em 95,24% e IWRAM em 91,02%. A auditoria preservou os IDs de mapa. A suíte regional passou em 58 casos com dois pulados, mais sete no contêiner.

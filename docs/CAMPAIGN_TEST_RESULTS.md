@@ -1,4 +1,22 @@
-# Campanha e pós-jogo — testes assistidos da v0.3.1-dev
+# Validação da campanha de Pokémon G World
+
+Os três testes são independentes. A passagem da Liga de Kanto às duas expansões no mesmo save ainda não foi validada.
+
+| Percurso | Resultado e limites |
+|---|---|
+| Jogo novo até a encomenda de Oak | Em `test_pallet_parcel.py`, o mGBA executa 74.462 quadros de botões na ROM de produção sem escrever na memória. O roteiro escolhe Squirtle, perde para o rival, volta para casa após derrotas na Rota 1, alcança Viridian, usa o Centro, retira a encomenda e volta ao laboratório. O teste verifica posição final, tamanho da equipe e desbloqueios da Pokédex e do Exp. Share. |
+| Vermilion até a Rota 30 | `test_johto_departure.py` percorre 278 comandos, recebe Chikorita, vence Silver e dez encontros selvagens e aceita o estudo do Sr. Pokémon. |
+| Vermilion até Rustboro | `test_hoenn_arrival.py` percorre 496 comandos, recebe Treecko, salva Birch, vence May e chega à recepção da Devon. Foram seis batalhas de treinador e doze selvagens. |
+
+Os dois testes regionais preparam a vitória na Liga de Kanto e dois Pokémon de nível 100 com atributos elevados. Usam encontros ativos e não marcam previamente os adversários locais como derrotados. Avaliam o avanço dos eventos. A dificuldade com uma equipe comum permanece em aberto.
+
+Para reproduzir o início de Kanto, use Linux com Python 3.10+, GCC, libmgba, libpng e arm-none-eabi-nm. Passe o diretório que contém a ROM e o ELF da mesma build e uma pasta para a captura final. A gravação depende da temporização da ROM. Se falhar, confira a imagem e as mudanças de eventos antes de concluir que existe um bloqueio.
+
+```sh
+python3 games/super-fire-red/scripts/test_pallet_parcel.py /tmp/build /tmp/parcel
+```
+
+## Histórico de testes assistidos da v0.3.1-dev
 
 **A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
 

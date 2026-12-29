@@ -21,13 +21,15 @@ A branch inclui [Alphas, hordas e raids](docs/RAIDS_HORDAS_ALPHA.md), a lenda de
 A [Safari Zone de Hoenn e a transmissão entre as regiões](docs/map-audits/region-interiors.md#safari-zone-de-hoenn-e-boletim-costeiro) agora incluem comedouros, bicicleta nos trilhos, Rock Smash e uma missão de resgate entre Goldenrod, Olivine e Mossdeep.
 O [resgate de Olivine a Mossdeep](docs/map-audits/region-interiors.md#resgate-pela-rota-124) passou em 412 passos contínuos com repelente. A [missão do transmissor](docs/map-audits/region-interiors.md#transmissor-reserva) passou em 2.195 passos contínuos pelos esconderijos Rocket, Magma e Aqua. O [Ovo Misterioso](docs/map-audits/region-interiors.md#ovo-misterioso) foi acompanhado da casa do Sr. Pokémon à eclosão. A [vitória de Hoenn](docs/map-audits/region-interiors.md#registro-e-transmissão-da-vitória) foi registrada no Hall da Fama e anunciada em Goldenrod em 1.449 comandos contínuos no mGBA, com as vitórias anteriores preparadas.
 
+[Testes de campanha](docs/CAMPAIGN_TEST_RESULTS.md) cobrem um jogo novo até a encomenda de Oak e duas partidas separadas de Vermilion até o Sr. Pokémon e a Devon. Ainda falta ligar os percursos no mesmo save.
+
 Os testes usam cópias locais e a versão publicada permanece em separado.
 
 | Área | O que já funciona | Evidência e limites |
 |---|---|---|
 | [Memória e mapas](docs/MULTIREGION_ROADMAP.md#capacidade-para-os-próximos-interiores) | 12.492 bytes de EWRAM estática livres. Os novos interiores de Johto usam o grupo 46. | A Ajuda requer um bloco temporário de 16 KiB no heap. Quatro casos de restauração no mGBA. |
 | [Serviços e interiores](docs/map-audits/region-interiors.md) | Sete ginásios com puzzles e corredor livre em Olivine, Devon e lojas de departamentos | Compras, retornos e saves em locais específicos no mGBA. Elm e Birch indicam a outra região e compartilham pistas de Jirachi e Mew. Ainda faltam eventos de história. |
-| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 79 com sprites direcionais de campo e 307 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
+| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 99 com sprites direcionais de campo e 287 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
 | [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.416 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
 
 | Marco | Estado | Critério de conclusão |

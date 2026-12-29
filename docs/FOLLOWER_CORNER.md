@@ -1,5 +1,11 @@
 # Passos e curvas do acompanhante em terra
 
+## Famílias de tipo Planta
+
+As famílias de Oddish, Bellsprout, Hoppip, Sunkern, Lotad, Seedot e Cacnea somam 20 novas espécies e 60 poses. A cobertura atingiu 99 de 386 espécies (25,6%). Restam 287 com ícones. O perfil é espelhado e os pés ainda não têm quadros independentes.
+
+O teste `test_follower_corner.py --bank garden` verificou 640 amostras em 40 execuções antes e depois. O gerador local `scripts/gallery_campaign77.py` incorpora os PNGs das capturas em HTML para abrir offline. Os arquivos locais de imagem são necessários para gerar a galeria.
+
 ## Famílias das primeiras rotas
 
 Rattata, Raticate, Sentret, Furret, Poochyena, Mightyena, Zigzagoon, Linoone, Sandshrew, Sandslash, Persian e Pidgeotto ganharam poses direcionais. A cobertura chegou a 79 das 386 espécies. Outras 307 usam ícones.
