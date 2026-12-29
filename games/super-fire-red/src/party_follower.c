@@ -46,8 +46,12 @@ static const u8 sFieldGraphics[] = {
     [SPECIES_WIGGLYTUFF] = OBJ_EVENT_GFX_WIGGLYTUFF,
 };
 
+#include "data/follower_starters.h"
+
 static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
 {
+    if (icon < ARRAY_COUNT(sStarterGraphics) && sStarterGraphics[icon].images)
+        return &sStarterGraphics[icon];
     if (icon >= ARRAY_COUNT(sFieldGraphics) || !sFieldGraphics[icon])
         return NULL;
     return GetObjectEventGraphicsInfo(sFieldGraphics[icon]);
@@ -117,7 +121,7 @@ static struct Sprite *NewFollower(u16 icon, s16 x, s16 y)
     slot = AllocSpritePalette(TAG_FOLLOWER);
     if (slot == 0xFF)
         return NULL;
-    if (info)
+    if (info && info->paletteTag != TAG_NONE)
         PatchObjectPalette(info->paletteTag, slot);
     else
         LoadPalette(gMonIconPaletteTable[gMonIconPaletteIndices[icon]].data, OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
@@ -618,7 +622,7 @@ static void DrawIdleTwirl(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
 static bool8 IsFieldPouncer(u16 species)
 {
-    return species == SPECIES_MEOWTH || species == SPECIES_NIDORAN_F
+    return species == SPECIES_BULBASAUR || species == SPECIES_MEOWTH || species == SPECIES_NIDORAN_F
         || species == SPECIES_NIDORAN_M || species == SPECIES_NIDORINO;
 }
 
@@ -674,7 +678,7 @@ static void DrawIdleSpar(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
 static bool8 IsFieldWaddler(u16 species)
 {
-    return species == SPECIES_PSYDUCK || species == SPECIES_SLOWPOKE
+    return species == SPECIES_SQUIRTLE || species == SPECIES_PSYDUCK || species == SPECIES_SLOWPOKE
         || species == SPECIES_SLOWBRO || species == SPECIES_SEEL;
 }
 
@@ -731,7 +735,7 @@ static void DrawIdleGlide(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
 static bool8 IsFieldHopper(u16 species)
 {
-    return species == SPECIES_PIKACHU || species == SPECIES_CHANSEY
+    return species == SPECIES_CHARMANDER || species == SPECIES_PIKACHU || species == SPECIES_CHANSEY
         || species == SPECIES_KANGASKHAN || species == SPECIES_DODUO;
 }
 

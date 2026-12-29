@@ -94,6 +94,7 @@ def bound_probe(x, y, dx, dy):
         '                | (sprite->oam.matrixNum ? 3 : ((sprite->sPose >> 5) & 3));')
 
 
+STARTERS = ['bulbasaur', 'charmander', 'squirtle']
 TWIRL = ['clefairy', 'jigglypuff', 'wigglytuff']
 SPAR = ['machop', 'machoke', 'poliwrath', 'cubone']
 WADDLERS = ["psyduck", "slowpoke", "slowbro", "seel"]
@@ -150,7 +151,7 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     steps = [('RIGHT', 'POS', map_id, x, 7, 0) for x in (3, 4, 5)]
     facing, dx, dy = DIRECTIONS[direction]
     steps.append((facing, 'POS', map_id, 5+dx, 7+dy, 0))
-    species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_CHARMANDER' if icon else 'SPECIES_PIKACHU'
+    species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_CHARMELEON' if icon else 'SPECIES_PIKACHU'
     if bank:
         species = 'SPECIES_' + bank.upper()
     if bird:
@@ -320,6 +321,9 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     for i in range(16):
         if i % 2 == 0:
             assert (out / f'corner-case1-step{i}.png').stat().st_size > 0
+        if bank in STARTERS and baseline:
+            assert samples[i] == [-i, 22 - i - int(9 <= i <= 14), int(0 < i <= 8), 8], (i, samples[i])
+            continue
         if icon:
             rise = int(not baseline and 9 <= i <= 14)
             flip = 0 if baseline and i <= 4 else 8
@@ -327,12 +331,12 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
             continue
         rise = int(4 <= i <= 12) if baseline else int(2 <= i <= 14) + int(6 <= i <= 10)
         turn = 0 if baseline else 4
-        if bank in HOPPERS or (bank is None and not baseline):
+        if bank == "charmander" or bank in HOPPERS or (bank is None and not baseline):
             rise = int(2 <= i <= 14) + int(6 <= i <= 10)
             turn = 4 if baseline else 6
             if not baseline:
                 rise += int(3 <= i <= 9) + int(5 <= i <= 7)
-        elif bank in POUNCERS:
+        elif bank == "bulbasaur" or bank in POUNCERS:
             turn = 4 if baseline else 9
             rise = int(2 <= i <= 14) + int(6 <= i <= 10)
             if not baseline:
@@ -347,7 +351,7 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
             rise = int(2 <= i <= 14) + int(6 <= i <= 10)
             if not baseline:
                 rise = int(10 <= i <= 13 or 2 <= i <= 6) + int(3 <= i <= 5)
-        elif bank in WADDLERS:
+        elif bank == "squirtle" or bank in WADDLERS:
             turn = 4 if baseline else 8
             rise = int(2 <= i <= 14) + int(6 <= i <= 10) if baseline else int(2 <= i <= 6 or 10 <= i <= 14)
         elif bank in GLIDE:
@@ -368,7 +372,7 @@ if __name__ == '__main__':
     parser.add_argument('out', type=Path)
     parser.add_argument('--source', type=Path, default=journey.GAME / 'src/party_follower.c')
     parser.add_argument('--baseline', action='store_true')
-    parser.add_argument('--icon', action='store_true', help='Check the two-frame Charmander icon')
+    parser.add_argument('--icon', action='store_true', help='Check the two-frame Charmeleon icon')
     parser.add_argument('--greeting', action='store_true', help='Turn toward the follower twice')
     parser.add_argument('--idle', action='store_true', help='Check both directional glances at rest')
     parser.add_argument('--hover', action='store_true', help='Check a full Magnemite hover cycle')
@@ -380,7 +384,7 @@ if __name__ == '__main__':
     parser.add_argument('--bound', choices=HOPPERS + GLIDE + BIRDS)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     parser.add_argument('--glance', action='store_true', help='Verify the second 80 frames of --bound')
-    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS + WADDLERS + TWIRL + SPAR, help='Check directional movement into a bend')
+    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS + WADDLERS + TWIRL + SPAR + STARTERS, help='Check directional movement into a bend')
     args = parser.parse_args()
     if args.bank and any((args.bound, args.icon, args.idle, args.greeting, args.bird, args.hover,
                           args.twirl, args.peek, args.spar, args.waddle)):
