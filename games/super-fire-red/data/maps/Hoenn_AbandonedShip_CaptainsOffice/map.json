@@ -1,0 +1,29 @@
+{
+  "id": "MAP_HOENN_ABANDONED_SHIP_CAPTAINS_OFFICE",
+  "name": "Hoenn_AbandonedShip_CaptainsOffice",
+  "layout": "LAYOUT_SSANNE_CAPTAINS_OFFICE",
+  "music": "MUS_VICTORY_ROAD",
+  "region_map_section": "MAPSEC_ABANDONED_SHIP",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_ABANDONED_SHIP_DECK",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

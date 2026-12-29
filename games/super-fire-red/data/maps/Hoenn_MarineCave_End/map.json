@@ -1,0 +1,29 @@
+{
+  "id": "MAP_HOENN_MARINE_CAVE_END",
+  "name": "Hoenn_MarineCave_End",
+  "layout": "LAYOUT_HOENN_MARINE_CAVE_END",
+  "music": "MUS_VICTORY_ROAD",
+  "region_map_section": "MAPSEC_ROUTE_127",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_MARINE_CAVE_ENTRANCE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "floor_number": 0
+}

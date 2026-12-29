@@ -480,6 +480,9 @@ PT = {
     'Johto_GoldenrodCity_DepartmentStore_2F_Text_Welcome': '2F: Itens de batalha\nO que deseja?',
     'Johto_GoldenrodCity_DepartmentStore_3F_Text_Welcome': '3F: Vitaminas\nO que deseja?',
     'Johto_GoldenrodCity_DepartmentStore_4F_Text_Welcome': '4F: Pedras de evolução\nO que deseja?',
+    'Johto_GoldenrodCity_DepartmentStore_6F_Text_Welcome': '6F: Bolas especiais\nO que deseja?',
+    'Silver_Text_Dusk': 'Acampar até anoitecer?',
+    'Silver_Text_Dawn': 'Descansar até amanhecer?',
     'Johto_GoldenrodCity_DepartmentStore_5F_Text_Welcome': '5F: Bebidas\nO que deseja beber?',
     'Hoenn_MauvilleCity_BikeShop_Text_Guide': 'Traga um vale-bicicleta do\nfã-clube de VERMILION.',
     'Hoenn_Route110_SeasideCyclingRoadNorthEntrance_Text_Guide': 'MAUVILLE fica ao norte. A loja\nde bikes fica a nordeste do MART.',
@@ -2219,6 +2222,23 @@ def main():
         if en[label] in rows and rows[en[label]] != pt:
             raise SystemExit(f'Same English text translated two ways: {en[label]!r}')
         rows[en[label]] = pt
+    rows.update({
+        'This is your cabin, {PLAYER}.\nThe CAPTAIN is on 2F.\\pThe main exit is north of the\nhall on this floor.': 'Esta cabine é sua, {PLAYER}.\nO CAPITAO fica no 2F.\\pA saída fica ao norte do\ncorredor neste piso.',
+        "Visit the ROUTE 22 gate?": "Visitar o portao da ROTA 22?",
+        "Return to the JOHTO gate?": "Voltar ao portao de JOHTO?",
+        "Visit VICTORY ROAD in KANTO?": "Ir a VICTORY ROAD de KANTO?",
+        "Win the KANTO LEAGUE and beat\nSILVER to unlock this pass.": "Venca a LIGA de KANTO e derrote\nSILVER para abrir a passagem.",
+        "S.S. AQUA is open for tours.\nLILYCOVE ferry on the beach.": "S.S. AQUA aberto a visitas.\nBarco a LILYCOVE na praia.",
+        "Welcome aboard the S.S. AQUA!\nVisit the deck on the third floor.": "Bem-vindo ao S.S. AQUA!\nVisite o deque no terceiro piso.",
+        "One try per visit. Catch\nBUTTERFREE at Lv. 25?": "Uma vez por visita. Capturar\nBUTTERFREE no Nv. 25?",
+        "One try per visit. Catch\nPINSIR at Lv. 30?": "Uma vez por visita. Capturar\nPINSIR no Nv. 30?",
+        "One try per visit. Catch\nSCYTHER at Lv. 35?": "Uma vez por visita. Capturar\nSCYTHER no Nv. 35?",
+        "NATIONAL PARK Bug Contest!\nPick one of three catchers.\\pUse your own balls. A catch\nearns three NET BALLS!": "Concurso do PARQUE NACIONAL!\nEscolha um dos três jovens.\\pUse suas bolas. Uma captura\nvale três NET BALLS!",
+        "Your round is over. Visit\nagain for another try!": "Fim da rodada. Volte ao parque\npara tentar de novo!",
+        "Nice catch! Here is your prize.": "Boa captura! Aqui está seu prêmio.",
+        "Make space for a new Pokémon.": "Abra espaço para um Pokémon.",
+        "Make room for three NET BALLS.": "Abra espaço para três NET BALLS.",
+    })
     # BufferMonCategory reads these directly from the Pokédex (not map text labels).
     rows.update({'LEAF': 'FOLHA', 'FIRE MOUSE': 'RATO DE FOGO', 'BIG JAW': 'MANDIBULA'})
     out = GAME / 'hack-data/localization/region_pilot_ptbr.json'

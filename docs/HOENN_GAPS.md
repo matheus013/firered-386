@@ -1,5 +1,25 @@
 # Hoenn · destinos e equivalências
 
+## Etapa 98 · acessos confirmados no mGBA
+
+### [#32 · Centros Pokémon, Liga, Mossdeep e New Mauville](https://github.com/matheus013/pokemon-g-world/issues/32)
+
+O [teste dos andares e serviços](../games/super-fire-red/scripts/test_hoenn_service_floors.py) passou em 18/18 percursos de ida e volta.
+
+- As 15 escadas rolantes dos Centros e a de Ever Grande levam a salas individuais com o mesmo layout. Cada saída aponta para a escada do próprio térreo, inclusive em Lavaridge, onde já existe a saída para as fontes. Os atendentes oferecem avaliação de apelidos, reaprendizado e exclusão de golpes.
+- O Game Corner de Mossdeep ganhou uma sala de prêmios no subsolo. A passagem fica atrás do balcão. A funcionária do quiz continua no térreo.
+- A entrada da Rota 110 em (35,24) leva a duas salas da usina de New Mauville. São layouts próprios feitos com o conjunto gráfico da usina local.
+
+O teste verifica as travessias. Ainda falta validar serviços, recompensas e eventos em uma campanha. As seis salas secundárias das tendas mencionadas no inventário ficam fora destes percursos.
+
+### [#31 · Navio abandonado](https://github.com/matheus013/pokemon-g-world/issues/31)
+
+O [teste do navio](../games/super-fire-red/scripts/test_hoenn_wreck.py) passou em 11/11 cenários. A Rota 108 dá acesso ao convés em (29,6). O conjunto de 13 mapas combina recursos locais do S.S. Anne com salas inundadas, duas passagens submersas e um corredor oculto. Os testes incluem as portas nos dois sentidos e uma sequência de Surf, mergulho, travessia submersa, emersão e volta. Não cobrem uma missão de coleta de itens.
+
+Os dois testes usam uma ROM instrumentada em cópia descartável. Cada caso começa perto do ponto que será verificado. Os resultados são locais, sem uma partida contínua ou validação visual do PC. A escada de Ever Grande e o embarque da Rota 108 usam metatiles exclusivos das respectivas posições na versão auditada.
+
+## Inventário histórico da etapa 97
+
 O [inventário geográfico](GEOGRAPHY.md) lista 32 destinos de Emerald sem nome idêntico em Hoenn. Há **um mapa com outro nome, um elevador por script, um final de puzzle integrado, uma atração em outra região e 28 destinos sem equivalente confirmado**. Essa conta mede apenas a primeira ligação ausente. Um único destino pode abrir vários andares.
 
 ## Equivalências verificadas · [#32](https://github.com/matheus013/pokemon-g-world/issues/32)
@@ -11,7 +31,7 @@ O [inventário geográfico](GEOGRAPHY.md) lista 32 destinos de Emerald sem nome 
 | Route110_TrickHouseEnd | [TrickReward](../games/super-fire-red/data/maps/Hoenn_Route110_TrickHousePuzzle1/scripts.inc) entrega PP Max no Puzzle1 e orienta a volta à entrada. | Final integrado ao primeiro labirinto. Não comprova os demais puzzles. |
 | TrainerHill_Entrance | A [entrada](../games/super-fire-red/data/maps/Johto_TrainerHill_Entrance/map.json) volta ao pátio da Rota 40 de Johto e sobe ao 1F. | Não ligar à Rota 111. A volta levaria o jogador a outra região. |
 
-## Os 28 destinos sem par
+## Os 28 destinos sem par na etapa 97
 
 | Grupo | Destinos diretos | Escopo e ligações da referência |
 |---|---:|---|

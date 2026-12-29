@@ -45,7 +45,12 @@ def main():
     paths = []
     for name, x, y in CELLS:
         start = (name, x, y + 1)
-        if name.endswith('_TRAINER_HILL_ROOF'):
+        if name.endswith('_ECRUTEAK_CITY'):
+            lobby = 'MAP_JOHTO_ECRUTEAK_CITY_BATTLE_TOWER_LOBBY'
+            paths.append([start, ('UP', lobby, 6, 9), ('DOWN', *start)])
+        elif name.endswith('_OLIVINE_CITY') and x == 31:
+            paths.append([start, ('UP', 'MAP_JOHTO_OLIVINE_CITY_PORT_INSIDE', 7, 9), ('DOWN', *start)])
+        elif name.endswith('_TRAINER_HILL_ROOF'):
             paths.append([start, ('UP', 'MAP_JOHTO_TRAINER_HILL_ENTRANCE', 17, 9)])
         elif name.endswith('_BATTLE_TENT_LOBBY'):
             paths.append([start, ('UP', name, x, y), ('DOWN', *start)])
@@ -54,7 +59,7 @@ def main():
     anchor = '    if (arrived && field && surf == step->surfing)'
     with patch.object(driver, 'HOOK', driver.replace_once(driver.HOOK, anchor, INPUT + anchor)):
         run_paths(build, out, paths)
-    print('Confirmed', len(paths), 'cells, including the one-way lift and three walkable tent tiles')
+    print('Confirmed', len(paths), 'cells, including the port, the lobby, the one-way lift and three walkable tent tiles')
 
 
 if __name__ == '__main__':

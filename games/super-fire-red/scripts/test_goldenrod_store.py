@@ -77,13 +77,13 @@ def main():
         run_paths(build, out, [trip(1)[0]], True)
         return
     paths, cases, candy = [], [], []
-    for floor in range(1,6):
+    for floor in range(1,7):
         path, stop = trip(floor)
         name = 'Mart' if floor == 1 else f'DepartmentStore_{floor}F'
         script = driver.GAME/f'data/maps/Johto_GoldenrodCity_{name}/scripts.inc'
         stock = re.findall(r'\.2byte (ITEM_\w+)',script.read_text())
         sentinel = stock.pop()
-        assert sentinel == 'ITEM_NONE' and len(stock) == [15,7,6,5,4][floor-1]
+        assert sentinel == 'ITEM_NONE' and len(stock) == [15,7,6,5,4,4][floor-1]
         face = 'LEFT' if floor == 1 else 'UP'
         for item in stock if args.all_items else stock[:1]:
             paths.append(path)

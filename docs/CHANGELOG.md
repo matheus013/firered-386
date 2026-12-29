@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## Etapa 98 · Cem mapas regionais
+
+National Park e concurso, porto e navio de Olivine, Mt. Silver, travessias de Kanto, cavernas, navio abandonado, andares de serviços e mergulhos em Hoenn. [Detalhes e limites](GEOGRAPHY.md).
+
 ## Etapa 97 · Líderes e Ligas regionais
 
 As 16 vitórias em dupla contam como insígnias nos scripts. Juan ocupa o ginásio de Sootopolis e Wallace continua na Liga. O livro de Hoenn exige os oito líderes, o comboio e a Liga. A transmissão final de Goldenrod verifica os oito líderes de Johto. Os computadores do laboratório de Elm indicam pendências sem interromper os relatórios. O guia de Johto liga a recepção ao Planalto Índigo após Kanto, Silver e os oito líderes.

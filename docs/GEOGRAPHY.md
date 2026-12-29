@@ -1,4 +1,20 @@
-# Geografia de Johto e Hoenn · etapa 97
+# Geografia de Johto e Hoenn
+
+## Etapa 98 · Geografia regional
+
+Foram registrados 100 mapas novos, 32 em Johto e 68 em Hoenn. O [catálogo](GEOGRAPHY_GITHUB.md) tem 91 referências atendidas por mapas ou variantes locais. O [teste do catálogo](../scripts/test_geography_catalog.py) confere os destinos e o tamanho dos layouts. A [auditoria de conexões](../scripts/test_region_warp_graph.py) verifica a ida e a volta no grafo. Os dois testes juntos não simulam colisões, bandeiras de história ou toda a campanha.
+
+| Região | Mapas conectados | Saídas com destino válido | Conexões direcionais |
+|---|---:|---:|---:|
+| Johto | 254 | 669 | 94 |
+| Hoenn | 350 | 947 | 156 |
+| Total | 604 | 1.616 | 250 |
+
+Os mapas usam recursos do próprio projeto. O porto aproveita o desenho do S.S. Anne em uma instância independente. Os andares dos Centros compartilham uma planta e preservam retornos separados. O parque integra visita e concurso. Os caminhos de maré coexistem em Shoal Cave. O acampamento troca a luz do cume e a captura do Gyarados altera a margem do lago. A passagem para Victory Road usa o 2F de Kanto. A Câmara Selada compartilha as plantas de Marine Cave, com mapas e saídas independentes.
+
+Veja os testes de [Johto](JOHTO_TRAVERSALS.md), [Hoenn](HOENN_TRAVERSALS.md) e [serviços e navio](HOENN_GAPS.md). A etapa cobre geografia. Relógio, decoração, recompensas, encontros e o teste contínuo das três regiões têm escopos próprios.
+
+## Inventário histórico da etapa 97
 
 A auditoria cobre todos os mapas regionais registrados no G World. A ligação entre mapas foi verificada em ambos os sentidos. Ainda há destinos da geografia original sem mapa equivalente confirmado, mesmo com as rotas numeradas presentes.
 

@@ -114,6 +114,20 @@
       "elevation": 0,
       "dest_map": "MAP_JOHTO_ROUTE36",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_NATIONAL_PARK",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 34,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_NATIONAL_PARK",
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],

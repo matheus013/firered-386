@@ -1,0 +1,29 @@
+{
+  "id": "MAP_HOENN_NEW_MAUVILLE_INSIDE",
+  "name": "Hoenn_NewMauville_Inside",
+  "layout": "LAYOUT_HOENN_NEW_MAUVILLE_INSIDE",
+  "music": "MUS_POKE_MANSION",
+  "region_map_section": "MAPSEC_NEW_MAUVILLE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_INDOOR_2",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 10,
+      "y": 19,
+      "elevation": 3,
+      "dest_map": "MAP_HOENN_NEW_MAUVILLE_ENTRANCE",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

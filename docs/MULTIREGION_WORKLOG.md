@@ -3134,3 +3134,21 @@ O mGBA passou em 28 cenários do registro e da transmissão, com recarga das 16 
 ### Complemento da etapa 97
 
 Cerimônia de Johto aprovada em 13 cenários até o registro. A derrota e nova tentativa contra Falkner passaram duas vezes com reposicionamento instrumentado entre as lutas. A descida direta do terraço da Trainer Hill passou no teste de 16 portas. Galeria ampliada para 42 capturas. A build final GBA passou em 900 quadros, SHA-256 00b36ff6173194edcb1af9934dc2fe47096f52358411ce2dea4297a4f5ebedc6. Seis testes aprovados em cada plataforma nativa com o novo manifesto.
+
+## Etapa 98 · Geografia regional
+
+Foram registrados 100 mapas novos, 32 em Johto e 68 em Hoenn. O [catálogo](GEOGRAPHY_GITHUB.md) tem 91 referências atendidas por mapas ou variantes locais. O [teste do catálogo](../scripts/test_geography_catalog.py) confere os destinos e o tamanho dos layouts. A [auditoria de conexões](../scripts/test_region_warp_graph.py) verifica a ida e a volta no grafo. Os dois testes juntos não simulam colisões, bandeiras de história ou toda a campanha.
+
+| Região | Mapas conectados | Saídas com destino válido | Conexões direcionais |
+|---|---:|---:|---:|
+| Johto | 254 | 669 | 94 |
+| Hoenn | 350 | 947 | 156 |
+| Total | 604 | 1.616 | 250 |
+
+Os mapas usam recursos do próprio projeto. O porto aproveita o desenho do S.S. Anne em uma instância independente. Os andares dos Centros compartilham uma planta e preservam retornos separados. O parque integra visita e concurso. Os caminhos de maré coexistem em Shoal Cave. O acampamento troca a luz do cume e a captura do Gyarados altera a margem do lago. A passagem para Victory Road usa o 2F de Kanto. A Câmara Selada compartilha as plantas de Marine Cave, com mapas e saídas independentes.
+
+Veja os testes de [Johto](JOHTO_TRAVERSALS.md), [Hoenn](HOENN_TRAVERSALS.md) e [serviços e navio](HOENN_GAPS.md). A etapa cobre geografia. Relógio, decoração, recompensas, encontros e o teste contínuo das três regiões têm escopos próprios.
+
+A galeria local output/galeria98.html reúne 26 capturas em 13 pares. O gerador scripts/gallery_campaign98.py usa as capturas locais das duas versões. Os arquivos de saída ficam fora do Git.
+
+Validação final da etapa 98. Os 39 testes Python passaram. A ROM iniciou por 900 quadros no mGBA. Os executáveis nativos passaram em seis cenários cada no Windows e no Linux com vídeo e áudio simulados, incluindo importação e recarga. Os manifestos apontam para o SHA-256 GBA 49e6159403547000d4ac582124522a6b33a2d81f1f640c0269a42a3eb0303a52. A compilação incremental usou uma base local preparada e os testes de travessia foram feitos na versão GBA.

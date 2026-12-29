@@ -262,6 +262,13 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_ROUTE113_GLASS_WORKSHOP",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 66,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_TERRA_CAVE_ENTRANCE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

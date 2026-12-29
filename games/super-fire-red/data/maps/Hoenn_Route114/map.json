@@ -278,6 +278,13 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_ROUTE114_LANETTES_HOUSE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 63,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_METEOR_FALLS_1F_1R",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

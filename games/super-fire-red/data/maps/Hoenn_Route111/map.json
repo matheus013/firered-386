@@ -402,6 +402,13 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_DESERT_RUINS",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 19,
+      "y": 58,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_MIRAGE_TOWER_1F",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

@@ -1,6 +1,8 @@
 # Pokémon G World
 
-## Etapa 97
+## Etapa 98
+
+[Travessias em Johto](JOHTO_TRAVERSALS.md) · [Travessias em Hoenn](HOENN_TRAVERSALS.md)
 
 - [Geografia](GEOGRAPHY.md) · [Mapas no GitHub](GEOGRAPHY_GITHUB.md) · [Lacunas em Johto](JOHTO_GAPS.md) · [Lacunas em Hoenn](HOENN_GAPS.md)
 - [História de Johto](JOHTO_STORY_AUDIT.md) · [História de Hoenn](HOENN_STORY_AUDIT.md)

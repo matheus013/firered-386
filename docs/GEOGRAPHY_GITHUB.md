@@ -4,7 +4,11 @@ A consulta às árvores completas de [HNS_modern](https://github.com/resetes12/H
 
 Para os 91 registros, o índice do GitHub confirma map.json, scripts.inc e borda não vazios. O tamanho de map.bin corresponde à largura × altura × 2 bytes do catálogo de layouts. São 76 caminhos de layout distintos. A presença de scripts não comprova eventos completos. Não houve importação de arte, validação de licença, compilação ou teste de compatibilidade nesta pesquisa.
 
-## Ordem sugerida
+## Resultado da etapa 98
+
+As 91 referências têm destino ou variante na [auditoria](GEOGRAPHY.md). As correspondências de nomes estão em [test_geography_catalog.py](../scripts/test_geography_catalog.py). As cabines usam números por andar em vez da orientação da referência. O mapeamento mede cobertura de salas distintas.
+
+## Ordem sugerida na pesquisa inicial
 
 1. Conferir o layout compartilhado de 15 Centros e do segundo andar da Liga. Cada retorno precisa apontar para o prédio de origem.
 2. Priorizar os dois parques, New Mauville e os 17 mapas da issue 30. Testar as duas saídas de Meteor Falls sem atalhos entre rotas.

@@ -264,7 +264,15 @@
       "flag": "FLAG_HIDE_HOENN_ROUTE115_HEAL_POWDER"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 27,
+      "y": 37,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_METEOR_FALLS_1F_1R",
+      "dest_warp_id": "1"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {

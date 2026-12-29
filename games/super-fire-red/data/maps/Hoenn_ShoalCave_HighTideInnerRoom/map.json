@@ -1,0 +1,29 @@
+{
+  "id": "MAP_HOENN_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM",
+  "name": "Hoenn_ShoalCave_HighTideInnerRoom",
+  "layout": "LAYOUT_HOENN_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM",
+  "music": "MUS_VICTORY_ROAD",
+  "region_map_section": "MAPSEC_SHOAL_CAVE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 17,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_SHOAL_CAVE_HIGH_TIDE_ENTRANCE_ROOM",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "floor_number": 1
+}

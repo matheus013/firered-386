@@ -1,0 +1,35 @@
+{
+  "id": "MAP_HOENN_ABANDONED_SHIP_UNDERWATER2",
+  "name": "Hoenn_AbandonedShip_Underwater2",
+  "layout": "LAYOUT_HOENN_ABANDONED_SHIP_UNDERWATER1",
+  "music": "MUS_VICTORY_ROAD",
+  "region_map_section": "MAPSEC_ABANDONED_SHIP",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERWATER",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_HOENN_ABANDONED_SHIP_HIDDEN_FLOOR_CORRIDORS",
+      "offset": 0,
+      "direction": "emerge"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_ABANDONED_SHIP_UNDERWATER1",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [],
+  "floor_number": 0
+}

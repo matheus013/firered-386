@@ -75,3 +75,74 @@ JohtoLeague_Text_Back::
 
 JohtoLeague_Text_Won::
 	.string "Your eight JOHTO BADGES shine!\p{PLAYER}, your JOHTO team is now\nin the HALL OF FAME!$"
+
+Crossing_West::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Crossing_Locked
+	goto_if_lt VAR_JOHTO_STORY, 3, Crossing_Locked
+	msgbox Crossing_WestText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, JohtoLeague_End
+	warp MAP_ROUTE22_NORTH_ENTRANCE, 5, 7
+	waitstate
+	release
+	end
+
+Crossing_WestText::
+	.string "Visit the ROUTE 22 gate?$"
+
+Crossing_WestBack::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Crossing_Locked
+	goto_if_lt VAR_JOHTO_STORY, 3, Crossing_Locked
+	msgbox Crossing_WestBackText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, JohtoLeague_End
+	warp MAP_JOHTO_RECEPTION_GATE, 9, 9
+	waitstate
+	release
+	end
+
+Crossing_WestBackText::
+	.string "Return to the JOHTO gate?$"
+
+Crossing_East::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Crossing_Locked
+	goto_if_lt VAR_JOHTO_STORY, 3, Crossing_Locked
+	msgbox Crossing_EastText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, JohtoLeague_End
+	warp MAP_VICTORY_ROAD_2F, 4, 9
+	waitstate
+	release
+	end
+
+Crossing_EastText::
+	.string "Visit VICTORY ROAD in KANTO?$"
+
+Crossing_EastBack::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Crossing_Locked
+	goto_if_lt VAR_JOHTO_STORY, 3, Crossing_Locked
+	msgbox Crossing_EastBackText, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, JohtoLeague_End
+	warp MAP_JOHTO_RECEPTION_GATE, 12, 9
+	waitstate
+	release
+	end
+
+Crossing_EastBackText::
+	.string "Return to the JOHTO gate?$"
+
+Crossing_Locked:
+	msgbox Crossing_LockedText, MSGBOX_DEFAULT
+	goto JohtoLeague_End
+
+Crossing_LockedText::
+	.string "Win the KANTO LEAGUE and beat\nSILVER to unlock this pass.$"

@@ -8,6 +8,8 @@ from test_sea_routes import run_cases
 
 START = ('MAP_JOHTO_ROUTE28',1,10)
 OUT, LOWER, MIDDLE, UPPER, TOP = ('MAP_JOHTO_MT_SILVER_'+k for k in ('OUTSIDE','1F','2F','3F','SUMMIT'))
+SIDE = 'MAP_JOHTO_MT_SILVER_MOUNTAIN_SIDE'
+SNOW = 'MAP_JOHTO_MT_SILVER_SNOW'
 DIR = {'U':'UP','D':'DOWN','L':'LEFT','R':'RIGHT'}
 
 
@@ -28,14 +30,22 @@ def plan():
     walk('U4 L2 U4 R3 U6')
     steps.append(('UP','MAP',MIDDLE,25,36,0))
     walk('U21 L10 U4 L4 U4 L5 U5 R19')
+    steps.append(('UP','MAP',SIDE,10,20,0))
+    walk('U5 R5 U8 L5 U5')
     steps.append(('UP','MAP',UPPER,32,15,0))
     walk('U1 L20 U12')
+    steps.append(('UP','MAP',SNOW,10,20,0))
+    walk('U5 L5 U8 R5 U5')
     steps.append(('UP','MAP',TOP,10,21,0))
     walk('U17')
     steps[-1] = ('UP','MAP',TOP,10,4,0)
     walk('D17')
+    steps.append(('DOWN','MAP',SNOW,10,2,0))
+    walk('D5 L5 D8 R5 D5')
     steps.append(('DOWN','MAP',UPPER,12,2,0))
     walk('D12 R20 D1')
+    steps.append(('DOWN','MAP',SIDE,10,2,0))
+    walk('D5 R5 D8 L5 D5')
     steps.append(('DOWN','MAP',MIDDLE,25,2,0))
     walk('L19 D5 R5 D4 R4 D4 R10 D21')
     steps.append(('DOWN','MAP',LOWER,44,32,0))

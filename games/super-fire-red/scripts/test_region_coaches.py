@@ -52,6 +52,8 @@ def main():
         for p in maps:
             area = json.loads(p.read_bytes())['id']
             paths.append([(area,10,8), ('UP',area,10,7), ('LEFT',area,9,7)])
+    lobby = 'MAP_JOHTO_ECRUTEAK_CITY_BATTLE_TOWER_LOBBY'
+    paths.append([(lobby,6,7), ('UP',lobby,6,6), ('DOWN',lobby,6,7)])
     if args.baseline:
         run_paths(build,out,[paths[0],paths[15]],True)
         return

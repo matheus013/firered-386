@@ -1,0 +1,36 @@
+{
+  "id": "MAP_HOENN_NEW_MAUVILLE_ENTRANCE",
+  "name": "Hoenn_NewMauville_Entrance",
+  "layout": "LAYOUT_HOENN_NEW_MAUVILLE_ENTRANCE",
+  "music": "MUS_POKE_MANSION",
+  "region_map_section": "MAPSEC_NEW_MAUVILLE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_INDOOR_2",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_HOENN_ROUTE110",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_HOENN_NEW_MAUVILLE_INSIDE",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

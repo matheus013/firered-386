@@ -124,7 +124,15 @@
       "flag": "FLAG_HIDE_HOENN_ROUTE108_STAR_PIECE"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 29,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_ABANDONED_SHIP_DECK",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": [
     {

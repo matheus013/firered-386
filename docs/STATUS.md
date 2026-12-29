@@ -1,13 +1,13 @@
 # 1. Progresso por área
 
-Etapa 97. [Auditoria dos 504 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). A cobertura dos mapas registrados não inclui os destinos ausentes. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
+Etapa 98. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). Geografia mede cobertura do catálogo da etapa 98 e conexão dos mapas registrados. Os percentuais não certificam equivalência visual ou travessia integral. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
 
 | Área | Progresso | Status |
 |---|---:|:---:|
 | Engine e sistemas fundamentais | 95% | 🟢 |
 | Geografia de Kanto | 100% | 🟢 |
-| Geografia de Johto | 93% | 🟢 |
-| Geografia de Hoenn | 94% | 🟢 |
+| Geografia de Johto | 100%¹ | 🟢 |
+| Geografia de Hoenn | 100%¹ | 🟢 |
 | Conexões entre regiões | 92% | 🟢 |
 | Interiores e edificações | 85% | 🟡 |
 | Cavernas e puzzles | 85% | 🟡 |
@@ -34,6 +34,8 @@ Etapa 97. [Auditoria dos 504 mapas](GEOGRAPHY.md) e das histórias de [Johto](JO
 | Preparação da release 1.0 | 65% | 🟡 |
 
 🟢 90–100% · 🟡 60–89% · 🔴 abaixo de 60% · 🟣 adiado por decisão de projeto.
+
+¹ Há um destino local para cada referência do catálogo, incluindo adaptações. Os testes pontuais dependem de estados preparados.
 
 - Sprites direcionais mede cobertura com o pacote local Merrp, 386/386 espécies. A revisão visual continua.
 - Testes completos mede regiões concluídas desde Pallet no mesmo save sem teleportes, 0/3. O painel anterior estimava 40% para testes em andamento. As campanhas completas ficam para a fase de balanceamento. Por enquanto, executar apenas testes pontuais. O percurso documentado chegou a Cerulean com uma insígnia.

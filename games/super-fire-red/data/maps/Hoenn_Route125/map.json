@@ -22,10 +22,23 @@
       "map": "MAP_HOENN_ROUTE124",
       "offset": 0,
       "direction": "left"
+    },
+    {
+      "direction": "dive",
+      "map": "MAP_HOENN_UNDERWATER_ROUTE125",
+      "offset": 0
     }
   ],
   "object_events": [],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 22,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": [],
   "floor_number": 0
