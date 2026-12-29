@@ -48,6 +48,7 @@ static const u8 sFieldGraphics[] = {
 
 #include "data/follower_starters.h"
 #include "data/follower_families.h"
+#include "data/follower_routes.h"
 
 static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
 {
@@ -67,6 +68,18 @@ static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
         return &sThunder[icon - SPECIES_RAICHU];
     if (icon == SPECIES_CLEFABLE)
         return &sMoon[icon - SPECIES_CLEFABLE];
+    if (icon >= SPECIES_RATTATA && icon <= SPECIES_RATICATE)
+        return &sRouteRats[icon - SPECIES_RATTATA];
+    if (icon == SPECIES_PIDGEOTTO)
+        return &sRouteBird[icon - SPECIES_PIDGEOTTO];
+    if (icon >= SPECIES_SENTRET && icon <= SPECIES_FURRET)
+        return &sRouteScouts[icon - SPECIES_SENTRET];
+    if (icon >= SPECIES_POOCHYENA && icon <= SPECIES_LINOONE)
+        return &sRouteRunners[icon - SPECIES_POOCHYENA];
+    if (icon >= SPECIES_SANDSHREW && icon <= SPECIES_SANDSLASH)
+        return &sRouteShrews[icon - SPECIES_SANDSHREW];
+    if (icon == SPECIES_PERSIAN)
+        return &sRouteCat[icon - SPECIES_PERSIAN];
     if (icon >= ARRAY_COUNT(sFieldGraphics) || !sFieldGraphics[icon])
         return NULL;
     return GetObjectEventGraphicsInfo(sFieldGraphics[icon]);
@@ -232,7 +245,6 @@ enum {
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
-    [SPECIES_RATTATA] = MOTION_SHUFFLE,
     [SPECIES_UNOWN] = MOTION_SCAN,
     [SPECIES_LUGIA] = MOTION_SOAR,
     [SPECIES_HO_OH] = MOTION_SOAR,
@@ -255,7 +267,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_SLAKOTH] = MOTION_SHUFFLE,
     [SPECIES_ANORITH] = MOTION_SHUFFLE,
     [SPECIES_EXEGGCUTE] = MOTION_SHUFFLE,
-    [SPECIES_RATICATE] = MOTION_SHUFFLE,
     [SPECIES_HOPPIP] = MOTION_BREEZE,
     [SPECIES_SKIPLOOM] = MOTION_BREEZE,
     [SPECIES_JUMPLUFF] = MOTION_BREEZE,
@@ -275,7 +286,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_MEWTWO] = MOTION_SCAN,
     [SPECIES_HOOTHOOT] = MOTION_PERCH,
     [SPECIES_NATU] = MOTION_PERCH,
-    [SPECIES_PIDGEOTTO] = MOTION_PERCH,
     [SPECIES_FARFETCHD] = MOTION_PERCH,
     [SPECIES_DODRIO] = MOTION_PERCH,
     [SPECIES_DELIBIRD] = MOTION_PERCH,
@@ -358,7 +368,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_MAREEP] = MOTION_PRANCE,
     [SPECIES_MILTANK] = MOTION_PRANCE,
     [SPECIES_NUMEL] = MOTION_PRANCE,
-    [SPECIES_PERSIAN] = MOTION_PRANCE,
     [SPECIES_ARON] = MOTION_PRANCE,
     [SPECIES_ABRA] = MOTION_FOCUS,
     [SPECIES_KADABRA] = MOTION_FOCUS,
@@ -403,10 +412,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_CLOYSTER] = MOTION_ROCK,
     [SPECIES_PLUSLE] = MOTION_SCURRY,
     [SPECIES_MINUN] = MOTION_SCURRY,
-    [SPECIES_SENTRET] = MOTION_SCURRY,
-    [SPECIES_FURRET] = MOTION_SCURRY,
-    [SPECIES_SANDSHREW] = MOTION_SCURRY,
-    [SPECIES_SANDSLASH] = MOTION_SCURRY,
     [SPECIES_TEDDIURSA] = MOTION_SCURRY,
     [SPECIES_PHANPY] = MOTION_SCURRY,
     [SPECIES_SWINUB] = MOTION_SCURRY,
@@ -502,10 +507,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_ARCANINE] = MOTION_TROT,
     [SPECIES_HOUNDOUR] = MOTION_TROT,
     [SPECIES_HOUNDOOM] = MOTION_TROT,
-    [SPECIES_POOCHYENA] = MOTION_TROT,
-    [SPECIES_MIGHTYENA] = MOTION_TROT,
-    [SPECIES_ZIGZAGOON] = MOTION_TROT,
-    [SPECIES_LINOONE] = MOTION_TROT,
     [SPECIES_ELECTRIKE] = MOTION_TROT,
     [SPECIES_MANECTRIC] = MOTION_TROT,
     [SPECIES_ABSOL] = MOTION_TROT,
@@ -572,7 +573,7 @@ static u8 FlightHeight(u8 motion, u8 tick, s16 dy, u8 greeting)
 // A short pair of hops during a quiet pause, before the existing glances.
 static bool8 IsFieldBird(u16 species)
 {
-    return species == SPECIES_PIDGEY || species == SPECIES_PIDGEOT
+    return species == SPECIES_PIDGEY || species == SPECIES_PIDGEOTTO || species == SPECIES_PIDGEOT
         || species == SPECIES_SPEAROW || species == SPECIES_FEAROW;
 }
 
@@ -633,7 +634,12 @@ static bool8 IsFieldPouncer(u16 species)
         || species == SPECIES_NIDORAN_M || species == SPECIES_NIDORINO
         || species == SPECIES_EEVEE || species == SPECIES_VAPOREON
         || species == SPECIES_JOLTEON || species == SPECIES_FLAREON
-        || species == SPECIES_ESPEON || species == SPECIES_UMBREON;
+        || species == SPECIES_ESPEON || species == SPECIES_UMBREON
+        || species == SPECIES_RATTATA || species == SPECIES_RATICATE
+        || species == SPECIES_SANDSHREW || species == SPECIES_SANDSLASH
+        || species == SPECIES_SENTRET || species == SPECIES_FURRET
+        || species == SPECIES_PERSIAN
+        || (species >= SPECIES_POOCHYENA && species <= SPECIES_LINOONE);
 }
 
 // A curious companion peeks to one side, pauses, then springs back.

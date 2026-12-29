@@ -18,11 +18,13 @@ class Followers(unittest.TestCase):
         assigned = re.findall(r'\[SPECIES_(\w+)\]\s*=\s*(?:MOTION_|FLIGHT_|OBJ_EVENT_GFX_)', source)
         starters = (GAME/'src/data/follower_starters.h').read_text(encoding='utf-8')
         starters += (GAME/'src/data/follower_families.h').read_text(encoding='utf-8')
+        starters += (GAME/'src/data/follower_routes.h').read_text(encoding='utf-8')
         custom = re.findall(r'\[SPECIES_(\w+) - SPECIES_\w+\] = \{.paletteTag = TAG_NONE, .images = s(\w+)FollowerImages', starters)
         ranges = [('BULBASAUR', 'BLASTOISE'), ('CHIKORITA', 'FERALIGATR'), ('TREECKO', 'SWAMPERT')]
         expected = {name for name in roster if any(ids[first] <= ids[name] <= ids[last] for first, last in ranges)}
         expected.update('TOGEPI TOGETIC PICHU RAICHU CLEFFA CLEFABLE IGGLYBUFF EEVEE VAPOREON JOLTEON FLAREON ESPEON UMBREON'.split())
-        self.assertEqual(len(expected), 40)
+        expected.update('RATTATA RATICATE PIDGEOTTO SENTRET FURRET POOCHYENA MIGHTYENA ZIGZAGOON LINOONE SANDSHREW SANDSLASH PERSIAN'.split())
+        self.assertEqual(len(expected), 52)
         self.assertCountEqual([name for name, _ in custom], expected)
         for name, asset in custom:
             self.assertEqual(name, asset.upper())
