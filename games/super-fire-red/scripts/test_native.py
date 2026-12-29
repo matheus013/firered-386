@@ -7,7 +7,7 @@ parser.add_argument('--platform', choices=['windows', 'linux'], default='windows
 parser.add_argument('--save', type=Path, help='Optional existing GBA save to import into an isolated test directory')
 parser.add_argument('--case', help='Run only one named case')
 args = parser.parse_args()
-exe = ROOT / 'games/super-fire-red/output/pc' / args.platform / ('firered-386.exe' if args.platform == 'windows' else 'firered-386')
+exe = ROOT / 'games/super-fire-red/output/pc' / args.platform / ('pokemon-g-world.exe' if args.platform == 'windows' else 'pokemon-g-world')
 base = ROOT / 'games/super-fire-red/output/native-tests' / args.platform
 base.mkdir(parents=True, exist_ok=True)
 base_keys = [(180, 183, 8), (300, 303, 8), (450, 453, 1), (600, 603, 1), (800, 803, 1)]

@@ -138,7 +138,7 @@ for p in asm_files:
 print('Native data:',len(asm_files)-len(errors),'assembled;',len(errors),'errors',flush=True)
 if errors:print('\n\n'.join(errors[:3]));raise SystemExit(1)
 out=ROOT/'games/super-fire-red/output/pc'/args.platform;out.mkdir(parents=True,exist_ok=True)
-exe='firered-386.exe' if windows else 'firered-386'
+exe='pokemon-g-world.exe' if windows else 'pokemon-g-world'
 response=cache/'objects.rsp';response.write_text('\n'.join(str(p) for p in compiled))
 link=[cc,'-m32','-Wl,--gc-sections','-o',str(cache/exe),'@'+str(response)]
 link+=['-L'+str(sdk/'lib'),'-lSDL2','-lxinput9_1_0','-lm'] if windows else ['-no-pie','-L/usr/lib/i386-linux-gnu','-lSDL2','-lm']

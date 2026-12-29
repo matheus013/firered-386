@@ -37,8 +37,8 @@ def command(args):
 
 def package():
     folder = ROOT / 'games/super-fire-red/output/release' / args.version
-    prefix = 'firered-386-' + args.version
-    rom = (ROOT / 'games/super-fire-red/output/firered-386-dev.gba').read_bytes()
+    prefix = 'pokemon-g-world-' + args.version
+    rom = (ROOT / 'games/super-fire-red/output/pokemon-g-world-dev.gba').read_bytes()
     assert rom == (folder / (prefix + '.gba')).read_bytes()
     for line in (folder / 'SHA256SUMS.txt').read_text().splitlines():
         digest, name = line.split(maxsplit=1)
@@ -78,7 +78,7 @@ def ai():
 def boot():
     runner = OUT / 'boot-smoke'
     command(['gcc', '-O2', '-Wall', '-Wextra', 'games/super-fire-red/scripts/smoke.c', '-o', str(runner), '-lmgba', '-lpng'])
-    return command([str(runner), str(ROOT / 'games/super-fire-red/output/firered-386-dev.gba'), str(OUT / 'production-boot.png'), '900'])
+    return command([str(runner), str(ROOT / 'games/super-fire-red/output/pokemon-g-world-dev.gba'), str(OUT / 'production-boot.png'), '900'])
 
 
 def cache_sources():
@@ -91,7 +91,7 @@ def cache_sources():
 
 def clean_rebuild():
     folder = Path((ROOT / 'games/super-fire-red/output/release-check-build-path.txt').read_text().strip())
-    assert (folder / 'pokefirered.gba').read_bytes() == (ROOT / 'games/super-fire-red/output/firered-386-dev.gba').read_bytes()
+    assert (folder / 'pokefirered.gba').read_bytes() == (ROOT / 'games/super-fire-red/output/pokemon-g-world-dev.gba').read_bytes()
     return 'Fresh build from pinned base plus cumulative source patch equals production ROM.'
 
 
@@ -104,7 +104,7 @@ run('fixture_cache_sources_match', cache_sources)
 run('clean_source_rebuild_matches', clean_rebuild)
 run('source_patch_applicable', check_patch)
 run('source_whitespace', lambda: command(['git', '-c', 'core.autocrlf=false', 'diff', '--check', '--', 'games/super-fire-red']))
-report = {'version': args.version, 'rom_sha256': hashlib.sha256((ROOT / 'games/super-fire-red/output/firered-386-dev.gba').read_bytes()).hexdigest(), 'checks': results}
+report = {'version': args.version, 'rom_sha256': hashlib.sha256((ROOT / 'games/super-fire-red/output/pokemon-g-world-dev.gba').read_bytes()).hexdigest(), 'checks': results}
 (OUT / 'release_audit.json').write_text(json.dumps(report, indent=2) + '\n')
 if any(row['status'] == 'failed' for row in results):
     raise SystemExit(1)

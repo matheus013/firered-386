@@ -807,7 +807,7 @@ static const struct WindowTemplate sGameModeWindow =
     .bg = 0, .tilemapLeft = 2, .tilemapTop = 3,
     .width = 26, .height = 16, .paletteNum = 15, .baseBlock = 1
 };
-static const u8 sText_ModeTitle[] = _("GAME MODE");
+static const u8 sText_ModeTitle[] = _("Pokémon G World");
 static const u8 sText_ModePrompt[] = _("A: REVIEW");
 static const u8 sText_ModeNormal[] = _("NORMAL");
 static const u8 sText_ModeHardcore[] = _("HARDCORE NUZLOCKE");

@@ -14,7 +14,7 @@ if not re.fullmatch(r'v\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?', args.version):
 out = root / 'games/super-fire-red/output' / 'release' / args.version
 out.mkdir(parents=True, exist_ok=True)
 baseline = (root / 'games/super-fire-red/output/baseline.gba').read_bytes()
-modified = (root / 'games/super-fire-red/output/firered-386-dev.gba').read_bytes()
+modified = (root / 'games/super-fire-red/output/pokemon-g-world-dev.gba').read_bytes()
 assert hashlib.sha1(baseline).hexdigest() == '41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc'
 assert len(baseline) == len(modified) == 0x1000000
 patch = bytearray(b'PATCH')
@@ -43,7 +43,7 @@ while patch[cursor:cursor + 3] != b'EOF':
     restored[offset:offset + length] = patch[cursor + 5:cursor + 5 + length]
     cursor += 5 + length
 assert bytes(restored) == modified, 'IPS reconstruction failed'
-prefix = 'firered-386-' + args.version
+prefix = 'pokemon-g-world-' + args.version
 (out / f'{prefix}.gba').write_bytes(modified)
 (out / f'{prefix}.ips').write_bytes(patch)
 shutil.copyfile(root / 'games/super-fire-red/patches/current.patch', out / f'{prefix}-source.patch')
@@ -59,9 +59,9 @@ def release_link(match):
     relative = target.relative_to(root).as_posix()
     assert target.exists(), f'Missing documentation target: {relative}'
     if match[1].startswith('!'):
-        url = 'https://raw.githubusercontent.com/matheus013/firered-386/' + args.version + '/' + relative
+        url = 'https://raw.githubusercontent.com/matheus013/pokemon-g-world/' + args.version + '/' + relative
     else:
-        url = 'https://github.com/matheus013/firered-386/blob/' + args.version + '/' + relative
+        url = 'https://github.com/matheus013/pokemon-g-world/blob/' + args.version + '/' + relative
     return match[1] + url + (separator + fragment if separator else '') + match[3]
 
 readme = re.sub(r'(!?\[[^\]]*\]\()([^\s)]+)(\))', release_link, readme)

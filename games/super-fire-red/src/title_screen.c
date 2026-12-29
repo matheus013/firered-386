@@ -339,6 +339,54 @@ static const u32 *const sUnused_Tilemaps[] = {
     sUnused_Tilemap6,
 };
 
+#ifdef FIRERED
+// The subtitle occupies ten 8bpp tiles per row, at column 22 in the
+// 32-tile logo sheet. Keep the original logo, palette and fade sequence.
+static void DrawGWorldSubtitle(void)
+{
+    static const u8 letters[][7] = {
+        {14,17,16,23,17,17,14}, // G
+        {17,17,17,21,21,21,10}, // W
+        {14,17,17,17,17,17,14}, // O
+        {30,17,17,30,20,18,17}, // R
+        {16,16,16,16,16,16,31}, // L
+        {30,17,17,17,17,17,30}, // D
+    };
+    u32 row[10 * 64 / 4];
+    u8 *pixels = (u8 *)row;
+    u32 tileY, x, line;
+
+    for (tileY = 0; tileY < 5; tileY++)
+    {
+        for (line = 0; line < 8; line++)
+        {
+            int y = tileY * 8 + line;
+            for (x = 0; x < 80; x++)
+            {
+                int dx = x < 40 ? x : 79 - x;
+                int dy = y < 20 ? y - 6 : 33 - y;
+                int edge = min(dx, dy);
+                int px = x - 3;
+                u8 color = 0;
+                if (dx + dy < 5)
+                    edge = min(edge, (dx + dy - 5));
+                if (edge >= 0)
+                    color = edge == 0 ? 1 : edge == 1 ? 2 : 23;
+                if (y >= 13 && y < 27 && px >= 0)
+                {
+                    int index = px < 14 ? 0 : 1 + (px - 14) / 12;
+                    int col = (px < 14 ? px : (px - 14) % 12) / 2;
+                    if (index < 6 && col < 5 && (letters[index][(y - 13) / 2] & (16 >> col)))
+                        color = index == 0 ? 2 : 8;
+                }
+                pixels[(x / 8) * 64 + line * 8 + x % 8] = color;
+            }
+        }
+        CpuCopy16(row, (u8 *)BG_CHAR_ADDR(0) + (tileY * 32 + 22) * 64, sizeof(row));
+    }
+}
+#endif
+
 void CB2_InitTitleScreen(void)
 {
     switch (gMain.state)
@@ -381,6 +429,9 @@ void CB2_InitTitleScreen(void)
     case 2:
         if (!FreeTempTileDataBuffersIfPossible())
         {
+#ifdef FIRERED
+            DrawGWorldSubtitle();
+#endif
             BlendPalettes(PALETTES_BG, 16, RGB_BLACK);
             CreateTask(Task_TitleScreenMain, 4);
             sTitleScreenTimerTaskId = CreateTask(Task_TitleScreenTimer, 2);
