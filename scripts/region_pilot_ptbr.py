@@ -13,6 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Shell_Text_Start': 'Um OVO esquentou à noite!\nLevar as notas ao PROF. ELM?',
+    'Shell_Text_Notes': 'A casca tem triângulos azuis e vermelhos. Lembre disso!\\pVou mandar o OVO ao laboratório de NEW BARK.',
+    'Shell_Text_Study': 'ELM: É o relatório sobre o\nOVO da ROTA 30?',
+    'Shell_Text_Birch': 'A casca esquenta quando falo! BIRCH estuda essas marcas.\\pVença MAY em HOENN e vá ao laboratório de LITTLEROOT.',
+    'Shell_Text_Offer': 'BIRCH descobriu! Quer cuidar\ndeste OVO?',
+    'Shell_Text_Full': 'Libere uma vaga na equipe e volte para buscar o OVO.',
+    'Shell_Text_Received': 'Você recebeu o OVO!\\pELM: Leve-o com você. Ele ouve seus passos!',
+    'Shell_Text_Identify': 'BIRCH: O OVO tinha triângulos\nvermelhos e azuis?',
+    'Shell_Text_Return': 'A casca guarda felicidade! Vou ligar para ELM agora.\\pVá ao laboratório de NEW BARK com uma vaga na equipe.',
+    'Shell_Text_Retry': 'Releia as notas da ROTA 30. Procure formas vermelhas e azuis.',
     'Backup_Text_Echo': 'A EQUIPE ROCKET deixou um transmissor reserva!\\pUm sinal de HOENN em 91.3 MHz voltou a agitar o lago!\\pAjuste o receptor no 4F da base MAGMA nessa frequência.',
     'Backup_Text_Dock': 'O sinal vem do cais no B2F da base AQUA!',
     'Backup_Text_Safe': 'O sinal parou! O lago voltou a ficar calmo.',

@@ -32,6 +32,8 @@ Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object1::
 	end
 
 Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object1_Later::
+	goto_if_eq VAR_0x40FE, 2, Shell_Identify
+Shell_BirchHints:
 	goto_if_eq VAR_HOENN_STORY, 4, BirchDevon
 	goto_if_eq VAR_HOENN_STORY, 5, BirchStern
 	goto_if_eq VAR_HOENN_STORY, 7, BirchAqua
@@ -418,3 +420,24 @@ JointEnd::
 
 JointEnd_Text_Hint::
 	.string "JOHTO and HOENN have filed\nour joint report on MEW.\pYour name is on it, too!$"
+
+Shell_Identify::
+	msgbox Shell_Text_Identify, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Shell_Retry
+	setvar VAR_0x40FE, 3
+	msgbox Shell_Text_Return, MSGBOX_DEFAULT
+	release
+	end
+
+Shell_Retry:
+	msgbox Shell_Text_Retry, MSGBOX_DEFAULT
+	goto Shell_BirchHints
+
+Shell_Text_Identify::
+	.string "BIRCH: Did the EGG have red\nand blue triangles?$"
+
+Shell_Text_Return::
+	.string "That shell stores happiness!\nI will call ELM right away.\pMeet him at the lab in\nNEW BARK with a free slot.$"
+
+Shell_Text_Retry::
+	.string "Check the notes from ROUTE 30.\nLook for red and blue shapes.$"

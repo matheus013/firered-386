@@ -47,6 +47,9 @@ Johto_NewBarkTown_Lab_EventScript_Object1_Choose::
 
 Johto_NewBarkTown_Lab_EventScript_Object1_Research::
 	goto_if_lt VAR_JOHTO_STORY, 3, Elm_DefaultResearch
+	goto_if_eq VAR_0x40FE, 1, Shell_Research
+	goto_if_eq VAR_0x40FE, 3, Shell_Offer
+Shell_ElmHints:
 	goto_if_eq VAR_0x402D, 0, ElmRelay
 	goto_if_eq VAR_0x402D, 1, ElmTech
 	goto_if_eq VAR_0x402D, 2, ElmRadio
@@ -547,3 +550,47 @@ ElmNotes::
 
 ElmNotes_Text_Hint::
 	.string "BIRCH needs your field notes.\nMeet him in LITTLEROOT TOWN.$"
+
+Shell_Research::
+	msgbox Shell_Text_Study, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Shell_ElmHints
+	setvar VAR_0x40FE, 2
+	msgbox Shell_Text_Birch, MSGBOX_DEFAULT
+	release
+	end
+
+Shell_Offer::
+	msgbox Shell_Text_Offer, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Shell_ElmHints
+	getpartysize
+	goto_if_ge VAR_RESULT, PARTY_SIZE, Shell_Full
+	giveegg SPECIES_TOGEPI
+	goto_if_eq VAR_RESULT, 2, Shell_Full
+	setvar VAR_0x40FE, 4
+	playfanfare MUS_LEVEL_UP
+	message Shell_Text_Received
+	waitmessage
+	waitfanfare
+	waitbuttonpress
+	release
+	end
+
+Shell_Full:
+	msgbox Shell_Text_Full, MSGBOX_DEFAULT
+	release
+	end
+
+Shell_Text_Study::
+	.string "ELM: Is that the report on\nthe EGG from ROUTE 30?$"
+
+Shell_Text_Birch::
+	.string "The shell warms up when I talk!\nBIRCH studies these markings.\pHelp his child in HOENN, then\nvisit his lab in LITTLEROOT.$"
+
+Shell_Text_Offer::
+	.string "BIRCH solved it! Will you take\ncare of this EGG?$"
+
+Shell_Text_Full::
+	.string "Please make room in your party\nand come back for the EGG.$"
+
+Shell_Text_Received::
+	.string "You received the EGG!\pELM: Carry it with you. It can\nhear your footsteps!$"

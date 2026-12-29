@@ -4,6 +4,16 @@ Johto_Route30_MrPokemonsHouse_MapScripts::
 Johto_Route30_MrPokemonsHouse_Host::
 	lock
 	faceplayer
+	goto_if_lt VAR_JOHTO_STORY, 3, Shell_Friendship
+	goto_if_ne VAR_0x40FE, 0, Shell_Friendship
+	msgbox Shell_Text_Start, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Shell_Friendship
+	setvar VAR_0x40FE, 1
+	msgbox Shell_Text_Notes, MSGBOX_DEFAULT
+	release
+	end
+
+Shell_Friendship:
 	specialvar VAR_RESULT, GetLeadMonFriendship
 	goto_if_eq VAR_RESULT, 6, Johto_Route30_MrPokemonsHouse_Best
 	goto_if_ge VAR_RESULT, 5, Johto_Route30_MrPokemonsHouse_Close
@@ -45,3 +55,11 @@ Johto_Route30_MrPokemonsHouse_Text_Best::
 
 Johto_Route30_MrPokemonsHouse_Text_Notes::
 	.string "Mr. Pokémon's journal\nShared walks build friendship.$"
+
+@ The field notes travel with the player. The egg stays here until ELM can receive it.
+
+Shell_Text_Start::
+	.string "An EGG turned warm overnight!\nTake my notes to PROF. ELM?$"
+
+Shell_Text_Notes::
+	.string "Red and blue triangles cover\nthe shell. Remember that!\pI will send the EGG to the lab\nin NEW BARK TOWN.$"
