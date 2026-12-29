@@ -13,6 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Bulletin_Text_Retry': 'O sinal continua. Tente de\nnovo ou siga as pistas.',
+    'Bulletin_Text_Clear': 'MAY abriu caminho! Fale com\no piloto no 2F do estaleiro.',
+    'Bulletin_Text_Guard': 'MAY viu um SHARPEDO Nv. 80!\nO navio não pode atracar.\\pBasta vencer. Quer lutar?',
+    'VermilionCity_Text_VermilionHarbor': 'PORTO DE VERMILION',
     'HarborClock_Text_Log': 'PORTO DE VERMILION\nUm navio saiu da rota!\\pVERMELHO saiu às 6. AZUL, às 8.\\pPergunte ao senhor ao norte\ndo porto sobre a chamada.',
     'HarborClock_Text_Witness': 'Ouvi a chamada às 11.\nJá navegavam há três horas!\\pUse o rádio na placa do\nPORTO DE VERMILION.',
     'HarborClock_Text_Ask': 'VERMELHO saiu às 6. AZUL, às 8.\nSocorrer o VERMELHO?',
@@ -24,6 +28,15 @@ PT = {
     'HarborClock_Text_Award': 'As três tripulações mandaram\num PP Máx. para você!',
     'HarborClock_Text_Full': 'Abra espaço para um PP Máx.\ne volte para pegar o prêmio.',
     'HarborClock_Text_Play': 'Ouvir de novo a homenagem\ndos três portos?',
+    'Route121Contract_Text_Alpha': 'Aceita um contrato ALPHA?\nDiga NÃO para ver a RAID.',
+    'Route121Contract_Text_Raid': 'Prefere um contrato de RAID\nde três estrelas?',
+    'Route121Contract_Text_Start': 'Busque na grama da ROTA 121.\nVença ou capture o alvo.\\pDepois, volte até mim!\nValem as regras de captura.',
+    'Route121Contract_Text_StopAlpha': 'Cancelar o contrato ALPHA\nda ROTA 121?',
+    'Route121Contract_Text_StopRaid': 'Cancelar o contrato de RAID\nda ROTA 121?',
+    'Route121Contract_Text_Stop': 'Contrato cancelado. Volte\nquando quiser outro!',
+    'Route121Contract_Text_AlphaReward': 'Contrato ALPHA concluído!\nVocê ganhou uma Super Poção.',
+    'Route121Contract_Text_RaidReward': 'Contrato de RAID concluído!\nVocê ganhou uma Hiper Poção.',
+    'Route121Contract_Text_Full': 'Libere espaço na BOLSA e\nvolte pelo prêmio.',
     'LightEcho_Text_Offer': 'Um navio sumiu na neblina!\nAjude AMPHAROS a guiá-lo?',
     'LightEcho_Text_Listen': 'Peça ao vigia do 2F o sinal\nenviado pelo navio.',
     'LightEcho_Text_Upstairs': 'Ajude o faroleiro no 3F\na responder ao navio.',
@@ -35,7 +48,7 @@ PT = {
     'LightEcho_Text_Retry': 'Sem resposta. Confira o\nsinal no 2F e inverta a ordem.',
     'LightEcho_Text_Full': 'Navio a salvo! Abra espaço\npara duas Curas Totais e volte.',
     'Bulletin_Text_Intro': 'A boia está aqui, desligada.\nQuem envia o sinal dela?\\pAjude SILVER a achar a origem?',
-    'Bulletin_Text_Search': 'Leia as placas do MERCADO\ne do MUSEU OCEÂNICO.\\pVolte com as duas pistas.',
+    'Bulletin_Text_Search': 'Leia as placas do MERCADO\ne do MUSEU OCEÂNICO.\\pVolte com as duas pistas ou\najude o marinheiro na praia.',
     'Bulletin_Text_Market': 'MERCADO DE SLATEPORT\nCódigo de carga: 91.\\pLeia a placa do MUSEU para\nachar o último dígito.',
     'Bulletin_Text_Museum': 'MUSEU OCEÂNICO\nCanal de carga termina em 7.\\pA placa do MERCADO tem os\ndois primeiros dígitos.',
     'Bulletin_Text_FindMuseum': 'Leia a placa na entrada\ndo MUSEU OCEÂNICO.',
@@ -2031,7 +2044,7 @@ def english(game=GAME):
     for path in paths:
         text = path.read_text(encoding='utf-8')
         for label, body in re.findall(r'^(\w+_Text_\w+|\w+Museum_\dF_\w+_Text)::\n((?:[ \t]*\.string "[^"]*"\n?)+)', text, re.M):
-            if path.parent.name == 'VermilionCity' and not label.startswith(('VermilionCity_Text_RegionSailor', 'HarborClock_Text_')):
+            if path.parent.name == 'VermilionCity' and not label.startswith(('VermilionCity_Text_RegionSailor', 'HarborClock_Text_', 'VermilionCity_Text_VermilionHarbor')):
                 continue
             en = ''.join(re.findall(r'\.string "([^"]*)"', body)).replace('\\n', '\n')
             out[label] = en[:-1] if en.endswith('$') else en

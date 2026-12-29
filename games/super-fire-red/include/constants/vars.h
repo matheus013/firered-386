@@ -258,6 +258,12 @@
 #define VAR_0x40C6                 0x40C6
 #define VAR_0x40C7                 0x40C7
 #define VAR_0x40C8                 0x40C8
+#define VAR_ROUTE121_CONTRACT      VAR_0x40C8
+#define CONTRACT_IDLE              0
+#define CONTRACT_ALPHA             1
+#define CONTRACT_RAID              2
+#define CONTRACT_ALPHA_DONE        3
+#define CONTRACT_RAID_DONE         4
 #define VAR_0x40C9                 0x40C9
 #define VAR_0x40CA                 0x40CA
 #define VAR_0x40CB                 0x40CB

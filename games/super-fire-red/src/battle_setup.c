@@ -249,11 +249,32 @@ void StartWildBattle(void)
         DoStandardWildBattle();
 }
 
+static u16 Route121Contract(void)
+{
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_HOENN_ROUTE121)
+        || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_HOENN_ROUTE121)
+        || !FlagGet(FLAG_SYS_GAME_CLEAR))
+        return CONTRACT_IDLE;
+    return VarGet(VAR_ROUTE121_CONTRACT);
+}
+
+static void PrepareLandEncounter(void)
+{
+    u16 contract = Route121Contract();
+    // Reuse the existing eligibility checks. Roll 0 is reserved for legendary raids.
+    if (contract == CONTRACT_ALPHA)
+        AlphaPrepareEncounter(12);
+    else if (contract == CONTRACT_RAID)
+        AlphaPrepareEncounter(1);
+    else
+        AlphaPrepareEncounter(Random() & 511);
+}
+
 void StartLandWildBattle(void)
 {
     if (!GetSafariZoneFlag()
         && !CheckSilphScopeInPokemonTower(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
-        AlphaPrepareEncounter(Random() & 511);
+        PrepareLandEncounter();
     if (gAlphaEncounter >= ALPHA_RAID)
     {
         gSpecialVar_0x8004 = gAlphaEncounter == ALPHA_LEGENDARY_RAID ? 4 : gAlphaStars;
@@ -448,6 +469,14 @@ static void StartPokedudeBattle(void)
 
 static void CB2_EndWildBattle(void)
 {
+    if (gBattleOutcome == B_OUTCOME_WON || gBattleOutcome == B_OUTCOME_CAUGHT)
+    {
+        u16 contract = Route121Contract();
+        if (contract == CONTRACT_ALPHA && gAlphaEncounter == ALPHA_SOLO)
+            VarSet(VAR_ROUTE121_CONTRACT, CONTRACT_ALPHA_DONE);
+        else if (contract == CONTRACT_RAID && gAlphaEncounter == ALPHA_RAID)
+            VarSet(VAR_ROUTE121_CONTRACT, CONTRACT_RAID_DONE);
+    }
     gAlphaEncounter = ALPHA_NONE;
     gAlphaStars = 0;
     CpuFill16(0, (void *)BG_PLTT, BG_PLTT_SIZE);

@@ -3,8 +3,82 @@ Hoenn_Route121_MapScripts::
 	.byte 0
 
 Hoenn_Route121_EventScript_Object0::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Route121Contract_Pyre
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_eq VAR_ROUTE121_CONTRACT, CONTRACT_ALPHA_DONE, Route121Contract_AlphaReward
+	goto_if_eq VAR_ROUTE121_CONTRACT, CONTRACT_RAID_DONE, Route121Contract_RaidReward
+	goto_if_eq VAR_ROUTE121_CONTRACT, CONTRACT_ALPHA, Route121Contract_ActiveAlpha
+	goto_if_eq VAR_ROUTE121_CONTRACT, CONTRACT_RAID, Route121Contract_ActiveRaid
+	msgbox Route121Contract_Text_Alpha, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Route121Contract_OfferRaid
+	setvar VAR_ROUTE121_CONTRACT, CONTRACT_ALPHA
+	goto Route121Contract_Start
+Route121Contract_OfferRaid:
+	msgbox Route121Contract_Text_Raid, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Route121Contract_End
+	setvar VAR_ROUTE121_CONTRACT, CONTRACT_RAID
+Route121Contract_Start:
+	msgbox Route121Contract_Text_Start, MSGBOX_DEFAULT
+	goto Route121Contract_End
+Route121Contract_ActiveAlpha:
+	msgbox Route121Contract_Text_StopAlpha, MSGBOX_YESNO
+	goto Route121Contract_Cancel
+Route121Contract_ActiveRaid:
+	msgbox Route121Contract_Text_StopRaid, MSGBOX_YESNO
+Route121Contract_Cancel:
+	goto_if_ne VAR_RESULT, YES, Route121Contract_End
+	setvar VAR_ROUTE121_CONTRACT, CONTRACT_IDLE
+	msgbox Route121Contract_Text_Stop, MSGBOX_DEFAULT
+	goto Route121Contract_End
+Route121Contract_AlphaReward:
+	additem ITEM_SUPER_POTION
+	goto_if_eq VAR_RESULT, FALSE, Route121Contract_Full
+	setvar VAR_ROUTE121_CONTRACT, CONTRACT_IDLE
+	msgbox Route121Contract_Text_AlphaReward, MSGBOX_DEFAULT
+	goto Route121Contract_End
+Route121Contract_RaidReward:
+	additem ITEM_HYPER_POTION
+	goto_if_eq VAR_RESULT, FALSE, Route121Contract_Full
+	setvar VAR_ROUTE121_CONTRACT, CONTRACT_IDLE
+	msgbox Route121Contract_Text_RaidReward, MSGBOX_DEFAULT
+	goto Route121Contract_End
+Route121Contract_Full:
+	msgbox Route121Contract_Text_Full, MSGBOX_DEFAULT
+Route121Contract_End:
+	release
+	end
+Route121Contract_Pyre:
 	msgbox Hoenn_Route121_Text_AheadLoomsMtPyre, MSGBOX_NPC
 	end
+
+Route121Contract_Text_Alpha::
+	.string "Take an ALPHA contract?\nSay NO to see the RAID.$"
+
+Route121Contract_Text_Raid::
+	.string "Take a three-star RAID\ncontract instead?$"
+
+Route121Contract_Text_Start::
+	.string "Search the grass on ROUTE 121.\nDefeat or catch the target.\pThen come back to me!\nCapture rules still apply.$"
+
+Route121Contract_Text_StopAlpha::
+	.string "Cancel the ALPHA contract\non ROUTE 121?$"
+
+Route121Contract_Text_StopRaid::
+	.string "Cancel the RAID contract\non ROUTE 121?$"
+
+Route121Contract_Text_Stop::
+	.string "Contract canceled. Come back\nfor another anytime!$"
+
+Route121Contract_Text_AlphaReward::
+	.string "ALPHA contract complete!\nYou got a SUPER POTION.$"
+
+Route121Contract_Text_RaidReward::
+	.string "RAID contract complete!\nYou got a HYPER POTION.$"
+
+Route121Contract_Text_Full::
+	.string "Make room in your BAG and\ncome back for your reward.$"
 
 Hoenn_Route121_EventScript_Object9::
 	trainerbattle_double TRAINER_HOENN_KATE_AND_JOY, Hoenn_Route121_Text_KateIntro, Hoenn_Route121_Text_KateDefeat, Hoenn_Route121_Text_KateNotEnoughMons

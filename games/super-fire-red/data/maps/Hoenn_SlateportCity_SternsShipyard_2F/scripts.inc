@@ -243,7 +243,7 @@ Bulletin_Text_Intro::
 	.string "Our buoy is here, unplugged.\nWho is sending its signal?\pHelp SILVER track the source?$"
 
 Bulletin_Text_Search::
-	.string "Read the signs at the MARKET\nand the OCEANIC MUSEUM.\pBring both clues back to me.$"
+	.string "Read the signs at the MARKET\nand the OCEANIC MUSEUM.\pBring both clues or help the\nsailor on the beach.$"
 
 Bulletin_Text_Market::
 	.string "SLATEPORT MARKET\nCargo radio code: 91.\pRead the MUSEUM sign for\nthe last digit.$"

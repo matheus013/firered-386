@@ -81,3 +81,11 @@ A [engine de referência no GitHub](https://github.com/rh-hideout/pokeemerald-ex
 2. Prototipar a raid em uma área de Kanto. Testar vitória, fuga, derrota, última bola, PC cheio, troca, sono, veneno, recoil, captura e recarga. Comparar atributos antes e depois da captura. Garantir que o chefe não desapareça antes da fase de captura.
 3. Implementar a horda em ondas. Adaptar `src/nuzlocke.c`, que hoje lê `gEnemyParty[0]` e calcula a autorização no início de cada batalha. Verificar a cota após cada onda, inclusive com duplicata, shiny, fuga e perda do segundo aliado. Testar Normal e Hardcore com Randomizer ligado e desligado.
 4. Expandir para Johto e Hoenn somente após validar acesso a pé e retorno em cada ponto no mGBA. Registrar capturas antes e depois em 240×160, incluindo PT-BR, inglês, duplas e Alpha shiny. Medir memória, tempo de quadro e compatibilidade com saves anteriores.
+
+## Contratos da Rota 121 — etapa 82
+
+Depois da Liga de Kanto, fale com o morador em (29,14) na Rota 121 de Hoenn. Aceite o Alpha ou responda não para ver a oferta de raid comum de três estrelas. O próximo encontro terrestre elegível nessa rota recebe a modalidade escolhida. Repel e as regras de captura continuam valendo. O contrato não força uma raid lendária.
+
+Volte após vencer ou capturar para receber uma Super Poção pelo Alpha ou uma Hiper Poção pela raid. A entrega bem-sucedida libera outro contrato. Se faltar espaço, o prêmio continua pendente. Fale novamente com o morador durante a busca para cancelar. O estado usa VAR_ROUTE121_CONTRACT em 0x40C8.
+
+No mGBA, test_route121_contracts.py passou em dez cenários por idioma, incluindo recarga e repetição. test_route121_combat.py preparou o alvo e uma equipe de teste, acionou StartLandWildBattle e confirmou que derrotar o Alpha e o chefe da raid conclui o contrato mesmo sem cota de captura no Hardcore. Faltam testes específicos da captura e de mochila cheia no percurso completo.

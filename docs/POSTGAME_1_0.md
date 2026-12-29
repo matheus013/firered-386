@@ -50,10 +50,16 @@ Depois do desfecho, o jogador escolhe entre duas ocorrências exibidas no balcã
 
 Após resolver a investigação de Slateport e curar Ampharos, converse no primeiro andar do farol. Consulte a pista no segundo e transmita o sinal na ordem inversa no terceiro. O prêmio único é de dois Full Heals. A etapa anterior agora encaminha o jogador a Olivine.
 
-Os testes isolados test_olivine_bulletin.py e test_last_bulletin.py passaram em inglês e português, 13 casos por missão e idioma. A verificação inclui respostas incorretas, recarga e retomada do prêmio pendente. O percurso contínuo de Pallet ainda precisa chegar ao farol. A ordem é fixa nesta versão. A alternativa de combate e as missões repetíveis continuam pendentes.
+Os testes isolados test_olivine_bulletin.py e test_last_bulletin.py passaram em inglês e português, 13 casos por missão e idioma. A verificação inclui respostas incorretas, recarga e retomada do prêmio pendente. O percurso contínuo de Pallet ainda precisa chegar ao farol. A ordem é fixa nesta versão. A etapa 82 acrescenta combate em Slateport e contratos na Rota 121.
 
 ## Etapa 81 — Vermilion e Goldenrod
 
 Com Slateport e Olivine concluídos, leia a placa do porto em Vermilion (34,18), ouça o senhor (17,9) e volte à placa para identificar o cargueiro. Após o resgate, fale com o guia no primeiro andar da torre de rádio de Goldenrod. A homenagem pode ser ouvida novamente. O PP Max é entregue uma vez e continua disponível se a mochila estiver cheia.
 
-A sequência implementada é linear. As escolhas de parceiro, as raids alternativas e a rotação de contratos permanecem no planejamento. O acesso usa os marcos da expansão descritos na etapa 79. A validação da narrativa completa desde Pallet permanece pendente.
+A sequência implementada é linear. O encerramento dos três portos segue linear. A escolha entre investigar e lutar foi acrescentada na etapa 82. O acesso usa os marcos da expansão descritos na etapa 79. A validação da narrativa completa desde Pallet permanece pendente.
+
+## Etapa 82 — Defender o cais
+
+Após aceitar a investigação no segundo andar do estaleiro de Slateport e antes de resolver o boletim, fale com o marinheiro na praia (37,41). May avisa sobre um Sharpedo de nível 80. Recusar permite seguir pelas pistas do mercado e do museu. Derrotar ou capturar o alvo deixa a recompensa disponível no estaleiro. A luta usa o encontro roteirizado comum. Não há bônus de raid nesse confronto.
+
+As duas alternativas compartilham a mesma recompensa de dois Max Repels e o mesmo acesso a Olivine. Para combates repetíveis, consulte os [contratos da Rota 121](RAIDS_HORDAS_ALPHA.md).
