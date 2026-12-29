@@ -620,7 +620,7 @@ static void ChooseBoxMenu_MoveLeft(void)
 static void ChooseBoxMenu_PrintBoxNameAndCount(void)
 {
     u8 numMonInBox = CountMonsInBox(sChooseBoxMenu->curBox);
-    u8 *boxName = StringCopy(sChooseBoxMenu->strbuf, GetBoxNamePtr(sChooseBoxMenu->curBox));
+    u8 *boxName = CopyBoxDisplayName(sChooseBoxMenu->strbuf, sChooseBoxMenu->curBox);
 
     while (boxName < sChooseBoxMenu->strbuf + BOX_NAME_LENGTH)
         *boxName++ = CHAR_SPACE;

@@ -5,6 +5,7 @@
 #include "dynamic_placeholder_text_util.h"
 #include "event_data.h"
 #include "graphics.h"
+#include "game_settings.h"
 #include "help_system.h"
 #include "item.h"
 #include "item_menu.h"
@@ -2121,10 +2122,80 @@ static void ScrollBackground(void)
     ChangeBgY(3, 128, 2);
 }
 
+// The button lettering is part of the 4bpp art. Follow the original tilemaps
+// so the party drawer and both frames of the Close button keep their borders.
+static void StorageLabelPixel(u8 *tiles, const u16 *map, u8 stride, u8 x, u8 y, u8 color)
+{
+    u16 tile = (map[y / 8 * stride + x / 8] & 0x3FF) - sBgTemplates[1].baseTile;
+    u8 *pixel = &tiles[tile * TILE_SIZE_4BPP + y % 8 * 4 + x % 8 / 2];
+    u8 shift = (x & 1) * 4;
+    *pixel = (*pixel & ~(15 << shift)) | (color << shift);
+}
+
+static void DrawStorageLabel(u8 *tiles, const u16 *map, u8 stride,
+                             u8 left, u8 top, u8 width, u8 height,
+                             u8 bg, u8 fg, u8 shadow, const char *text)
+{
+    // Four columns per glyph, one nibble per row, matching the small menu type.
+    static const u32 glyphs[] = {
+        0x699F999, 0, 0x7888887, 0xE99999E, 0xF88E88F, 0xF88E888,
+        0, 0x999F999, 0xE44444E, 0, 0, 0x888888F, 0, 0, 0x6999996,
+        0xE99E888, 0x69999A5, 0xE99E999, 0x788611E, 0xE444444,
+        0x9999996, 0x9999966, 0, 0x9966699,
+    };
+    u32 i, x, y, pass;
+    for (y = 0; y < height; y++)
+        for (x = 0; x < width; x++)
+            StorageLabelPixel(tiles, map, stride, left + x, top + y, bg);
+
+    for (i = 0; text[i]; i++)
+        ;
+    left += (width - 5 * i) / 2;
+    top += (height - 8) / 2;
+    for (pass = 0; pass < 2; pass++)
+    {
+        u8 offset = 1 - pass;
+        for (i = 0; text[i]; i++)
+        {
+            if (text[i] == ' ')
+                continue;
+            for (y = 0; y < 7; y++)
+                for (x = 0; x < 4; x++)
+                    if (glyphs[text[i] - 'A'] & (1u << (27 - 4 * y - x)))
+                        StorageLabelPixel(tiles, map, stride, left + i * 5 + x + offset,
+                                          top + y + offset, pass ? fg : shadow);
+        }
+    }
+}
+
+static void LoadStorageMenuTiles(void)
+{
+    u32 size;
+    u8 *tiles;
+    if (GameSettings_GetLanguage() != GAME_LANGUAGE_PTBR)
+    {
+        DecompressAndLoadBgGfxUsingHeap(1, gPokeStorageMenu_Gfx, 0, 0, 0);
+        return;
+    }
+
+    tiles = MallocAndDecompress(gPokeStorageMenu_Gfx, &size);
+    if (tiles == NULL)
+        return;
+    LZ77UnCompWram(gPokeStoragePartyMenu_Tilemap, gStorage->partyMenuTilemapBuffer);
+    DrawStorageLabel(tiles, sPkmnData_Tilemap, 8, 6, 4, 54, 10, 2, 14, 3, "DADOS");
+    DrawStorageLabel(tiles, &gStorage->partyMenuTilemapBuffer[20 * 12], 12, 5, 4, 61, 8, 14, 8, 7, "EQUIPE");
+    DrawStorageLabel(tiles, &gStorage->partyMenuTilemapBuffer[17 * 12 + 7], 12, 0, 4, 32, 8, 6, 8, 7, "VOLTAR");
+    DrawStorageLabel(tiles, sCloseBoxButton_Tilemap, 9, 5, 5, 62, 8, 8, 14, 9, "FECHAR CAIXA");
+    DrawStorageLabel(tiles, sCloseBoxButton_Tilemap + 18, 9, 5, 5, 62, 8, 8, 9, 8, "FECHAR CAIXA");
+    // BG1 is still hidden during initialization. Copy before releasing the buffer.
+    CpuCopy32(tiles, (u8 *)BG_CHAR_ADDR(1) + sBgTemplates[1].baseTile * TILE_SIZE_4BPP, size);
+    Free(tiles);
+}
+
 static void LoadPokeStorageMenuGfx(void)
 {
     InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
-    DecompressAndLoadBgGfxUsingHeap(1, gPokeStorageMenu_Gfx, 0, 0, 0);
+    LoadStorageMenuTiles();
     LZ77UnCompWram(sMenu_Tilemap, gStorage->menuTilemapBuffer);
     SetBgTilemapBuffer(1, gStorage->menuTilemapBuffer);
     ShowBg(1);

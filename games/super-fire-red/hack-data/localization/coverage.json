@@ -2,7 +2,7 @@
   "status": "ptbr_catalog_reviewed_pending_context",
   "unreviewed_substitutions": 0,
   "unchanged_by_reason": {
-    "already_portuguese": 2,
+    "already_portuguese": 3,
     "credits": 37,
     "formatted_source": 35,
     "indexed_dex_label": 251,
@@ -11,7 +11,7 @@
     "names": 58,
     "protected": 718,
     "regional_names_or_calls": 37,
-    "retained_short_labels_and_calls": 125,
+    "retained_short_labels_and_calls": 124,
     "reviewed_unchanged": 66,
     "symbols_or_non_latin": 93
   },

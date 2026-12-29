@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "game_settings.h"
 #include "scanline_effect.h"
 #include "task.h"
 #include "link.h"
@@ -645,6 +646,60 @@ static void Task_TrainerCard(u8 taskId)
    }
 }
 
+// The local FRLG card embeds three headings in its 4bpp tile sheet. Each
+// character below packs five rows of four pixels, top row first.
+static const u32 sTrainerHeadingPt[] = {
+    0xF4444, 0xE9EA9, 0xF8E8F, 0xF444F, 0x9DB99, // TREIN
+    0x69F99, 0xE999E, 0x69996, 0xE9EA9, 0x04040, // ADOR:
+};
+static const u32 sBadgesHeadingPt[] = {
+    0xF444F, 0x9DB99, 0xF8F1F, 0xF444F, 0x78B97, // INSÍG
+    0x9DB99, 0xF444F, 0x69F99, 0xF8F1F,          // NIAS
+};
+
+static void DrawCardHeadingPt(const u8 *tiles, const u32 *letters, u8 count,
+                              u8 top, u8 scale, u8 ink, u8 paper)
+{
+    u32 x, y;
+    u8 *pixels = (u8 *)sTrainerCardDataPtr->cardTiles;
+    for (y = 0; y < 5 * scale; y++)
+    {
+        for (x = 0; x < count * 5 * scale; x++)
+        {
+            u32 col = x / scale;
+            u32 row = top + y;
+            u32 tile = tiles[x / 8] + (row / 8) * 16;
+            u32 offset = tile * TILE_SIZE_4BPP + (row % 8) * 4 + (x % 8) / 2;
+            u32 shift = (x & 1) * 4;
+            bool8 on = col % 5 < 4 && (letters[col / 5] & (1u << (19 - 4 * (y / scale) - col % 5)));
+            pixels[offset] = (pixels[offset] & ~(15 << shift)) | ((on ? ink : paper) << shift);
+        }
+    }
+}
+
+static void LocalizeCardTiles(void)
+{
+    // Tile order follows front.bin and back.bin. Preserve star-dependent
+    // palettes by reusing the original ink and paper indices.
+    static const u8 title[] = {56, 57, 58, 59, 60, 61, 62, 63, 88, 89, 90, 91};
+    static const u8 badges[] = {92, 93, 94, 95, 108, 109};
+    static const u8 back[] = {144, 145, 146, 147, 148, 149, 150};
+    u8 *pixels = (u8 *)sTrainerCardDataPtr->cardTiles;
+    u32 i;
+
+    // The old lettering extends past the shorter replacement on each side.
+    for (i = 0; i < ARRAY_COUNT(back); i++)
+        memset(pixels + back[i] * TILE_SIZE_4BPP, 0xDD, 6 * 4);
+    memset(pixels + 91 * TILE_SIZE_4BPP + 3 * 4, 0xAA, 5 * 4);
+    memset(pixels + 107 * TILE_SIZE_4BPP, 0xAA, 5 * 4);
+    DrawCardHeadingPt(title, sTrainerHeadingPt, 9, 3, 2, 8, 10);
+    DrawCardHeadingPt(badges, sBadgesHeadingPt, 9, 2, 1, 14, 15);
+    // Acute accent above the fourth letter.
+    pixels[94 * TILE_SIZE_4BPP] = 0xEF;
+    pixels[94 * TILE_SIZE_4BPP + 4] = 0xFE;
+    DrawCardHeadingPt(back, sTrainerHeadingPt, 10, 0, 1, 5, 13);
+}
+
 static bool8 LoadCardGfx(void)
 {
     switch (sTrainerCardDataPtr->gfxLoadState)
@@ -685,7 +740,11 @@ static bool8 LoadCardGfx(void)
         if (sTrainerCardDataPtr->cardType == CARD_TYPE_RSE)
             LZ77UnCompWram(gHoennTrainerCard_Gfx, &sTrainerCardDataPtr->cardTiles);
         else
+        {
             LZ77UnCompWram(gKantoTrainerCard_Gfx, &sTrainerCardDataPtr->cardTiles);
+            if (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+                LocalizeCardTiles();
+        }
         break;
     case 5:
         if (sTrainerCardDataPtr->cardType == CARD_TYPE_FRLG)
@@ -1121,10 +1180,11 @@ static void BufferTextForCardBack(void)
 
 static void PrintNameOnCardFront(void)
 {
+    static const u8 namePt[] = _("NOME: ");
     u8 buffer[2][32];
     u8 *txtPtr;
 
-    txtPtr = StringCopy(buffer[0], gText_TrainerCardName);
+    txtPtr = StringCopy(buffer[0], GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? namePt : gText_TrainerCardName);
     txtPtr = buffer[1];
     StringCopy(txtPtr, sTrainerCardDataPtr->trainerCard.rse.playerName);
     ConvertInternationalString(txtPtr, sTrainerCardDataPtr->language);
@@ -1134,10 +1194,11 @@ static void PrintNameOnCardFront(void)
 
 static void PrintIdOnCard(void)
 {
+    static const u8 idPt[] = _("ID: ");
     u8 buffer[32];
     u8 *txtPtr;
 
-    txtPtr = StringCopy(buffer, gText_TrainerCardIDNo);
+    txtPtr = StringCopy(buffer, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? idPt : gText_TrainerCardIDNo);
     ConvertIntToDecimalStringN(txtPtr, sTrainerCardDataPtr->trainerCard.rse.trainerId, STR_CONV_MODE_LEADING_ZEROS, 5);
     AddTextPrinterParameterized3(1, sTrainerCardFontIds[1], sTrainerCardIdXPositions[sTrainerCardDataPtr->cardType], sTrainerCardIdYPositions[sTrainerCardDataPtr->cardType], sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
 }

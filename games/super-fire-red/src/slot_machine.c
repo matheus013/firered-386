@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "keyboard_button_labels.h"
 #include "decompress.h"
 #include "task.h"
 #include "coins.h"
@@ -2078,6 +2079,13 @@ static bool8 SlotsTask_GraphicsInit(u8 * state, struct SlotMachineSetupTaskData 
     case 2:
         if (!FreeTempTileDataBuffersIfPossible())
         {
+            if (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+            {
+                // BG2 tiles 30-37 hold the two counters. Keep the border and shadows.
+                volatile u16 *counters = (volatile u16 *)BG_CHAR_ADDR(2) + 30 * 16;
+                DrawTileLabel(counters, 8, 2, 1, 28, 5, 3, 15, "SALDO");
+                DrawTileLabel(counters, 8, 34, 1, 28, 5, 3, 15, "GANHO");
+            }
             ShowBg(0);
             ShowBg(3);
             ShowBg(2);

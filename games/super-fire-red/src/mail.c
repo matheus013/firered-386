@@ -630,6 +630,10 @@ static void CB2_InitMailView(void)
             SetMainCallback2(CB2_RunShowMailCB);
             break;
         }
+#ifdef FIRERED_DESKTOP
+        // Let the renderer finish tile transfers before the next step.
+        break;
+#endif
     } while (MenuHelpers_IsLinkActive() != TRUE);
 }
 

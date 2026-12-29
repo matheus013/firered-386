@@ -50,6 +50,7 @@ struct PokemonStorage
 };
 
 u8 *GetBoxNamePtr(u8 boxNumber);
+u8 *CopyBoxDisplayName(u8 *dest, u8 boxId);
 struct BoxPokemon *GetBoxedMonPtr(u8 boxId, u8 monPosition);
 void SetBoxMonNickAt(u8 boxId, u8 monPosition, const u8 *newNick);
 s16 CompactPartySlots(void);

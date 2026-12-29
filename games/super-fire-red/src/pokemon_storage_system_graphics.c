@@ -1263,6 +1263,7 @@ static void TrimOldWallpaper(void *tilemapBuffer)
 
 static void InitBoxTitle(u8 boxId)
 {
+    u8 displayName[BOX_NAME_LENGTH + 1];
     u8 tagIndex;
     s16 x;
     u16 i;
@@ -1288,10 +1289,11 @@ static void InitBoxTitle(u8 boxId)
     gStorage->boxTitleAltPalOffset = OBJ_PLTT_ID(tagIndex) + 14;
     gStorage->wallpaperPalBits |= (1 << 16) << tagIndex;
 
-    StringCopyPadded(gStorage->boxTitleText, GetBoxNamePtr(boxId), 0, 8);
+    CopyBoxDisplayName(displayName, boxId);
+    StringCopyPadded(gStorage->boxTitleText, displayName, 0, 8);
     DrawTextWindowAndBufferTiles(gStorage->boxTitleText, gStorage->boxTitleTiles, 0, 0, gStorage->boxTitleUnused, 2);
     LoadSpriteSheet(&spriteSheet);
-    x = GetBoxTitleBaseX(GetBoxNamePtr(boxId));
+    x = GetBoxTitleBaseX(displayName);
 
     for (i = 0; i < 2; i++)
     {
@@ -1304,6 +1306,7 @@ static void InitBoxTitle(u8 boxId)
 
 static void CreateIncomingBoxTitle(u8 boxId, s8 direction)
 {
+    u8 displayName[BOX_NAME_LENGTH + 1];
     u16 palOffset;
     s16 x, adjustedX;
     u16 i;
@@ -1324,11 +1327,12 @@ static void CreateIncomingBoxTitle(u8 boxId, s8 direction)
         template.paletteTag = PALTAG_BOX_TITLE;
     }
 
-    StringCopyPadded(gStorage->boxTitleText, GetBoxNamePtr(boxId), 0, BOX_NAME_LENGTH);
+    CopyBoxDisplayName(displayName, boxId);
+    StringCopyPadded(gStorage->boxTitleText, displayName, 0, BOX_NAME_LENGTH);
     DrawTextWindowAndBufferTiles(gStorage->boxTitleText, gStorage->boxTitleTiles, 0, 0, gStorage->boxTitleUnused, 2);
     LoadSpriteSheet(&spriteSheet);
     LoadPalette(sBoxTitleColors[GetBoxWallpaper(boxId)], palOffset, sizeof(sBoxTitleColors[0]));
-    x = GetBoxTitleBaseX(GetBoxNamePtr(boxId));
+    x = GetBoxTitleBaseX(displayName);
     adjustedX = x;
     adjustedX += direction * 192;
 

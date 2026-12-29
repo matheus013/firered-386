@@ -2,6 +2,7 @@
 #include "gflib.h"
 #include "data.h"
 #include "keyboard_text.h"
+#include "keyboard_button_labels.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -1871,6 +1872,14 @@ static void LoadGfx(void)
     LoadBgTiles(3, sNamingScreen->tileBuffer, sizeof(sNamingScreen->tileBuffer), 0);
     LoadSpriteSheets(sSpriteSheets);
     LoadSpritePalettes(sSpritePalettes);
+    if (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+    {
+        DrawKeyboardLabel(GFXTAG_PAGE_SWAP_LOWER, 3, 0, 0, 24, 8, 1, 9, "MIN");
+        DrawKeyboardLabel(GFXTAG_PAGE_SWAP_UPPER, 3, 0, 0, 24, 8, 1, 7, "MAI");
+        DrawKeyboardLabel(GFXTAG_PAGE_SWAP_OTHERS, 3, 0, 0, 24, 8, 1, 11, "OUTROS");
+        DrawKeyboardLabel(GFXTAG_BACK_BUTTON, 5, 8, 4, 24, 9, 1, 12, "APAGAR");
+        DrawKeyboardLabel(GFXTAG_BACK_BUTTON, 5, 10, 16, 26, 7, 1, 15, "BOTAO");
+    }
 }
 
 static void CreateHelperTasks(void)

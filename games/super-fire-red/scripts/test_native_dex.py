@@ -12,7 +12,7 @@ from test_dex106 import BOOT, GAME
 from test_native_encounters import compile_probe, digest
 
 
-def prepare(platform, exe, game):
+def prepare(platform, exe, game, boot=None, callback="DexBoot"):
     src = CACHE / ('native-' + platform) / 'source'
     if digest(src.parent / game.name) != digest(game):
         raise ValueError('Mismatched native cache')
@@ -22,9 +22,10 @@ def prepare(platform, exe, game):
         code = (src / 'src/main.c').read_text()
         marker = 'static void InitMainCallbacks(void)\n{'
         assert code.count(marker) == 1
-        boot = BOOT.replace('if (!gDexCase) return;', 'gDexCase = atoi(getenv("DEX_CASE"));')
+        if boot is None:
+            boot = BOOT.replace('if (!gDexCase) return;', 'gDexCase = atoi(getenv("DEX_CASE"));')
         code = code.replace(marker, 'extern char *getenv(const char *);\n' + boot + marker)
-        code = code.replace('SetMainCallback2(CB2_InitCopyrightScreenAfterBootup);', 'SetMainCallback2(DexBoot);')
+        code = code.replace('SetMainCallback2(CB2_InitCopyrightScreenAfterBootup);', f'SetMainCallback2({callback});')
         (work / 'src/main.c').write_text(code)
         compile_probe(work, exe, platform, src, encounters=False)
         hashes = [digest(game), digest(exe)]

@@ -139,12 +139,15 @@ static void SetEasyChatTaskFunc(u8 taskId, TaskFunc func)
 
 static void Task_InitEasyChat(u8 taskId)
 {
+#ifndef FIRERED_DESKTOP
     if (!IsUpdateLinkStateCBActive())
     {
         while (Task_InitEasyChatInternal(taskId))
             ;
     }
     else
+#endif
+    // Desktop DMA finishes on the next frame. Use the incremental link path.
     {
         if (Task_InitEasyChatInternal(taskId) == TRUE)
             return;

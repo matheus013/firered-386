@@ -14,6 +14,13 @@ BOOT = r"""
 #include "easy_chat.h"
 #include "constants/easy_chat.h"
 #include "trainer_card.h"
+#include "mail.h"
+#include "constants/items.h"
+#include "slot_machine.h"
+#include "coins.h"
+#include "pokemon_jump.h"
+#include "dodrio_berry_picking.h"
+#include "berry_crush.h"
 #include "fame_checker.h"
 #include "naming_screen.h"
 #include "teachy_tv.h"
@@ -44,7 +51,39 @@ static void AuditStart(void)
     // Exercise the twelve-character limit on both lines of the profile.
     gSaveBlock1Ptr->easyChatProfile[0] = EC_WORD_ENCYCLOPEDIA;
     gSaveBlock1Ptr->easyChatProfile[2] = EC_WORD_ENCYCLOPEDIA;
-    if (gMain.heldKeys & (L_BUTTON | R_BUTTON))
+    if ((gMain.heldKeys & (R_BUTTON | A_BUTTON)) == (R_BUTTON | A_BUTTON))
+    {
+        struct Mail *mail = &gSaveBlock1Ptr->mail[0];
+        int i;
+        for (i = 0; i < MAIL_WORDS_COUNT; i++)
+            mail->words[i] = 0xFFFF;
+        mail->words[0] = EC_WORD_HELLO;
+        mail->words[1] = EC_WORD_FRIEND;
+        mail->words[3] = EC_WORD_THANKS;
+        StringCopy(mail->playerName, name);
+        mail->species = 25;
+        mail->itemId = ITEM_ORANGE_MAIL;
+        ReadMail(mail, AuditReturn, TRUE);
+    }
+    else if ((gMain.heldKeys & (R_BUTTON | B_BUTTON)) == (R_BUTTON | B_BUTTON))
+    {
+        SetCoins(99);
+        PlaySlotMachine(0, AuditReturn);
+    }
+    else if ((gMain.heldKeys & (L_BUTTON | A_BUTTON)) == (L_BUTTON | A_BUTTON))
+    {
+        // All three wireless games must back out without a peer.
+        StartPokemonJump(0, AuditReturn);
+        if (gMain.callback2 != AuditReturn) return;
+        SetMainCallback2(AuditStart);
+        StartDodrioBerryPicking(0, AuditReturn);
+        if (gMain.callback2 != AuditReturn) return;
+        SetMainCallback2(AuditStart);
+        StartBerryCrush(AuditReturn);
+        if (gMain.callback2 != AuditReturn) return;
+        SetMainCallback2(CB2_OptionsMenuFromStartMenu);
+    }
+    else if (gMain.heldKeys & (L_BUTTON | R_BUTTON))
         SetMainCallback2(CB2_DoHallOfFameScreen);
     else if (gMain.heldKeys & A_BUTTON)
         EnterPokeStorage(2);
@@ -100,6 +139,7 @@ int main(int argc, char **argv) {
 """
 
 def main():
+    import sys
     OUT.mkdir(exist_ok=True,parents=True)
     source = Path((GAME / "output/hack-build-path.txt").read_text().strip())
     with tempfile.TemporaryDirectory(dir=source.parent) as tmp:
@@ -116,7 +156,9 @@ def main():
         (work/"probe.c").write_text(RUN)
         subprocess.run(["gcc","-O2","-I",GAME/"scripts","probe.c","-o","probe","-lmgba","-lpng"],cwd=work,check=True)
         screens = {"help":0, "chat":128, "name":64, "card":136, "tv":2, "storage":1,
-                   "hall":512, "fame":32, "credits":256}
+                   "mail":257, "slots":258, "offline":513, "hall":512, "fame":32, "credits":256}
+        if len(sys.argv) > 1:
+            screens = {k:screens[k] for k in sys.argv[1:]}
         for screen,i in screens.items():
             for j,language in enumerate(("en","ptbr")):
                 subprocess.run(["./probe","pokefirered.gba",OUT/f"{screen}-{language}",str(i),str(j)],

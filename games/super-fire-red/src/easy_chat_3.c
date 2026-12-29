@@ -1,6 +1,7 @@
 #include "global.h"
 #include "gflib.h"
 #include "keyboard_text.h"
+#include "keyboard_button_labels.h"
 #include "decompress.h"
 #include "easy_chat.h"
 #include "graphics.h"
@@ -578,7 +579,7 @@ bool8 LoadEasyChatGraphics(void)
         DeactivateAllTextPrinters();
         LoadEasyChatPals();
         SetGpuRegsForEasyChatInit();
-        CpuFastFill(0, (void *)VRAM + 0x1000000, 0x400);
+        CpuFastFill(0, (void *)OAM, 0x400);
         break;
     case 1:
         DecompressAndLoadBgGfxUsingHeap(3, gEasyChatWindow_Gfx, 0, 0, 0);
@@ -1939,6 +1940,17 @@ static void LoadSpriteGfx(void)
     LoadSpritePalettes(sEasyChatSpritePalettes);
     for (i = 0; i < NELEMS(sEasyChatCompressedSpriteSheets); i++)
         LoadCompressedSpriteSheet(&sEasyChatCompressedSpriteSheets[i]);
+    if (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+    {
+        // A-Z and group tabs, followed by the SELECT and B command strip.
+        DrawKeyboardLabel(GFXTAG_MODE_WINDOW, 8, 34, 22, 23, 7, 12, 15, "MODO");
+        DrawKeyboardLabel(GFXTAG_MODE_WINDOW, 8, 29, 46, 27, 8, 15, 12, "MODO");
+        DrawKeyboardLabel(GFXTAG_MODE_WINDOW, 8, 34, 54, 23, 7, 12, 15, "GRUPO");
+        DrawKeyboardLabel(GFXTAG_BUTTON_WINDOW, 8, 25, 15, 31, 7, 15, 12, "MODO");
+        DrawKeyboardLabel(GFXTAG_BUTTON_WINDOW, 8, 24, 29, 32, 7, 15, 12, "APAGAR");
+        DrawKeyboardLabel(GFXTAG_BUTTON_WINDOW, 8, 33, 40, 23, 7, 12, 5, "BOTAO");
+        DrawKeyboardLabel(GFXTAG_BUTTON_WINDOW, 8, 25, 47, 31, 7, 15, 12, "VOLTAR");
+    }
 }
 
 static void CreateSelectDestFieldCursorSprite(void)

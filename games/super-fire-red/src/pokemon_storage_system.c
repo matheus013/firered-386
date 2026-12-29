@@ -1,4 +1,7 @@
 #include "global.h"
+#include "game_settings.h"
+#include "strings.h"
+#include "string_util.h"
 #include "gflib.h"
 #include "pokemon_storage_system_internal.h"
 
@@ -113,6 +116,21 @@ struct BoxPokemon * GetBoxedMonPtr(u8 boxId, u8 boxPosition)
         return &gPokemonStoragePtr->boxes[boxId][boxPosition];
     else
         return NULL;
+}
+
+// Translate the default title only at display time. Never rename a saved box.
+u8 *CopyBoxDisplayName(u8 *dest, u8 boxId)
+{
+    static const u8 prefix[] = _("CAIXA ");
+    const u8 *name = GetBoxNamePtr(boxId);
+    if (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+    {
+        u8 original[BOX_NAME_LENGTH + 1];
+        ConvertIntToDecimalStringN(StringCopy(original, gText_Box), boxId + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+        if (!StringCompare(name, original))
+            return ConvertIntToDecimalStringN(StringCopy(dest, prefix), boxId + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+    }
+    return StringCopy(dest, name);
 }
 
 u8 *GetBoxNamePtr(u8 boxId)
