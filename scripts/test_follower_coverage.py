@@ -17,8 +17,11 @@ class Followers(unittest.TestCase):
         source = (GAME/'src/party_follower.c').read_text(encoding='utf-8')
         assigned = re.findall(r'\[SPECIES_(\w+)\]\s*=\s*(?:MOTION_|FLIGHT_|OBJ_EVENT_GFX_)', source)
         starters = (GAME/'src/data/follower_starters.h').read_text(encoding='utf-8')
-        custom = re.findall(r'\[SPECIES_(\w+)\] = \{.paletteTag = TAG_NONE, .images = s(\w+)FollowerImages', starters)
-        self.assertEqual({name for name, _ in custom}, {name for name in roster if ids[name] <= ids['BLASTOISE']})
+        custom = re.findall(r'\[SPECIES_(\w+) - SPECIES_\w+\] = \{.paletteTag = TAG_NONE, .images = s(\w+)FollowerImages', starters)
+        ranges = [('BULBASAUR', 'BLASTOISE'), ('CHIKORITA', 'FERALIGATR'), ('TREECKO', 'SWAMPERT')]
+        expected = {name for name in roster if any(ids[first] <= ids[name] <= ids[last] for first, last in ranges)}
+        self.assertEqual(len(expected), 27)
+        self.assertCountEqual([name for name, _ in custom], expected)
         for name, asset in custom:
             self.assertEqual(name, asset.upper())
             tiles = starters.split(f's{asset}FollowerTiles[3][32] = {{', 1)[1].split('};', 1)[0]

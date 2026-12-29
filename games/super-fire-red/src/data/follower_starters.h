@@ -233,14 +233,504 @@ static const struct SpriteFrameImage sBlastoiseFollowerImages[] = {
     {(const u8 *)sBlastoiseFollowerTiles[2], sizeof(sBlastoiseFollowerTiles[2])},
 };
 
-static const struct ObjectEventGraphicsInfo sStarterGraphics[] = {
-    [SPECIES_BULBASAUR] = {.paletteTag = TAG_NONE, .images = sBulbasaurFollowerImages},
-    [SPECIES_CHARMANDER] = {.paletteTag = TAG_NONE, .images = sCharmanderFollowerImages},
-    [SPECIES_SQUIRTLE] = {.paletteTag = TAG_NONE, .images = sSquirtleFollowerImages},
-    [SPECIES_IVYSAUR] = {.paletteTag = TAG_NONE, .images = sIvysaurFollowerImages},
-    [SPECIES_VENUSAUR] = {.paletteTag = TAG_NONE, .images = sVenusaurFollowerImages},
-    [SPECIES_CHARMELEON] = {.paletteTag = TAG_NONE, .images = sCharmeleonFollowerImages},
-    [SPECIES_CHARIZARD] = {.paletteTag = TAG_NONE, .images = sCharizardFollowerImages},
-    [SPECIES_WARTORTLE] = {.paletteTag = TAG_NONE, .images = sWartortleFollowerImages},
-    [SPECIES_BLASTOISE] = {.paletteTag = TAG_NONE, .images = sBlastoiseFollowerImages},
+static const u32 sChikoritaFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0xff000000, 0x55f00000, 0x555f0000, 0x3f5f0000,
+        0x00000000, 0x00ff0000, 0x0f45fff0, 0x00f5554f, 0x000f4554, 0x0000ff54, 0x0000f455, 0x0000f4f3,
+        0x5f5f0000, 0x444f0000, 0x444f0000, 0xaa5f0000, 0xa44f0000, 0x444f0000, 0xeeef0000, 0xfff00000,
+        0x0000f4f5, 0x000fe444, 0x000fe444, 0x0000f4aa, 0x000fe44a, 0x000fe444, 0x000feeef, 0x0000fff0,
+    },
+    { // North
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0xff000000, 0x55f00000, 0x555f0000, 0x555f0000,
+        0x00000000, 0x00ff0000, 0x0f45fff0, 0x00f5554f, 0x000f4554, 0x0000ff54, 0x0000f455, 0x0000f455,
+        0x555f0000, 0x444f0000, 0x444f0000, 0x555f0000, 0x444f0000, 0x444f0000, 0xeeef0000, 0xfff00000,
+        0x0000f455, 0x000fe444, 0x000fe444, 0x0000f455, 0x000fe444, 0x000fe444, 0x000feeef, 0x0000fff0,
+    },
+    { // West
+        0x00000000, 0x00000000, 0xff000000, 0x54f00000, 0x554ff000, 0xf5455f00, 0x455555f0, 0x4553f5f0,
+        0x00000000, 0x00000ff0, 0x0000f45f, 0x00000f55, 0x000000f4, 0x0000000f, 0x0000000f, 0x000000ff,
+        0x4555f5f0, 0x444444f0, 0x444444f0, 0xaaaaff00, 0x4aaf0000, 0x444f0000, 0xeeef0000, 0xfff00000,
+        0x0fff0f55, 0xf455f45e, 0xf455f45e, 0x0ffff455, 0x000fe444, 0x000fe444, 0x000feeef, 0x0000fff0,
+    },
+};
+static const struct SpriteFrameImage sChikoritaFollowerImages[] = {
+    {(const u8 *)sChikoritaFollowerTiles[0], sizeof(sChikoritaFollowerTiles[0])},
+    {(const u8 *)sChikoritaFollowerTiles[1], sizeof(sChikoritaFollowerTiles[1])},
+    {(const u8 *)sChikoritaFollowerTiles[2], sizeof(sChikoritaFollowerTiles[2])},
+};
+
+static const u32 sBayleefFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0x00000000, 0xff000000, 0xaaff0000, 0xaaaaf000, 0x3faaf000, 0xafaaf000, 0x9999f000,
+        0x000ffff0, 0x00f5554f, 0x000f4a54, 0x0000ff54, 0x000f9aaa, 0x000f9af3, 0x000f9afa, 0x000f9999,
+        0x9944f000, 0x9944f000, 0x94eef000, 0xeeaaf000, 0xa99f0000, 0x999f0000, 0xeeef0000, 0xfff00000,
+        0x00fe4999, 0x00fe4999, 0x00feee99, 0x000f9eee, 0x000fe9aa, 0x000fe999, 0x000feeef, 0x0000fff0,
+    },
+    { // North
+        0x00000000, 0x00000000, 0xff000000, 0xaaff0000, 0xaaaaf000, 0xaaaaf000, 0xaaaaf000, 0x9999f000,
+        0x000ffff0, 0x00f5554f, 0x000f4a54, 0x0000ff54, 0x000f9aaa, 0x000f9aaa, 0x000f9aaa, 0x000f9999,
+        0x9944f000, 0x9944f000, 0x94eef000, 0xeeaaf000, 0x999f0000, 0x999f0000, 0xeeef0000, 0xfff00000,
+        0x00fe4999, 0x00fe4999, 0x00feee99, 0x000f9eee, 0x000fe999, 0x000fe999, 0x000feeef, 0x0000fff0,
+    },
+    { // West
+        0xff000000, 0x54f00000, 0xa54ff000, 0xf54aaff0, 0xaaaaaaaf, 0xaaa3faaf, 0xaaaafaaf, 0x9999999f,
+        0x000000ff, 0x00000f55, 0x000000f4, 0x0000000f, 0x000000f9, 0x000000f9, 0x000000f9, 0x00000fa9,
+        0x9999944f, 0x9999944f, 0xe9994eef, 0xeeeeeff0, 0xaaaff000, 0x999f0000, 0xeeef0000, 0xfff00000,
+        0x0ffffae4, 0xf9aa9ae4, 0xf9aa9aee, 0x0fff9aaa, 0x000fe999, 0x000fe999, 0x000feeef, 0x0000fff0,
+    },
+};
+static const struct SpriteFrameImage sBayleefFollowerImages[] = {
+    {(const u8 *)sBayleefFollowerTiles[0], sizeof(sBayleefFollowerTiles[0])},
+    {(const u8 *)sBayleefFollowerTiles[1], sizeof(sBayleefFollowerTiles[1])},
+    {(const u8 *)sBayleefFollowerTiles[2], sizeof(sBayleefFollowerTiles[2])},
+};
+
+static const u32 sMeganiumFollowerTiles[3][32] = {
+    { // South
+        0x00f00000, 0xffaf0000, 0x5aff0000, 0x5555f000, 0x3f55f000, 0x5f55f000, 0x4444f000, 0x4455f000,
+        0x0000f000, 0x000fafff, 0x0000fa55, 0x000f4555, 0x000f45f3, 0x000f45f5, 0x000f4444, 0x00ff5444,
+        0x55877f00, 0x44777f00, 0x47788f00, 0x88855f00, 0xaa44f000, 0x4444f000, 0xfeeef000, 0x0fff0000,
+        0x0f877455, 0x0f877444, 0x0f888744, 0x00f48888, 0x00fe44aa, 0x00fe4444, 0x00feeeff, 0x000fff00,
+    },
+    { // North
+        0x00f00000, 0xffaf0000, 0x5aff0000, 0x5555f000, 0x5555f000, 0x5555f000, 0x4444f000, 0x4455f000,
+        0x0000f000, 0x000fafff, 0x0000fa55, 0x000f4555, 0x000f4555, 0x000f4555, 0x000f4444, 0x00ff5444,
+        0x55877f00, 0x44777f00, 0x47788f00, 0x88855f00, 0x4444f000, 0x4444f000, 0xfeeef000, 0x0fff0000,
+        0x0f877455, 0x0f877444, 0x0f888744, 0x00f48888, 0x00fe4444, 0x00fe4444, 0x00feeeff, 0x000fff00,
+    },
+    { // West
+        0x00000f00, 0xfffffaf0, 0xa555aff0, 0x5555555f, 0x5553f55f, 0x5555f55f, 0x4444444f, 0x44444ff0,
+        0x0000000f, 0x000000fa, 0x0000000f, 0x000000f4, 0x000000f4, 0x00000ff4, 0x0000f554, 0x000f5555,
+        0x4555587f, 0x4444477f, 0x7444778f, 0x888888f0, 0xaaaaff00, 0x4444f000, 0xfeeef000, 0x0fff0000,
+        0x0ff45877, 0xf4545877, 0xf4545888, 0x0ff45558, 0x00fe4444, 0x00fe4444, 0x00feeeff, 0x000fff00,
+    },
+};
+static const struct SpriteFrameImage sMeganiumFollowerImages[] = {
+    {(const u8 *)sMeganiumFollowerTiles[0], sizeof(sMeganiumFollowerTiles[0])},
+    {(const u8 *)sMeganiumFollowerTiles[1], sizeof(sMeganiumFollowerTiles[1])},
+    {(const u8 *)sMeganiumFollowerTiles[2], sizeof(sMeganiumFollowerTiles[2])},
+};
+
+static const u32 sCyndaquilFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0xff000000, 0x11f00000, 0x111f0000,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x000000ff, 0x00000f11, 0x0000fe11,
+        0x1fff0000, 0xbb1f0000, 0xbbbf0000, 0xcc1f0000, 0xceef0000, 0xeeef0000, 0xeeef0000, 0xfff00000,
+        0x0000feff, 0x0000febb, 0x0000fcbb, 0x0000fecc, 0x000feeec, 0x000feeee, 0x000feeef, 0x0000fff0,
+    },
+    { // North
+        0x00000000, 0x00000000, 0x00000000, 0xf0000000, 0xdf000000, 0xddf00000, 0xd1f00000, 0xdd1f0000,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x000000ff, 0x00000fdf, 0x000ffd11, 0x00fdfed1,
+        0xad1f0000, 0xad1f0000, 0xdeef0000, 0xee1f0000, 0xeeef0000, 0xeeef0000, 0xeeef0000, 0xfff00000,
+        0x00fddedd, 0x00fdddad, 0x000fdaad, 0x0000fdde, 0x000feeee, 0x000feeee, 0x000feeef, 0x0000fff0,
+    },
+    { // West
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x0ffff000, 0xf1111f00, 0xe11111f0,
+        0x00000000, 0x00000000, 0x00000000, 0x00000f00, 0x000ffdf0, 0x00fdfddf, 0x0fdddadf, 0x0fddaadf,
+        0xe111fff0, 0xe1bbbbf0, 0xecbbbbbf, 0xceccccf0, 0xeccfff00, 0xeeef0000, 0xeeef0000, 0xfff00000,
+        0xfdaddd11, 0xfaadfe11, 0xfddffe11, 0x0ff0fe11, 0x000feeee, 0x000feeee, 0x000feeef, 0x0000fff0,
+    },
+};
+static const struct SpriteFrameImage sCyndaquilFollowerImages[] = {
+    {(const u8 *)sCyndaquilFollowerTiles[0], sizeof(sCyndaquilFollowerTiles[0])},
+    {(const u8 *)sCyndaquilFollowerTiles[1], sizeof(sCyndaquilFollowerTiles[1])},
+    {(const u8 *)sCyndaquilFollowerTiles[2], sizeof(sCyndaquilFollowerTiles[2])},
+};
+
+static const u32 sQuilavaFollowerTiles[3][32] = {
+    { // South
+        0xf0000000, 0xdf000000, 0xddf00000, 0xadf00000, 0xadf00000, 0xd1ff0000, 0x1111f000, 0x3f11f000,
+        0x00000000, 0x000000ff, 0x00000fdf, 0x00000fdd, 0x000ffdda, 0x00fdfd1d, 0x00fde111, 0x00fde1f3,
+        0xbfb11f00, 0xbbbb11f0, 0xccce11f0, 0xbb1e11f0, 0xceefef00, 0xeeeff000, 0xeeef0000, 0xfff00000,
+        0x000febfb, 0x00fecbbb, 0x00fe1ccc, 0x00fe11bb, 0x000feecc, 0x000feeee, 0x000feeef, 0x0000fff0,
+    },
+    { // North
+        0xf0000000, 0xdf000000, 0xddf00000, 0xadf00000, 0xadf00000, 0xd1ff0000, 0xd111f000, 0xdd11f000,
+        0x00000000, 0x000000ff, 0x00000fdf, 0x00000fdd, 0x000ffdda, 0x00fdfd1d, 0x00fde111, 0x00fde1d1,
+        0xad111f00, 0xadee11f0, 0xde1e11f0, 0x111e11f0, 0xeeefef00, 0xeeeff000, 0xeeef0000, 0xfff00000,
+        0x00fdd1dd, 0x00feddad, 0x00fedaad, 0x00fe1dd1, 0x000feeee, 0x000feeee, 0x000feeef, 0x0000fff0,
+    },
+    { // West
+        0x000f0000, 0x0ffdf000, 0xfdfddf00, 0xfddadf00, 0xfdaadf00, 0xf1dd1ff0, 0x1111111f, 0x1113f11f,
+        0x00000000, 0x00000000, 0x00000f00, 0x000ffdf0, 0x00fdfddf, 0x0fdddddf, 0x0fdddade, 0xfdadaade,
+        0x1bbbfbbf, 0xcbbbbbbf, 0xbccccccf, 0xbbbbfff0, 0xcccf0000, 0xeeef0000, 0xeeef0000, 0xfff00000,
+        0xfaadd11e, 0xfddfe11e, 0x0fffe11c, 0x000fe11c, 0x000feeee, 0x000feeee, 0x000feeef, 0x0000fff0,
+    },
+};
+static const struct SpriteFrameImage sQuilavaFollowerImages[] = {
+    {(const u8 *)sQuilavaFollowerTiles[0], sizeof(sQuilavaFollowerTiles[0])},
+    {(const u8 *)sQuilavaFollowerTiles[1], sizeof(sQuilavaFollowerTiles[1])},
+    {(const u8 *)sQuilavaFollowerTiles[2], sizeof(sQuilavaFollowerTiles[2])},
+};
+
+static const u32 sTyphlosionFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0x00000000, 0xff000000, 0x11ff0000, 0x1111f000, 0x3f11df00, 0xbfb1df00, 0xbbbbdf00,
+        0x00000000, 0x00000000, 0x000000ff, 0x0000ff11, 0x000fe111, 0x00fde1f3, 0x00fdebfb, 0x00fdcbbb,
+        0xcccd1f00, 0xbb1e11f0, 0xbbbe11f0, 0xbbbe11f0, 0xcceeef00, 0xeeeef000, 0xfeeef000, 0x0fff0000,
+        0x00fe1ccc, 0x00fe11bb, 0x00fe11bb, 0x00fe11bb, 0x00feeecc, 0x00feeeee, 0x00feeeff, 0x000fff00,
+    },
+    { // North
+        0x00000000, 0xf0000000, 0xdf000000, 0x11ff0000, 0x1111f000, 0x1111df00, 0xd111df00, 0xddeedf00,
+        0x00000000, 0x00000000, 0x000000ff, 0x0000ff11, 0x000fe111, 0x00fde111, 0x00fde111, 0x00fdeede,
+        0xaddd1f00, 0xad1e11f0, 0xd11e11f0, 0x111e11f0, 0xeeeeef00, 0xeeeef000, 0xfeeef000, 0x0fff0000,
+        0x00fedddd, 0x00feddad, 0x00fedaad, 0x00fe1dd1, 0x00feeeee, 0x00feeeee, 0x00feeeff, 0x000fff00,
+    },
+    { // West
+        0x00000000, 0x00000000, 0x0ffff000, 0xf1111ff0, 0x1111111f, 0x1113f11f, 0x1bbbfbbf, 0xcbbbbbbf,
+        0x00000000, 0x00000f00, 0x000ffdf0, 0x00fdfddf, 0x0fddddde, 0x0fddadde, 0xfdaddade, 0xfaadaade,
+        0x1ccccccf, 0xbbbb1ff0, 0xbbbbbf00, 0xbbbbbf00, 0xccccf000, 0xeeeef000, 0xfeeef000, 0x0fff0000,
+        0xfdded111, 0x0ffee111, 0x00fee11c, 0x00fee11c, 0x00feeeee, 0x00feeeee, 0x00feeeff, 0x000fff00,
+    },
+};
+static const struct SpriteFrameImage sTyphlosionFollowerImages[] = {
+    {(const u8 *)sTyphlosionFollowerTiles[0], sizeof(sTyphlosionFollowerTiles[0])},
+    {(const u8 *)sTyphlosionFollowerTiles[1], sizeof(sTyphlosionFollowerTiles[1])},
+    {(const u8 *)sTyphlosionFollowerTiles[2], sizeof(sTyphlosionFollowerTiles[2])},
+};
+
+static const u32 sTotodileFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0x00000000, 0x00000000, 0xf0000000, 0xaf000000, 0x55f00000, 0x555f0000, 0x3f5f0000,
+        0x00000000, 0x00000000, 0x00000000, 0x0000000f, 0x000000fa, 0x00000f55, 0x0000f455, 0x0000f4f3,
+        0x5f5f0000, 0x555f0000, 0x443f0000, 0x995f0000, 0x944f0000, 0x444f0000, 0xeeef0000, 0xfff00000,
+        0x0000f5f5, 0x000f4555, 0x0000f443, 0x0000f499, 0x000fe449, 0x000fe444, 0x000feeef, 0x0000fff0,
+    },
+    { // North
+        0x00000000, 0x00000000, 0x00000000, 0xf0000000, 0xaf000000, 0x55f00000, 0x555f0000, 0xa55f0000,
+        0x00000000, 0x00000000, 0x00000000, 0x0000000f, 0x000000fa, 0x00000f55, 0x0000f455, 0x0000f45a,
+        0x555f0000, 0xa44f0000, 0x445f0000, 0xa55f0000, 0x444f0000, 0x444f0000, 0xeeef0000, 0xfff00000,
+        0x0000f455, 0x000f544a, 0x00f45444, 0x00f4545a, 0x000fe444, 0x000fe444, 0x000feeef, 0x0000fff0,
+    },
+    { // West
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x0ffff000, 0xf5555f00, 0x455555f0, 0x4553f5f0,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x000f0000, 0x00faf000, 0x0faaaf0f, 0x00faaaff,
+        0x4555f5f0, 0x4555555f, 0x943443f0, 0x9999ff00, 0x499f0000, 0x444f0000, 0xeeef0000, 0xfff00000,
+        0x0fffaa55, 0xf555f455, 0xf5555455, 0xf5555455, 0xf444e444, 0x0fffe444, 0x000feeef, 0x0000fff0,
+    },
+};
+static const struct SpriteFrameImage sTotodileFollowerImages[] = {
+    {(const u8 *)sTotodileFollowerTiles[0], sizeof(sTotodileFollowerTiles[0])},
+    {(const u8 *)sTotodileFollowerTiles[1], sizeof(sTotodileFollowerTiles[1])},
+    {(const u8 *)sTotodileFollowerTiles[2], sizeof(sTotodileFollowerTiles[2])},
+};
+
+static const u32 sCroconawFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0xf0000000, 0xaf000000, 0xaf000000, 0x55ff0000, 0x5555f000, 0x3f55f000, 0x5f55f000,
+        0x00000000, 0x0000000f, 0x000000fa, 0x000000fa, 0x0000ff55, 0x000f4555, 0x000f45f3, 0x000f55f5,
+        0x55555f00, 0x344355f0, 0x995455f0, 0x995455f0, 0x944f4f00, 0x444ff000, 0xeeef0000, 0xfff00000,
+        0x00f45555, 0x00f44444, 0x00f45599, 0x00f45599, 0x000f4499, 0x000fe444, 0x000feeef, 0x0000fff0,
+    },
+    { // North
+        0x00000000, 0xf0000000, 0xaf000000, 0xaf000000, 0x55ff0000, 0x5555f000, 0xa555f000, 0x5555f000,
+        0x00000000, 0x0000000f, 0x000000fa, 0x000000fa, 0x0000ff55, 0x000f4555, 0x000f455a, 0x000f4555,
+        0xa4445f00, 0x445455f0, 0xa55455f0, 0x555455f0, 0x444f4f00, 0x444ff000, 0xeeef0000, 0xfff00000,
+        0x000f444a, 0x00f45544, 0x00f4555a, 0x00f45555, 0x000f4444, 0x000fe444, 0x000feeef, 0x0000fff0,
+    },
+    { // West
+        0x00000000, 0x00ff0000, 0x0faaf000, 0x0ffff000, 0xf5555ff0, 0x5555555f, 0x5553f55f, 0x5555f55f,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x000f000f, 0x00faf0f4, 0x0faaaff4, 0x00faaa54,
+        0x5555555f, 0x4443443f, 0x9999fff0, 0x9999f000, 0x999f0000, 0x444f0000, 0xeeef0000, 0xfff00000,
+        0x0fffa554, 0xf5554555, 0xf5554559, 0xf5554559, 0xf444e444, 0x0fffe444, 0x000feeef, 0x0000fff0,
+    },
+};
+static const struct SpriteFrameImage sCroconawFollowerImages[] = {
+    {(const u8 *)sCroconawFollowerTiles[0], sizeof(sCroconawFollowerTiles[0])},
+    {(const u8 *)sCroconawFollowerTiles[1], sizeof(sCroconawFollowerTiles[1])},
+    {(const u8 *)sCroconawFollowerTiles[2], sizeof(sCroconawFollowerTiles[2])},
+};
+
+static const u32 sFeraligatrFollowerTiles[3][32] = {
+    { // South
+        0xf0000000, 0xaf000000, 0xaf000000, 0x55ff0000, 0x5555f000, 0x3f55f000, 0x5f55f000, 0x5555f000,
+        0x0000000f, 0x000000fa, 0x000000fa, 0x0000ff55, 0x000f4555, 0x000f45f3, 0x000f55f5, 0x00f45555,
+        0x34435f00, 0x995455f0, 0x999455f0, 0x999455f0, 0x99444f00, 0x4444f000, 0xfeeef000, 0x0fff0000,
+        0x00f44444, 0x00f45599, 0x00f45599, 0x00f45599, 0x00fe4499, 0x00fe4444, 0x00feeeff, 0x000fff00,
+    },
+    { // North
+        0xf0000000, 0xaf000000, 0xaf000000, 0x55ff0000, 0x5555f000, 0xa555f000, 0x5555f000, 0xa444f000,
+        0x0000000f, 0x000000fa, 0x000000fa, 0x0000ff55, 0x000f4555, 0x000f455a, 0x000f4555, 0x000f444a,
+        0x44555f00, 0xa55455f0, 0x555455f0, 0x555455f0, 0x44444f00, 0x4444f000, 0xfeeef000, 0x0fff0000,
+        0x00f45544, 0x00f4555a, 0x00f45555, 0x00f45555, 0x00fe4444, 0x00fe4444, 0x00feeeff, 0x000fff00,
+    },
+    { // West
+        0x00ff0000, 0x0faaf000, 0x0ffff000, 0xf5555ff0, 0x5555555f, 0x5553f55f, 0x5555f55f, 0x5555555f,
+        0x00000000, 0x00000000, 0x00000000, 0x0000000f, 0x000f00f4, 0x00fafff4, 0x0faaa554, 0x00fa5554,
+        0x4443443f, 0x99995ff0, 0x99999f00, 0x99999f00, 0x9999f000, 0x4444f000, 0xfeeef000, 0x0fff0000,
+        0x0ff45555, 0xf5544555, 0xf5544559, 0xf5544559, 0xf44e4444, 0x0ffe4444, 0x00feeeff, 0x000fff00,
+    },
+};
+static const struct SpriteFrameImage sFeraligatrFollowerImages[] = {
+    {(const u8 *)sFeraligatrFollowerTiles[0], sizeof(sFeraligatrFollowerTiles[0])},
+    {(const u8 *)sFeraligatrFollowerTiles[1], sizeof(sFeraligatrFollowerTiles[1])},
+    {(const u8 *)sFeraligatrFollowerTiles[2], sizeof(sFeraligatrFollowerTiles[2])},
+};
+
+static const u32 sTreeckoFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0xff000000, 0x55f00000, 0x555f0000, 0xaf5f0000,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x000000ff, 0x00000f55, 0x0000f455, 0x0000f4fa,
+        0x5f5f0000, 0xd44f0000, 0x445f0000, 0xdd5f0000, 0xd44f0000, 0x444f0000, 0xeeef0000, 0xfff00000,
+        0x0000f4f5, 0x0000f44d, 0x0000f444, 0x0000f4dd, 0x000fe44d, 0x000fe444, 0x000feeef, 0x0000fff0,
+    },
+    { // North
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0xff000000, 0x55f00000, 0x555f0000, 0x555f0000,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x000000ff, 0x00000f55, 0x0000f455, 0x000fe455,
+        0x555f0000, 0x444f0000, 0x445f0000, 0x555f0000, 0x444f0000, 0x444f0000, 0xeeef0000, 0xfff00000,
+        0x000fe455, 0x000fe444, 0x000fe444, 0x0000f455, 0x000fe444, 0x000fe444, 0x000feeef, 0x0000fff0,
+    },
+    { // West
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x0ffff000, 0xf5555f00, 0x455555f0, 0x455af5f0,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x000ff000, 0x00f44f00, 0x0f4444ff, 0xfe4444ff,
+        0x4555f5f0, 0x4444ddf0, 0xd4444f00, 0xddddf000, 0x4ddf0000, 0x444f0000, 0xeeef0000, 0xfff00000,
+        0xfe444455, 0xfe444455, 0xfeeee455, 0x0feee455, 0x00ffe444, 0x000fe444, 0x000feeef, 0x0000fff0,
+    },
+};
+static const struct SpriteFrameImage sTreeckoFollowerImages[] = {
+    {(const u8 *)sTreeckoFollowerTiles[0], sizeof(sTreeckoFollowerTiles[0])},
+    {(const u8 *)sTreeckoFollowerTiles[1], sizeof(sTreeckoFollowerTiles[1])},
+    {(const u8 *)sTreeckoFollowerTiles[2], sizeof(sTreeckoFollowerTiles[2])},
+};
+
+static const u32 sGrovyleFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0x00000000, 0xff000000, 0xddff0000, 0xddddf000, 0xafddf000, 0xdfddf000, 0x6eeef000,
+        0x0fffff00, 0xfdddddf0, 0x0fffdddf, 0x0000fddd, 0x000feddd, 0x000fedfa, 0x000fedfd, 0x000feee6,
+        0xeedfdf00, 0x6ddeddf0, 0x66deddf0, 0x66deddf0, 0x6eefef00, 0xeeeff000, 0xeeef0000, 0xfff00000,
+        0x000fddee, 0x00fedd66, 0x00fedd66, 0x00fedd66, 0x000fee66, 0x000feeee, 0x000feeef, 0x0000fff0,
+    },
+    { // North
+        0x00000000, 0x00000000, 0xff000000, 0xddff0000, 0xddddf000, 0xddddf000, 0xddddf000, 0xeeeef000,
+        0x0fffff00, 0xfdddddf0, 0x0fffdddf, 0x0000fddd, 0x000feddd, 0x000feddd, 0x000feddd, 0x000feeee,
+        0xeedfdf00, 0xdddeddf0, 0xdddeddf0, 0xdddeddf0, 0xeeefef00, 0xeeeff000, 0xeeef0000, 0xfff00000,
+        0x00feddee, 0x00fedddd, 0x00fedddd, 0x00fedddd, 0x000feeee, 0x000feeee, 0x000feeef, 0x0000fff0,
+    },
+    { // West
+        0xf0000000, 0xdf000000, 0xddfff000, 0xdddddff0, 0xdddddddf, 0xdddafddf, 0xddddfddf, 0xeeee66ef,
+        0x000fffff, 0x00fddddd, 0x000ffffd, 0x0000000f, 0x000ff0fe, 0x00f44ffe, 0x0f4444fe, 0xf44444de,
+        0xdeeeeff0, 0x666df000, 0x6666f000, 0x6666f000, 0x666f0000, 0xeeef0000, 0xeeef0000, 0xfff00000,
+        0xf4444ddd, 0xf444eddd, 0xf444edd6, 0xfeeeedd6, 0x0fffeeee, 0x000feeee, 0x000feeef, 0x0000fff0,
+    },
+};
+static const struct SpriteFrameImage sGrovyleFollowerImages[] = {
+    {(const u8 *)sGrovyleFollowerTiles[0], sizeof(sGrovyleFollowerTiles[0])},
+    {(const u8 *)sGrovyleFollowerTiles[1], sizeof(sGrovyleFollowerTiles[1])},
+    {(const u8 *)sGrovyleFollowerTiles[2], sizeof(sGrovyleFollowerTiles[2])},
+};
+
+static const u32 sSceptileFollowerTiles[3][32] = {
+    { // South
+        0x000f0000, 0xfff4f000, 0x5544f000, 0x5555f000, 0xaf55f000, 0x5f55f000, 0xd444f000, 0x4455f000,
+        0x0000f000, 0x000f4fff, 0x000f4455, 0x000f4555, 0x000f45fa, 0x000f45f5, 0x000f444d, 0x000f5544,
+        0x55555f00, 0xdd5455f0, 0xddd455f0, 0xddd455f0, 0xdd444f00, 0x4444f000, 0xfeeef000, 0x0fff0000,
+        0x00f45555, 0x00f455dd, 0x00f455dd, 0x00f455dd, 0x00fe44dd, 0x00fe4444, 0x00feeeff, 0x000fff00,
+    },
+    { // North
+        0x000f0000, 0xfff4f000, 0x5544f000, 0x5555f000, 0x5555f000, 0x5555f000, 0x4444f000, 0x4455f000,
+        0x0000f000, 0x000f4fff, 0x000f4455, 0x000f4555, 0x000f4555, 0x000f4555, 0x000f4444, 0x000f5544,
+        0x55555f00, 0xaaa455f0, 0x555455f0, 0x555455f0, 0x44444f00, 0x4444f000, 0xfeeef000, 0x0fff0000,
+        0x00f45555, 0x0fe45aa5, 0x0fe45555, 0x00f45555, 0x00fe4444, 0x00fe4444, 0x00feeeff, 0x000fff00,
+    },
+    { // West
+        0x000000f0, 0xffffff4f, 0x4555544f, 0x5555555f, 0x555af55f, 0x5555f55f, 0x4444dd4f, 0x54444ff0,
+        0x0000000f, 0x000000f4, 0x000000f4, 0x000000f4, 0x000ff0f4, 0x00f44ff4, 0x0f444554, 0xf4445555,
+        0x55555f00, 0xdddd5f00, 0xdddddf00, 0xdddddf00, 0xddddf000, 0x4444f000, 0xfeeef000, 0x0fff0000,
+        0xf4445555, 0xf4444555, 0xf444455d, 0xfee4455d, 0x0ffe4444, 0x00fe4444, 0x00feeeff, 0x000fff00,
+    },
+};
+static const struct SpriteFrameImage sSceptileFollowerImages[] = {
+    {(const u8 *)sSceptileFollowerTiles[0], sizeof(sSceptileFollowerTiles[0])},
+    {(const u8 *)sSceptileFollowerTiles[1], sizeof(sSceptileFollowerTiles[1])},
+    {(const u8 *)sSceptileFollowerTiles[2], sizeof(sSceptileFollowerTiles[2])},
+};
+
+static const u32 sTorchicFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0x00000000, 0x00000000, 0x0f000000, 0xf7f00000, 0x77f00000, 0x77f00000, 0x777f0000,
+        0x00000000, 0x00000000, 0x00000000, 0x00000f0f, 0x0000f7f7, 0x0000f777, 0x00000f77, 0x0000f677,
+        0x3f7f0000, 0x7f7ff000, 0x56655f00, 0x66455f00, 0x566ff000, 0x666f0000, 0xeeef0000, 0xfff00000,
+        0x0000f6f3, 0x000ff6f7, 0x00f45665, 0x00f45566, 0x000fe665, 0x000fe666, 0x000feeef, 0x0000fff0,
+    },
+    { // North
+        0x00000000, 0x00000000, 0x00000000, 0x0f000000, 0xf7f00000, 0x77f00000, 0x77f00000, 0x777f0000,
+        0x00000000, 0x00000000, 0x00000000, 0x00000f0f, 0x0000f7f7, 0x0000f777, 0x00000f77, 0x0000f677,
+        0x777f0000, 0x777ff000, 0x66655f00, 0x66455f00, 0x666ff000, 0x666f0000, 0xeeef0000, 0xfff00000,
+        0x0000f677, 0x000f4677, 0x00f45666, 0x00f45566, 0x000fe666, 0x000fe666, 0x000feeef, 0x0000fff0,
+    },
+    { // West
+        0x00000000, 0x00000000, 0x00000000, 0xf0f0f000, 0x7f7f7f00, 0x77777f00, 0xf7777f00, 0x677777f0,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x0000000f, 0x0000000f, 0x00000000, 0x00ff00ff,
+        0x6773f7f0, 0x6777f7f0, 0x6666655f, 0x56666ff0, 0x655ff000, 0x666f0000, 0xeeef0000, 0xfff00000,
+        0x0f55ff77, 0xf4555677, 0xf4545577, 0x0f445577, 0x00ffe666, 0x000fe666, 0x000feeef, 0x0000fff0,
+    },
+};
+static const struct SpriteFrameImage sTorchicFollowerImages[] = {
+    {(const u8 *)sTorchicFollowerTiles[0], sizeof(sTorchicFollowerTiles[0])},
+    {(const u8 *)sTorchicFollowerTiles[1], sizeof(sTorchicFollowerTiles[1])},
+    {(const u8 *)sTorchicFollowerTiles[2], sizeof(sTorchicFollowerTiles[2])},
+};
+
+static const u32 sCombuskenFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0x00000000, 0x0f000000, 0xf7f00000, 0x77f00000, 0x55ff0000, 0x5555f000, 0x3f55f000,
+        0x00000000, 0x00000000, 0x00000f0f, 0x0000f7f7, 0x0000f777, 0x0000ff55, 0x000f4555, 0x000f45f3,
+        0x5f555f00, 0x544455f0, 0x445455f0, 0x555232f0, 0x544f4f00, 0x446ff000, 0xeeef0000, 0xfff00000,
+        0x000f45f5, 0x00f44445, 0x00f45544, 0x00f23255, 0x000f4455, 0x000fe644, 0x000feeef, 0x0000fff0,
+    },
+    { // North
+        0x00000000, 0x00000000, 0x0f000000, 0xf7f00000, 0x77f00000, 0x55ff0000, 0x5555f000, 0x5555f000,
+        0x00000000, 0x00000000, 0x00000f0f, 0x0000f7f7, 0x0000f777, 0x0000ff55, 0x000f4555, 0x000f4555,
+        0x55555f00, 0x444455f0, 0x445455f0, 0x555232f0, 0x444f4f00, 0x446ff000, 0xeeef0000, 0xfff00000,
+        0x000f4555, 0x00f44444, 0x00f45544, 0x00f23255, 0x000f4444, 0x000fe644, 0x000feeef, 0x0000fff0,
+    },
+    { // West
+        0x00000000, 0x00000000, 0xf0f0f000, 0x7f7f7f00, 0x77777f00, 0xf5555ff0, 0x5555555f, 0x5553f55f,
+        0x00000000, 0x00000000, 0x00000000, 0x0000000f, 0x0000000f, 0x0000000f, 0x000000f4, 0x00ff0f54,
+        0x5555f55f, 0x4444455f, 0x54444ff0, 0x5555f000, 0x555f0000, 0x446f0000, 0xeeef0000, 0xfff00000,
+        0x0f55f554, 0xf4554554, 0xf4554555, 0x0f442325, 0x00ffe444, 0x000fe644, 0x000feeef, 0x0000fff0,
+    },
+};
+static const struct SpriteFrameImage sCombuskenFollowerImages[] = {
+    {(const u8 *)sCombuskenFollowerTiles[0], sizeof(sCombuskenFollowerTiles[0])},
+    {(const u8 *)sCombuskenFollowerTiles[1], sizeof(sCombuskenFollowerTiles[1])},
+    {(const u8 *)sCombuskenFollowerTiles[2], sizeof(sCombuskenFollowerTiles[2])},
+};
+
+static const u32 sBlazikenFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0xff000000, 0x23f00000, 0x63ff0000, 0x6236f000, 0x3f36f000, 0x6f23f000, 0x5623f000,
+        0x00000000, 0x00000ff0, 0x0000f23f, 0x0000f236, 0x000f2366, 0x000f23f3, 0x00f236f6, 0x00f23665,
+        0x66666f00, 0x556666f0, 0x555666f0, 0x555232f0, 0x55666f00, 0x6666f000, 0xfeeef000, 0x0fff0000,
+        0x00f66666, 0x00f66655, 0x00f66655, 0x00f23255, 0x00fe6655, 0x00fe6666, 0x00feeeff, 0x000fff00,
+    },
+    { // North
+        0x00000000, 0xff000000, 0x23f00000, 0x63ff0000, 0x6236f000, 0xee36f000, 0x6623f000, 0x6623f000,
+        0x00000000, 0x00000ff0, 0x0000f23f, 0x0000f236, 0x000f2366, 0x000f23ee, 0x00f23666, 0x00f23666,
+        0x66666f00, 0x666666f0, 0x666666f0, 0x666232f0, 0x66666f00, 0x6666f000, 0xfeeef000, 0x0fff0000,
+        0x00f66666, 0x00f66666, 0x00f66666, 0x00f23266, 0x00fe6666, 0x00fe6666, 0x00feeeff, 0x000fff00,
+    },
+    { // West
+        0x00000000, 0xff0ff000, 0x23f23f00, 0x23663ff0, 0x3666236f, 0x3ee3f36f, 0x6666f23f, 0x6666655f,
+        0x00000000, 0x00000000, 0x0000000f, 0x0000000f, 0x000000f2, 0x00000ff2, 0x0000f623, 0x000f6623,
+        0x66666ff0, 0x55556f00, 0x55555f00, 0x55555f00, 0x5555f000, 0x6666f000, 0xfeeef000, 0x0fff0000,
+        0x00f66666, 0x00f66666, 0x00f66665, 0x00f62325, 0x00fe6666, 0x00fe6666, 0x00feeeff, 0x000fff00,
+    },
+};
+static const struct SpriteFrameImage sBlazikenFollowerImages[] = {
+    {(const u8 *)sBlazikenFollowerTiles[0], sizeof(sBlazikenFollowerTiles[0])},
+    {(const u8 *)sBlazikenFollowerTiles[1], sizeof(sBlazikenFollowerTiles[1])},
+    {(const u8 *)sBlazikenFollowerTiles[2], sizeof(sBlazikenFollowerTiles[2])},
+};
+
+static const u32 sMudkipFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0x00000000, 0xf0000000, 0x8f000000, 0x8f000000, 0x8f000000, 0x88f00000, 0x888ff000,
+        0x00000000, 0x00000000, 0x0000000f, 0x000000f8, 0x000000f8, 0x000000f8, 0x00000f88, 0x000ff988,
+        0x3f877f00, 0x8f677f00, 0x99977f00, 0x998ff000, 0xc99f0000, 0x999f0000, 0xeeef0000, 0xfff00000,
+        0x00f779f3, 0x0f6779f8, 0x00f77999, 0x000ff999, 0x000fe99c, 0x000fe999, 0x000feeef, 0x0000fff0,
+    },
+    { // North
+        0x00000000, 0x00000000, 0xf0000000, 0x8f000000, 0x8f000000, 0x8f000000, 0x88f00000, 0x888ff000,
+        0x00000000, 0x00000000, 0x0000000f, 0x000000f8, 0x0000fff8, 0x000fccc8, 0x00fecc88, 0x00fec988,
+        0x88877f00, 0x88677f00, 0xc9977f00, 0xcc8ff000, 0xcc9f0000, 0xe99f0000, 0xeeef0000, 0xfff00000,
+        0x00f77988, 0x0f677988, 0x00f7799c, 0x00fee9ec, 0x000fe9ec, 0x000fe99e, 0x000feeef, 0x0000fff0,
+    },
+    { // West
+        0x00000000, 0x00000000, 0x00ff0000, 0x0f88f000, 0x0f88f000, 0x0f88f000, 0xf8888f00, 0x988888f0,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x0fff0000, 0xfcccf000, 0xfccccf00, 0xfccccfff,
+        0x7883f8f0, 0x7888f8f0, 0x799999f0, 0xc9999f00, 0x9ccff000, 0x999f0000, 0xeeef0000, 0xfff00000,
+        0xfeeecf87, 0xfcccc967, 0xfcccc987, 0xfeeee988, 0xfeeee999, 0x0fffe999, 0x000feeef, 0x0000fff0,
+    },
+};
+static const struct SpriteFrameImage sMudkipFollowerImages[] = {
+    {(const u8 *)sMudkipFollowerTiles[0], sizeof(sMudkipFollowerTiles[0])},
+    {(const u8 *)sMudkipFollowerTiles[1], sizeof(sMudkipFollowerTiles[1])},
+    {(const u8 *)sMudkipFollowerTiles[2], sizeof(sMudkipFollowerTiles[2])},
+};
+
+static const u32 sMarshtompFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0x00000000, 0xf0000000, 0x1f000000, 0x1f000000, 0x1dff0000, 0xddddf000, 0x3fd77f00,
+        0x00000000, 0x00000000, 0x0000000f, 0x000000fe, 0x000000fe, 0x0000ffde, 0x000feddd, 0x00f77df3,
+        0xdf677f00, 0xeee77df0, 0xeededdf0, 0xccd777f0, 0xceefef00, 0xeeeff000, 0xeeef0000, 0xfff00000,
+        0x0f677dfd, 0x00f77eee, 0x00feddee, 0x00f777cc, 0x000feecc, 0x000feeee, 0x000feeef, 0x0000fff0,
+    },
+    { // North
+        0x00000000, 0x00000000, 0xf0000000, 0x1f000000, 0x1f000000, 0x1dff0000, 0xddddf000, 0xddd77f00,
+        0x00000000, 0x00000000, 0x0000000f, 0x000000fe, 0x0000fffe, 0x000f11de, 0x00feeddd, 0x00f77ddd,
+        0xdd677f00, 0xeee77df0, 0x1ededdf0, 0x11d777f0, 0x11efef00, 0xeeeff000, 0xeeef0000, 0xfff00000,
+        0x0f677ddd, 0x00f77eee, 0x00fedde1, 0x00f777e1, 0x000feee1, 0x000feeee, 0x000feeef, 0x0000fff0,
+    },
+    { // West
+        0x00000000, 0x00000000, 0x00ff0000, 0x0fe1f000, 0x0fe1f000, 0xfde1dff0, 0xdddddddf, 0x7dd3fddf,
+        0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x0fff0000, 0xf111f00f, 0xf1111ffe, 0xf1111fd7,
+        0x7dddfddf, 0x7eeeeeef, 0xceeeeff0, 0xccccf000, 0xcccf0000, 0xeeef0000, 0xeeef0000, 0xfff00000,
+        0xfeee1d67, 0xf111edd7, 0xf111eddc, 0xfeee777c, 0xfeeeeeee, 0x0fffeeee, 0x000feeef, 0x0000fff0,
+    },
+};
+static const struct SpriteFrameImage sMarshtompFollowerImages[] = {
+    {(const u8 *)sMarshtompFollowerTiles[0], sizeof(sMarshtompFollowerTiles[0])},
+    {(const u8 *)sMarshtompFollowerTiles[1], sizeof(sMarshtompFollowerTiles[1])},
+    {(const u8 *)sMarshtompFollowerTiles[2], sizeof(sMarshtompFollowerTiles[2])},
+};
+
+static const u32 sSwampertFollowerTiles[3][32] = {
+    { // South
+        0x00000000, 0x0ff00000, 0xfe1f0000, 0xfe1f0000, 0xde1f0000, 0xddddf000, 0x3fd77f00, 0xdf677f00,
+        0x00000000, 0x00000ff0, 0x0000fe1f, 0x0000fe1f, 0x0000fe1d, 0x000feddd, 0x00f77df3, 0x0f677dfd,
+        0xeee77f00, 0xeededdf0, 0xccceddf0, 0xccc777f0, 0xcceeef00, 0xeeeef000, 0xfeeef000, 0x0fff0000,
+        0x00f77eee, 0x00feddee, 0x00feddcc, 0x00f777cc, 0x00feeecc, 0x00feeeee, 0x00feeeff, 0x000fff00,
+    },
+    { // North
+        0x00000000, 0x0ff00000, 0xfe1f0000, 0xfe1f0000, 0xde1f0000, 0xddddf000, 0xddd77f00, 0xdd677f00,
+        0x00000000, 0x00000ff0, 0x0000fe1f, 0x0000fe1f, 0x0000fe1d, 0x000feddd, 0x00f77ddd, 0x0f677ddd,
+        0xeee77f00, 0xeededdf0, 0x1ddeddf0, 0x11d777f0, 0x11eeef00, 0xeeeef000, 0xfeeef000, 0x0fff0000,
+        0x00f77eee, 0x00feddee, 0x00feddd1, 0x00f777e1, 0x00feeee1, 0x00feeeee, 0x00feeeff, 0x000fff00,
+    },
+    { // West
+        0x00000000, 0xff00ff00, 0xe1ffe1f0, 0xe1ffe1f0, 0xe1dde1f0, 0xdddddddf, 0x7dd3fddf, 0x7dddfddf,
+        0x00000000, 0x00000000, 0x0000000f, 0x0000000f, 0x0fff000f, 0xf111fffe, 0xf1111dd7, 0xf111dd67,
+        0x7eeeeeef, 0xceeeeff0, 0xcccccf00, 0xcccccf00, 0xccccf000, 0xeeeef000, 0xfeeef000, 0x0fff0000,
+        0xfeeeddd7, 0xf11eeddd, 0xf11eeddc, 0xfeee777c, 0xfeeeeeee, 0x0ffeeeee, 0x00feeeff, 0x000fff00,
+    },
+};
+static const struct SpriteFrameImage sSwampertFollowerImages[] = {
+    {(const u8 *)sSwampertFollowerTiles[0], sizeof(sSwampertFollowerTiles[0])},
+    {(const u8 *)sSwampertFollowerTiles[1], sizeof(sSwampertFollowerTiles[1])},
+    {(const u8 *)sSwampertFollowerTiles[2], sizeof(sSwampertFollowerTiles[2])},
+};
+
+static const struct ObjectEventGraphicsInfo sKantoStarters[] = {
+    [SPECIES_BULBASAUR - SPECIES_BULBASAUR] = {.paletteTag = TAG_NONE, .images = sBulbasaurFollowerImages},
+    [SPECIES_CHARMANDER - SPECIES_BULBASAUR] = {.paletteTag = TAG_NONE, .images = sCharmanderFollowerImages},
+    [SPECIES_SQUIRTLE - SPECIES_BULBASAUR] = {.paletteTag = TAG_NONE, .images = sSquirtleFollowerImages},
+    [SPECIES_IVYSAUR - SPECIES_BULBASAUR] = {.paletteTag = TAG_NONE, .images = sIvysaurFollowerImages},
+    [SPECIES_VENUSAUR - SPECIES_BULBASAUR] = {.paletteTag = TAG_NONE, .images = sVenusaurFollowerImages},
+    [SPECIES_CHARMELEON - SPECIES_BULBASAUR] = {.paletteTag = TAG_NONE, .images = sCharmeleonFollowerImages},
+    [SPECIES_CHARIZARD - SPECIES_BULBASAUR] = {.paletteTag = TAG_NONE, .images = sCharizardFollowerImages},
+    [SPECIES_WARTORTLE - SPECIES_BULBASAUR] = {.paletteTag = TAG_NONE, .images = sWartortleFollowerImages},
+    [SPECIES_BLASTOISE - SPECIES_BULBASAUR] = {.paletteTag = TAG_NONE, .images = sBlastoiseFollowerImages},
+};
+static const struct ObjectEventGraphicsInfo sJohtoStarters[] = {
+    [SPECIES_CHIKORITA - SPECIES_CHIKORITA] = {.paletteTag = TAG_NONE, .images = sChikoritaFollowerImages},
+    [SPECIES_BAYLEEF - SPECIES_CHIKORITA] = {.paletteTag = TAG_NONE, .images = sBayleefFollowerImages},
+    [SPECIES_MEGANIUM - SPECIES_CHIKORITA] = {.paletteTag = TAG_NONE, .images = sMeganiumFollowerImages},
+    [SPECIES_CYNDAQUIL - SPECIES_CHIKORITA] = {.paletteTag = TAG_NONE, .images = sCyndaquilFollowerImages},
+    [SPECIES_QUILAVA - SPECIES_CHIKORITA] = {.paletteTag = TAG_NONE, .images = sQuilavaFollowerImages},
+    [SPECIES_TYPHLOSION - SPECIES_CHIKORITA] = {.paletteTag = TAG_NONE, .images = sTyphlosionFollowerImages},
+    [SPECIES_TOTODILE - SPECIES_CHIKORITA] = {.paletteTag = TAG_NONE, .images = sTotodileFollowerImages},
+    [SPECIES_CROCONAW - SPECIES_CHIKORITA] = {.paletteTag = TAG_NONE, .images = sCroconawFollowerImages},
+    [SPECIES_FERALIGATR - SPECIES_CHIKORITA] = {.paletteTag = TAG_NONE, .images = sFeraligatrFollowerImages},
+};
+static const struct ObjectEventGraphicsInfo sHoennStarters[] = {
+    [SPECIES_TREECKO - SPECIES_TREECKO] = {.paletteTag = TAG_NONE, .images = sTreeckoFollowerImages},
+    [SPECIES_GROVYLE - SPECIES_TREECKO] = {.paletteTag = TAG_NONE, .images = sGrovyleFollowerImages},
+    [SPECIES_SCEPTILE - SPECIES_TREECKO] = {.paletteTag = TAG_NONE, .images = sSceptileFollowerImages},
+    [SPECIES_TORCHIC - SPECIES_TREECKO] = {.paletteTag = TAG_NONE, .images = sTorchicFollowerImages},
+    [SPECIES_COMBUSKEN - SPECIES_TREECKO] = {.paletteTag = TAG_NONE, .images = sCombuskenFollowerImages},
+    [SPECIES_BLAZIKEN - SPECIES_TREECKO] = {.paletteTag = TAG_NONE, .images = sBlazikenFollowerImages},
+    [SPECIES_MUDKIP - SPECIES_TREECKO] = {.paletteTag = TAG_NONE, .images = sMudkipFollowerImages},
+    [SPECIES_MARSHTOMP - SPECIES_TREECKO] = {.paletteTag = TAG_NONE, .images = sMarshtompFollowerImages},
+    [SPECIES_SWAMPERT - SPECIES_TREECKO] = {.paletteTag = TAG_NONE, .images = sSwampertFollowerImages},
 };

@@ -94,9 +94,9 @@ def bound_probe(x, y, dx, dy):
         '                | (sprite->oam.matrixNum ? 3 : ((sprite->sPose >> 5) & 3));')
 
 
-GRASS = ['bulbasaur', 'ivysaur', 'venusaur']
-FIRE = ['charmander', 'charmeleon']
-WATER = ['squirtle', 'wartortle', 'blastoise']
+GRASS = ['bulbasaur', 'ivysaur', 'venusaur'] + ['chikorita', 'bayleef', 'meganium', 'treecko', 'grovyle', 'sceptile']
+FIRE = ['charmander', 'charmeleon'] + ['cyndaquil', 'quilava', 'typhlosion', 'torchic', 'combusken', 'blaziken']
+WATER = ['squirtle', 'wartortle', 'blastoise'] + ['totodile', 'croconaw', 'feraligatr', 'mudkip', 'marshtomp', 'swampert']
 STARTERS = GRASS + FIRE + WATER + ['charizard']
 TWIRL = ['clefairy', 'jigglypuff', 'wigglytuff']
 SPAR = ['machop', 'machoke', 'poliwrath', 'cubone']
@@ -154,14 +154,21 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     steps = [('RIGHT', 'POS', map_id, x, 7, 0) for x in (3, 4, 5)]
     facing, dx, dy = DIRECTIONS[direction]
     steps.append((facing, 'POS', map_id, 5+dx, 7+dy, 0))
-    species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_CYNDAQUIL' if icon else 'SPECIES_PIKACHU'
+    species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_SENTRET' if icon else 'SPECIES_PIKACHU'
+    batch = bank == 'new-starters'
     if bank:
         species = 'SPECIES_' + bank.upper()
     if bird:
         species = 'SPECIES_PIDGEY'
     if twirl or peek or spar or waddle or bound:
         species = 'SPECIES_' + (twirl or peek or spar or waddle or bound).upper()
+    if batch:
+        names = [name for group in (GRASS, FIRE, WATER) for name in group[-6:]]
+        ids = ', '.join('SPECIES_' + name.upper() for name in names)
+        species = 'sCornerRoster[gPilotCase - 1]'
     setup = journey.SETUP.replace('SPECIES_BLASTOISE', species)
+    if batch:
+        setup = f'extern volatile u32 gPilotCase;\nstatic const u16 sCornerRoster[] = {{{ids}}};\n' + setup
     with patch.object(journey, 'SETUP', setup):
         journey.instrument(build, steps, (map_id, 2, 7))
     main = build / 'src/main.c'
@@ -200,9 +207,19 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         if len(p := line.split()) == 3}
     for old in out.glob('corner-case1-step*.png'):
         old.unlink()
-    result = subprocess.check_output([str(runner), str(build / 'pokefirered.gba'), str(out / 'corner'), '1',
+    result = subprocess.check_output([str(runner), str(build / 'pokefirered.gba'), str(out / 'corner'), str(len(names)) if batch else '1',
         *['0x' + symbols[k] for k in ('gPilotCase', 'gPilotStage', 'gPilotResult', 'gPilotKeys', 'gPilotShot')]],
         timeout=60, text=True)
+    if batch:
+        for case, name in enumerate(names, 1):
+            folder = out / name
+            folder.mkdir(exist_ok=True)
+            for image in out.glob(f'corner-case{case}-step*.png'):
+                image.replace(folder / image.name.replace(f'case{case}-', 'case1-'))
+            row = bytes.fromhex(re.search(f'case={case} stage=3 text=([0-9a-f]+)', result)[1])
+            assert row[:2] == bytes([5, 0]) and row[4:8] == bytes([5+dx, 7+dy, 0, 0]), row[:8]
+            check_corner(row, folder, name, baseline, False)
+        return
     row = bytes.fromhex(re.search('case=1 stage=3 text=([0-9a-f]+)', result)[1])
     assert row[:2] == bytes([5, 0]) and row[4:8] == bytes([5+dx, 7+dy, 0, 0]), row[:8]
     if bound:
@@ -313,6 +330,10 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         assert lifts == expected
         assert (out / 'corner-case1-step18.png').stat().st_size > 0
         return
+    check_corner(row, out, bank, baseline, icon)
+
+
+def check_corner(row, out, bank, baseline, icon):
     samples = {}
     for i in range(17):
         seen, dx, dy, pose, flip = row[24 + 5*i:29 + 5*i]
@@ -375,7 +396,7 @@ if __name__ == '__main__':
     parser.add_argument('out', type=Path)
     parser.add_argument('--source', type=Path, default=journey.GAME / 'src/party_follower.c')
     parser.add_argument('--baseline', action='store_true')
-    parser.add_argument('--icon', action='store_true', help='Check the two-frame Cyndaquil icon')
+    parser.add_argument('--icon', action='store_true', help='Check the two-frame Sentret icon')
     parser.add_argument('--greeting', action='store_true', help='Turn toward the follower twice')
     parser.add_argument('--idle', action='store_true', help='Check both directional glances at rest')
     parser.add_argument('--hover', action='store_true', help='Check a full Magnemite hover cycle')
@@ -387,7 +408,7 @@ if __name__ == '__main__':
     parser.add_argument('--bound', choices=HOPPERS + GLIDE + BIRDS)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     parser.add_argument('--glance', action='store_true', help='Verify the second 80 frames of --bound')
-    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS + WADDLERS + TWIRL + SPAR + STARTERS, help='Check directional movement into a bend')
+    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS + WADDLERS + TWIRL + SPAR + STARTERS + ['new-starters'], help='Check directional movement into a bend')
     args = parser.parse_args()
     if args.bank and any((args.bound, args.icon, args.idle, args.greeting, args.bird, args.hover,
                           args.twirl, args.peek, args.spar, args.waddle)):

@@ -50,8 +50,12 @@ static const u8 sFieldGraphics[] = {
 
 static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
 {
-    if (icon < ARRAY_COUNT(sStarterGraphics) && sStarterGraphics[icon].images)
-        return &sStarterGraphics[icon];
+    if (icon >= SPECIES_BULBASAUR && icon <= SPECIES_BLASTOISE)
+        return &sKantoStarters[icon - SPECIES_BULBASAUR];
+    if (icon >= SPECIES_CHIKORITA && icon <= SPECIES_FERALIGATR)
+        return &sJohtoStarters[icon - SPECIES_CHIKORITA];
+    if (icon >= SPECIES_TREECKO && icon <= SPECIES_SWAMPERT)
+        return &sHoennStarters[icon - SPECIES_TREECKO];
     if (icon >= ARRAY_COUNT(sFieldGraphics) || !sFieldGraphics[icon])
         return NULL;
     return GetObjectEventGraphicsInfo(sFieldGraphics[icon]);
@@ -623,6 +627,8 @@ static void DrawIdleTwirl(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 static bool8 IsFieldPouncer(u16 species)
 {
     return (species >= SPECIES_BULBASAUR && species <= SPECIES_VENUSAUR)
+        || (species >= SPECIES_CHIKORITA && species <= SPECIES_MEGANIUM)
+        || (species >= SPECIES_TREECKO && species <= SPECIES_SCEPTILE)
         || species == SPECIES_MEOWTH || species == SPECIES_NIDORAN_F
         || species == SPECIES_NIDORAN_M || species == SPECIES_NIDORINO;
 }
@@ -680,6 +686,8 @@ static void DrawIdleSpar(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 static bool8 IsFieldWaddler(u16 species)
 {
     return (species >= SPECIES_SQUIRTLE && species <= SPECIES_BLASTOISE)
+        || (species >= SPECIES_TOTODILE && species <= SPECIES_FERALIGATR)
+        || (species >= SPECIES_MUDKIP && species <= SPECIES_SWAMPERT)
         || species == SPECIES_PSYDUCK || species == SPECIES_SLOWPOKE
         || species == SPECIES_SLOWBRO || species == SPECIES_SEEL;
 }
@@ -738,6 +746,8 @@ static void DrawIdleGlide(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 static bool8 IsFieldHopper(u16 species)
 {
     return (species >= SPECIES_CHARMANDER && species <= SPECIES_CHARMELEON)
+        || (species >= SPECIES_CYNDAQUIL && species <= SPECIES_TYPHLOSION)
+        || (species >= SPECIES_TORCHIC && species <= SPECIES_BLAZIKEN)
         || species == SPECIES_PIKACHU || species == SPECIES_CHANSEY
         || species == SPECIES_KANGASKHAN || species == SPECIES_DODUO;
 }
@@ -766,53 +776,6 @@ static void DrawIdleBound(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     {
         *dx = tick < 46 ? sideX : -sideX;
         *dy = tick < 46 ? sideY : -sideY;
-    }
-}
-
-// Keep the two original icon poses. Move along the last horizontal facing,
-// not toward a hard-coded edge of the screen, and never move the trail.
-static void DrawStarterIdle(struct Sprite *sprite, u8 tick, u8 *frame)
-{
-    static const s8 sSway[] = {0, 1, 2, 2, 2, 2, 2, 1, 1, 0};
-    static const s8 sBounce[] = {0, 1, 2, 3, 4, 4, 3, 2, 1, 0};
-    static const s8 sRipple[] = {0, 0, 0, 1, 1, 2, 2, 2, 1, 0};
-    u16 species = sprite->sIcon;
-    s16 facing = sprite->oam.matrixNum ? 1 : -1;
-    u8 phase;
-
-    if (tick < 28 || tick >= 68)
-        return;
-    // Each region stores the Grass, Fire and Water families consecutively.
-    if (species >= SPECIES_BULBASAUR && species <= SPECIES_BLASTOISE)
-        species -= SPECIES_BULBASAUR;
-    else if (species >= SPECIES_CHIKORITA && species <= SPECIES_FERALIGATR)
-        species -= SPECIES_CHIKORITA;
-    else if (species >= SPECIES_TREECKO && species <= SPECIES_SWAMPERT)
-        species -= SPECIES_TREECKO;
-    else
-        return;
-
-    phase = ((tick - 28) % 20) / 2;
-    if (species < 3)
-    {
-        // Sway in the breeze, first forward and then back.
-        sprite->x += (tick < 48 ? facing : -facing) * sSway[phase];
-        if (phase >= 3 && phase <= 6)
-            sprite->y--;
-        *frame = tick >= 48;
-    }
-    else if (species < 6)
-    {
-        // A quick leap followed by a lower rebound.
-        sprite->y -= tick < 48 ? sBounce[phase] : sBounce[phase] / 2;
-        *frame = phase >= 2 && phase <= 7;
-    }
-    else
-    {
-        // Follow a small wave, with the crest offset from the lateral sway.
-        sprite->x += (tick < 48 ? facing : -facing) * sSway[phase];
-        sprite->y -= sRipple[phase];
-        *frame = phase >= 5;
     }
 }
 
@@ -1260,8 +1223,6 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
                 DrawPawIdle(sprite, motion, tick, &frame);
             else if (motion != MOTION_NONE)
                 DrawGroundIdle(sprite, motion, tick, &frame);
-            else
-                DrawStarterIdle(sprite, tick, &frame);
         }
         tiles = GetMonIconTiles(sprite->sIcon, TRUE) + frame * ICON_BYTES;
         size = ICON_BYTES;
