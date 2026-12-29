@@ -8,6 +8,20 @@ Johto_OlivineCity_OnTransition:
 	end
 
 Johto_OlivineCity_EventScript_Object1::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, OlivineDeck_Local
+	goto_if_lt VAR_0x40FC, 3, OlivineDeck_Local
+	lock
+	faceplayer
+	msgbox OlivineDeck_Text_Board, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, EventScript_ReleaseEnd
+	setvar VAR_0x8004, SEAGALLOP_OLIVINE
+	setvar VAR_0x8006, SEAGALLOP_LILYCOVE
+	goto EventScript_SailToDest
+
+OlivineDeck_Text_Board::
+	.string "The beacon is shining! Sail to\nLILYCOVE for free?$"
+
+OlivineDeck_Local:
 	msgbox Johto_OlivineCity_Text_Sailor2, MSGBOX_NPC
 	end
 

@@ -216,4 +216,4 @@ BeaconDJ_Text_Tower::
 	.string "A ship lost its radio in fog!\pAsk the keeper on 3F of the\nOLIVINE LIGHTHOUSE for help.$"
 
 BeaconDJ_Text_Lab::
-	.string "Two lights in the fog! Ask\nthe scientist on 2F of the\lMOSSDEEP SPACE CENTER.$"
+	.string "Two lights in the fog!\pThe sailor west of the OLIVINE\nlighthouse sails to LILYCOVE.\pSurf east and see the scientist\non 2F of MOSSDEEP SPACE CENTER.$"

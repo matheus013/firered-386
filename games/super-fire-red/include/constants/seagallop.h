@@ -17,6 +17,7 @@
 #define SEAGALLOP_NEW_BARK        12
 #define SEAGALLOP_SLATEPORT       13
 #define SEAGALLOP_LILYCOVE        14
+#define SEAGALLOP_OLIVINE         15
 
 #define SEAGALLOP_MORE           254
 
