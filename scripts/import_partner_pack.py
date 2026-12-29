@@ -18,13 +18,14 @@ def pack_frame(frame):
 
 
 SLOT = 3072 + 64 + 4
+CASTFORM_WEATHER = ('sunny', 'rainy', 'snowy')
 
 
 def palette_bytes(graphics, name, sheet):
     species = 'unown' if name.startswith('unown_') else name
     folder = graphics/'pokemon'/species
-    if species == 'castform':
-        folder /= 'normal'
+    if species == 'castform' or species.startswith('castform_'):
+        folder = graphics/'pokemon'/'castform'/(species.partition('_')[2] or 'normal')
     used = set(sheet.tobytes()) - {0}
     colors = []
     for variant in ('normal', 'shiny'):
@@ -61,7 +62,11 @@ def main():
     entries[201] = 'unown_a'
     for index, suffix in enumerate([*'bcdefghijklmnopqrstuvwxyz','exclamation','question'],413):
         entries[index] = 'unown_' + suffix
-    result = bytearray(440*SLOT)
+    # Weather forms are sheet IDs only, after the last Unown. Never reuse
+    # the old Unown species IDs (252..276) for unrelated forms.
+    for index, suffix in enumerate(CASTFORM_WEATHER, 440):
+        entries[index] = 'castform_' + suffix
+    result = bytearray((max(entries) + 1)*SLOT)
     duplicates = []
     for species, name in entries.items():
         path = args.graphics/'object_events/pics/pokemon'/f'{name}.png'

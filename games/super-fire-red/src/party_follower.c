@@ -2,6 +2,10 @@
 #include "global.h"
 #include "game_settings.h"
 #include "party_follower.h"
+#ifdef GWORLD_CASTFORM
+#include "field_weather.h"
+#include "constants/weather.h"
+#endif
 #include "gflib.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
@@ -202,6 +206,33 @@ static bool8 IsDevonLab(void)
         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_RUSTBORO_CITY_DEVON_CORP_2F);
 }
 
+#ifdef GWORLD_CASTFORM
+// Pack-only graphics IDs. Never use them as save, party or battle species.
+enum {
+    PARTNER_CASTFORM_SUNNY = SPECIES_UNOWN_QMARK + 1,
+    PARTNER_CASTFORM_RAINY,
+    PARTNER_CASTFORM_SNOWY
+};
+
+static u16 CastformSheet(u8 weather)
+{
+    switch (weather)
+    {
+    case WEATHER_SUNNY:
+    case WEATHER_DROUGHT:
+        return PARTNER_CASTFORM_SUNNY;
+    case WEATHER_RAIN:
+    case WEATHER_RAIN_THUNDERSTORM:
+    case WEATHER_DOWNPOUR:
+        return PARTNER_CASTFORM_RAINY;
+    case WEATHER_SNOW:
+        return PARTNER_CASTFORM_SNOWY;
+    default:
+        return SPECIES_CASTFORM;
+    }
+}
+#endif
+
 static u16 GetWalkingIcon(bool8 gameplay)
 {
     u16 species;
@@ -220,6 +251,10 @@ static u16 GetWalkingIcon(bool8 gameplay)
     species = GetMonData(&gPlayerParty[0], MON_DATA_SPECIES_OR_EGG);
     if (!species || species >= SPECIES_EGG)
         return SPECIES_NONE;
+#ifdef GWORLD_CASTFORM
+    if (species == SPECIES_CASTFORM)
+        return CastformSheet(GetCurrentWeather());
+#endif
     return GetIconSpecies(species, GetMonData(&gPlayerParty[0], MON_DATA_PERSONALITY));
 }
 
@@ -323,6 +358,10 @@ struct PartnerSheet
 extern const struct PartnerSheet gPartnerFrames[];
 static bool8 HasPartnerFrames(u16 icon)
 {
+#ifdef GWORLD_CASTFORM
+    if (icon >= PARTNER_CASTFORM_SUNNY && icon <= PARTNER_CASTFORM_SNOWY)
+        return TRUE;
+#endif
     return (icon > 0 && icon <= SPECIES_UNOWN_QMARK && icon != SPECIES_EGG
             && (icon < 252 || icon > 276));
 }
@@ -1259,6 +1298,18 @@ static u8 PartnerIdleStride(struct Sprite *sprite, u8 motion, u8 tick, s16 dy)
 }
 #endif
 
+// Keep the form's own sheet and share the base species' motion.
+static u16 PartnerMotionIcon(u16 icon)
+{
+    if (icon >= SPECIES_UNOWN_B && icon <= SPECIES_UNOWN_QMARK)
+        return SPECIES_UNOWN;
+#ifdef GWORLD_CASTFORM
+    if (icon >= PARTNER_CASTFORM_SUNNY && icon <= PARTNER_CASTFORM_SNOWY)
+        return SPECIES_CASTFORM;
+#endif
+    return icon;
+}
+
 static void DrawFollower(struct Sprite *sprite, s16 remaining)
 {
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
@@ -1266,9 +1317,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     s16 dy = sprite->sLeaderY - sprite->sTrailY;
     u8 frame, tick = IdleTick(sprite);
     u8 greeting = UpdateGreeting(sprite, remaining);
-    // All letters share the motion, but keep the original icon for drawing.
-    u16 motionIcon = (sprite->sIcon >= SPECIES_UNOWN_B && sprite->sIcon <= SPECIES_UNOWN_QMARK)
-        ? SPECIES_UNOWN : sprite->sIcon;
+    u16 motionIcon = PartnerMotionIcon(sprite->sIcon);
     bool8 directional = info != NULL || HasPartnerFrames(sprite->sIcon);
     u8 animationFrame;
     u8 motion = motionIcon < ARRAY_COUNT(sIconMotion)
@@ -1662,6 +1711,39 @@ static bool8 HasEaveClearance(s16 x, s16 y)
         && GetObjectEventIdByXY(x, y - 1) == OBJECT_EVENTS_COUNT;
 }
 
+// The leader can already be on another level while the partner is still
+// crossing a stair. Transition tiles (0 and 15) inherit the player's layer.
+static u8 TrailElevation(const struct Sprite *sprite, u8 fallback)
+{
+    u8 elevation = MapGridGetElevationAt(sprite->sTrailX, sprite->sTrailY);
+    return elevation == 0 || elevation == 15 ? fallback : elevation;
+}
+
+// Offset only the drawing. Never change the trail tile used by interactions.
+static s16 TerrainStep(const struct Sprite *sprite, u8 terrain, s16 remaining)
+{
+    u16 icon = PartnerMotionIcon(sprite->sIcon);
+    u8 motion;
+    if (!remaining || remaining >= 16 || icon >= ARRAY_COUNT(sIconMotion))
+        return 0;
+    motion = sIconMotion[icon];
+    if (motion >= FLIGHT_HOVER || motion == MOTION_SOAR || IsFieldBird(icon))
+        return 0;
+    // Feet sink slightly into soft sand, then settle at their normal height.
+    if (MetatileBehavior_IsSand(terrain))
+        return remaining >= 2 && remaining <= 5;
+    // Lift over grass and shallow water. Leave room below the trainer on a
+    // northbound step, particularly for the tallest 32x32 partners.
+    if (MetatileBehavior_IsPokeGrass(terrain) || terrain == MB_PUDDLE || terrain == MB_SHALLOW_WATER)
+    {
+        s16 lift = remaining >= 4 && remaining <= 12;
+        if (sprite->sLeaderY >= sprite->sTrailY && remaining >= 6 && remaining <= 10)
+            lift++;
+        return -lift;
+    }
+    return 0;
+}
+
 static void EaseEaveOffset(struct Sprite *sprite, s16 remaining)
 {
     s16 target = sprite->sPose & FOLLOWER_EAVE ? -4 : 0;
@@ -1731,13 +1813,26 @@ void UpdatePartyFollower(bool8 gameplay)
     struct ObjectEvent *player;
     struct Sprite *sprite, *leader;
     s16 x, y, dx, dy, remaining;
-    u8 i;
+    u8 i, terrain, elevation;
     if (sFollowerTalking && gameplay && ScriptContext_IsEnabled() && !gPaletteFade.active)
         return;
     sFollowerTalking = FALSE;
     for (i = 0; i < MAX_SPRITES; i++)
         if (gSprites[i].inUse && gSprites[i].template == &sFollowerTemplate)
             break;
+#ifdef GWORLD_CASTFORM
+    // A weather change swaps only the sheet. Keep the trail and step timing.
+    if (i < MAX_SPRITES && gSprites[i].sIcon != icon
+        && PartnerMotionIcon(icon) == SPECIES_CASTFORM
+        && PartnerMotionIcon(gSprites[i].sIcon) == SPECIES_CASTFORM)
+    {
+        sprite = &gSprites[i];
+        sprite->sIcon = icon;
+        sprite->animCmdIndex = 0xFF;
+        LoadPalette(gPartnerFrames[icon].palettes[IsMonShiny(&gPlayerParty[0]) ? 1 : 0],
+                    OBJ_PLTT_ID(sprite->oam.paletteNum), PLTT_SIZE_4BPP);
+    }
+#endif
     if (i < MAX_SPRITES && gSprites[i].sIcon != icon)
     {
         FreeSpritePaletteByTag(TAG_FOLLOWER);
@@ -1765,6 +1860,9 @@ void UpdatePartyFollower(bool8 gameplay)
         {
             sprite->sLeaderX = sprite->sTrailX = x;
             sprite->sLeaderY = sprite->sTrailY = y;
+            sprite->sFromX = sprite->sFromY = 0;
+            sprite->sPose = 0;
+            sprite->y2 = 0;
             sprite->invisible = TRUE;
             return;
         }
@@ -1778,9 +1876,11 @@ void UpdatePartyFollower(bool8 gameplay)
         if (!dy && HasEaveClearance(sprite->sTrailX, sprite->sTrailY))
             sprite->sPose |= FOLLOWER_EAVE;
     }
+    terrain = MapGridGetMetatileBehaviorAt(sprite->sTrailX, sprite->sTrailY);
+    elevation = TrailElevation(sprite, player->previousElevation);
     if ((x == sprite->sTrailX && y == sprite->sTrailY)
-        || GetObjectEventIdByXY(sprite->sTrailX, sprite->sTrailY) != OBJECT_EVENTS_COUNT
-        || MetatileBehavior_IsSurfable(MapGridGetMetatileBehaviorAt(sprite->sTrailX, sprite->sTrailY)))
+        || GetObjectEventIdByPosition(sprite->sTrailX, sprite->sTrailY, elevation) != OBJECT_EVENTS_COUNT
+        || MetatileBehavior_IsSurfable(terrain))
     {
         sprite->invisible = TRUE;
         return;
@@ -1791,8 +1891,16 @@ void UpdatePartyFollower(bool8 gameplay)
         remaining = 16;
     sprite->x = x + 16 * (sprite->sTrailX - sprite->sLeaderX) + remaining * sprite->sFromX;
     sprite->y = y - 10 + 16 * (sprite->sTrailY - sprite->sLeaderY) + remaining * sprite->sFromY;
-    sprite->oam.priority = leader->oam.priority;
-    sprite->subpriority = leader->subpriority + 1;
+    if (elevation == player->previousElevation)
+    {
+        sprite->oam.priority = leader->oam.priority;
+        sprite->subpriority = leader->subpriority + 1;
+    }
+    else
+    {
+        sprite->oam.priority = ElevationToPriority(elevation);
+        SetObjectSubpriorityByElevation(elevation, sprite, 2);
+    }
     EaseEaveOffset(sprite, remaining);
 #ifdef GWORLD_PARTNERS
     if (HasPartnerFrames(icon))
@@ -1818,6 +1926,7 @@ void UpdatePartyFollower(bool8 gameplay)
             clearance = remaining * 2;
         sprite->y += clearance;
     }
+    sprite->y += TerrainStep(sprite, terrain, remaining);
     DrawFollower(sprite, remaining);
     if (remaining == 0)
         CheckDevonPair(sprite);

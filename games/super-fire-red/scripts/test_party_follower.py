@@ -30,7 +30,9 @@ void CheckPartyFollower(bool8 surfing, bool8 final)
             {
                 s16 dx = p->currentCoords.x - s->sTrailX;
                 s16 dy = p->currentCoords.y - s->sTrailY;
-                if (!FieldGraphics(s->sIcon) || s->oam.size != SPRITE_SIZE(16x16)
+                if ((HasPartnerFrames(s->sIcon)
+                     ? s->oam.size != SPRITE_SIZE(32x32)
+                     : !FieldGraphics(s->sIcon) || s->oam.size != SPRITE_SIZE(16x16))
                     || ((s->sPose >> 5) & 3) != (dx ? 2 : (dy < 0))
                     || s->oam.matrixNum != (dx > 0 ? 8 : 0))
                     gPilotResult[20] = 1;
@@ -80,6 +82,12 @@ def main():
     original = coast.instrument
 
     def instrument(build, steps):
+        # The journey normally builds from bare sources. Opt into the local art.
+        if os.environ.get("FOLLOWER_PACK") == "1":
+            import subprocess
+            import sys
+            subprocess.run([sys.executable, str(coast.GAME / "scripts/install_partner_pack.py"),
+                            str(build), str(coast.GAME / "output/partners.4bpp")], check=True)
         shots = original(build, steps)
         add_probe(build)
         return shots

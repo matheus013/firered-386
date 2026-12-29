@@ -11,7 +11,7 @@ def main():
     if args.build.resolve() == Path(__file__).resolve().parents[1]:
         parser.error('Use a disposable build')
     data = args.pack.read_bytes()
-    if len(data) != 440*3140:
+    if len(data) not in (440*3140, 443*3140):
         parser.error('Regenerate with scripts/prepare_merrp.py (palette and spacing data required)')
     overlay = args.pack.parent/'merrp'
     if overlay.is_dir():
@@ -30,9 +30,16 @@ def main():
         with events.open('a') as stream:
             stream.write('\n.align 2\n.global gPartnerFrames\ngPartnerFrames:\n.incbin "data/partners.4bpp"\n')
     (args.build/'data/partners.4bpp').write_bytes(data)
-    if '#define GWORLD_PARTNERS' not in header.read_text():
-        with header.open('a') as stream:
-            stream.write('\n#define GWORLD_PARTNERS 1\n')
+    # Also clear this option when reinstalling a legacy pack on the same build.
+    define = '#define GWORLD_CASTFORM 1\n'
+    old = header.read_text()
+    text = old.replace(define, '')
+    if '#define GWORLD_PARTNERS' not in text:
+        text += '\n#define GWORLD_PARTNERS 1\n'
+    if len(data) == 443*3140:
+        text += define
+    if text != old:
+        header.write_text(text)
 
 if __name__ == '__main__':
     main()
