@@ -13,8 +13,18 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Backup_Text_Echo': 'A EQUIPE ROCKET deixou um transmissor reserva!\\pUm sinal de HOENN em 91.3 MHz voltou a agitar o lago!\\pAjuste o receptor no 4F da base MAGMA nessa frequência.',
+    'Backup_Text_Dock': 'O sinal vem do cais no B2F da base AQUA!',
+    'Backup_Text_Safe': 'O sinal parou! O lago voltou a ficar calmo.',
+    'Backup_Text_Tune': 'Trocar 93.1 MHz por 91.3 MHz no receptor?',
+    'Backup_Text_Retry': 'Só chiado em 93.1 MHz. Tente a outra frequência.',
+    'Backup_Text_Cable': 'Um ímã alimenta a antena! Tirar para parar o sinal?',
+    'Backup_Text_Full': 'Abra espaço para o ímã e tente outra vez.',
+    'Backup_Text_Hint': 'Interferência! Fale com o técnico no B3F sob a loja em MAHOGANY.',
+    'OlivineDeck_Text_Board': 'O farol brilha! Embarcar para LILYCOVE de graça?',
+    'LilycoveDeck_Text_Board': 'Embarcar para OLIVINE em JOHTO? A viagem é grátis.',
     'BeaconDJ_Text_Tower': 'Um navio perdeu o rádio na neblina!\\pPeça ajuda ao faroleiro no 3F do FAROL de OLIVINE.',
-    'BeaconDJ_Text_Lab': 'Dois sinais na neblina! Fale com o cientista no 2F do CENTRO ESPACIAL de MOSSDEEP.',
+    'BeaconDJ_Text_Lab': 'Dois sinais na neblina!\\pO marinheiro a oeste do FAROL de OLIVINE leva a LILYCOVE.\\pSurfe a leste e fale com o cientista no 2F do CENTRO ESPACIAL de MOSSDEEP.',
     'BeaconFog_Text_Start': 'Pedir dois sinais de luz ao AMPHAROS para guiar o navio?',
     'BeaconFog_Text_Landed': 'A luz de AMPHAROS guiou nosso navio até o porto!\\pO capitão deixou isto para você.',
     'BeaconFog_Text_Full': 'Abra espaço para um MAX ELIXIR e volte aqui.',
