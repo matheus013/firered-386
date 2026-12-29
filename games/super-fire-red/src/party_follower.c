@@ -1225,6 +1225,40 @@ static void DrawGroundIdle(struct Sprite *sprite, u8 motion, u8 tick, u8 *frame)
     *frame = phase >= 2 && phase <= 6;
 }
 
+static bool8 IsIdleGlance(u8 tick)
+{
+    return (tick >= 96 && tick < 116) || (tick >= 128 && tick < 148);
+}
+
+#ifdef GWORLD_PARTNERS
+// Reuse the species' two-pose idle cycle within the active direction.
+// Only the stride bit changes. Facing, trail coordinates and collision stay put.
+static u8 PartnerIdleStride(struct Sprite *sprite, u8 motion, u8 tick, s16 dy)
+{
+    s16 ground = sprite->y;
+    u8 stride = 0;
+
+    if (motion >= FLIGHT_HOVER)
+    {
+        // A sideways glance already lifts the sprite by up to three pixels.
+        u8 lift = FlightHeight(motion, tick, dy, 0);
+        if (lift > 3 && IsIdleGlance(tick))
+            lift = 3;
+        sprite->y -= lift;
+        stride = (tick >> (motion == FLIGHT_FLUTTER ? 3 : 4)) & 1;
+    }
+    else if (motion == MOTION_TROT || motion == MOTION_STRETCH)
+        DrawPawIdle(sprite, motion, tick, &stride);
+    else
+        DrawGroundIdle(sprite, motion, tick, &stride);
+
+    // Leave the trainer's feet clear when the partner stands below them.
+    if (dy < 0 && sprite->y < ground - 1)
+        sprite->y = ground - 1;
+    return stride;
+}
+#endif
+
 static void DrawFollower(struct Sprite *sprite, s16 remaining)
 {
     const struct ObjectEventGraphicsInfo *info = FieldGraphics(sprite->sIcon);
@@ -1237,9 +1271,9 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         ? SPECIES_UNOWN : sprite->sIcon;
     bool8 directional = info != NULL || HasPartnerFrames(sprite->sIcon);
     u8 animationFrame;
-    u8 motion = !directional && motionIcon < ARRAY_COUNT(sIconMotion)
+    u8 motion = motionIcon < ARRAY_COUNT(sIconMotion)
         ? sIconMotion[motionIcon] : MOTION_NONE;
-    u8 flight = motion >= FLIGHT_HOVER ? motion : MOTION_NONE;
+    u8 flight = !directional && motion >= FLIGHT_HOVER ? motion : MOTION_NONE;
     const void *tiles;
     u16 size;
 
@@ -1319,7 +1353,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         else if (HasPartnerFrames(sprite->sIcon))
         {
             // Drive the partner sheet from travel distance, even when running.
-            u8 gait = motionIcon < ARRAY_COUNT(sIconMotion) ? sIconMotion[motionIcon] : MOTION_NONE;
+            u8 gait = motion;
             turnAt = 8;
             stride = (remaining >= 10 && remaining <= 14) || (remaining >= 2 && remaining <= 6);
             if (gait == MOTION_SLITHER)
@@ -1508,7 +1542,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
                 dy = greeting < 7 ? forwardX : -forwardX;
             }
         }
-        else if ((tick >= 96 && tick < 116) || (tick >= 128 && tick < 148))
+        else if (IsIdleGlance(tick))
         {
             // Take a small step into each glance and settle before turning back.
             u8 phase = tick < 128 ? tick - 96 : tick - 128;
@@ -1536,6 +1570,8 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
 #ifdef GWORLD_PARTNERS
         if (HasPartnerFrames(sprite->sIcon))
         {
+            if (motion && !remaining && !greeting && !sprite->invisible)
+                stride = PartnerIdleStride(sprite, motion, tick, sprite->sLeaderY - sprite->sTrailY);
             tiles = gPartnerFrames[sprite->sIcon].frames[frame * 2 + stride];
             size = ICON_BYTES;
         }
