@@ -1,5 +1,9 @@
 # Passos e curvas do acompanhante em terra
 
+## Togepi, Eevee e famílias relacionadas
+
+Togepi, Togetic, Pichu, Raichu, Cleffa, Clefable, Igglybuff, Eevee, Vaporeon, Jolteon, Flareon, Espeon e Umbreon receberam 39 poses. A cobertura chegou a 67 de 386 espécies. Outras 319 ainda usam ícones. O teste `test_follower_corner.py --bank families` verificou 416 amostras de movimento em 26 execuções antes e depois da mudança. Os perfis são espelhados e os pés ainda não têm quadros separados.
+
 ## Famílias de Johto e Hoenn
 
 As 18 espécies das famílias de Chikorita, Cyndaquil, Totodile, Treecko, Torchic e Mudkip ganharam 54 poses. As três regiões somam 54 espécies direcionais e 332 representadas por ícones. As poses usam 16 × 16 pixels, perfil espelhado e a paleta de cada ícone. Faltam quadros independentes para os pés.

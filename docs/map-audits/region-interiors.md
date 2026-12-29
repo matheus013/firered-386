@@ -381,4 +381,10 @@ A partida foi preparada com os eventos anteriores concluídos, Surf, repelente, 
 
 ## Ovo Misterioso
 
-Depois de vencer Silver, aceite o pedido do Sr. Pokémon na Rota 30 e procure Elm em New Bark. Após vencer May em Hoenn, consulte Birch em Littleroot. Volte a Elm com uma vaga na equipe para receber o ovo de Togepi. O estudo é opcional. A equipe cheia permite nova tentativa. As 24 cenas de `test_mystery_egg.py` e 14 regressões incluem persistência após recarregar. Faltam a viagem contínua e a eclosão.
+Depois de vencer Silver, aceite o pedido do Sr. Pokémon na Rota 30 e procure Elm em New Bark. Após vencer May em Hoenn, consulte Birch em Littleroot. Volte a Elm com uma vaga na equipe para receber o ovo de Togepi. O estudo é opcional. A equipe cheia permite nova tentativa. As 24 cenas de `test_mystery_egg.py` e 14 regressões incluem persistência após recarregar. O teste `test_egg_study.py` começa antes de falar com o Sr. Pokémon, com Liga e rivais já vencidos, repelente e treinadores de estrada vencidos. Usa as Rotas 30 e 29 e quatro viagens de balsa via Vermilion. Depois da entrega, o jogador percorre o laboratório de Elm até o nascimento. Foram 2.758 passos com o ovo, sem manipular ciclos ou reposicionar o jogador. O teste confere a personalidade, a espécie, uma eclosão e a retomada dos controles. O teste isolado `test_mystery_hatch.py` começou em Elm e levou 2.815 passos. A fase do contador de passos ao receber o ovo pode variar.
+
+## Registro e transmissão da vitória
+
+Com o comboio em Slateport e as vitórias contra Sidney, Phoebe, Glacia, Drake e Wallace, use o terminal ao fundo do Hall da Fama de Hoenn. Após restaurar o sinal, completar Dragon’s Den, o resgate marítimo e a missão do transmissor, procure o DJ no 5F da Radio Tower de Goldenrod para anunciar o título. O registro avança o estado de Hoenn de 17 para 18 e a transmissão para 19.
+
+O percurso da Liga incluiu as cinco batalhas em dupla, o registro e a saída. A equipe de teste recebeu ataque e velocidade elevados para validar o fluxo. Em 24 cenas de `test_league_finale.py`, os testes cobriram pré-requisitos, recusa, repetição e recarga. Falta percorrer a viagem inteira entre o Hall e Goldenrod.

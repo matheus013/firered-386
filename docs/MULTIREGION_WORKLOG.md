@@ -2956,3 +2956,9 @@ A branch chegou a 504 mapas de expansão com o [boletim e a Safari Zone](map-aud
 - Acompanhantes direcionais em 54 das 386 espécies. Localização com 10.068 entradas. Auditoria com 48 grupos e 761 posições de layout preservados.
 - A build usa 16.778.080 bytes, 95,24% de EWRAM e 91,02% de IWRAM. O Makefile completa a imagem até 32 MiB. A inicialização passou em 900 quadros. A suíte regional teve 58 testes aprovados e dois ignorados, mais sete aprovados no contêiner.
 - Com Floating IPS ff216a75, o BPS local de 2.127.834 bytes reconstruiu a imagem expandida. O IPS foi conferido em uma imagem de teste de 16 MiB com um byte alterado. Nenhuma release publicada.
+
+## Eclosão, registro da Liga e transmissão em Goldenrod
+
+- [Ovo Misterioso e registro](map-audits/region-interiors.md#ovo-misterioso) com testes separados para a viagem do ovo e as cinco batalhas da Liga. A mensagem de nascimento passou a usar “saiu do OVO”.
+- Acompanhantes direcionais em 67 espécies. Localização com 10.076 entradas e auditoria sem mudanças nos IDs de mapas.
+- ROM com 16.785.100 bytes usados, EWRAM em 95,24% e IWRAM em 91,02%. Inicialização de 900 quadros. A suíte regional registrou 58 testes aprovados e dois pulados. Mais sete passaram no contêiner.
