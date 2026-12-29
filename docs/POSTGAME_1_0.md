@@ -63,3 +63,19 @@ A sequência implementada é linear. O encerramento dos três portos segue linea
 Após aceitar a investigação no segundo andar do estaleiro de Slateport e antes de resolver o boletim, fale com o marinheiro na praia (37,41). May avisa sobre um Sharpedo de nível 80. Recusar permite seguir pelas pistas do mercado e do museu. Derrotar ou capturar o alvo deixa a recompensa disponível no estaleiro. A luta usa o encontro roteirizado comum. Não há bônus de raid nesse confronto.
 
 As duas alternativas compartilham a mesma recompensa de dois Max Repels e o mesmo acesso a Olivine. Para combates repetíveis, consulte os [contratos da Rota 121](RAIDS_HORDAS_ALPHA.md).
+
+## Etapa 83
+
+### Uma carta de Olivine
+
+Após transmitir a vitória de Hoenn no quinto andar da torre de rádio de Goldenrod, fale com os auxiliares de Elm em New Bark e de Birch em Littleroot. Você pode visitar os dois em qualquer ordem. O auxiliar de Elm mantém as etapas iniciais de Johto, incluindo as entregas anteriores. Os relatos mostram a viagem de um marinheiro e a luz que sua filha manteve acesa em Olivine.
+
+Volte ao terminal na Sala da Fama de Hoenn para homenagear os faroleiros ou os marinheiros. Recusar as duas opções deixa a decisão para outra visita. A escolha aceita fica registrada e pode ser relida. O guia no primeiro andar da torre indica a próxima parada e orienta sobre os portos depois da dedicatória. Quem já terminou os três boletins pode recusar a reprise para consultar a pista de um relatório pendente.
+
+Os relatórios ficam em VAR_REGIONAL_REPORTS. Os valores 0, 1, 2 e 3 indicam nenhum relato, só Johto, só Hoenn e ambos. Os valores 4 e 5 registram as dedicatórias ao farol e aos marinheiros. A história anterior e o acesso aos boletins permanecem independentes.
+
+### Puzzle de parceria na Devon
+
+Após vencer a Liga de Kanto, fale com o cientista no segundo andar da Devon em Rustboro. Escolha um acompanhante na primeira posição e evite deixar um ovo à frente. A última fila tem três sensores. Aproxime-se do assento esquerdo pela esquerda e dos assentos direito e central pela direita, nessa ordem. Um sinal confirma quando o jogador e o acompanhante ocupam o par correto de posições.
+
+O cientista pode explicar a próxima etapa ou reiniciar o puzzle. Volte a ele após acionar os três sensores para receber um Rare Candy uma única vez. Se faltar espaço, libere um lugar e volte. É um desafio opcional.

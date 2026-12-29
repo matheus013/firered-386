@@ -2,14 +2,15 @@
 
 **A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
 
-## Status da expansão · etapa 82
+## Status da expansão · etapa 83
 
 | Frente | Progresso observado | O que falta |
 |---|---|---|
 | Campanha desde Pallet | 1 de 8 insígnias de Kanto, chegada ao Mt. Moon | Fóssil, Cerulean e restante das três regiões no mesmo save |
 | Geografia | 222 mapas de Johto e 282 de Hoenn registrados | Validar os trajetos e interiores no jogo |
-| Pós-jogo | 3 de 3 boletins, combate opcional e 2 tipos de contrato | Validar o ciclo completo desde a campanha e ampliar a variedade |
-| Acompanhantes | 118 de 386 espécies com poses direcionais (30,6%) | 268 ainda usam ícones |
+| História | [Epílogo de Johto e Hoenn](docs/POSTGAME_1_0.md#etapa-83) com duas dedicatórias e pistas na torre de rádio | Alcançar o final em campanha contínua |
+| Pós-jogo | Puzzle da Devon, 3 boletins, combate opcional e 2 tipos de contrato | Validar o ciclo completo desde a campanha e ampliar a variedade |
+| Acompanhantes | 120 de 386 espécies com poses direcionais (31,1%) | 266 ainda usam ícones |
 | Plataformas | GBA, Windows e Linux | Campanha integral no port, áudio e controles físicos |
 
 Cada indicador mede uma parte diferente do projeto. A contagem de mapas inclui interiores e os testes isolados não certificam o percurso completo.
@@ -45,7 +46,7 @@ Os testes usam cópias locais e a versão publicada permanece em separado.
 |---|---|---|
 | [Memória e mapas](docs/MULTIREGION_ROADMAP.md#capacidade-para-os-próximos-interiores) | 12.492 bytes de EWRAM estática livres. Os novos interiores de Johto usam o grupo 46. | A Ajuda requer um bloco temporário de 16 KiB no heap. Quatro casos de restauração no mGBA. |
 | [Serviços e interiores](docs/map-audits/region-interiors.md) | Sete ginásios com puzzles e corredor livre em Olivine, Devon e lojas de departamentos | Compras, retornos e saves em locais específicos no mGBA. Elm e Birch indicam a outra região e compartilham pistas de Jirachi e Mew. Ainda faltam eventos de história. |
-| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 118 com sprites direcionais de campo e 268 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
+| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 120 com sprites direcionais de campo e 266 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
 | [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.416 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
 
 | Marco | Estado | Critério de conclusão |

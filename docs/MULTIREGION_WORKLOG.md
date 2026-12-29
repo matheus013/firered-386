@@ -2996,3 +2996,9 @@ Contratos repetíveis na Rota 121 e confronto alternativo com Sharpedo em Slatep
 Paras e Parasect elevam a cobertura a 118/386. A galeria local da etapa traz 44 imagens. Boot GBA de 900 quadros, ROM antes do preenchimento de 16.815.356 bytes, EWRAM 95,24% e IWRAM 91,02%. Windows e Linux compilados com a mesma referência GBA 83c477847996432951a1e60c7703e62ee202b8391c18035443e957668f5aa2b1. Seis testes por plataforma passaram, incluindo gravação e recarga do save de Brock. Os novos eventos não foram percorridos no PC.
 
 A regressão do enigma original de Slateport passou em mais 26 casos, somando 64 testes isolados de eventos nesta etapa. Captura e fuga contra Sharpedo continuam sem verificação direta.
+
+## Etapa 83 — Dois relatórios e parceria na Devon
+
+O [epílogo conjunto](POSTGAME_1_0.md#etapa-83) liga New Bark, Littleroot, Goldenrod e a Sala da Fama de Hoenn. Foram aprovados 36 cenários de test_homecoming.py, incluindo as duas ordens de visita, a recusa das duas homenagens e a recarga de uma dedicatória. O teste test_radio_desk.py cobriu as oito orientações nos dois idiomas e conferiu que o guia não alterou as variáveis. O teste test_devon_partner.py passou em 20 cenários, com sprite e ícone, ordem dos sensores, reinício e recarga após o prêmio. O teste de recarga no meio do puzzle ainda está pendente.
+
+As 72 verificações de eventos usaram cenários isolados no mGBA. Ainda falta chegar ao epílogo na campanha contínua. A galeria da etapa inclui 57 capturas, das quais 32 comparam Surskit e Masquerain. A tabela de PT-BR passou na conferência de 10.153 entradas. Boot GBA de 900 quadros aprovado. ROM antes do preenchimento com 16.820.848 bytes, EWRAM 95,24% e IWRAM 91,02%.
