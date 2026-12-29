@@ -1,5 +1,11 @@
 # Passos e curvas do acompanhante em terra
 
+## Iniciais de Kanto
+
+Bulbasaur, Charmander e Squirtle usam desenhos de 16 × 16 pixels com as paletas dos próprios ícones. O jogo escolhe frente, costas ou perfil e espelha o perfil para o outro lado. O movimento de cada passo usa a animação do grupo de cada espécie. Ainda faltam poses independentes para os dois pés.
+
+A cobertura chegou a 30 de 386 espécies. Em Dewford, sete execuções de `test_follower_corner.py` no mGBA registraram 112 amostras, incluindo os três pares antes/depois e uma regressão com Charmeleon, que ainda usa ícone. A verificação automática de cobertura confere atribuição e quadros distintos. A revisão visual das 356 espécies restantes continua pendente.
+
 O acompanhante segue as casas por onde o jogador passou. Em uma curva de
 90 graus, começa a olhar na nova direção quando faltam quatro pixels para
 o fim da passada. As coordenadas seguem o trajeto ortogonal. Os sprites de

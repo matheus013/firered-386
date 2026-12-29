@@ -357,8 +357,12 @@ O mGBA cobriu três transições preparadas em `test_fossil_dig.py` e cinco cen�
 
 ## Safari Zone de Hoenn e boletim costeiro
 
-**Rota 121.** Use a saída da esquerda no posto. A entrada é gratuita, com 30 Safari Balls e 600 passos compartilhados pelos seis habitats. A casa de descanso faz parte do percurso. Consulte as [tabelas por área](../ENCOUNTERS.md). Comedouros, trilhos especiais de bicicleta e Rock Smash ainda estão pendentes.
+**Rota 121.** Use a saída da esquerda no posto. A entrada é gratuita, com 30 Safari Balls e 600 passos compartilhados pelos seis habitats. A casa de descanso faz parte do percurso. Consulte as [tabelas por área](../ENCOUNTERS.md). Nos 11 comedouros, interaja para dobrar a taxa base de encontros na grama do habitat atual por 100 passos. O contador continua em outras áreas e é zerado na saída. A bicicleta é emprestada automaticamente para trilhos e rampas. Use Rock Smash nas pedras do norte para procurar Geodude e do nordeste para procurar Shuckle. A tabela indica a espécie caso ocorra um encontro.
+
+O teste de saída usa Start e a primeira opção do menu. Também simula limite de passos e dois resultados da última bola. Verifica o portão, os contadores e um passo após a saída.
 
 O mGBA percorreu os seis habitats, entrou na casa de descanso e voltou ao posto em 464 comandos contínuos, sem cobrança. Em uma execução separada, um Natu de encontro natural entrou na equipe com 26 bolas restantes. Os testes de retirada, limite de passos e fim das bolas cobriram quatro cenários em cada uma das reservas de Johto e Hoenn.
 
 **Boletim costeiro.** Após a transmissão sobre Dragon’s Den e o resgate de Slateport, fale com o cientista no 2F do Centro Espacial de Mossdeep e o DJ no 5F da Radio Tower de Goldenrod. A resposta correta rende um PP Max uma vez. Dez cenas por idioma verificaram os estados da missão, erro, mochila cheia e recarga após o prêmio. A viagem entre as regiões ainda precisa de teste contínuo.
+
+**Navio na neblina.** Depois do PP Max, fale com o responsável no 3F do farol de Olivine. Se Ampharos ainda estiver doente, entregue o remédio primeiro. Confirme os dois sinais e volte ao cientista no 2F de Mossdeep para receber um Max Elixir. Se a mochila estiver cheia, libere espaço e fale com ele outra vez. Em `test_coast_beacon.py`, dez cenas preparadas por idioma cobrem recusa, tratamento, resgate, repetição, falta de espaço e recarga do save. A travessia completa ainda precisa de validação.

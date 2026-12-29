@@ -18,14 +18,14 @@ numeradas das duas regiões. As campanhas regionais continuam em desenvolvimento
 Mew em Faraway Island, Jirachi em Mossdeep e Deoxys em Birth Island completam os eventos fixos das 21 espécies lendárias e míticas.
 [Missão do farol, diário do navio e Trick House](docs/map-audits/region-interiors.md#farol-diário-de-bordo-e-trick-house) estão em desenvolvimento após a prévia.
 A branch inclui [Alphas, hordas e raids](docs/RAIDS_HORDAS_ALPHA.md), a lenda de Azalea, o posto da Rota 121 e [novos eventos em Ecruteak e Fiery Path](docs/map-audits/region-interiors.md#ecruteak-e-fiery-path). Após a Liga, raids lendárias garantem um dos 17 lendários no nível 85.
-A [Safari Zone de Hoenn e a transmissão entre as regiões](docs/map-audits/region-interiors.md#safari-zone-de-hoenn-e-boletim-costeiro) estão disponíveis nesta branch.
+A [Safari Zone de Hoenn e a transmissão entre as regiões](docs/map-audits/region-interiors.md#safari-zone-de-hoenn-e-boletim-costeiro) agora incluem comedouros, bicicleta nos trilhos, Rock Smash e uma missão de resgate entre Goldenrod, Olivine e Mossdeep.
 Os testes usam cópias locais e a versão publicada permanece em separado.
 
 | Área | O que já funciona | Evidência e limites |
 |---|---|---|
 | [Memória e mapas](docs/MULTIREGION_ROADMAP.md#capacidade-para-os-próximos-interiores) | 12.492 bytes de EWRAM estática livres. Os novos interiores de Johto usam o grupo 46. | A Ajuda requer um bloco temporário de 16 KiB no heap. Quatro casos de restauração no mGBA. |
 | [Serviços e interiores](docs/map-audits/region-interiors.md) | Sete ginásios com puzzles e corredor livre em Olivine, Devon e lojas de departamentos | Compras, retornos e saves em locais específicos no mGBA. Elm e Birch indicam a outra região e compartilham pistas de Jirachi e Mew. Ainda faltam eventos de história. |
-| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 27 com sprites de campo e passos laterais e 359 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
+| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 30 com sprites direcionais de campo e 356 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
 | [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.416 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
 
 | Marco | Estado | Critério de conclusão |

@@ -2936,3 +2936,10 @@ A expansão registra 222 mapas de Johto e 275 de Hoenn. Foram validados o [retor
 O projeto passou a se chamar Pokémon G World e o repositório mudou para `matheus013/pokemon-g-world`. Os caminhos internos dos saves e configurações do PC permanecem iguais. O nome novo aparece na abertura e na seleção de modo. A meta da versão 1.0 são as três regiões iniciais. Depois será acrescentada uma região por expansão.
 
 A branch chegou a 504 mapas de expansão com o [boletim e a Safari Zone](map-audits/region-interiors.md#safari-zone-de-hoenn-e-boletim-costeiro). O guia passou a ler também as 76 tabelas regionais. A compilação GBA foi verificada no mGBA. Dos 60 testes regionais, 58 passaram e dois foram ignorados.
+
+## Resgate no farol, Safari de Hoenn e iniciais de Kanto
+
+- O [resgate de Olivine](map-audits/region-interiors.md#safari-zone-de-hoenn-e-boletim-costeiro) passou em 20 cenas preparadas em inglês e português. Falta percorrer a sequência completa entre as cidades.
+- O mGBA repetiu o circuito de 464 comandos. Testes separados de bicicleta, duração da isca e Rock Smash cobriram trilho, rampa e batalhas com Geodude e Shuckle. A interface passou a exibir “BOLAS SAFARI” e “Restam 29”. Doze casos de saída em Johto, sul de Hoenn e casa de descanso verificaram o menu e os resultados simulados de tempo e bolas.
+- Os [acompanhantes](FOLLOWER_CORNER.md) chegaram a 30 espécies direcionais. Restam 356 com ícone. A auditoria de IDs preservou 48 grupos e 761 posições de layout. A geração dos guias conferiu 601 tabelas de métodos e 200 mapas de encontros.
+- Build local com 16.764.796 bytes de ROM usados, EWRAM em 95,24% e IWRAM em 91,02%. Inicialização de 900 quadros. O teste de inicialização não valida a campanha.
