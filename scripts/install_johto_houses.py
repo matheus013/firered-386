@@ -7,6 +7,23 @@ else:
     from region_groups import register_map, JOHTO_ROOMS
 from pathlib import Path
 
+# Quest scripts are maintained in data/maps. Restore them from the source
+# tree when installing into another build. Only use the generic dialogue
+# to bootstrap a missing script.
+QUEST_HOMES = {'Johto_AzaleaTown_House1', 'Johto_CianwoodCity_House2', 'Johto_EcruteakCity_House1'}
+
+
+def install_dialogue(path, name, tip, note):
+    if name in QUEST_HOMES:
+        if path.exists() and path.read_bytes().decode().splitlines() != dialogue(name, tip, note).splitlines():
+            return
+        source = Path(__file__).resolve().parents[1] / 'games/super-fire-red/data/maps' / name / 'scripts.inc'
+        if source.exists():
+            path.write_bytes(source.read_bytes())
+            return
+    path.write_bytes(dialogue(name, tip, note).encode())
+
+
 # Town, door, house, existing room, resident, dialogue and book text.
 HOMES = (
     ('CherrygroveCity', 34, 13, 'House1', 'NewBarkTown_House1', 'OLD_MAN_1',
@@ -152,7 +169,7 @@ def main():
         write(exterior,city)
         (maps/name).mkdir(exist_ok=True)
         write(maps/name/'map.json',template)
-        (maps/name/'scripts.inc').write_bytes(dialogue(name,tip,note).encode())
+        install_dialogue(maps/name/'scripts.inc', name, tip, note)
         register_map(groups, JOHTO_ROOMS, name)
         include = f'\t.include "data/maps/{name}/scripts.inc"\n'
         if include not in scripts:
