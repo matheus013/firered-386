@@ -273,4 +273,4 @@ Bulletin_Text_Reward::
 	.string "A freighter used our old code!\nSILVER guided it home.\pThe crew sent two MAX REPELS\nfor you!$"
 
 Bulletin_Text_Replay::
-	.string "GOLDENROD RADIO reports the\nfreighter is safe in port!$"
+	.string "GOLDENROD RADIO reports the\nfreighter is safe in port!\pCheck on the crew at the\nOLIVINE LIGHTHOUSE.$"

@@ -13,6 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'LightEcho_Text_Offer': 'Um navio sumiu na neblina!\nAjude AMPHAROS a guiá-lo?',
+    'LightEcho_Text_Listen': 'Peça ao vigia do 2F o sinal\nenviado pelo navio.',
+    'LightEcho_Text_Upstairs': 'Ajude o faroleiro no 3F\na responder ao navio.',
+    'LightEcho_Text_Report': 'A RÁDIO GOLDENROD informa\nque o navio chegou a OLIVINE!',
+    'LightEcho_Text_Code': 'Dois pulsos curtos, um longo.\nFoi o navio!\\pPeça ao faroleiro no 3F que\ninverta a ordem dos pulsos.',
+    'LightEcho_Text_Ask': 'AMPHAROS deve começar\ncom um pulso curto?',
+    'LightEcho_Text_Confirm': 'Um pulso longo. Enviar\ndois curtos agora?',
+    'LightEcho_Text_Success': 'Um longo, dois curtos!\nO navio viu a luz!\\pVocê recebeu duas Curas\nTotais da equipe.',
+    'LightEcho_Text_Retry': 'Sem resposta. Confira o\nsinal no 2F e inverta a ordem.',
+    'LightEcho_Text_Full': 'Navio a salvo! Abra espaço\npara duas Curas Totais e volte.',
     'Bulletin_Text_Intro': 'A boia está aqui, desligada.\nQuem envia o sinal dela?\\pAjude SILVER a achar a origem?',
     'Bulletin_Text_Search': 'Leia as placas do MERCADO\ne do MUSEU OCEÂNICO.\\pVolte com as duas pistas.',
     'Bulletin_Text_Market': 'MERCADO DE SLATEPORT\nCódigo de carga: 91.\\pLeia a placa do MUSEU para\nachar o último dígito.',
@@ -24,7 +34,7 @@ PT = {
     'Bulletin_Text_Static': 'Só chiado. Comece com os\ndois dígitos do MERCADO.',
     'Bulletin_Text_Full': 'Tripulação a salvo! Abra espaço\npara dois Repelentes Máx. e volte.',
     'Bulletin_Text_Reward': 'Um navio usou o código antigo!\nSILVER o guiou até o porto.\\pA equipe mandou dois\nRepelentes Máx. para você!',
-    'Bulletin_Text_Replay': 'A RÁDIO GOLDENROD informa:\no navio está a salvo no porto!',
+    'Bulletin_Text_Replay': 'A RÁDIO GOLDENROD informa:\no navio está a salvo no porto!\\pVisite a equipe do FAROL\nde OLIVINE.',
     'LeagueGuide_Text_Magma': 'Ajuste o receptor no 4F da\nbase MAGMA para 91.3 MHz!',
     'LeagueGuide_Text_Battle': 'Vença a ELITE e WALLACE em\nEVER GRANDE!',
     'LeagueBook_Text_Register': 'Assinar como CAMPEÃO de HOENN, {PLAYER}?',

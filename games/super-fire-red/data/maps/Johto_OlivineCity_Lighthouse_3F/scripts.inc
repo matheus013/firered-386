@@ -10,6 +10,8 @@ Johto_OlivineCity_Lighthouse_3F_Quiz::
 	goto_if_eq VAR_0x40F8, 2, BeaconCare_Light
 	goto_if_eq VAR_0x40FC, 2, BeaconFog_Start
 	goto_if_eq VAR_0x40FC, 3, BeaconDJ_Lab
+	goto_if_eq VAR_OLIVINE_BULLETIN, 2, LightEcho_Send
+	goto_if_eq VAR_OLIVINE_BULLETIN, 3, LightEcho_Reward
 	msgbox Johto_OlivineCity_Lighthouse_3F_Text_Question, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Johto_OlivineCity_Lighthouse_3F_Correct
 	msgbox Johto_OlivineCity_Lighthouse_3F_Text_TryAgain, MSGBOX_DEFAULT
@@ -71,3 +73,52 @@ BeaconFog_End:
 
 BeaconFog_Text_Start::
 	.string "A ship is adrift! Have AMPHAROS\nflash twice to guide it home?$"
+
+LightEcho_Send:
+	msgbox LightEcho_Text_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, LightEcho_Retry
+	msgbox LightEcho_Text_Confirm, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, LightEcho_Retry
+	setvar VAR_OLIVINE_BULLETIN, 3
+LightEcho_Reward:
+	additem ITEM_FULL_HEAL, 2
+	goto_if_eq VAR_RESULT, FALSE, LightEcho_Full
+	setvar VAR_OLIVINE_BULLETIN, 4
+	msgbox LightEcho_Text_Success, MSGBOX_DEFAULT
+	goto LightEcho_End
+LightEcho_Retry:
+	msgbox LightEcho_Text_Retry, MSGBOX_DEFAULT
+	goto LightEcho_End
+LightEcho_Full:
+	msgbox LightEcho_Text_Full, MSGBOX_DEFAULT
+	goto LightEcho_End
+
+LightEcho_Text_Offer::
+	.string "A ship is lost in the fog!\nHelp AMPHAROS guide it home?$"
+
+LightEcho_Text_Listen::
+	.string "Ask the lookout on 2F for\nthe signal from the ship.$"
+
+LightEcho_Text_Upstairs::
+	.string "Help the keeper on 3F\nreply to the ship.$"
+
+LightEcho_Text_Report::
+	.string "GOLDENROD RADIO reports\nthe ship reached OLIVINE!$"
+
+LightEcho_Text_Code::
+	.string "Two short flashes, one long.\nThat was the ship!\pTell the keeper on 3F to\nsend them in reverse order.$"
+
+LightEcho_Text_Ask::
+	.string "Should AMPHAROS start\nwith a short flash?$"
+
+LightEcho_Text_Confirm::
+	.string "One long flash. Should\nwe send two short ones?$"
+
+LightEcho_Text_Success::
+	.string "One long, two short! The ship\nspotted the light!\pThe crew sent you two\nFULL HEALS.$"
+
+LightEcho_Text_Retry::
+	.string "No reply. Check the signal\non 2F and reverse it.$"
+
+LightEcho_Text_Full::
+	.string "The ship is safe! Make room\nfor two FULL HEALS and return.$"
