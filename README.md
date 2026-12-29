@@ -124,6 +124,8 @@ Nas hordas, dois guardas precedem o líder capturável. As raids são individuai
 
 **Multiplayer experimental no PC** · Abra `Jogar-LAN.cmd` em dois PCs na mesma rede privada. F8 abre Pokémon Jump, F9 abre Dodrio Berry Picking e F10 abre Berry Crush. [Preparação e limites](docs/LINK_72.md#lan).
 
+[Revisão 127](docs/QA_127.md) · O PC voltou a exibir os quatro comandos de batalha e a lista de golpes. A equipe revisou mais 14 textos em português e testou treinamento e criação no Windows e no Linux. A validação integral com controle segue aberta.
+
 O Diário de Jornada recebeu sete ajustes de texto em português e correção da expansão das mensagens dinâmicas. A auditoria encontrou 10.765 entradas compiladas e nenhuma chave ausente. A revisão linguística e a navegação integral com controle continuam em aberto.
 
 A ROM GBA e o PC nativo compartilham fontes. As builds nativas de Windows e Linux têm **6/6 casos de inicialização, seleção de modo e save** por sistema. Os testes instrumentados de encontros cobrem 12 cenários por idioma e sistema. Esse conjunto não mede a campanha completa, áudio, multiplayer ou todos os combates. [Compilar para PC](docs/NATIVE_BUILD.md) · [Checklist](docs/TEST_CHECKLIST.md) · [Auditoria 107](docs/ETAPA_107.md).

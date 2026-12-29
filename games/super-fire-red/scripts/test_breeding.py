@@ -161,18 +161,20 @@ int main(int argc,char **argv) {
     return 8;
 }
 """
-source = Path(sys.argv[1]).resolve()
-with tempfile.TemporaryDirectory(dir=source.parent) as tmp:
-    work = Path(tmp)
-    sp.run(['cp','-a',str(source)+'/.',tmp],check=True)
-    with (work/'src/daycare.c').open('a') as f:
-        f.write(FIXTURE)
-    main = work/'src/main.c'
-    main.write_text('extern void BreedProbe(void);\n'+main.read_text().replace(
-        'SetMainCallback2(CB2_InitCopyrightScreenAfterBootup);','SetMainCallback2(BreedProbe);'))
-    sp.run(['make','-j6'],cwd=work,check=True,stdout=sp.DEVNULL)
-    symbols = sp.check_output(['arm-none-eabi-nm','pokefirered.elf'],cwd=work,text=True)
-    addr = next(line.split()[0] for line in symbols.splitlines() if line.endswith(' gBreedResult'))
-    (work/'probe.c').write_text(RUN)
-    sp.run(['gcc','-O2','-I',Path(__file__).resolve().parent,'probe.c','-o','probe','-lmgba','-lpng'],cwd=work,check=True)
-    sp.run(['./probe','pokefirered.gba',addr],cwd=work,check=True)
+
+if __name__ == "__main__":
+    source = Path(sys.argv[1]).resolve()
+    with tempfile.TemporaryDirectory(dir=source.parent) as tmp:
+        work = Path(tmp)
+        sp.run(['cp','-a',str(source)+'/.',tmp],check=True)
+        with (work/'src/daycare.c').open('a') as f:
+            f.write(FIXTURE)
+        main = work/'src/main.c'
+        main.write_text('extern void BreedProbe(void);\n'+main.read_text().replace(
+            'SetMainCallback2(CB2_InitCopyrightScreenAfterBootup);','SetMainCallback2(BreedProbe);'))
+        sp.run(['make','-j6'],cwd=work,check=True,stdout=sp.DEVNULL)
+        symbols = sp.check_output(['arm-none-eabi-nm','pokefirered.elf'],cwd=work,text=True)
+        addr = next(line.split()[0] for line in symbols.splitlines() if line.endswith(' gBreedResult'))
+        (work/'probe.c').write_text(RUN)
+        sp.run(['gcc','-O2','-I',Path(__file__).resolve().parent,'probe.c','-o','probe','-lmgba','-lpng'],cwd=work,check=True)
+        sp.run(['./probe','pokefirered.gba',addr],cwd=work,check=True)

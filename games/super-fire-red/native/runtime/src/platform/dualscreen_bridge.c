@@ -305,6 +305,10 @@ cleanup:
 
 u32 DualScreen_BattleUiActive(void)
 {
+#ifdef FIRERED_DESKTOP
+    // The SDL desktop window has no lower touch panel to receive commands.
+    return FALSE;
+#else
     // User preference: keep the classic top-screen battle menus.
     if (Platform_GetSetting(PLATFORM_SETTING_BATTLE_UI_TOP))
         return FALSE;
@@ -315,6 +319,7 @@ u32 DualScreen_BattleUiActive(void)
      && (gBattleTypeFlags & (BATTLE_TYPE_SAFARI | BATTLE_TYPE_WALLY_TUTORIAL | BATTLE_TYPE_LINK)))
         return FALSE;
     return TRUE;
+#endif
 }
 
 s32 DualScreen_ActionCursorStep(u32 cursor, u32 direction)

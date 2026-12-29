@@ -49,7 +49,7 @@
   "Choose this save's game mode.\n\nThis choice cannot be changed.\nNORMAL includes all hack\nimprovements.": "Escolha o modo deste save.\n\nA escolha e fixa nesta partida.\nO modo NORMAL mantem as\nmelhorias da hackrom.",
   "NORMAL\n\nNo Nuzlocke restrictions.\nAll hack improvements\nremain available.\n\nA: confirm  B: back": "NORMAL\n\nSem regras de NUZLOCKE.\nTodas as melhorias da hackrom\ncontinuam disponiveis.\n\nA: confirmar  B: voltar",
   "HARDCORE NUZLOCKE\nFainting: permanent loss.\nFirst encounter in each area.\nDuplicates skipped; gifts free.\nShinies follow the area limit.\nNo items; POKE BALLS allowed.\nLevel caps and SET mode.\nStarts when given POKE BALLS.\nA full loss ends the challenge.\nA: confirm  B: back": "HARDCORE NUZLOCKE\nDesmaio: perda permanente.\nPrimeiro encontro por area.\nDuplicatas puladas; presentes livres.\nShinies seguem limite por area.\nSem itens; POKE BALLS liberadas.\nLimite de nivel e modo SET.\nComeca ao receber POKE BALLS.\nDerrota total encerra o desafio.\nA: confirmar  B: voltar",
-  "What will\n{B_ACTIVE_NAME_WITH_PREFIX} do?": "O que\n{B_ACTIVE_NAME_WITH_PREFIX} vai fazer?",
+  "What will\n{B_ACTIVE_NAME_WITH_PREFIX} do?": "O que fará\n{B_ACTIVE_NAME_WITH_PREFIX}?",
   "{B_ATK_NAME_WITH_PREFIX} used\n{B_BUFF2}": "{B_ATK_NAME_WITH_PREFIX} usou\n{B_BUFF2}",
   "{B_ATK_NAME_WITH_PREFIX}\nfainted!\\p": "{B_ATK_NAME_WITH_PREFIX}\ndesmaiou!\\p",
   "{B_DEF_NAME_WITH_PREFIX}\nfainted!\\p": "{B_DEF_NAME_WITH_PREFIX}\ndesmaiou!\\p",

@@ -1962,9 +1962,9 @@ static const u8 *TryGetStatusString(u8 *src)
     if (GetBattlerSide(battlerId) != B_SIDE_PLAYER)                     \
     {                                                                   \
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)                     \
-            toCpy = sText_FoePkmnPrefix;                                \
+            toCpy = L10n_GetText(sText_FoePkmnPrefix);                                \
         else                                                            \
-            toCpy = sText_WildPkmnPrefix;                               \
+            toCpy = L10n_GetText(sText_WildPkmnPrefix);                               \
         while (*toCpy != EOS)                                           \
         {                                                               \
             dst[dstId] = *toCpy;                                        \
@@ -2408,9 +2408,9 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             else
             {
                 if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-                    StringAppend(dst, sText_FoePkmnPrefix);
+                    StringAppend(dst, L10n_GetText(sText_FoePkmnPrefix));
                 else
-                    StringAppend(dst, sText_WildPkmnPrefix);
+                    StringAppend(dst, L10n_GetText(sText_WildPkmnPrefix));
 
                 GetMonData(&gEnemyParty[src[srcId + 2]], MON_DATA_NICKNAME, text);
             }
