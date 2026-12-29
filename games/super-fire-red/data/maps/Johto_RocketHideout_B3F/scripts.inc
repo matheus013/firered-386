@@ -12,6 +12,16 @@ JohtoRelay_Technician::
 	setvar VAR_0x402D, 2
 	playse SE_SWITCH
 JohtoRelay_Restored:
+	goto_if_lt VAR_0x402D, 3, Backup_Studio
+	goto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, Backup_Studio
+	goto_if_lt VAR_HOENN_STORY, 15, Backup_Studio
+	goto_if_eq VAR_0x40FD, 3, Backup_Safe
+	goto_if_eq VAR_0x40FD, 2, Backup_Dock
+	setvar VAR_0x40FD, 1
+	msgbox Backup_Text_Echo, MSGBOX_DEFAULT
+	release
+	end
+Backup_Studio:
 	msgbox JohtoRelay_Text_Studio, MSGBOX_DEFAULT
 JohtoRelay_Leave:
 	release
@@ -30,3 +40,22 @@ JohtoRelay_Text_Studio::
 
 JohtoRelay_Text_Panel::
 	.string "I need the frequency from\nthe panel by the B1F entry.$"
+
+Backup_Dock::
+	msgbox Backup_Text_Dock, MSGBOX_DEFAULT
+	release
+	end
+
+Backup_Safe::
+	msgbox Backup_Text_Safe, MSGBOX_DEFAULT
+	release
+	end
+
+Backup_Text_Echo::
+	.string "TEAM ROCKET left a backup!\pA signal from HOENN at 91.3 MHz\nis waking the lake again!\pTune the MAGMA receiver on 4F\nto that frequency.$"
+
+Backup_Text_Dock::
+	.string "The signal leads to the dock\non B2F of AQUA HIDEOUT!$"
+
+Backup_Text_Safe::
+	.string "No more signals! The lake is\nquiet at last.$"
