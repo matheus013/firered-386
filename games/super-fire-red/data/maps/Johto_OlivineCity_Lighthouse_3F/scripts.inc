@@ -8,6 +8,8 @@ Johto_OlivineCity_Lighthouse_3F_Quiz::
 	@ 0: no request, 1: find herbalist, 2: return remedy, 3: light restored
 	goto_if_lt VAR_0x40F8, 2, BeaconCare_Request
 	goto_if_eq VAR_0x40F8, 2, BeaconCare_Light
+	goto_if_eq VAR_0x40FC, 2, BeaconFog_Start
+	goto_if_eq VAR_0x40FC, 3, BeaconDJ_Lab
 	msgbox Johto_OlivineCity_Lighthouse_3F_Text_Question, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Johto_OlivineCity_Lighthouse_3F_Correct
 	msgbox Johto_OlivineCity_Lighthouse_3F_Text_TryAgain, MSGBOX_DEFAULT
@@ -45,3 +47,27 @@ BeaconCare_Text_Request::
 
 BeaconCare_Text_Light::
 	.string "AMPHAROS drank the remedy!\pThe light is back! Ships can\nenter the harbor again.$"
+
+BeaconFog_Start::
+	msgbox BeaconFog_Text_Start, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BeaconFog_End
+	closemessage
+	playmoncry SPECIES_AMPHAROS, CRY_MODE_ENCOUNTER
+	waitmoncry
+	call BeaconFog_Light
+	delay 45
+	call BeaconFog_Light
+	setvar VAR_0x40FC, 3
+	goto BeaconDJ_Lab
+
+BeaconFog_Light:
+	fadescreen FADE_TO_WHITE
+	fadescreen FADE_FROM_WHITE
+	return
+
+BeaconFog_End:
+	release
+	end
+
+BeaconFog_Text_Start::
+	.string "A ship is adrift! Have AMPHAROS\nflash twice to guide it home?$"

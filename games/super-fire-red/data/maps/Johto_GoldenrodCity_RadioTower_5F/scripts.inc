@@ -54,6 +54,8 @@ JohtoInvasion_Safe::
 	goto_if_lt VAR_HOENN_STORY, 17, CoastDJ_Resume
 	goto_if_eq VAR_0x40FC, 0, CoastDJ_Request
 	goto_if_eq VAR_0x40FC, 1, CoastDJ_Test
+	goto_if_eq VAR_0x40FC, 2, BeaconDJ_Tower
+	goto_if_eq VAR_0x40FC, 3, BeaconDJ_Lab
 	msgbox CoastDJ_Text_Live, MSGBOX_DEFAULT
 	release
 	end
@@ -199,3 +201,19 @@ CoastDJ_Text_Link::
 
 CoastDJ_Text_Live::
 	.string "JOHTO and HOENN coast report!\nTwo flashes mean safe waters.$"
+
+BeaconDJ_Tower::
+	msgbox BeaconDJ_Text_Tower, MSGBOX_DEFAULT
+	release
+	end
+
+BeaconDJ_Lab::
+	msgbox BeaconDJ_Text_Lab, MSGBOX_DEFAULT
+	release
+	end
+
+BeaconDJ_Text_Tower::
+	.string "A ship lost its radio in fog!\pAsk the keeper on 3F of the\nOLIVINE LIGHTHOUSE for help.$"
+
+BeaconDJ_Text_Lab::
+	.string "Two lights in the fog! Ask\nthe scientist on 2F of the\lMOSSDEEP SPACE CENTER.$"
