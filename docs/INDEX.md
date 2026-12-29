@@ -2,7 +2,7 @@
 
 ## Etapa 97
 
-- [Geografia](GEOGRAPHY.md) · [Lacunas em Johto](JOHTO_GAPS.md) · [Lacunas em Hoenn](HOENN_GAPS.md)
+- [Geografia](GEOGRAPHY.md) · [Mapas no GitHub](GEOGRAPHY_GITHUB.md) · [Lacunas em Johto](JOHTO_GAPS.md) · [Lacunas em Hoenn](HOENN_GAPS.md)
 - [História de Johto](JOHTO_STORY_AUDIT.md) · [História de Hoenn](HOENN_STORY_AUDIT.md)
 
 **A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
