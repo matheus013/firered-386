@@ -4,6 +4,7 @@
 #include "berry.h"
 #include "event_data.h"
 #include "item.h"
+#include "localization.h"
 #include "item_use.h"
 #include "load_save.h"
 #include "quest_log.h"
@@ -610,6 +611,8 @@ u16 SanitizeItemId(u16 itemId)
 
 const u8 * ItemId_GetName(u16 itemId)
 {
+    if (itemId == ITEM_MAGMA_EMBLEM || itemId == ITEM_OLD_SEA_MAP)
+        return L10n_GetText(gItems[itemId].name);
     return gItems[SanitizeItemId(itemId)].name;
 }
 

@@ -28,8 +28,18 @@ Faraway_Diary::
 	goto_if_questlog EventScript_ReleaseEnd
 	lockall
 	msgbox PokemonMansion_1F_Text_MewGaveBirthToMewtwo, MSGBOX_DEFAULT
+	goto_if_ne VAR_0x406D, 0, Faraway_DiaryMap
 	setvar VAR_0x406D, 1
 	msgbox Faraway_Text_Chart, MSGBOX_DEFAULT
+Faraway_DiaryMap:
+	@ Re-reading the diary can recover the map without resetting a caught MEW.
+	checkitem ITEM_OLD_SEA_MAP
+	goto_if_eq VAR_RESULT, TRUE, Faraway_DiaryEnd
+	checkpcitem ITEM_OLD_SEA_MAP
+	goto_if_eq VAR_RESULT, TRUE, Faraway_DiaryEnd
+	giveitem ITEM_OLD_SEA_MAP
+	call_if_eq VAR_RESULT, FALSE, EventScript_BagIsFullRet
+Faraway_DiaryEnd:
 	releaseall
 	end
 

@@ -10,8 +10,7 @@ Magma_Log::
 	setvar VAR_HOENN_STORY, 12
 	playse SE_DING_DONG
 	msgbox Magma_Text_LogFound, MSGBOX_DEFAULT
-	release
-	end
+	goto Magma_LogEmblem
 
 Magma_LogWait::
 	msgbox Magma_Text_LogWait, MSGBOX_DEFAULT
@@ -20,6 +19,15 @@ Magma_LogWait::
 
 Magma_LogDone::
 	msgbox Magma_Text_LogDone, MSGBOX_DEFAULT
+Magma_LogEmblem:
+	@ The log advances the story even if the Key Items pocket is full.
+	checkitem ITEM_MAGMA_EMBLEM
+	goto_if_eq VAR_RESULT, TRUE, Magma_LogEnd
+	checkpcitem ITEM_MAGMA_EMBLEM
+	goto_if_eq VAR_RESULT, TRUE, Magma_LogEnd
+	giveitem ITEM_MAGMA_EMBLEM
+	call_if_eq VAR_RESULT, FALSE, EventScript_BagIsFullRet
+Magma_LogEnd:
 	release
 	end
 

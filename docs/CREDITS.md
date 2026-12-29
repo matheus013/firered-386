@@ -56,6 +56,18 @@ Pokémon G World. A situação de licença e os créditos são os mesmos de HNS 
 Arquivos instalados: `graphics/trainers/front_pics/johto_silver.png`,
 `graphics/trainers/palettes/johto_silver.pal` e `hack-data/region_pilot_trainers.json`.
 
-## Acompanhantes · referência técnica externa
+## Acompanhantes · pacote do Merrp
 
-A [tabela de seguidores do Merrp](https://github.com/PokemonSanFran/merrp/blob/88cfd9e2673e462bd1f0bee058c20443ccadda3b/src/data/object_events/object_event_graphics_info_followers.h), mantida no fork PokemonSanFran, contém identificadores para as 386 espécies do G World. A comparação foi feita por nome de constante, sem depender da ordem dos índices. Spearow e Fearow usam quadros de 32 × 32 nessa referência e de 16 × 16 no G World. A etapa 85 usa os recursos locais e não incorpora os arquivos gráficos desse repositório.
+A arte de campo para as famílias de Kanto, Johto e Hoenn vem da cópia local de `merrp-followers-expanded-id` fornecida pelo mantenedor. A referência é o [projeto Merrp no fork PokemonSanFran](https://github.com/PokemonSanFran/merrp/tree/88cfd9e2673e462bd1f0bee058c20443ccadda3b), derivado de [pret/pokeemerald](https://github.com/pret/pokeemerald). O [README da fonte](https://github.com/PokemonSanFran/merrp/blob/88cfd9e2673e462bd1f0bee058c20443ccadda3b/README.md) descreve o sistema inspirado em HeartGold e SoulSilver. O pacote consultado não inclui licença geral na raiz nem uma lista de artistas por espécie.
+
+A [tabela de gráficos](https://github.com/PokemonSanFran/merrp/blob/88cfd9e2673e462bd1f0bee058c20443ccadda3b/src/data/object_events/object_event_graphics_info_followers.h) local contém as 386 constantes de espécie do G World e especifica quadros de 32 × 32 pixels, com 512 bytes por quadro em 4 bpp. As folhas de origem ficam em `graphics/object_events/pics/pokemon/`. Essa conferência mede a cobertura da fonte. A validação no jogo também precisa conferir a paleta, a direção e o alinhamento de cada família.
+
+### Adaptação dos scripts
+
+No Emerald, `data/scripts/follower.inc` usa funções de `src/follower_helper.c` e o efeito `FLDEFF_EMOTE`. No G World, `games/super-fire-red/src/party_follower.c` controla o acompanhante do primeiro espaço da equipe, e as interações normais do mapa têm prioridade. As reações precisam ser adaptadas às funções, aos mapas e aos diálogos em inglês e português do FireRed. A integração gráfica por si só não ativa os emotes, os golpes de campo ou as transformações do Merrp.
+
+### Efeitos de campo
+
+O conversor `scripts/import_merrp_effects.py` lê o pacote local e grava as folhas em uma pasta separada de compilação. A grama alta do Merrp contém cinco quadros, convertidos de uma faixa horizontal para a ordem vertical do FireRed. A opção `--arrows` reorganiza os oito quadros das setas de passagem por direção e usa branco e dourado da paleta compartilhada pelos dois protagonistas. O parâmetro `--preview efeitos.html` cria uma comparação local das folhas.
+
+As ondas, os respingos, as bolhas subaquáticas e os brilhos pequenos já usam os mesmos pixels depois da conversão de grade. As sombras têm a mesma silhueta, mas usam índices de cor diferentes. O conversor mantém esses efeitos do FireRed e preserva as paletas compartilhadas.

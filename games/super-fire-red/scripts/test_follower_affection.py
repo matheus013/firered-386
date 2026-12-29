@@ -66,7 +66,7 @@ def main():
     with patch.object(driver,'HOOK',hook), patch.object(driver,'SETUP',setup):
         driver.instrument(build, steps, (TOWN,2,5))
     source = args.baseline or driver.GAME/'src/party_follower.c'
-    anchor = '    if (sprite->invisible || ((sprite->sPose >> 5) & 3) != frame)'
+    anchor = '    if (sprite->invisible || sprite->animCmdIndex != animationFrame)'
     p = build/'src/party_follower.c'
     saved = p.read_bytes()
     try:

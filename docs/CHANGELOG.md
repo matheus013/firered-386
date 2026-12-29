@@ -1,6 +1,13 @@
 # Histórico de versões
 
-## Pokémon G World · etapa 86 em desenvolvimento
+## Pokémon G World · etapa 87 em desenvolvimento
+
+- O [pacote local Merrp](MERRP.md) fornece seis quadros de 32×32 para cada uma das 386 espécies, incluindo as que já tinham folhas de 16×16. O perfil leste espelha o oeste.
+- Cinco personagens receberam novas poses mantendo as cores de FireRed. A grama alta, as setas e os ícones de HM foram atualizados.
+- O registro do esconderijo Magma oferece o Emblema Magma. O diário do terceiro andar da Mansão Pokémon oferece o Mapa Antigo após a Liga.
+- O acompanhante reage ao solo, à Rota 112 e a Ever Grande em português e inglês.
+
+## Etapa 86
 
 - De frente para o acompanhante parado, segure B e aperte A para ver a reação. NPCs, placas e ações do cenário têm prioridade. A continua acionando o cumprimento habitual.
 - O renderizador aceita folhas registradas com três poses de 16×16 ou 32×32. A cobertura artística permanece em 120 espécies com poses de 16×16.

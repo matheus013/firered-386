@@ -10,6 +10,8 @@ A versão em `main` inclui a expansão de Johto e Hoenn em desenvolvimento. Para
 
 ## Guias e planejamento
 
+- [Pacote local Merrp, efeitos e itens](MERRP.md)
+
 - [Recursos e configuração do jogo](GAME_GUIDE.md)
 - [Times dos desafios em sequência](CHALLENGE_TEAMS.md)
 - [Histórico da expansão e validações anteriores](REGIONAL_HISTORY.md)

@@ -146,7 +146,7 @@ def main():
     with patch.object(driver,'HOOK',hook), patch.object(driver,'SETUP',setup):
         driver.instrument(build, steps, (TOWN,2,7-delta))
     source = args.baseline or driver.GAME/'src/party_follower.c'
-    anchor = '    if (sprite->invisible || ((sprite->sPose >> 5) & 3) != frame)'
+    anchor = '    if (sprite->invisible || sprite->animCmdIndex != animationFrame)'
     (build/'src/party_follower.c').write_text(driver.replace_once(source.read_text(),anchor,probe+anchor))
     run_cases(build,out,len(species))
     records = re.findall(r'case=(\d+) stage=3 text=([0-9a-f]+)',(out/'emulator.log').read_text())

@@ -286,5 +286,7 @@
   "ITEM_HM05": "Reduz a precisão do alvo. Também ilumina cavernas.",
   "ITEM_HM06": "Pode reduzir a DEFESA. Fora de batalha, quebra pedras frágeis.",
   "ITEM_HM07": "Ataca com água. Fora de batalha, permite subir cachoeiras.",
-  "ITEM_HM08": "Mergulha e ataca no turno seguinte."
+  "ITEM_HM08": "Mergulha e ataca no turno seguinte.",
+  "ITEM_MAGMA_EMBLEM": "Um emblema com o símbolo da EQUIPE MAGMA.",
+  "ITEM_OLD_SEA_MAP": "Um mapa antigo com a rota para uma ilha distante."
 }

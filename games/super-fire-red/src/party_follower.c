@@ -228,6 +228,19 @@ static bool8 sFollowerTalking;
 
 static const u8 *PartnerReaction(void)
 {
+    // Map and terrain cues adapted from the Merrp follower conditions.
+    static const u8 league[] = _("Your partner gazes up at\nthe POKéMON LEAGUE.");
+    static const u8 leaguePt[] = _("Seu parceiro olha para\na LIGA POKéMON.");
+    static const u8 peak[] = _("Your partner watches smoke\nrise from MT. CHIMNEY.");
+    static const u8 peakPt[] = _("Seu parceiro observa a fumaça\nque sobe do MT. CHIMNEY.");
+    static const u8 splash[] = _("Your partner splashes you\nwhile playing in the water!");
+    static const u8 splashPt[] = _("Seu parceiro brinca na água\ne molha você!");
+    static const u8 sand[] = _("Your partner follows your\nfootprints in the sand.");
+    static const u8 sandPt[] = _("Seu parceiro segue suas\npegadas na areia.");
+    static const u8 grass[] = _("A blade of grass tickles\nyour partner's nose.");
+    static const u8 grassPt[] = _("Uma folha de capim faz cócegas\nno nariz do seu parceiro.");
+    static const u8 ice[] = _("Your partner slips on the ice\nbut catches its balance.");
+    static const u8 icePt[] = _("Seu parceiro escorrega no gelo,\nmas recupera o equilíbrio.");
     static const u8 tired[] = _("Your partner slows down.\nIt could use a rest.");
     static const u8 tiredPt[] = _("Seu parceiro diminui o passo.\nPrecisa descansar.");
     static const u8 sick[] = _("Your partner shivers.\nSomething feels wrong.");
@@ -244,6 +257,8 @@ static const u8 *PartnerReaction(void)
     static const u8 townPt[] = _("Seu parceiro olha as pessoas\nque passam pela rua.");
     struct Pokemon *mon = &gPlayerParty[0];
     bool8 pt = GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR;
+    s16 x, y;
+    u8 ground;
     if (GetMonData(mon, MON_DATA_HP) * 4 <= GetMonData(mon, MON_DATA_MAX_HP))
         return pt ? tiredPt : tired;
     if (GetMonData(mon, MON_DATA_STATUS))
@@ -253,8 +268,25 @@ static const u8 *PartnerReaction(void)
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_OLIVINE_CITY)
         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_OLIVINE_CITY))
         return pt ? lampPt : lamp;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_EVER_GRANDE_CITY)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_EVER_GRANDE_CITY))
+        return pt ? leaguePt : league;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_ROUTE112)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_ROUTE112))
+        return pt ? peakPt : peak;
     if (GetMonData(mon, MON_DATA_FRIENDSHIP) >= 220)
         return pt ? happyPt : happy;
+    // The interaction already established that the facing tile holds the partner.
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    ground = MapGridGetMetatileBehaviorAt(x, y);
+    if (ground == MB_PUDDLE || ground == MB_SHALLOW_WATER)
+        return pt ? splashPt : splash;
+    if (MetatileBehavior_IsSand(ground))
+        return pt ? sandPt : sand;
+    if (MetatileBehavior_IsPokeGrass(ground))
+        return pt ? grassPt : grass;
+    if (ground == MB_ICE)
+        return pt ? icePt : ice;
     if (GetCurrentMapType() == MAP_TYPE_ROUTE)
         return pt ? routePt : route;
     return pt ? townPt : town;
@@ -280,6 +312,17 @@ const u8 *GetPartyFollowerInteraction(s16 x, s16 y)
     return NULL;
 }
 
+#ifdef GWORLD_PARTNERS
+extern const u8 gPartnerFrames[][6][ICON_BYTES];
+static bool8 HasPartnerFrames(u16 icon)
+{
+    return (icon > 0 && icon <= SPECIES_UNOWN_QMARK && icon != SPECIES_EGG
+            && (icon < 252 || icon > 276));
+}
+#else
+#define HasPartnerFrames(icon) FALSE
+#endif
+
 static struct Sprite *NewFollower(u16 icon, s16 x, s16 y)
 {
     u8 id, slot;
@@ -290,7 +333,11 @@ static struct Sprite *NewFollower(u16 icon, s16 x, s16 y)
     slot = AllocSpritePalette(TAG_FOLLOWER);
     if (slot == 0xFF)
         return NULL;
-    if (info && info->paletteTag != TAG_NONE)
+    if (HasPartnerFrames(icon))
+        LoadCompressedPalette(GetMonSpritePalFromSpeciesAndPersonality(
+            GetMonData(&gPlayerParty[0], MON_DATA_SPECIES), GetMonData(&gPlayerParty[0], MON_DATA_OT_ID),
+            GetMonData(&gPlayerParty[0], MON_DATA_PERSONALITY)), OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
+    else if (info && info->paletteTag != TAG_NONE)
         PatchObjectPalette(info->paletteTag, slot);
     else
         LoadPalette(gMonIconPaletteTable[gMonIconPaletteIndices[icon]].data, OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
@@ -306,7 +353,7 @@ static struct Sprite *NewFollower(u16 icon, s16 x, s16 y)
     sprite->animBeginning = FALSE;
     sprite->animPaused = TRUE;
     sprite->oam.paletteNum = slot;
-    if (info)
+    if (info && !HasPartnerFrames(icon))
     {
         sprite->oam.size = info->images[0].size == ICON_BYTES ? SPRITE_SIZE(32x32) : SPRITE_SIZE(16x16);
         CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, sprite->oam.affineMode);
@@ -1179,7 +1226,9 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     // All letters share the motion, but keep the original icon for drawing.
     u16 motionIcon = (sprite->sIcon >= SPECIES_UNOWN_B && sprite->sIcon <= SPECIES_UNOWN_QMARK)
         ? SPECIES_UNOWN : sprite->sIcon;
-    u8 motion = !info && motionIcon < ARRAY_COUNT(sIconMotion)
+    bool8 directional = info != NULL || HasPartnerFrames(sprite->sIcon);
+    u8 animationFrame;
+    u8 motion = !directional && motionIcon < ARRAY_COUNT(sIconMotion)
         ? sIconMotion[motionIcon] : MOTION_NONE;
     u8 flight = motion >= FLIGHT_HOVER ? motion : MOTION_NONE;
     const void *tiles;
@@ -1191,7 +1240,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     bool8 gliding = FALSE;
     bool8 waddling = FALSE;
     bool8 planting = FALSE;
-    if (remaining && remaining <= 16 && info && (sprite->sFromX || sprite->sFromY) && !dot)
+    if (remaining && remaining <= 16 && directional && (sprite->sFromX || sprite->sFromY) && !dot)
     {
         if (IsFieldBird(sprite->sIcon))
         {
@@ -1263,9 +1312,9 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     }
     // Two-frame icons have no back view. Keep their last horizontal
     // orientation during vertical travel instead of snapping west.
-    if (!info && dx)
+    if (!directional && dx)
         sprite->oam.matrixNum = dx > 0 ? 8 : 0;
-    if (info)
+    if (directional)
     {
         // Glance to either side after a pause. Rotate the facing vector
         // without moving the trail or interrupting eye contact.
@@ -1306,8 +1355,19 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         DrawIdleBound(sprite, tick, &dx, &dy);
         sprite->oam.matrixNum = dx > 0 ? 8 : 0;
         frame = dx ? 2 : (dy < 0);
-        tiles = info->images[frame].data;
-        size = info->images[frame].size;
+#ifdef GWORLD_PARTNERS
+        if (HasPartnerFrames(sprite->sIcon))
+        {
+            u8 stride = remaining >= 5 && remaining <= 12;
+            tiles = gPartnerFrames[sprite->sIcon][frame * 2 + stride];
+            size = ICON_BYTES;
+        }
+        else
+#endif
+        {
+            tiles = info->images[frame].data;
+            size = info->images[frame].size;
+        }
         // Keep the bottom of full-height sheets on the same ground line.
         if (size == ICON_BYTES)
             sprite->y -= 8;
@@ -1360,8 +1420,13 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         tiles = GetMonIconTiles(sprite->sIcon, TRUE) + frame * ICON_BYTES;
         size = ICON_BYTES;
     }
-    if (sprite->invisible || ((sprite->sPose >> 5) & 3) != frame)
+    // The sprite uses manual tile copies with its animation paused.
+    animationFrame = frame;
+    if (HasPartnerFrames(sprite->sIcon))
+        animationFrame = frame * 2 + (remaining >= 5 && remaining <= 12);
+    if (sprite->invisible || sprite->animCmdIndex != animationFrame)
         RequestSpriteCopy(tiles, (u8 *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), size);
+    sprite->animCmdIndex = animationFrame;
     tick = remaining && !flight ? 0 : tick + 1;
     sprite->sPose = (sprite->sPose & (FOLLOWER_EAVE | FOLLOWER_DOUBLE_HOP)) | (greeting << 7) | (frame << 5)
                   | ((tick & 0xE0) << 6) | (tick & 31);
@@ -1419,6 +1484,29 @@ static void CheckDevonPair(const struct Sprite *sprite)
         PlaySE(SE_PIN);
     }
 }
+
+// Keep 32px partners on an arc instead of cutting across the trainer.
+// The trail coordinates remain unchanged for interactions and puzzles.
+#ifdef GWORLD_PARTNERS
+static void SpaceLargePartner(struct Sprite *sprite, s16 remaining)
+{
+    s16 x = sprite->sFromX * remaining + (sprite->sTrailX - sprite->sLeaderX) * (16 - remaining);
+    s16 y = sprite->sFromY * remaining + (sprite->sTrailY - sprite->sLeaderY) * (16 - remaining);
+    s16 ax = abs(x);
+    s16 ay = abs(y);
+    s16 distance = ax > ay ? ax + ay / 2 : ay + ax / 2;
+    if (ax + ay != 16 || !distance)
+        return;
+    sprite->x += x * (22 - distance) / distance;
+    sprite->y += y * ((y > 0 ? 25 : 22) - distance) / distance;
+    // At an outside corner the old trail can share a foreground roof tile.
+    // Keep the partner visible until it crosses the edge of that tile.
+    if (sprite->oam.priority && x && y
+        && (IsFieldBird(sprite->sIcon) || (sprite->sFromX && y > 0
+            && MapGridGetCollisionAt(sprite->sTrailX + sprite->sFromX, sprite->sTrailY + 1))))
+        sprite->oam.priority--;
+}
+#endif
 
 void UpdatePartyFollower(bool8 gameplay)
 {
@@ -1489,6 +1577,11 @@ void UpdatePartyFollower(bool8 gameplay)
     sprite->oam.priority = leader->oam.priority;
     sprite->subpriority = leader->subpriority + 1;
     EaseEaveOffset(sprite, remaining);
+#ifdef GWORLD_PARTNERS
+    if (HasPartnerFrames(icon))
+        SpaceLargePartner(sprite, remaining);
+    else
+#endif
     // On a northbound bend the flight arc otherwise cuts through the
     // trainer's backpack. Ease back to the trail before the next tile.
     if (sprite->sFromX && sprite->sLeaderY < sprite->sTrailY && IsFieldBird(sprite->sIcon))

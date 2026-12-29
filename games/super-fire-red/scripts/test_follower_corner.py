@@ -116,7 +116,17 @@ BIRDS = ["pidgeotto", "pidgey", "pidgeot", "fearow", "spearow"]
 GLIDE = WINGED_BUGS + ["togetic", "lapras", "omanyte", "kabuto", "voltorb"]
 HOPPERS = ["pichu", "raichu", "pikachu", "chansey", "kangaskhan", "doduo"]
 
+def regional_species():
+    constants = (journey.GAME / 'include/constants/species.h').read_text()
+    names = [name.lower() for name, number in re.findall(
+        r'^#define SPECIES_(\w+)\s+(\d+)', constants, re.M)
+        if 1 <= int(number) <= 411 and not 252 <= int(number) <= 276]
+    assert len(set(names)) == 386
+    return names
+
+
 BANKS = {
+    'regional-pack': regional_species(),
     'new-starters': [name for group in (GRASS, FIRE, WATER) for name in group[-6:]],
     'families': FAMILIES,
     'routes': ROUTE_FAMILIES,
@@ -222,6 +232,9 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         probe = bound_probe(5+dx, 7+dy, dx, dy)
         if glance:
             probe = probe.replace('i = gPilotResult[23]++;', 'i = gPilotResult[23]++ - 80;')
+    if bank == 'regional-pack' and not baseline:
+        probe = probe.replace('sample[0] = 1;', '''sample[0] = size == 512 && sprite->oam.size == SPRITE_SIZE(32x32)
+            && tiles == gPartnerFrames[sprite->sIcon][animationFrame] && animationFrame < 6;''')
     (build / 'src/party_follower.c').write_text(journey.replace_once(source.read_text(), anchor, anchor + probe))
     with (out / 'build.log').open('w') as log:
         subprocess.run(['make', '-j4'], cwd=build, stdout=log, stderr=subprocess.STDOUT, check=True)
@@ -233,9 +246,16 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         if len(p := line.split()) == 3}
     for old in out.glob('corner-case1-step*.png'):
         old.unlink()
-    result = subprocess.check_output([str(runner), str(build / 'pokefirered.gba'), str(out / 'corner'), str(len(names)) if batch else '1',
-        *['0x' + symbols[k] for k in ('gPilotCase', 'gPilotStage', 'gPilotResult', 'gPilotKeys', 'gPilotShot')]],
-        timeout=60, text=True)
+    command = [str(runner), str(build / 'pokefirered.gba'), str(out / 'corner'), str(len(names)) if batch else '1',
+               *['0x' + symbols[k] for k in ('gPilotCase', 'gPilotStage', 'gPilotResult', 'gPilotKeys', 'gPilotShot')]]
+    if bank == 'regional-pack':
+        from concurrent.futures import ThreadPoolExecutor
+        def worker(first):
+            return subprocess.check_output(command + [str(first), '4'], timeout=900, text=True)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            result = ''.join(pool.map(worker, range(1, 5)))
+    else:
+        result = subprocess.check_output(command, timeout=60, text=True)
     if batch:
         for case, name in enumerate(names, 1):
             folder = out / name
@@ -244,7 +264,11 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
                 image.replace(folder / image.name.replace(f'case{case}-', 'case1-'))
             row = bytes.fromhex(re.search(f'case={case} stage=3 text=([0-9a-f]+)', result)[1])
             assert row[:2] == bytes([5, 0]) and row[4:8] == bytes([5+dx, 7+dy, 0, 0]), row[:8]
-            check_corner(row, folder, name, baseline, False)
+            if bank == 'regional-pack':
+                assert all(row[24+5*i] == 1 for i in range(16)), (name, row[:104])
+                assert len(list(folder.glob('corner-case1-step*.png'))) >= 8, name
+            else:
+                check_corner(row, folder, name, baseline, False)
         return
     row = bytes.fromhex(re.search('case=1 stage=3 text=([0-9a-f]+)', result)[1])
     assert row[:2] == bytes([5, 0]) and row[4:8] == bytes([5+dx, 7+dy, 0, 0]), row[:8]

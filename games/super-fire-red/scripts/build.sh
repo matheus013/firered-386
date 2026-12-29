@@ -39,6 +39,10 @@ if [[ "$mode" == baseline ]]; then
     (cd "$source_dir" && make -j4 compare) > "$project_dir/games/super-fire-red/output/baseline-build.log" 2>&1
     cp "$source_dir/pokefirered.gba" "$project_dir/games/super-fire-red/output/baseline.gba"
 else
+    pack="$project_dir/games/super-fire-red/output/partners.4bpp"
+    if [[ -f "$pack" ]]; then
+        python3 "$project_dir/games/super-fire-red/scripts/install_partner_pack.py" "$source_dir" "$pack"
+    fi
     (cd "$source_dir" && make -j4) > "$project_dir/games/super-fire-red/output/hack-build.log" 2>&1
     cp "$source_dir/pokefirered.gba" "$project_dir/games/super-fire-red/output/pokemon-g-world-dev.gba"
     # Compatibility path used by existing regression runners.
