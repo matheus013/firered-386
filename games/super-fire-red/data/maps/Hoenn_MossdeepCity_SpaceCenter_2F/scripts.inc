@@ -19,6 +19,14 @@ SkyRelay_Static::
 	end
 
 SkyRelay_Safe::
+	goto_if_ne VAR_0x402F, 3, CoastLab_Local
+	goto_if_eq VAR_0x40FC, 2, CoastLab_Live
+	setvar VAR_0x40FC, 1
+	msgbox CoastLab_Text_Code, MSGBOX_DEFAULT
+	release
+	end
+
+CoastLab_Local::
 	msgbox SkyRelay_Text_Safe, MSGBOX_DEFAULT
 	release
 	end
@@ -61,3 +69,14 @@ Comet_Text_Clouds::
 
 Comet_Text_Wish::
 	.string "The comet lights up a crystal!\nWish for JIRACHI to awaken?$"
+
+CoastLab_Live::
+	msgbox CoastLab_Text_Live, MSGBOX_DEFAULT
+	release
+	end
+
+CoastLab_Text_Code::
+	.string "Your DRAGON'S DEN broadcast\nreached our crew!\pTwo flashes mean safe waters.\nThree mean reef.\pTell the DJ on 5F of the\nGOLDENROD RADIO TOWER!$"
+
+CoastLab_Text_Live::
+	.string "We hear GOLDENROD loud and\nclear. Our ships have a second\lwarning channel now!$"

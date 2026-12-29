@@ -51,6 +51,14 @@ JohtoInvasion_Safe::
 	goto_if_eq VAR_0x402F, 0, DragonRadio_Start
 	goto_if_eq VAR_0x402F, 1, DragonRadio_Repeat
 	goto_if_eq VAR_0x402F, 2, DragonRadio_Report
+	goto_if_lt VAR_HOENN_STORY, 17, CoastDJ_Resume
+	goto_if_eq VAR_0x40FC, 0, CoastDJ_Request
+	goto_if_eq VAR_0x40FC, 1, CoastDJ_Test
+	msgbox CoastDJ_Text_Live, MSGBOX_DEFAULT
+	release
+	end
+
+CoastDJ_Resume::
 	msgbox JohtoRelay_Text_Air, MSGBOX_DEFAULT
 	release
 	end
@@ -156,3 +164,38 @@ DragonRadio_Text_Repeat::
 DragonRadio_Text_Report::
 	.string "We're live! A lesson from\nthe DRAGON'S DEN...\p"
 	.string "Real strength is protecting\neven a rival in danger!$"
+
+CoastDJ_Request::
+	msgbox CoastDJ_Text_Request, MSGBOX_DEFAULT
+	release
+	end
+
+CoastDJ_Test::
+	msgbox CoastDJ_Text_Test, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, CoastDJ_Wrong
+	msgbox CoastDJ_Text_Link, MSGBOX_DEFAULT
+	giveitem ITEM_PP_MAX
+	goto_if_eq VAR_RESULT, FALSE, JohtoRelay_Full
+	setvar VAR_0x40FC, 2
+	release
+	end
+
+CoastDJ_Wrong::
+	msgbox CoastDJ_Text_Wrong, MSGBOX_DEFAULT
+	release
+	end
+
+CoastDJ_Text_Request::
+	.string "The SLATEPORT fleet is safe!\nCan we relay its rescue code?\pAsk the scientist on 2F of\nthe MOSSDEEP SPACE CENTER.$"
+
+CoastDJ_Text_Test::
+	.string "We are on air! Do two flashes\nmark the safe passage?$"
+
+CoastDJ_Text_Wrong::
+	.string "Wait! Three flashes mean reef.\nLet's try the bulletin again.$"
+
+CoastDJ_Text_Link::
+	.string "Two flashes! Both coasts can\nhear our warning now.\pThe fleet sent you a PP MAX!$"
+
+CoastDJ_Text_Live::
+	.string "JOHTO and HOENN coast report!\nTwo flashes mean safe waters.$"
