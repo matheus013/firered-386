@@ -1,4 +1,5 @@
 #include "global.h"
+#include "party_follower.h"
 #include "nuzlocke.h"
 #include "gflib.h"
 #include "bg_regs.h"
@@ -1496,7 +1497,7 @@ void CB1_Overworld(void)
     }
 }
 
-void UpdatePartyFollower(bool8 gameplay);
+
 
 static void OverworldBasic(void)
 {

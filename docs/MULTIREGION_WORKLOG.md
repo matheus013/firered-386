@@ -3024,3 +3024,9 @@ O marinheiro de Olivine indica o terminal no Hall de Hoenn e reage à homenagem 
 Cinco aves foram comparadas em sete quadros de curva cada. A [descrição do movimento](FOLLOWER_CORNER.md) explica a validação. O gerador local `scripts/gallery_campaign85.py` usa as pastas `field85pre`, `field85post`, `olivine85pt` e `campaign85` dentro de `output/`. A galeria mantém as comparações de movimento separadas das cenas de teste e do percurso da campanha.
 
 A ROM de desenvolvimento passou no teste de 900 quadros e tem SHA-256 `7e5c6a202b984417733b560ee3f634649b2630ee5a0e6da4a69f1ab932222152`. Após a interrupção da VM, os builds nativos reutilizaram a árvore preparada na etapa 84, atualizando o código do acompanhante e o script de Olivine. Windows e Linux compilaram 309 unidades C e 361 de dados por plataforma. Os hashes dos executáveis conferem com os relatórios dos seis testes aprovados em cada plataforma. A campanha contínua ainda não foi reproduzida nesses executáveis.
+
+## Etapa 86 — Reações de campo e suporte a folhas maiores
+
+A conversa por B + A usa textos próprios. O mGBA executou quatro cenas em Dewford, com amizade 70 e 220 em dois idiomas, e confirmou a retomada do movimento. Uma segunda execução com uma figura geométrica de 32×32 confirmou a área de desenho. Os demais contextos de diálogo e a posição de arte definitiva em 32×32 ainda dependem de validação. A galeria local é gerada por `scripts/gallery_campaign86.py`.
+
+O inventário continua em 120 espécies de 16×16 e nenhuma com três poses de 32×32. Passaram os seis testes sintéticos do validador e o teste de cobertura. O boot do GBA completou 900 quadros. Os builds incrementais Windows e Linux passaram nos seis testes por plataforma com a cópia do save de Cerulean. SHA-256 do GBA usado nos dois builds: `47986ead4d3ac81b4368986ec91e040c0ead8f66b39ec1e71356ddc59af2621a`.

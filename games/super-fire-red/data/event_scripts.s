@@ -1867,3 +1867,9 @@ Text_TestMsg::
 	.include "data/maps/Hoenn_SafariZone_Northeast/scripts.inc"
 	.include "data/maps/Hoenn_SafariZone_Southeast/scripts.inc"
 	.include "data/maps/Hoenn_SafariZone_RestHouse/scripts.inc"
+
+EventScript_PartnerReaction::
+	lockall
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	releaseall
+	end

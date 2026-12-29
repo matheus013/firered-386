@@ -6,7 +6,7 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 
 **Comece um novo jogo.** A v0.6.0 é a última publicação da série anterior. A tabela acompanha o desenvolvimento na `main`.
 
-## Andamento por módulo · etapa 85
+## Andamento por módulo · etapa 86
 
 | Módulo | Progresso confirmado | Próxima validação |
 |---|---|---|
@@ -14,6 +14,6 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 | Mapas | 222 em Johto e 282 em Hoenn, incluindo interiores | Percorrer as conexões e os interiores |
 | História | Epílogo conjunto e pistas na Radio Tower e em Olivine | Chegar ao epílogo desde Pallet |
 | Pós-jogo | Puzzle da Devon, boletins, contratos de Alphas e raids | Completar os ciclos após a campanha |
-| Acompanhantes | 120 de 386 com poses direcionais (31,1%), curva corrigida em cinco aves | 266 espécies ainda usam ícones |
+| Acompanhantes | 120/386 com poses de 16×16 (31,1%) e 0/386 com 32×32 (0%) | 266 espécies ainda usam ícones |
 | GBA | Inicialização validada por 900 quadros | Campanhas Normal e Hardcore completas |
 | PC nativo | 6 de 6 testes em Windows e 6 de 6 em Linux | Campanha, áudio e controles físicos |

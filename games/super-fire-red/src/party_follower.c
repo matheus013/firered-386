@@ -1,5 +1,7 @@
 // Cosmetic walking companion. No object-event slot, save field or collision.
 #include "global.h"
+#include "game_settings.h"
+#include "party_follower.h"
 #include "gflib.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
@@ -105,7 +107,7 @@ static const struct ObjectEventGraphicsInfo *GardenGraphics(u16 icon)
     return NULL;
 }
 
-static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
+static const struct ObjectEventGraphicsInfo *LookupFieldGraphics(u16 icon)
 {
     if (BugGraphics(icon) != NULL)
         return BugGraphics(icon);
@@ -143,6 +145,25 @@ static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
 }
 
 #define ICON_BYTES (16 * TILE_SIZE_4BPP)
+
+// Registered sheets must provide south, north and west in the same format.
+// The single OAM allocation can hold either four or sixteen 4bpp tiles.
+static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
+{
+    const struct ObjectEventGraphicsInfo *info = LookupFieldGraphics(icon);
+    u16 bytes;
+    u8 i;
+    if (!info || !info->images)
+        return NULL;
+    bytes = info->images[0].size;
+    if (bytes != 4 * TILE_SIZE_4BPP && bytes != ICON_BYTES)
+        return NULL;
+    for (i = 0; i < 3; i++)
+        if (!info->images[i].data || info->images[i].size != bytes)
+            return NULL;
+    return info;
+}
+
 static const struct OamData sFollowerOam = {
     .shape = SPRITE_SHAPE(32x32),
     .size = SPRITE_SIZE(32x32),
@@ -202,6 +223,63 @@ static u16 GetWalkingIcon(bool8 gameplay)
     return GetIconSpecies(species, GetMonData(&gPlayerParty[0], MON_DATA_PERSONALITY));
 }
 
+// Preserve the existing trail while the dialogue locks field controls.
+static bool8 sFollowerTalking;
+
+static const u8 *PartnerReaction(void)
+{
+    static const u8 tired[] = _("Your partner slows down.\nIt could use a rest.");
+    static const u8 tiredPt[] = _("Seu parceiro diminui o passo.\nPrecisa descansar.");
+    static const u8 sick[] = _("Your partner shivers.\nSomething feels wrong.");
+    static const u8 sickPt[] = _("Seu parceiro treme.\nAlgo está errado.");
+    static const u8 lamp[] = _("Your partner watches the beam\nsweep across the sea.");
+    static const u8 lampPt[] = _("Seu parceiro observa a luz\ndo farol cruzar o mar.");
+    static const u8 lab[] = _("Your partner sniffs around\nthe workbenches.");
+    static const u8 labPt[] = _("Seu parceiro fareja as\nbancadas da oficina.");
+    static const u8 happy[] = _("Your partner presses close\nto you and smiles.");
+    static const u8 happyPt[] = _("Seu parceiro se aconchega\nem você e sorri.");
+    static const u8 route[] = _("Your partner studies the trail\nfor fresh tracks.");
+    static const u8 routePt[] = _("Seu parceiro procura pegadas\nnovas na trilha.");
+    static const u8 town[] = _("Your partner looks around\nat the passing crowd.");
+    static const u8 townPt[] = _("Seu parceiro olha as pessoas\nque passam pela rua.");
+    struct Pokemon *mon = &gPlayerParty[0];
+    bool8 pt = GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR;
+    if (GetMonData(mon, MON_DATA_HP) * 4 <= GetMonData(mon, MON_DATA_MAX_HP))
+        return pt ? tiredPt : tired;
+    if (GetMonData(mon, MON_DATA_STATUS))
+        return pt ? sickPt : sick;
+    if (IsDevonLab())
+        return pt ? labPt : lab;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_JOHTO_OLIVINE_CITY)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_JOHTO_OLIVINE_CITY))
+        return pt ? lampPt : lamp;
+    if (GetMonData(mon, MON_DATA_FRIENDSHIP) >= 220)
+        return pt ? happyPt : happy;
+    if (GetCurrentMapType() == MAP_TYPE_ROUTE)
+        return pt ? routePt : route;
+    return pt ? townPt : town;
+}
+
+const u8 *GetPartyFollowerInteraction(s16 x, s16 y)
+{
+    extern const u8 EventScript_PartnerReaction[];
+    u8 i;
+    if (!JOY_HELD(B_BUTTON) || !GetWalkingIcon(TRUE))
+        return NULL;
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        const struct Sprite *sprite = &gSprites[i];
+        if (sprite->inUse && sprite->template == &sFollowerTemplate && !sprite->invisible
+            && sprite->sTrailX == x && sprite->sTrailY == y)
+        {
+            StringCopy(gStringVar4, PartnerReaction());
+            sFollowerTalking = TRUE;
+            return EventScript_PartnerReaction;
+        }
+    }
+    return NULL;
+}
+
 static struct Sprite *NewFollower(u16 icon, s16 x, s16 y)
 {
     u8 id, slot;
@@ -230,7 +308,7 @@ static struct Sprite *NewFollower(u16 icon, s16 x, s16 y)
     sprite->oam.paletteNum = slot;
     if (info)
     {
-        sprite->oam.size = SPRITE_SIZE(16x16);
+        sprite->oam.size = info->images[0].size == ICON_BYTES ? SPRITE_SIZE(32x32) : SPRITE_SIZE(16x16);
         CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, sprite->oam.affineMode);
     }
     sprite->sIcon = icon;
@@ -1230,6 +1308,9 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         frame = dx ? 2 : (dy < 0);
         tiles = info->images[frame].data;
         size = info->images[frame].size;
+        // Keep the bottom of full-height sheets on the same ground line.
+        if (size == ICON_BYTES)
+            sprite->y -= 8;
         // The field sheets repeat the standing pose for both feet. Lift
         // gradually by two pixels, using distance so running stays in sync.
         sprite->y += 2;
@@ -1346,6 +1427,9 @@ void UpdatePartyFollower(bool8 gameplay)
     struct Sprite *sprite, *leader;
     s16 x, y, dx, dy, remaining;
     u8 i;
+    if (sFollowerTalking && gameplay && ScriptContext_IsEnabled() && !gPaletteFade.active)
+        return;
+    sFollowerTalking = FALSE;
     for (i = 0; i < MAX_SPRITES; i++)
         if (gSprites[i].inUse && gSprites[i].template == &sFollowerTemplate)
             break;

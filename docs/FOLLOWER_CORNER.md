@@ -416,3 +416,13 @@ Caterpie, Metapod, Butterfree, Weedle, Kakuna, Beedrill, Wurmple, Silcoon, Beaut
 Na saída de uma curva horizontal para o norte, o movimento de Pidgey, Pidgeotto, Pidgeot, Spearow e Fearow agora abre espaço para a mochila. A ave sobe de camada durante a curva para que a borda do telhado não oculte suas asas. A posição lógica da trilha permanece igual. A mudança não altera o ponto de parada nem a direção dos quadros.
 
 Para reproduzir, rode `test_follower_corner.py` com `--bank field-birds` nas duas versões, em cópias descartáveis. Para a referência 4c7a18fe, adicione apenas o grupo `'field-birds': BIRDS` a BANKS no teste antigo. Salve as saídas em `output/field85pre` e `output/field85post` e execute `python scripts/gallery_campaign85.py`. As capturas usam a aproximação pela esquerda. A aproximação pela direita ainda precisa de validação visual.
+
+## Etapa 86 · Conversa e formatos de folha
+
+Fique de frente para o acompanhante visível, segure B e aperte A. As reações verificam primeiro os PS e as condições de saúde, depois a oficina da Devon, Olivine, a amizade e o tipo de mapa. A conversa não altera amizade, inventário nem progresso. A interação comum com o mapa tem prioridade.
+
+O projeto usa uma implementação própria. O [Merrp](https://github.com/PokemonSanFran/merrp/tree/followers-expanded-id) serviu de referência de comportamento. Não foram importados textos, sprites ou scripts desse repositório.
+
+Cada espécie registrada deve fornecer três poses na ordem sul, norte e oeste. O jogo espelha o perfil para leste. Cada quadro ocupa 128 ou 512 bytes em 4bpp, conforme a resolução. A arte maior deve estar alinhada pela base. O motor preserva a posição lógica do acompanhante e usa a mesma reserva de memória gráfica.
+
+Execute `python scripts/check_partner_sheet.py folha.png` para verificar arquivos PNG locais. A ferramenta testa transparência, grade, quadros repetidos e paleta de até 15 cores visíveis em RGB555. A validação não instala os gráficos e não determina se a direção de cada pose está correta.

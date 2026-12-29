@@ -1,6 +1,11 @@
 # Histórico de versões
 
-## Pokémon G World · etapa 85 em desenvolvimento
+## Pokémon G World · etapa 86 em desenvolvimento
+
+- De frente para o acompanhante parado, segure B e aperte A para ver a reação. NPCs, placas e ações do cenário têm prioridade. A continua acionando o cumprimento habitual.
+- O renderizador aceita folhas registradas com três poses de 16×16 ou 32×32. A cobertura artística permanece em 120 espécies com poses de 16×16.
+
+## Etapa 85
 
 - Pidgey, Pidgeotto, Pidgeot, Spearow e Fearow fazem uma curva mais aberta ao seguir o jogador para o norte. A borda do telhado deixa de esconder a ave durante a manobra.
 - O marinheiro de Olivine indica o Hall de Hoenn quando os dois relatórios estão prontos e recorda a homenagem escolhida.

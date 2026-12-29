@@ -1,4 +1,5 @@
 #include "global.h"
+#include "party_follower.h"
 #include "gflib.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -383,6 +384,8 @@ static u16 GetPlayerCurMetatileBehavior(void)
 static bool8 TryStartInteractionScript(struct MapPosition *position, u16 metatileBehavior, u8 direction)
 {
     const u8 *script = GetInteractionScript(position, metatileBehavior, direction);
+    if (script == NULL)
+        script = GetPartyFollowerInteraction(position->x, position->y);
     if (script == NULL)
         return FALSE;
 
