@@ -59,6 +59,7 @@ static void LayoutBoot(void)
     for(lang=0;gLayoutCase==1 && lang<2;lang++)
     {
         GameSettings_SetLanguage(lang);
+        LayoutMeasure(8,0,GetStringWidth(FONT_NORMAL,gText_DoWhatWithPokemon,0),128);
         for(move=1;move<MOVES_COUNT;move++)
         {
             LayoutMeasure(0,move,GetStringWidth(FONT_SMALL,gMoveNames[move],0),64);
@@ -131,7 +132,7 @@ run=subprocess.run([str(runner),str(fixture/'pokefirered.gba'),str(OUT/'screen')
 assert run.returncode==0,run.stderr[-2000:]
 failures=[list(map(int,m)) for m in re.findall(r'overflow=(\d+),(\d+),(\d+),(\d+),(\d+)',run.stdout)]
 assert hashlib.sha256((ROOT/'games/super-fire-red/output/firered-386-dev.gba').read_bytes()).hexdigest()==sha
-report={'rom_sha256':sha,'status':'failed' if failures else 'passed','measured_fields':int(re.search(r'measured=(\d+)',run.stdout)[1]),'failures':failures,'failure_columns':['kind','move_or_control','width_or_lines','budget','language'],'kinds':['battle_move_name','summary_move_name','battle_category_type','summary_category','summary_controls','tm_description_lines','titles','training_labels'],'scope':'native fonts, all move names/categories/types, summary controls, training labels and 58 TM/HM descriptions; real battle/TM screenshots require inspection'}
+report={'rom_sha256':sha,'status':'failed' if failures else 'passed','measured_fields':int(re.search(r'measured=(\d+)',run.stdout)[1]),'failures':failures,'failure_columns':['kind','move_or_control','width_or_lines','budget','language'],'kinds':['battle_move_name','summary_move_name','battle_category_type','summary_category','summary_controls','tm_description_lines','titles','training_labels','party_prompt'],'scope':'native fonts, all move names/categories/types, summary controls, training labels and 58 TM/HM descriptions; real battle/TM screenshots require inspection'}
 (OUT/'results.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))
 assert not failures,'UI text exceeds its pixel budget'

@@ -36,11 +36,14 @@ def run(exe, game):
     if json.loads(exe.with_suffix('.json').read_text()) != [digest(game), digest(exe)]:
         raise ValueError('Probe or release changed since linking')
     with tempfile.TemporaryDirectory() as temp:
+        # Ignore physical controller input during deterministic captures.
+        keys = Path(temp) / 'keys.txt'
+        keys.write_text('0 1 0\n', encoding='ascii')
         shots = set()
         for i in (1, 5):
             bmp = exe.parent / f'dex-{i}.bmp'
             bmp.unlink(missing_ok=True)
-            env = dict(os.environ, DEX_CASE=str(i), SDL_VIDEODRIVER='dummy', SDL_AUDIODRIVER='dummy',
+            env = dict(os.environ, DEX_CASE=str(i), FIRERED_PC_TEST_INPUT=str(keys), SDL_VIDEODRIVER='dummy', SDL_AUDIODRIVER='dummy',
                        FIRERED_PC_TEST_FRAMES='650', FIRERED_PC_TEST_FAST='1', FIRERED_PC_SAVE_DIR=temp,
                        FIRERED_PC_SCREENSHOT=str(bmp))
             subprocess.run([exe], cwd=temp, env=env, check=True, timeout=90)

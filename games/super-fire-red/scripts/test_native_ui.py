@@ -11,7 +11,9 @@ from test_help_chat_ui import BOOT, GAME
 from test_native_dex import prepare, digest
 
 INPUTS = {"card":136, "storage":1, "name":64, "chat":128, "mail":257,
-          "slots":258, "offline":513, "greeting":514, "fame":32}
+          "slots":258, "offline":513, "greeting":514, "fame":32,
+          "tv":2, "help":0, "hall":512}
+FRAMES = {"help":373, "hall":670}
 
 # Use the same entry points as mGBA. Never access a player's save directory.
 BOOT_NATIVE = """
@@ -37,17 +39,22 @@ extern void exit(int);
         || !Platform_CommitSaveFile())) exit(3);""")
 
 
-def run(exe, game):
+def run(exe, game, screens=None):
     if json.loads(exe.with_suffix(".json").read_text()) != [digest(game), digest(exe)]:
         raise ValueError("Native build changed")
-    for screen, buttons in INPUTS.items():
+    for screen in screens or INPUTS:
+        buttons = INPUTS[screen]
         for lang in ("en", "ptbr"):
             with tempfile.TemporaryDirectory() as directory:
                 bmp = Path(directory)/"screen.bmp"
                 env = dict(os.environ, UI_BUTTONS=str(buttons | 4 | (16 if lang=="ptbr" else 0)),
                            SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy",
-                           FIRERED_PC_TEST_FRAMES="210", FIRERED_PC_TEST_FAST="1",
+                           FIRERED_PC_TEST_FRAMES=str(FRAMES.get(screen,210)), FIRERED_PC_TEST_FAST="1",
                            FIRERED_PC_SAVE_DIR=directory, FIRERED_PC_SCREENSHOT=str(bmp))
+                # SDL reads hexadecimal masks. A neutral trace isolates XInput.
+                keys = Path(directory) / "keys.txt"
+                keys.write_text("220 223 200\n" if screen == "help" else "0 1 0\n", encoding="ascii")
+                env["FIRERED_PC_TEST_INPUT"] = str(keys)
                 for mode in ("base","reload","filter") if screen=="chat" else ("base","filter"):
                     bmp.unlink(missing_ok=True)
                     env["FIRERED_HD"] = "4" if mode=="filter" else "0"
@@ -72,6 +79,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--platform",choices=["windows","linux"],required=True)
     parser.add_argument("--prepare",action="store_true")
+    parser.add_argument("--screens", nargs="+", choices=INPUTS, help="Only exercise these screens")
     args = parser.parse_args()
     suffix = ".exe" if args.platform=="windows" else ""
     folder = GAME/"output/native-encounters"/args.platform
@@ -81,4 +89,4 @@ if __name__ == "__main__":
     if args.prepare:
         prepare(args.platform,exe,game,BOOT_NATIVE,"AuditStart")
     else:
-        run(exe,game)
+        run(exe,game,args.screens)
