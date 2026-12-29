@@ -11,6 +11,55 @@ Hoenn_SlateportCity_SternsShipyard_2F_Navigator::
 	end
 
 Hoenn_SlateportCity_SternsShipyard_2F_Pilot::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Bulletin_TravelTip
+	goto_if_lt VAR_HOENN_STORY, 19, Bulletin_TravelTip
+	goto_if_lt VAR_0x40FD, 3, Bulletin_TravelTip
+	goto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, Bulletin_TravelTip
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 6, Bulletin_Replay
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 5, Bulletin_Reward
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 4, Bulletin_Tune
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 2, Bulletin_FindMuseum
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 3, Bulletin_FindMarket
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 1, Bulletin_Search
+	msgbox Bulletin_Text_Intro, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Bulletin_End
+	setvar VAR_SLATEPORT_BULLETIN, 1
+Bulletin_Search:
+	msgbox Bulletin_Text_Search, MSGBOX_DEFAULT
+	goto Bulletin_End
+Bulletin_FindMuseum:
+	msgbox Bulletin_Text_FindMuseum, MSGBOX_DEFAULT
+	goto Bulletin_End
+Bulletin_FindMarket:
+	msgbox Bulletin_Text_FindMarket, MSGBOX_DEFAULT
+	goto Bulletin_End
+Bulletin_Tune:
+	msgbox Bulletin_Text_Tune, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Bulletin_Static
+	msgbox Bulletin_Text_Confirm, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Bulletin_End
+	setvar VAR_SLATEPORT_BULLETIN, 5
+Bulletin_Reward:
+	additem ITEM_MAX_REPEL, 2
+	goto_if_eq VAR_RESULT, FALSE, Bulletin_Full
+	setvar VAR_SLATEPORT_BULLETIN, 6
+	msgbox Bulletin_Text_Reward, MSGBOX_DEFAULT
+	goto Bulletin_End
+Bulletin_Static:
+	msgbox Bulletin_Text_Static, MSGBOX_DEFAULT
+	goto Bulletin_End
+Bulletin_Full:
+	msgbox Bulletin_Text_Full, MSGBOX_DEFAULT
+	goto Bulletin_End
+Bulletin_Replay:
+	msgbox Bulletin_Text_Replay, MSGBOX_DEFAULT
+Bulletin_End:
+	release
+	end
+Bulletin_TravelTip:
 	msgbox Hoenn_SlateportCity_SternsShipyard_2F_Text_Pilot, MSGBOX_NPC
 	end
 
@@ -189,3 +238,39 @@ ShipLog_Text_Ferry::
 
 ShipLog_Text_Final::
 	.string "So that flash was DEOXYS!\nI'll add your discovery to\lthe ship's log.$"
+
+Bulletin_Text_Intro::
+	.string "Our buoy is here, unplugged.\nWho is sending its signal?\pHelp SILVER track the source?$"
+
+Bulletin_Text_Search::
+	.string "Read the signs at the MARKET\nand the OCEANIC MUSEUM.\pBring both clues back to me.$"
+
+Bulletin_Text_Market::
+	.string "SLATEPORT MARKET\nCargo radio code: 91.\pRead the MUSEUM sign for\nthe last digit.$"
+
+Bulletin_Text_Museum::
+	.string "OCEANIC MUSEUM\nCargo channel ends in 7.\pThe MARKET sign has the\nfirst two digits.$"
+
+Bulletin_Text_FindMuseum::
+	.string "Look at the sign outside\nthe OCEANIC MUSEUM.$"
+
+Bulletin_Text_FindMarket::
+	.string "Try the MARKET sign in\nthe south of town.$"
+
+Bulletin_Text_Tune::
+	.string "SILVER found two channels.\nTry 97.1 MHz?$"
+
+Bulletin_Text_Confirm::
+	.string "Try 91.7 MHz instead?$"
+
+Bulletin_Text_Static::
+	.string "Only static. Start with\nthe two MARKET digits.$"
+
+Bulletin_Text_Full::
+	.string "The crew is safe! Clear room\nfor two MAX REPELS and return.$"
+
+Bulletin_Text_Reward::
+	.string "A freighter used our old code!\nSILVER guided it home.\pThe crew sent two MAX REPELS\nfor you!$"
+
+Bulletin_Text_Replay::
+	.string "GOLDENROD RADIO reports the\nfreighter is safe in port!$"

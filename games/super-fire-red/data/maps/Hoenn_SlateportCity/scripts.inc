@@ -68,10 +68,36 @@ Hoenn_SlateportCity_EventScript_Sign0::
 	end
 
 Hoenn_SlateportCity_EventScript_Sign6::
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 0, Bulletin_MarketSign
+	goto_if_ge VAR_SLATEPORT_BULLETIN, 5, Bulletin_MarketSign
+	goto_if_questlog EventScript_ReleaseEnd
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 3, Bulletin_MarketBoth
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 4, Bulletin_MarketRead
+	setvar VAR_SLATEPORT_BULLETIN, 2
+	goto Bulletin_MarketRead
+Bulletin_MarketBoth:
+	setvar VAR_SLATEPORT_BULLETIN, 4
+Bulletin_MarketRead:
+	msgbox Bulletin_Text_Market, MSGBOX_SIGN
+	end
+Bulletin_MarketSign:
 	msgbox Hoenn_SlateportCity_Text_MarketSign, MSGBOX_SIGN
 	end
 
 Hoenn_SlateportCity_EventScript_Sign7::
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 0, Bulletin_MuseumSign
+	goto_if_ge VAR_SLATEPORT_BULLETIN, 5, Bulletin_MuseumSign
+	goto_if_questlog EventScript_ReleaseEnd
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 2, Bulletin_MuseumBoth
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 4, Bulletin_MuseumRead
+	setvar VAR_SLATEPORT_BULLETIN, 3
+	goto Bulletin_MuseumRead
+Bulletin_MuseumBoth:
+	setvar VAR_SLATEPORT_BULLETIN, 4
+Bulletin_MuseumRead:
+	msgbox Bulletin_Text_Museum, MSGBOX_SIGN
+	end
+Bulletin_MuseumSign:
 	msgbox Hoenn_SlateportCity_Text_OceanicMuseumSign, MSGBOX_SIGN
 	end
 

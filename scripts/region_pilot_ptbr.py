@@ -13,6 +13,18 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'Bulletin_Text_Intro': 'A boia está aqui, desligada.\nQuem envia o sinal dela?\\pAjude SILVER a achar a origem?',
+    'Bulletin_Text_Search': 'Leia as placas do MERCADO\ne do MUSEU OCEÂNICO.\\pVolte com as duas pistas.',
+    'Bulletin_Text_Market': 'MERCADO DE SLATEPORT\nCódigo de carga: 91.\\pLeia a placa do MUSEU para\nachar o último dígito.',
+    'Bulletin_Text_Museum': 'MUSEU OCEÂNICO\nCanal de carga termina em 7.\\pA placa do MERCADO tem os\ndois primeiros dígitos.',
+    'Bulletin_Text_FindMuseum': 'Leia a placa na entrada\ndo MUSEU OCEÂNICO.',
+    'Bulletin_Text_FindMarket': 'Leia a placa do MERCADO\nao sul da cidade.',
+    'Bulletin_Text_Tune': 'SILVER achou dois canais.\nTestar 97,1 MHz?',
+    'Bulletin_Text_Confirm': 'Testar 91,7 MHz?',
+    'Bulletin_Text_Static': 'Só chiado. Comece com os\ndois dígitos do MERCADO.',
+    'Bulletin_Text_Full': 'Tripulação a salvo! Abra espaço\npara dois Repelentes Máx. e volte.',
+    'Bulletin_Text_Reward': 'Um navio usou o código antigo!\nSILVER o guiou até o porto.\\pA equipe mandou dois\nRepelentes Máx. para você!',
+    'Bulletin_Text_Replay': 'A RÁDIO GOLDENROD informa:\no navio está a salvo no porto!',
     'LeagueGuide_Text_Magma': 'Ajuste o receptor no 4F da\nbase MAGMA para 91.3 MHz!',
     'LeagueGuide_Text_Battle': 'Vença a ELITE e WALLACE em\nEVER GRANDE!',
     'LeagueBook_Text_Register': 'Assinar como CAMPEÃO de HOENN, {PLAYER}?',

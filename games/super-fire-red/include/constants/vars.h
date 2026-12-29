@@ -167,6 +167,7 @@
 #define VAR_CABLE_CLUB_STATE                                                   0x406F
 #define VAR_MAP_SCENE_PALLET_TOWN_SIGN_LADY                                    0x4070
 #define VAR_MAP_SCENE_CINNABAR_ISLAND                                          0x4071
+#define VAR_SLATEPORT_BULLETIN VAR_0x4072 // 0 idle, 1 started, 2 market, 3 museum, 4 both, 5 reward due, 6 done
 #define VAR_0x4072                                                             0x4072
 #define VAR_MAP_SCENE_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB                    0x4073
 #define VAR_MAP_SCENE_SEVEN_ISLAND_HOUSE_ROOM1                                 0x4074
