@@ -1,6 +1,11 @@
 # Histórico de versões
 
-## Pokémon G World · etapa 84 em desenvolvimento
+## Pokémon G World · etapa 85 em desenvolvimento
+
+- Pidgey, Pidgeotto, Pidgeot, Spearow e Fearow fazem uma curva mais aberta ao seguir o jogador para o norte. A borda do telhado deixa de esconder a ave durante a manobra.
+- O marinheiro de Olivine indica o Hall de Hoenn quando os dois relatórios estão prontos e recorda a homenagem escolhida.
+
+## Etapa 84
 
 - A recepção da Radio Tower indica o DJ no quinto andar. Após a transmissão, o DJ orienta a entrega dos relatórios de Johto e Hoenn.
 - Spearow e Fearow passam a virar em momentos diferentes e seguem arcos de voo próprios.

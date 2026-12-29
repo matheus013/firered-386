@@ -6,14 +6,14 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 
 **Comece um novo jogo.** A v0.6.0 é a última publicação da série anterior. A tabela acompanha o desenvolvimento na `main`.
 
-## Andamento por módulo · etapa 84
+## Andamento por módulo · etapa 85
 
 | Módulo | Progresso confirmado | Próxima validação |
 |---|---|---|
-| Campanha contínua | 1 de 8 insígnias de Kanto, até Mt. Moon | Chegar a Cerulean no mesmo save |
+| Campanha contínua | 1 de 8 insígnias, Helix Fossil e chegada a Cerulean na partida da etapa 79 | Vencer Misty no mesmo save |
 | Mapas | 222 em Johto e 282 em Hoenn, incluindo interiores | Percorrer as conexões e os interiores |
-| História | Epílogo conjunto e novas pistas na Radio Tower | Chegar ao epílogo desde Pallet |
+| História | Epílogo conjunto e pistas na Radio Tower e em Olivine | Chegar ao epílogo desde Pallet |
 | Pós-jogo | Puzzle da Devon, boletins, contratos de Alphas e raids | Completar os ciclos após a campanha |
-| Acompanhantes | 120 de 386 com poses direcionais (31,1%), curvas distintas para Spearow e Fearow | 266 espécies ainda usam ícones |
+| Acompanhantes | 120 de 386 com poses direcionais (31,1%), curva corrigida em cinco aves | 266 espécies ainda usam ícones |
 | GBA | Inicialização validada por 900 quadros | Campanhas Normal e Hardcore completas |
 | PC nativo | 6 de 6 testes em Windows e 6 de 6 em Linux | Campanha, áudio e controles físicos |

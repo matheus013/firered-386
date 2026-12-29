@@ -1,6 +1,5 @@
 """Compare local mGBA captures with the same inputs and frame indices."""
 import json
-from pathlib import Path
 from PIL import Image, ImageChops
 from gallery_campaign77 import OUT, picture
 
@@ -27,6 +26,7 @@ h2,figcaption{color:#65ead2}figcaption{margin-bottom:.5em}h2{margin-top:2em}
 <h2>Goldenrod Â· RecepÃ§Ã£o da torre</h2>''']
 names = ('spearow', 'fearow', 'pidgey', 'pidgeotto', 'pidgeot')
 links = ' '.join(f'<a style="color:#65ead2" href="#{n}">{n.title()}</a>' for n in names)
+links += '<a href="#olivine" style="color:#65ead2">Olivine</a><a href="#campanha" style="color:#65ead2">Cerulean</a>'
 page[0] = page[0].replace('</nav>', links + '</nav>')
 for name in names:
     page.append(f'<h2 id="{name}">{name.title()}</h2>')
@@ -43,6 +43,25 @@ for name in names:
         result = pair(f'Curva · quadro {i}', 'field85pre/' + frame, 'field85post/' + frame)
         assert result, frame
         page.append(result)
+page.append('<h2 id="olivine">Olivine · Epílogo de Johto e Hoenn</h2>'
+            '<p>Quatro estados da história em cenários de teste. ENSAIO é o nome do jogador.</p>')
+for i, labels in ((1, ('Antes da transmissão', 'Dois relatórios em mãos')),
+                  (3, ('Homenagem aos faroleiros', 'Homenagem aos marinheiros'))):
+    page.append('<section>' + ''.join(picture(label, f'olivine85pt/sea-case{j}-step19')
+                                      for j, label in enumerate(labels, i)) + '</section>')
+page.append('<h2 id="campanha">Campanha · Mt. Moon até Cerulean</h2>'
+            '<p>Sequência da partida da etapa 79, só com os controles do jogo. '
+            'Após perder para Miguel, a equipe voltou à caverna e venceu na segunda tentativa.</p>')
+journey = [
+    ('Combate inicial', 'before'), ('Encontro com Miguel', 'miguel'),
+    ('Batalha em dupla', 'battle'), ('Depois da vitória', 'victory'),
+    ('Escolha do fóssil', 'choice'), ('Helix Fossil recebido', 'fossil'),
+    ('Saída pela Rota 4', 'exit'), ('Chegada a Cerulean', 'cerulean'),
+    ('Salvo pelo menu', 'save'), ('Após reabrir a partida', 'reload'),
+]
+for i in range(0, len(journey), 2):
+    page.append('<section>' + ''.join(picture(label, 'campaign85/' + name)
+                                      for label, name in journey[i:i + 2]) + '</section>')
 html = ''.join(page) + '</html>'
 (OUT / 'galeria85.html').write_text(html, encoding='utf8')
 print(html.count('<img'), 'captures')

@@ -2,6 +2,13 @@
 
 **A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
 
+## Etapa 85
+
+- [x] Retomar o checkpoint do Mt. Moon na ROM da etapa 79, vencer Miguel, escolher o fóssil e chegar a Cerulean pela Rota 4 sem teleportes.
+- [x] Verificar as cinco aves na curva para o norte e comparar o mesmo quadro antes e depois.
+- [x] Verificar a saída dos diálogos da Radio Tower e do marinheiro de Olivine em inglês e português.
+- [ ] Repetir a campanha desde Pallet na versão atual. Os testes de Olivine usam cenas preparadas.
+
 ## v0.6.0 · etapa 83
 
 - [x] Boot GBA de 900 quadros e 72 cenários isolados de eventos no mGBA.

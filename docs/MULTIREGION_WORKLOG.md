@@ -3014,3 +3014,13 @@ A recepção indica o 5F no estágio 18. No estágio 19, o DJ direciona o jogado
 Spearow vira a seis pixels do destino e Fearow a dez. A comparação com a v0.6.0 usa as poses existentes. O teste de curva com `--bank sparrows` registra as duas espécies, e `scripts/gallery_campaign84.py` compara capturas locais, omitindo quadros idênticos. A cobertura segue em 120 de 386 espécies.
 
 O GBA passou em 900 quadros. Windows e Linux registraram o mesmo SHA-256 do GBA, `6591436d0bb6ea8236764374661a81452084911112b2b5a857d5e76bf1d668ef`. Ambos passaram nos seis testes de abertura, Normal, Hardcore, Randomizer, importação e gravação com releitura. Esses testes não cobrem a campanha completa.
+
+## Etapa 85 — Cerulean, Olivine e curvas das aves
+
+A campanha da etapa 79 chegou a Cerulean pela Rota 4, sem teleporte. O jogador voltou após a derrota para Miguel e obteve o Helix Fossil na segunda tentativa. O [registro da campanha](CAMPAIGN_TEST_RESULTS.md) separa esse percurso dos ensaios em cenas preparadas.
+
+O marinheiro de Olivine indica o terminal no Hall de Hoenn e reage à homenagem escolhida. O mGBA executou quatro situações em Olivine e oito na Radio Tower, em inglês e português, totalizando 24 casos isolados. Foi necessário aguardar o fim do diálogo inicial mais longo em inglês. A validação estática de continuidade passou em quatro testes.
+
+Cinco aves foram comparadas em sete quadros de curva cada. A [descrição do movimento](FOLLOWER_CORNER.md) explica a validação. O gerador local `scripts/gallery_campaign85.py` usa as pastas `field85pre`, `field85post`, `olivine85pt` e `campaign85` dentro de `output/`. A galeria mantém as comparações de movimento separadas das cenas de teste e do percurso da campanha.
+
+A ROM de desenvolvimento passou no teste de 900 quadros e tem SHA-256 `7e5c6a202b984417733b560ee3f634649b2630ee5a0e6da4a69f1ab932222152`. Após a interrupção da VM, os builds nativos reutilizaram a árvore preparada na etapa 84, atualizando o código do acompanhante e o script de Olivine. Windows e Linux compilaram 309 unidades C e 361 de dados por plataforma. Os hashes dos executáveis conferem com os relatórios dos seis testes aprovados em cada plataforma. A campanha contínua ainda não foi reproduzida nesses executáveis.

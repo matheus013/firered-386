@@ -136,3 +136,15 @@ Mesmo save de Pallet no modo Normal, na build GBA da etapa 79. Derrotamos Liam, 
 Seguimos pela Rota 3, salvamos no Centro da Rota 4 e derrotamos o Rocket em Mt. Moon B2F. O teste foi pausado no caminho de volta após recuperar a equipe, numa batalha em Mt. Moon 1F. O checkpoint nativo output/route480.sav é anterior à caverna. O estado local de emulação em /tmp/run80 requer a mesma ROM. Miguel, fóssil e Cerulean seguem pendentes. Nenhum teleporte ou edição do save.
 
 Uma cópia do save com a insígnia no ginásio foi importada no PC para testar gravação e reinício. Esses testes separados não provam que a campanha foi percorrida no port.
+
+## Etapa 85 — De Mt. Moon a Cerulean na partida de Pallet
+
+A partida da etapa 80 foi retomada no mGBA com a ROM original dessa sessão (build da etapa 79, SHA-256 `78fef680186c75732f37b04bf72b0e574e6ae6426b643be9d737903b9a2d4cb0`). Usamos apenas botões, sem editar o save, injetar recursos ou deslocar o jogador por comandos. Encontros selvagens e batalhas permaneceram ativos.
+
+Vencemos o treinador de Onix e Geodude no 1F e descemos ao B2F. Miguel venceu a primeira tentativa. Depois do retorno automático ao Centro Pokémon pelo próprio jogo, atravessamos a caverna de novo, vencemos Miguel e escolhemos o Helix Fossil. Saímos pela escada leste e percorremos a Rota 4 até Cerulean.
+
+O quadro 615790 registra a chegada. O menu de salvamento mostrou uma insígnia e 14 espécies na Pokédex. O arquivo local `output/campaign85/native-save.sav` foi gravado pelo jogo e reaberto em uma instância nova, sem carregar estado de emulador. A posição lida após CONTINUE confirmou o mapa (3, 3) e as coordenadas (2, 20). SHA-256 do save `828bfbd2c7162930e9723dc5a118910b6f182558d8d9bc65d5b33b3979cebf19`.
+
+O próximo trecho começa em Cerulean. Misty, o restante da campanha e o percurso equivalente em builds mais recentes continuam pendentes.
+
+Uma cópia do save de Cerulean foi importada pelos executáveis Windows e Linux da etapa 85. Nos dois, o teste de gravação e reabertura retornou ao mapa (3, 3). Essa conferência cobre este save específico. Não estabelece compatibilidade geral entre versões.
