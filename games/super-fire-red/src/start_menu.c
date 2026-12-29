@@ -967,13 +967,21 @@ static void PrintSaveStats(void)
 {
     u8 y;
     u8 x;
+    u8 font = FONT_NORMAL;
+    s32 width;
+    const s32 available = sSaveStatsWindowTemplate.width * 8;
     sSaveStatsWindowId = AddWindow(&sSaveStatsWindowTemplate);
     LoadStdWindowGfx(sSaveStatsWindowId, 0x21D, BG_PLTT_ID(13));
     DrawStdFrameWithCustomTileAndPalette(sSaveStatsWindowId, FALSE, 0x21D, 13);
     SaveStatToString(SAVE_STAT_LOCATION, gStringVar4, 8);
-    x = (u32)(112 - GetStringWidth(FONT_NORMAL, gStringVar4, -1)) / 2;
-    AddTextPrinterParameterized3(sSaveStatsWindowId, FONT_NORMAL, x, 0, sTextColor_LocationHeader, -1, gStringVar4);
-    x = (u32)(112 - GetStringWidth(FONT_NORMAL, gStringVar4, -1)) / 2;
+    width = GetStringWidth(font, gStringVar4, -1);
+    if (width > available)
+    {
+        font = FONT_SMALL;
+        width = GetStringWidth(font, gStringVar4, -1);
+    }
+    x = width < available ? (available - width) / 2 : 0;
+    AddTextPrinterParameterized3(sSaveStatsWindowId, font, x, 0, sTextColor_LocationHeader, -1, gStringVar4);
     AddTextPrinterParameterized3(sSaveStatsWindowId, FONT_SMALL, 2, 14, sTextColor_StatName, -1, gSaveStatName_Player);
     SaveStatToString(SAVE_STAT_NAME, gStringVar4, 2);
     Menu_PrintFormatIntlPlayerName(sSaveStatsWindowId, gStringVar4, 60, 14);

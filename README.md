@@ -2,7 +2,7 @@
 
 Explore Kanto, Johto e Hoenn no mesmo save de FireRed. Monte uma equipe entre 386 espécies, enfrente treinadores em duplas e viaje entre regiões para resolver investigações, buscar Alphas e disputar raids.
 
-**Desenvolvimento na `main` · etapa 107 · GBA e PC nativo.** Comece um jogo novo. Saves e estados de emulador de versões anteriores são incompatíveis. A [v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) é a última versão da série anterior. As mudanças abaixo descrevem o código atual.
+**Desenvolvimento na `main` · etapa 108 · GBA e PC nativo.** Comece um jogo novo. Saves e estados de emulador de versões anteriores são incompatíveis. A [v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) é a última versão da série anterior. As mudanças abaixo descrevem o código atual.
 
 [Progresso](#progresso-por-área) · [Mudanças da ROM](#mudanças-da-rom) · [Roadmap](#roadmap) · [Documentação](docs/INDEX.md) · [Histórico](docs/CHANGELOG.md) · [Issues](https://github.com/matheus013/pokemon-g-world/issues)
 
@@ -128,7 +128,7 @@ A ROM GBA e o PC nativo compartilham fontes. As builds nativas de Windows e Linu
 
 | Ordem | Entrega | Progresso de referência | Critério para encerrar |
 |---|---|---|---|
-| 1 | Interface e português | 85% e 88% | Conferir arte com texto, contraste e navegação [#70](https://github.com/matheus013/pokemon-g-world/issues/70). |
+| 1 | Interface e português | 85% e 88% | [Revisão de interface](docs/UI_UX_108.md) · Traduzir a arte das telas secundárias [#71](https://github.com/matheus013/pokemon-g-world/issues/71). |
 | 2 | Safari, raids, hordas e Alphas | 95% e 90% | Ampliar os testes de captura do PC para outras áreas Safari e saves de campanha. |
 | 3 | Refinamento das três regiões | 100% do roteiro principal | Corrigir pistas, revisitas, diálogos e missões opcionais ainda nas [issues abertas](https://github.com/matheus013/pokemon-g-world/issues). |
 | 4 | Sistemas, modos e conveniência | 90–95% por área | Rever limites, serviços, revanches e persistência dos modos. |
@@ -141,7 +141,7 @@ A ROM GBA e o PC nativo compartilham fontes. As builds nativas de Windows e Linu
 | Grupo | Escopo |
 |---|---|
 | Testes de campo | [#68](https://github.com/matheus013/pokemon-g-world/issues/68) · Testado na etapa 107. Safari, uso da mochila em hordas, falha de captura, derrota e paridade no PC |
-| Tradução | [#69](https://github.com/matheus013/pokemon-g-world/issues/69) · Catálogo revisado. [#70](https://github.com/matheus013/pokemon-g-world/issues/70) · Revisão visual. [#53](https://github.com/matheus013/pokemon-g-world/issues/53) · Seguir as pistas de Olivine e Nova Mauville |
+| Tradução | [#69](https://github.com/matheus013/pokemon-g-world/issues/69) · Catálogo revisado. [#70](https://github.com/matheus013/pokemon-g-world/issues/70) · Revisão visual da etapa 108. [#53](https://github.com/matheus013/pokemon-g-world/issues/53) · Seguir as pistas de Olivine e Nova Mauville |
 | Kanto | [#40](https://github.com/matheus013/pokemon-g-world/issues/40) · Segunda apresentação da Pokédex Nacional. [#58](https://github.com/matheus013/pokemon-g-world/issues/58) · Explicação das TMs por Brock. [#66](https://github.com/matheus013/pokemon-g-world/issues/66) · Desfecho de Cubone em Lavender |
 | Sevii | [#41](https://github.com/matheus013/pokemon-g-world/issues/41) · Amizade no Water Labyrinth. [#42](https://github.com/matheus013/pokemon-g-world/issues/42) · Memorial Pillar e Celadon. [#61](https://github.com/matheus013/pokemon-g-world/issues/61) · Adiar o pedido de Celio |
 | Johto e Hoenn | [#46](https://github.com/matheus013/pokemon-g-world/issues/46) · Falas de New Bark. [#52](https://github.com/matheus013/pokemon-g-world/issues/52) · Mapa Antigo e embarque em Slateport. [#64](https://github.com/matheus013/pokemon-g-world/issues/64) · Revisitar o Sr. Pokémon com o Ovo |

@@ -182,6 +182,9 @@ static void UpdatePortrait(void)
     sTraining->spriteId=CreateMonPicSprite_HandleDeoxys(GetMonData(mon,MON_DATA_SPECIES_OR_EGG),GetMonData(mon,MON_DATA_OT_ID),GetMonData(mon,MON_DATA_PERSONALITY),TRUE,48,79,12,0xFFFF);
     sTraining->spriteSlot=sTraining->slot;
 }
+static const u8 sNatureBoost[] = _("+");
+static const u8 sNaturePenalty[] = _("-");
+
 static void PrintNatureFlavors(u8 nature)
 {
     u8 buffer[64], *end, flavor, liked = FLAVOR_COUNT, disliked = FLAVOR_COUNT, language = GameSettings_GetLanguage();
@@ -261,12 +264,15 @@ static void DrawTraining(void)
         PrintAt(93,29,11,5,gNatureNamePointers[sTraining->nature]);
         for(i=0;i<NUM_STATS;i++)
         {
+            s8 effect = GetNatureStatEffect(sTraining->nature, i);
             PrintAt(92,45+i*12,11,10,T(sStatIds[i]));
             old=GetMonData(mon,MON_DATA_MAX_HP+i);
             NumberAt(147,45+i*12,old,11,10);
             // Color by the selected nature's own effect, not by the change from the current
             // nature, so undoing the current nature does not look like part of the new one.
-            NumberAt(192,45+i*12,PreviewStat(i),11,GetNatureStatEffect(sTraining->nature,i)>0?8:GetNatureStatEffect(sTraining->nature,i)<0?9:2);
+            if (effect != 0)
+                PrintAt(182,45+i*12,11,2,effect > 0 ? sNatureBoost : sNaturePenalty);
+            NumberAt(192,45+i*12,PreviewStat(i),11,effect > 0 ? 8 : effect < 0 ? 9 : 2);
         }
         if(sTraining->page==PAGE_CONFIRM)PrintAt(4,128,0,10,T(UI_NOHEAL));
         else PrintNatureFlavors(sTraining->nature);

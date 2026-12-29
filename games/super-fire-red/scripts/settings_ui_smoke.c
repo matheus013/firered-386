@@ -21,7 +21,13 @@ int main(int argc,char **argv)
         Shot(argv[2],"mode-en",pixels);Key(1);assert(TaskExists(sCore,tasks,review));
         Key(1);Frames(60);assert(TaskExists(sCore,tasks,randomizer));Shot(argv[2],"randomizer-off-en",pixels);
         Key(2);assert(TaskExists(sCore,tasks,choose));
-        Key(128);Key(1);assert(TaskExists(sCore,tasks,review));Shot(argv[2],"hardcore-review-en",pixels);
+        Key(128);Key(16); // Preserve Hardcore focus while switching to PT-BR.
+        assert(TaskExists(sCore,tasks,choose));
+        assert(sCore->busRead8(sCore,sCore->busRead32(sCore,savePtr)+0xB74)==1);
+        Shot(argv[2],"mode-ptbr",pixels);
+        Key(32);
+        assert(sCore->busRead8(sCore,sCore->busRead32(sCore,savePtr)+0xB74)==0);
+        Key(1);assert(TaskExists(sCore,tasks,review));Shot(argv[2],"hardcore-review-en",pixels);
         Key(1);assert(TaskExists(sCore,tasks,randomizer));Key(128);Shot(argv[2],"randomizer-on-en",pixels);Key(1);Frames(90);
         assert(!TaskExists(sCore,tasks,randomizer));
         uint32_t save=sCore->busRead32(sCore,savePtr);

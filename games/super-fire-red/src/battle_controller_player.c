@@ -4,6 +4,8 @@
 #include "data.h"
 #include "item.h"
 #include "item_menu.h"
+#include "menu.h"
+#include "game_settings.h"
 #include "link.h"
 #include "m4a.h"
 #include "party_menu.h"
@@ -1421,7 +1423,10 @@ static void MoveSelectionDisplayMoveType(void)
     txtPtr = StringCopy(gDisplayedStringBattle, GetMoveCategoryShortName(moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]));
     *txtPtr++ = CHAR_SLASH;
     txtPtr = StringCopy(txtPtr, gText_MoveInterfaceDynamicColors);
-    StringCopy(txtPtr, gTypeNames[gBattleMoves[moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]].type]);
+    {
+        u8 type = gBattleMoves[moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]].type;
+        StringCopy(txtPtr, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? gMoveTypeNamesPt[type] : gTypeNames[type]);
+    }
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);
 }
 

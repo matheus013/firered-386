@@ -186,7 +186,7 @@ static const u8 *const sButtonTypeOptions[] =
 };
 
 static const u8 sOptionMenuPickSwitchCancelTextColor[] = {TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
-static const u8 sOptionMenuTextColor[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_RED, TEXT_COLOR_RED};
+static const u8 sOptionMenuTextColor[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_BLUE, TEXT_COLOR_LIGHT_BLUE};
 
 // Functions
 static void CB2_InitOptionMenu(void)
@@ -406,6 +406,7 @@ static void Task_OptionMenu(u8 taskId)
                 PrintOptionMenuHeader();
                 LoadOptionMenuItemNames();
                 for (i = 0; i < MENUITEM_COUNT; i++) BufferOptionMenuString(i);
+                UpdateSettingSelectionDisplay(sOptionMenuPtr->cursorPos);
                 OptionMenu_PickSwitchCancel();
             }
             BufferOptionMenuString(sOptionMenuPtr->cursorPos);
@@ -593,6 +594,12 @@ static void LoadOptionMenuItemNames(void)
 static void UpdateSettingSelectionDisplay(u16 selection)
 {
     u16 maxLetterHeight, y;
+    u8 i;
+    // Keep focus visible even when the display washes out the highlight band.
+    FillWindowPixelRect(WIN_OPTIONS, TEXT_COLOR_WHITE, 0, 0, 7, 11 * MENUITEM_COUNT + 2);
+    for (i = 0; i < 4; i++)
+        FillWindowPixelRect(WIN_OPTIONS, TEXT_COLOR_BLUE, 2 + i, 11 * selection + 4 + i, 1, 7 - 2 * i);
+    CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
     
     maxLetterHeight = GetFontAttribute(FONT_SMALL, FONTATTR_MAX_LETTER_HEIGHT);
     y = selection * 11 + 0x3A;

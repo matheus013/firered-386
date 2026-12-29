@@ -2,6 +2,8 @@
 #include "gflib.h"
 #include "menu.h"
 #include "list_menu.h"
+#include "characters.h"
+#include "game_settings.h"
 #include "menu_indicators.h"
 #include "new_menu_helpers.h"
 #include "text_window.h"
@@ -753,7 +755,102 @@ void ListMenuLoadStdPalAt(u8 palOffset, u8 palId)
     LoadPalette(palette, palOffset, PLTT_SIZE_4BPP);
 }
 
+// The type and stat names in menu_info are baked into 32x12 and 40x12 tiles.
+// Keep the original palette indices so these labels work in the summary too.
+const u8 gMoveTypeNamesPt[NUMBER_OF_MON_TYPES][7] =
+{
+    [TYPE_NORMAL] = _("NORMAL"),
+    [TYPE_FIGHTING] = _("LUTA"),
+    [TYPE_FLYING] = _("VOADOR"),
+    [TYPE_POISON] = _("VENENO"),
+    [TYPE_GROUND] = _("TERRA"),
+    [TYPE_ROCK] = _("PEDRA"),
+    [TYPE_BUG] = _("INSETO"),
+    [TYPE_GHOST] = _("FANT."),
+    [TYPE_STEEL] = _("AÇO"),
+    [TYPE_MYSTERY] = _("???"),
+    [TYPE_FIRE] = _("FOGO"),
+    [TYPE_WATER] = _("ÁGUA"),
+    [TYPE_GRASS] = _("GRAMA"),
+    [TYPE_ELECTRIC] = _("ELÉTR."),
+    [TYPE_PSYCHIC] = _("PSÍQ."),
+    [TYPE_ICE] = _("GELO"),
+    [TYPE_DRAGON] = _("DRAGAO"),
+    [TYPE_DARK] = _("SOMBR."),
+    [TYPE_FAIRY] = _("FADA"),
+};
+
+static const u8 sMoveStatsPt[][7] = {
+    _("TIPO"), _("PODER"), _("ACERTO"), _("PP"), _("EFEITO"),
+};
+
+// Each nibble encodes one scanline of a 4x7 glyph, top to bottom.
+static u32 MoveInfoGlyph(u8 c)
+{
+    static const u32 letters[26] = {
+        0x699F999, 0xE99E99E, 0x7888887, 0xE99999E, 0xF88E88F,
+        0xF88E888, 0x788B997, 0x999F999, 0xE44444E, 0x3111196,
+        0x99ACA99, 0x888888F, 0x9FF9999, 0x9DDBB99, 0x6999996,
+        0xE99E888, 0x69999A5, 0xE99E999, 0x788611E, 0xE444444,
+        0x9999996, 0x9999966, 0x9999FF9, 0x9966699, 0x9996444,
+        0xF11248F,
+    };
+    switch (c)
+    {
+    case CHAR_A_ACUTE: return 0x699F999;
+    case CHAR_E_ACUTE: return 0xF88E88F;
+    case CHAR_I_ACUTE: return 0xE44444E;
+    case CHAR_C_CEDILLA: return 0x7888887;
+    case CHAR_PERIOD: return 0x0000044;
+    }
+    return (c >= CHAR_A && c <= CHAR_Z) ? letters[c - CHAR_A] : 0;
+}
+
+static void DrawMoveInfoPt(u8 windowId, u8 iconId, u16 x, u16 y)
+{
+    const u8 *label;
+    u8 width = sMenuInfoIcons[iconId].width;
+    u8 bg = 14;
+    u8 i, row, col;
+    u16 left;
+
+    if (iconId <= NUMBER_OF_MON_TYPES)
+    {
+        label = gMoveTypeNamesPt[iconId - 1];
+        bg = gMenuInfoElements_Gfx[sMenuInfoIcons[iconId].offset * TILE_SIZE_4BPP + 1] & 15;
+    }
+    else
+        label = sMoveStatsPt[iconId - MENU_INFO_ICON_TYPE];
+
+    FillWindowPixelRect(windowId, bg, x + 1, y, width - 2, 12);
+    FillWindowPixelRect(windowId, bg, x, y + 1, width, 10);
+    left = x + (width - 5 * StringLength(label) + 1) / 2;
+    for (i = 0; label[i] != EOS; i++, left += 5)
+    {
+        u32 glyph = MoveInfoGlyph(label[i]);
+        for (row = 0; row < 7; row++)
+        {
+            for (col = 0; col < 4; col++)
+                if (glyph & (1u << (4 * row + 3 - col)))
+                    FillWindowPixelRect(windowId, 15, left + col, y + 9 - row, 1, 1);
+        }
+        if (label[i] == CHAR_A_ACUTE || label[i] == CHAR_E_ACUTE || label[i] == CHAR_I_ACUTE)
+        {
+            FillWindowPixelRect(windowId, 15, left + 2, y, 1, 1);
+            FillWindowPixelRect(windowId, 15, left + 1, y + 1, 1, 1);
+        }
+        if (label[i] == CHAR_C_CEDILLA)
+            FillWindowPixelRect(windowId, 15, left + 1, y + 10, 1, 1);
+    }
+}
+
 void BlitMenuInfoIcon(u8 windowId, u8 iconId, u16 x, u16 y)
 {
+    if (iconId != MENU_INFO_ICON_CAUGHT && iconId != TYPE_MYSTERY + 1
+        && GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+    {
+        DrawMoveInfoPt(windowId, iconId, x, y);
+        return;
+    }
     BlitBitmapRectToWindow(windowId, &gMenuInfoElements_Gfx[sMenuInfoIcons[iconId].offset * TILE_SIZE_4BPP], 0, 0, 128, 128, x, y, sMenuInfoIcons[iconId].width, sMenuInfoIcons[iconId].height);
 }

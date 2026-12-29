@@ -79,8 +79,9 @@ static bool SetFrameScale(int scale)
         SDL_DestroyTexture(sdlTexture);
     sdlTexture = next;
     sFrameScale = scale;
-    SDL_SetWindowTitle(sdlWindow, scale == 4 ? "Pokémon G World · HD 4x" :
-                       scale == 2 ? "Pokémon G World · HD 2x" : "Pokémon G World");
+    SDL_SetWindowTitle(sdlWindow, scale == 4 ? "Pokémon G World · HD 4x · F1 Controls / Controles" :
+                       scale == 2 ? "Pokémon G World · HD 2x · F1 Controls / Controles" :
+                                    "Pokémon G World · F1 Controls / Controles");
     return true;
 }
 #endif
@@ -1710,6 +1711,38 @@ void ProcessEvents(void)
             switch (event.key.keysym.sym)
             {
 #ifdef FIRERED_DESKTOP
+            case SDLK_F1:
+                if (!event.key.repeat)
+                {
+                    // A modal dialog can consume key releases while it owns focus.
+                    keyboardKeys = 0;
+                    if (speedUp)
+                    {
+                        speedUp = false;
+                        timeScale = 1.0;
+                        SDL_ClearQueuedAudio(sdlAudioDevice);
+                        SDL_PauseAudioDevice(sdlAudioDevice, 0);
+                    }
+                    if (SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION,
+                        "Pokémon G World · Controls / Controles",
+                        "Keyboard / Teclado\n"
+                        "Arrows / Setas    D-pad\n"
+                        "Z / X    A / B\n"
+                        "A / S    L / R\n"
+                        "Enter    Start\n"
+                        "\\    Select\n\n"
+                        "Ctrl + P    Pause / Pausa\n"
+                        "F6    Filter / Filtro    1x, 2x, 4x\n"
+#ifdef _WIN32
+                        "\nXbox (XInput)\n"
+                        "A / X    A / B\n"
+                        "LB / RB    L / R\n"
+                        "Start / Back    Start / Select\n"
+#endif
+                        , sdlWindow) < 0)
+                        SDL_Log("Controls dialog unavailable: %s", SDL_GetError());
+                }
+                break;
             case SDLK_F6:
                 if (!event.key.repeat && !SetFrameScale(sFrameScale == 4 ? 1 : sFrameScale * 2))
                     SDL_Log("Display filter unchanged: %s", SDL_GetError());

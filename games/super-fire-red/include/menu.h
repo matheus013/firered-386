@@ -38,6 +38,7 @@ s8 Menu2_GetStarSpritePosAttribute(u16 species, u32 personality, u8 attributeId)
 void ListMenu_LoadMonIconPalette(u8 palOffset, u16 speciesId);
 void ListMenu_DrawMonIconGraphics(u8 windowId, u16 speciesId, u32 personality, u16 x, u16 y);
 void ListMenuLoadStdPalAt(u8 palOffset, u8 palId);
+extern const u8 gMoveTypeNamesPt[][7];
 void BlitMenuInfoIcon(u8 windowId, u8 iconId, u16 x, u16 y);
 
 // menu

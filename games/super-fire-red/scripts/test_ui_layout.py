@@ -21,6 +21,7 @@ hook = r'''
 #include "battle.h"
 #include "battle_main.h"
 #include "game_settings.h"
+#include "menu.h"
 #include "gflib.h"
 #include "string_util.h"
 #include "strings.h"
@@ -63,7 +64,7 @@ static void LayoutBoot(void)
             LayoutMeasure(0,move,GetStringWidth(FONT_SMALL,gMoveNames[move],0),64);
             LayoutMeasure(1,move,GetStringWidth(FONT_NORMAL,gMoveNames[move],0),77);
             end=StringCopy(buffer,GetMoveCategoryShortName(move));*end++=CHAR_SLASH;
-            StringCopy(end,gTypeNames[gBattleMoves[move].type]);
+            StringCopy(end,lang==GAME_LANGUAGE_PTBR ? gMoveTypeNamesPt[gBattleMoves[move].type] : gTypeNames[gBattleMoves[move].type]);
             LayoutMeasure(2,move,GetStringWidth(FONT_SMALL,buffer,0),64);
             LayoutMeasure(3,move,GetStringWidth(FONT_SMALL,GetMoveCategoryName(move),0),56);
         }
