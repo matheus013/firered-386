@@ -60,6 +60,8 @@ static const struct ObjectEventGraphicsInfo *BugGraphics(u16 icon)
         return &sWeedleFamily[icon - SPECIES_WEEDLE];
     if (icon >= SPECIES_LEDYBA && icon <= SPECIES_LEDIAN)
         return &sLedybaFamily[icon - SPECIES_LEDYBA];
+    if (icon >= SPECIES_SPINARAK && icon <= SPECIES_ARIADOS)
+        return &sSpinarakFamily[icon - SPECIES_SPINARAK];
     if (icon >= SPECIES_WURMPLE && icon <= SPECIES_DUSTOX)
         return &sWurmpleFamily[icon - SPECIES_WURMPLE];
     return NULL;
@@ -504,8 +506,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_PARAS] = MOTION_SIDESTEP,
     [SPECIES_PARASECT] = MOTION_SIDESTEP,
     [SPECIES_SHUCKLE] = MOTION_SIDESTEP,
-    [SPECIES_SPINARAK] = MOTION_SIDESTEP,
-    [SPECIES_ARIADOS] = MOTION_SIDESTEP,
     [SPECIES_SPOINK] = MOTION_LEAP,
     [SPECIES_AZURILL] = MOTION_LEAP,
     [SPECIES_MARILL] = MOTION_LEAP,
