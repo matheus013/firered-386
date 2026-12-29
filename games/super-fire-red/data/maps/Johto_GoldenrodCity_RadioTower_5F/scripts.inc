@@ -56,6 +56,9 @@ JohtoInvasion_Safe::
 	goto_if_eq VAR_0x40FC, 1, CoastDJ_Test
 	goto_if_eq VAR_0x40FC, 2, BeaconDJ_Tower
 	goto_if_eq VAR_0x40FC, 3, BeaconDJ_Lab
+	goto_if_ge VAR_HOENN_STORY, 19, LeagueCast_Replay
+	goto_if_eq VAR_HOENN_STORY, 18, LeagueCast_Check
+	goto_if_defeated TRAINER_LEADER_WALLACE, LeagueCast_Sign
 	msgbox CoastDJ_Text_Live, MSGBOX_DEFAULT
 	release
 	end
@@ -217,3 +220,36 @@ BeaconDJ_Text_Tower::
 
 BeaconDJ_Text_Lab::
 	.string "Two lights in the fog!\pThe sailor west of the OLIVINE\nlighthouse sails to LILYCOVE.\pSurf east and see the scientist\non 2F of MOSSDEEP SPACE CENTER.$"
+
+LeagueCast_Sign::
+	msgbox LeagueCast_Text_Sign, MSGBOX_DEFAULT
+	release
+	end
+
+LeagueCast_Check::
+	goto_if_lt VAR_0x40FD, 3, LeagueCast_Static
+	msgbox LeagueCast_Text_Ready, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, LeagueCast_End
+	closemessage
+	playse SE_PIN
+	delay 24
+	setvar VAR_HOENN_STORY, 19
+LeagueCast_Replay:
+	msgbox LeagueBook_Text_Final, MSGBOX_DEFAULT
+LeagueCast_End:
+	release
+	end
+
+LeagueCast_Static:
+	msgbox LeagueCast_Text_Static, MSGBOX_DEFAULT
+	release
+	end
+
+LeagueCast_Text_Sign::
+	.string "Sign the terminal at the back\nof the HOENN HALL OF FAME!$"
+
+LeagueCast_Text_Ready::
+	.string "Both regions are listening!\nAnnounce your victory now?$"
+
+LeagueCast_Text_Static::
+	.string "Static again! Check the ROCKET\nrelay under MAHOGANY, B3F.$"
