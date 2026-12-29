@@ -13,6 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'CoastDJ_Text_Request': 'A frota de SLATEPORT está salva! Vamos divulgar o sinal?\\pFale com o cientista no 2F do CENTRO ESPACIAL de MOSSDEEP.',
+    'CoastDJ_Text_Test': 'Estamos no ar! Dois sinais indicam passagem segura?',
+    'CoastDJ_Text_Wrong': 'Espere! Três sinais indicam recife. Vamos tentar de novo.',
+    'CoastDJ_Text_Link': 'Dois sinais! Nosso aviso chegou às duas costas.\\pA frota mandou um PP MAX!',
+    'CoastDJ_Text_Live': 'Boletim de JOHTO e HOENN! Dois sinais indicam águas seguras.',
+    'CoastLab_Text_Code': "O pessoal ouviu seu programa sobre a DRAGON'S DEN!\\pDois sinais indicam águas seguras. Três indicam recife.\\pAvise o DJ no 5F da TORRE DE RÁDIO de GOLDENROD!",
+    'CoastLab_Text_Live': 'O sinal de GOLDENROD está ótimo! Os navios têm mais um canal de alerta.',
+    'SafariRelief_Text_Thanks': 'Os POKéMON feridos melhoraram graças a você!\\pA reserva abriu! Use a saída da esquerda.',
+    'SafariReception_Text_Start': 'A reserva é gratuita! Entre pela saída da esquerda.\\pVocê tem 30 SAFARI BALLS e 600 passos. Desista para voltar.',
+    'SafariLodge_Text_Tip': 'Uma visita cobre seis áreas. Os passos e as bolas restantes valem em todas elas.',
     'EcruteakSailor_Text_Dark': 'O navio do meu filho atrasou. O farol de OLIVINE apagou!\\pSiga a oeste pela ROTA 38 e ao sul pela 39. Veja o 3F do farol!',
     'EcruteakSailor_Text_Herbs': 'AMPHAROS adoeceu? Na ROTA 41, navegue a oeste até CIANWOOD.\\pA herbalista mora a nordeste do ginásio.',
     'EcruteakSailor_Text_Return': 'Você achou o remédio! Leve ao 3F do farol de OLIVINE.',
@@ -26,7 +36,6 @@ PT = {
     'AzaleaRain_Text_Rest': 'SLOWPOKE observa as ondas na água.',
     'SafariRelief_Text_Wait': 'O navio com os remédios sumiu no mar!\\pFale com o navegador no 2F do estaleiro de SLATEPORT.',
     'SafariRelief_Text_Crate': 'Você guiou nosso navio! Os remédios chegaram.\\pLeve isto para sua equipe.',
-    'SafariRelief_Text_Thanks': 'Os POKéMON feridos melhoraram graças a você!\\pA reserva ainda está fechada.',
     'ShipLog_Text_Celio': 'Vimos um meteoro! Ajude CELIO em ONE ISLAND para obter o RAINBOW PASS.',
     'ShipLog_Text_Mossdeep': 'Enviei o diário de bordo ao CENTRO ESPACIAL de MOSSDEEP.\\pPergunte sobre o meteoro à equipe do 1F.',
     'ShipLog_Text_Ferry': 'Embarque em VERMILION para BIRTH ISLAND.\\pSiga a pedra com o menor número de passos possível!',
