@@ -1,6 +1,6 @@
 # 1. Progresso por área
 
-Etapa 103. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). Geografia mede cobertura do catálogo da etapa 98 e conexão dos mapas registrados. Os percentuais não certificam equivalência visual ou travessia integral. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
+Etapa 104. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). Geografia mede cobertura do catálogo da etapa 98 e conexão dos mapas registrados. Os percentuais não certificam equivalência visual ou travessia integral. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
 
 | Área | Progresso | Status |
 |---|---:|:---:|
@@ -24,9 +24,9 @@ Etapa 103. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](J
 | Randomizer e Hardcore | 90% | 🟢 |
 | Tradução PT-BR | 88% | 🟡 |
 | Interface | 85% | 🟡 |
-| Melhorias gráficas | 16/16⁸ | 🟡 |
+| Melhorias gráficas | 100%⁸ | 🟢 |
 | Sprites direcionais | 100% | 🟢 |
-| Animações padrão HeartGold | 386/386⁸ | 🟡 |
+| Animações padrão HeartGold | 100%⁸ | 🟢 |
 | Balanceamento das três regiões | 15% | 🟣 |
 | Inteligência artificial e times | 45% | 🟣 |
 | Testes completos de campanha | 0% | 🟣 |
@@ -54,4 +54,4 @@ Etapa 103. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](J
 
 ⁷ [Etapa 103](ETAPA_103.md). Cobertura dos eventos dos 24 ginásios e dos registros das Ligas. Oito líderes de Kanto e a revanche de Indigo foram verificados nos scripts. O balanceamento e a partida contínua mantêm seus próprios indicadores.
 
-⁸ [Testes gráficos](ETAPA_103.md). As contagens medem espécies com ciclos e curvas verificados e combinações de saída SDL aprovadas. Os dois módulos continuam em revisão. Não existe um denominador para a equivalência visual completa com HeartGold ou para todo o acabamento gráfico.
+⁸ [Etapa 104](ETAPA_104.md). Percentuais de cobertura da bateria gráfica definida para o pacote local. Animações incluem 416/416 folhas nos testes de movimento, 386/386 curvas no mGBA e 48/48 cenários de terreno, forma e clima. Vídeo inclui as 16 combinações de saída SDL e três modos em alvo 4K na RTX 4070 Ti. A cobertura não certifica equivalência visual integral a HeartGold, todos os mapas, todas as GPUs ou FPS de campanha.

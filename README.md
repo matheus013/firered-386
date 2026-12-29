@@ -6,7 +6,7 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 
 **Comece um novo jogo.** A v0.6.0 é a última publicação da série anterior. A tabela acompanha o desenvolvimento na `main`.
 
-## Andamento por módulo · etapa 103
+## Andamento por módulo · etapa 104
 
 [Progresso por área](docs/STATUS.md)
 
@@ -20,6 +20,6 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 | Eventos regionais | [100/100 mapas novos com interações](docs/REGIONAL_EVENTS.md), quatro investigações e um recado no Mt. Silver | Percurso integral no mesmo save |
 | Pós-jogo | Puzzle da Devon, boletins, contratos de Alphas e raids | Completar os ciclos após a campanha |
 | [Ginásios e Liga](docs/ETAPA_103.md) | 24 ginásios auditados, 16 líderes e 5 batalhas da Liga de Hoenn testados | Percurso contínuo e balanceamento |
-| Acompanhantes | [Pacote local](docs/MERRP.md) com 386/386 espécies em 32×32 (100%) | [386 curvas e seis repousos no mGBA](docs/ETAPA_103.md). Revisar terrenos e formas |
+| Acompanhantes | [Pacote local](docs/MERRP.md) com 386/386 espécies em 32×32 (100%) | [416 folhas, terrenos e clima](docs/ETAPA_104.md). Revisar outros percursos durante a campanha |
 | GBA | Inicialização validada por 900 quadros | Campanhas Normal e Hardcore completas |
-| PC nativo | 6 de 6 testes em Windows e 6 de 6 em Linux | Campanha, áudio e controles físicos |
+| PC nativo | 6/6 em Windows e Linux. F6 alterna original, 2× e 4× | Campanha, áudio e controles físicos |
