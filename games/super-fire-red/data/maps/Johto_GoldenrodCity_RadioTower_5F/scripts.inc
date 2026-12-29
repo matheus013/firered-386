@@ -58,7 +58,7 @@ JohtoInvasion_Safe::
 	goto_if_eq VAR_0x40FC, 3, BeaconDJ_Lab
 	goto_if_ge VAR_HOENN_STORY, 19, LeagueCast_Replay
 	goto_if_eq VAR_HOENN_STORY, 18, LeagueCast_Check
-	goto_if_defeated TRAINER_LEADER_WALLACE, LeagueCast_Sign
+	goto_if_defeated TRAINER_LEADER_WALLACE, LeagueGuide_Record
 	msgbox CoastDJ_Text_Live, MSGBOX_DEFAULT
 	release
 	end
@@ -241,9 +241,50 @@ LeagueCast_End:
 	end
 
 LeagueCast_Static:
+	goto_if_eq VAR_0x40FD, 1, LeagueGuide_Magma
+	goto_if_eq VAR_0x40FD, 2, Backup_Dock
 	msgbox LeagueCast_Text_Static, MSGBOX_DEFAULT
 	release
 	end
+
+@ Both lab aides offer directions without starting events or giving rewards.
+LeagueGuide::
+	goto_if_ge VAR_HOENN_STORY, 19, LeagueCast_Replay
+	goto_if_eq VAR_0x402D, 0, ElmRelay
+	goto_if_eq VAR_0x402D, 1, ElmTech
+	goto_if_eq VAR_0x402D, 2, ElmRadio
+	goto_if_not_defeated TRAINER_JOHTO_ROCKET_SCOUT, ElmScout
+	goto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, ElmAdmin
+	goto_if_eq VAR_0x402F, 0, ElmShow
+	goto_if_eq VAR_0x402F, 1, ElmElder
+	goto_if_eq VAR_0x402F, 2, ElmReturn
+	goto_if_eq VAR_0x40FC, 0, CoastDJ_Request
+	goto_if_eq VAR_0x40FC, 1, ElmRadio
+	goto_if_eq VAR_0x40FC, 2, BeaconDJ_Tower
+	goto_if_eq VAR_0x40FC, 3, BeaconDJ_Lab
+	goto_if_lt VAR_0x40FD, 3, LeagueCast_Static
+	goto_if_ge VAR_HOENN_STORY, 18, ElmRadio
+LeagueGuide_Record:
+	goto_if_not_defeated TRAINER_ELITE_FOUR_SIDNEY, LeagueGuide_Battle
+	goto_if_not_defeated TRAINER_ELITE_FOUR_PHOEBE, LeagueGuide_Battle
+	goto_if_not_defeated TRAINER_ELITE_FOUR_GLACIA, LeagueGuide_Battle
+	goto_if_not_defeated TRAINER_ELITE_FOUR_DRAKE, LeagueGuide_Battle
+	goto_if_defeated TRAINER_LEADER_WALLACE, LeagueCast_Sign
+LeagueGuide_Battle:
+	msgbox LeagueGuide_Text_Battle, MSGBOX_DEFAULT
+	release
+	end
+
+LeagueGuide_Magma:
+	msgbox LeagueGuide_Text_Magma, MSGBOX_DEFAULT
+	release
+	end
+
+LeagueGuide_Text_Battle::
+	.string "Challenge the ELITE FOUR and\nWALLACE at EVER GRANDE CITY!$"
+
+LeagueGuide_Text_Magma::
+	.string "Tune the 4F MAGMA HIDEOUT\nreceiver to 91.3 MHz!$"
 
 LeagueCast_Text_Sign::
 	.string "Sign the terminal at the back\nof the HOENN HALL OF FAME!$"

@@ -19,6 +19,7 @@ Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object0::
 	end
 
 Hoenn_LittlerootTown_ProfessorBirchsLab_EventScript_Object0_Later::
+	goto_if_ge VAR_HOENN_STORY, 17, LeagueGuide
 	msgbox Hoenn_LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork, MSGBOX_DEFAULT
 	release
 	end

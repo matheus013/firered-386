@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'LeagueGuide_Text_Magma': 'Ajuste o receptor no 4F da\nbase MAGMA para 91.3 MHz!',
+    'LeagueGuide_Text_Battle': 'Vença a ELITE e WALLACE em\nEVER GRANDE!',
     'LeagueBook_Text_Register': 'Assinar como CAMPEÃO de HOENN, {PLAYER}?',
     'LeagueBook_Text_Tower': 'CAMPEÃO de HOENN: {PLAYER}\\pFale com o DJ no 5F da TORRE DE RÁDIO de GOLDENROD.',
     'LeagueBook_Text_Final': 'CAMPEÃO de HOENN: {PLAYER}\\pJOHTO e HOENN ouviram sua vitória na mesma frequência!',

@@ -9,6 +9,7 @@ Johto_NewBarkTown_Lab_EventScript_Object0::
 	goto_if_unset FLAG_GOT_JOHTO_AIDE_POTION, Johto_NewBarkTown_Lab_EventScript_Object0_Potion
 	goto_if_lt VAR_JOHTO_STORY, 3, Johto_NewBarkTown_Lab_EventScript_Object0_Busy
 	goto_if_unset FLAG_GOT_JOHTO_AIDE_BALLS, Johto_NewBarkTown_Lab_EventScript_Object0_Balls
+	goto_if_ge VAR_HOENN_STORY, 17, LeagueGuide
 Johto_NewBarkTown_Lab_EventScript_Object0_Busy::
 	msgbox Johto_NewBarkTown_Lab_Text_AideAlwaysBusy, MSGBOX_DEFAULT
 	release
