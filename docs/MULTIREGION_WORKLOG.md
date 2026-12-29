@@ -3065,3 +3065,13 @@ Testes pontuais da etapa 89 passaram para a inicialização de 900 quadros no GB
 Em uma cópia de compilação descartável, execute `python3 -B games/super-fire-red/scripts/test_regional_memories.py /caminho/da/copia`. Este teste instrumenta o jogo. Seis casos passaram em PT-BR, com recusa, aceite e retorno já marcado em cada local. O teste abre a conversa, verifica o controle ao sair, a flag e a presença de três Dive Balls somente no aceite de Violet. O ponto de interação do aluno fica a oeste, em (27,25). A posição ao sul fica na água.
 
 Os estados foram preparados separadamente. Ainda falta verificar a persistência após reiniciar com um save real. Para incluir as seis capturas adicionais na galeria, copie os PNGs de memories-pt para output/mem90 antes de executar o gerador.
+
+## Etapa 91 · Retorno ao Lago da Fúria e treino no estaleiro
+
+O pescador encaminha à entrevista após a captura, a restauração do rádio e a derrota do administrador Rocket. Após a entrevista, ele comenta a gravação enviada à escola. No estaleiro de Slateport, o engenheiro reconhece a assinatura do museu após o resgate e oferece um treino repetível sobre os sinais de navegação. As respostas preservam os estados de progresso. Referências de cenário [Lake of Rage](https://github.com/pret/pokecrystal/blob/master/maps/LakeOfRage.asm) e [Stern’s Shipyard](https://github.com/pret/pokeemerald/blob/master/data/maps/SlateportCity_SternsShipyard_1F/scripts.inc).
+
+A suíte test_regional_memories.py passou em dez casos de mGBA com estados preparados. As capturas de convite e gravação e de ambas as respostas do treino são distintas e foram conferidas em PT-BR. São 14 testes unitários aprovados. Falta verificar a persistência dos eventos após reiniciar com save real.
+
+O gerador scripts/gallery_campaign91.py usa as capturas locais before91, after91 e mem91 dentro de output. O Chrome abriu a galeria com 14 espécies e quatro diálogos. Mudaram 46 de 112 pares de quadros em Dewford, preservando os 14 quadros iniciais. O teste de curvas agora limita o número de processos às espécies disponíveis em amostras menores que quatro.
+
+GBA iniciou por 900 quadros. Windows e Linux passaram em seis casos cada com SHA-256 do GBA `c002fccadee587c8c9c9df38498719d15f93a213dd052e5c68ec446073f4d0a7` nos dois manifestos. A campanha completa permanece no backlog.

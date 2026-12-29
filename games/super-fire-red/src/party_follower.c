@@ -1337,6 +1337,28 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
                 stride = (remaining >= 11 && remaining <= 14) || (remaining >= 2 && remaining <= 5);
                 sprite->y -= stride;
             }
+            else if (gait == MOTION_PRANCE || gait == MOTION_TROT)
+            {
+                // Keep the supporting foot down at the pivot. Hooves lift higher
+                // on entry while trotting partners keep both steps even.
+                grounded = TRUE;
+                stride = (remaining >= 10 && remaining <= 13) || (remaining >= 3 && remaining <= 6);
+                sprite->y -= stride + (gait == MOTION_PRANCE && remaining >= 11 && remaining <= 12);
+            }
+            else if (gait == MOTION_SKIP)
+            {
+                // Push off late and hang in the air through the change of heading.
+                turnAt = 7;
+                stride = remaining >= 4 && remaining <= 10;
+            }
+            else if (gait == MOTION_SCURRY)
+            {
+                // Three short contacts rather than a sustained jump.
+                grounded = TRUE;
+                stride = (remaining >= 12 && remaining <= 14)
+                    || (remaining >= 7 && remaining <= 9) || (remaining >= 2 && remaining <= 4);
+                sprite->y -= stride;
+            }
             else if (gait == MOTION_BREEZE || gait == MOTION_LEAP)
             {
                 // Glide through the apex or tuck the feet at the top of a hop.

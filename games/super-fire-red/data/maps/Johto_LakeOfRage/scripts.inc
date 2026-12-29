@@ -42,8 +42,32 @@ LakeRage_Full::
 	goto LakeRage_End
 
 LakeRage_Calm::
+	goto_if_set FLAG_UNUSED_0x4AF, LakeRage_Recording
+	goto_if_lt VAR_JOHTO_STORY, 3, LakeRage_Fishing
+	goto_if_lt VAR_0x402D, 3, LakeRage_Fishing
+	goto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, LakeRage_Fishing
+	msgbox LakeRage_Text_Invitation, MSGBOX_NPC
+	end
+
+LakeRage_Fishing:
 	msgbox Johto_LakeOfRage_Text_GrampsCleared, MSGBOX_NPC
 	end
+
+LakeRage_Recording:
+	msgbox LakeRage_Text_Recording, MSGBOX_NPC
+	end
+
+LakeRage_Text_Invitation::
+	.string "A boy in VIOLET wants to tell\n"
+	.string "your story on school radio.\p"
+	.string "Go see him! I'll stay here\n"
+	.string "and record the waves.$"
+
+LakeRage_Text_Recording::
+	.string "I sent my tape to VIOLET!\n"
+	.string "Did you hear that splash?\p"
+	.string "A MAGIKARP jumped right\n"
+	.string "into my bucket!$"
 
 LakeRage_Text_Wake::
 	.string "A red GYARADOS is circling!\nCall it to the shore?$"

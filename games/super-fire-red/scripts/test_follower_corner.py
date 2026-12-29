@@ -253,7 +253,7 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         def worker(first):
             return subprocess.check_output(command + [str(first), '4'], timeout=900, text=True)
         with ThreadPoolExecutor(max_workers=4) as pool:
-            result = ''.join(pool.map(worker, range(1, 5)))
+            result = ''.join(pool.map(worker, range(1, min(4, len(names)) + 1)))
     else:
         result = subprocess.check_output(command, timeout=60, text=True)
     if batch:

@@ -27,8 +27,10 @@ def interaction(area, event, story, signed=False, answer='NO', replay=False):
             return messages, signed
         if op == 'msgbox':
             messages.append(args[0])
-        elif op in ('lockall', 'releaseall'):
-            locked = op == 'lockall'
+        elif op in ('lockall', 'releaseall', 'lock', 'release'):
+            locked = op in ('lockall', 'lock')
+        elif op == 'faceplayer':
+            assert locked
         elif op == 'setflag':
             assert args == ['FLAG_0x145'] and not signed and locked
             signed = True
@@ -38,6 +40,8 @@ def interaction(area, event, story, signed=False, answer='NO', replay=False):
         elif op.startswith('goto_if_'):
             condition = {
                 ('goto_if_lt', 'VAR_HOENN_STORY', '17'): story < 17,
+                ('goto_if_eq', 'VAR_HOENN_STORY', '5'): story == 5,
+                ('goto_if_eq', 'VAR_HOENN_STORY', '6'): story == 6,
                 ('goto_if_ne', 'VAR_RESULT', 'YES'): answer != 'YES',
                 ('goto_if_set', 'FLAG_0x145'): signed,
             }[(op, *args[:-1])]
@@ -49,6 +53,21 @@ def interaction(area, event, story, signed=False, answer='NO', replay=False):
 
 
 class ReefPlaqueTest(unittest.TestCase):
+    def test_shipyard_drill(self):
+        area = 'Hoenn_SlateportCity_SternsShipyard_1F'
+        engineer = (area, area + '_Engineer')
+        model = [area + '_Text_Engineer']
+        self.assertEqual(interaction(*engineer, 16, True), (model, True))
+        self.assertEqual(interaction(*engineer, 17), (model, False))
+        self.assertEqual(interaction(*engineer, 17, True, replay=True), ([], True))
+        texts = english()
+        for answer, result in [('YES', 'Clear'), ('NO', 'Caution'), ('B', 'Caution')]:
+            expected = ['ReefDrill_Text_Question', 'ReefDrill_Text_' + result]
+            for stage in (17, 18, 19):
+                self.assertEqual(interaction(*engineer, stage, True, answer), (expected, True))
+            for label in expected:
+                self.assertTrue(PT[label] and texts[label])
+
     def test_optional_signature(self):
         city = 'Hoenn_SlateportCity'
         exhibit = city + '_OceanicMuseum_1F'

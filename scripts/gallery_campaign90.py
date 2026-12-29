@@ -12,13 +12,13 @@ SPECIES = ("dratini", "dragonair", "ekans", "arbok", "seviper", "dunsparce",
            "onix", "steelix", "rayquaza", "azurill")
 
 
-def collect():
+def collect(roster=SPECIES, folders=("before90", "after90")):
     data = {}
-    for species in SPECIES:
+    for species in roster:
         frames = []
         for step in range(0, 16, 2):
             pair, pixels = [], []
-            for folder in ("before90", "after90"):
+            for folder in folders:
                 path = OUT / folder / species / f"corner-case1-step{step}.png"
                 with Image.open(path) as image:
                     rgb = image.convert("RGB")

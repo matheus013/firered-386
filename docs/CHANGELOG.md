@@ -186,3 +186,7 @@ Violet e Slateport receberam 11 pistas bilíngues. Acompanhantes de 32×32 sincr
 ## Etapa 90 · Memórias de Johto e Hoenn
 
 Entrevista opcional em Violet com três Dive Balls e uma homenagem assinável ao comboio de Slateport. Novas curvas para acompanhantes terrestres, pesados, planadores e saltadores. Galeria com reprodução lenta.
+
+## Etapa 91 · A gravação e o treino do comboio
+
+O pescador comenta a entrevista de Violet e o engenheiro oferece um exercício de navegação após a assinatura no museu. Acompanhantes em 32×32 ganharam ritmos de curva específicos para trote, passada alta, saltitos e passos rápidos.
