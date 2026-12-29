@@ -39,6 +39,7 @@ FiveIsland_MemorialPillar_EventScript_Memorial::
 	msgbox FiveIsland_MemorialPillar_Text_HereLiesTectonixLemonadeOffering
 	checkitem ITEM_LEMONADE
 	goto_if_eq VAR_RESULT, TRUE, FiveIsland_MemorialPillar_EventScript_AskPlaceLemonade
+	msgbox Memorial_Soda, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -82,3 +83,6 @@ FiveIsland_MemorialPillar_EventScript_MemorialLemonadeAlreadyPlaced::
 	msgbox FiveIsland_MemorialPillar_Text_HereLiesTectonix
 	releaseall
 	end
+
+Memorial_Soda::
+    .string "The vending machine on the roof\nof the CELADON DEPT. STORE\lsells LEMONADE.$"

@@ -117,6 +117,9 @@ def main():
     out = build / (prefix + ('-pre' if args.baseline else '-pt' if args.ptbr else '-post'))
     out.mkdir(exist_ok=True)
     talk = TALK.replace('gPilotKeys = DPAD_UP;', 'gPilotKeys = 0;').replace('gPilotKeys = A_BUTTON;', 'gPilotKeys = 0;') if args.baseline else TALK
+    if (args.sky or args.star) and not args.baseline:
+        # Advance the extra Hardcore warning before the confirmation prompt.
+        talk = talk.replace('sCoastFrames == 270', f'(gPilotCase >= {hardcore} ? sCoastFrames >= 195 && sCoastFrames % 35 == 0 : sCoastFrames == 270)')
     battle = BATTLE.replace('gPilotResult[8] = 1;', 'gPilotResult[8] = 1; gPilotResult[16] = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES) >> 8;')
     hook = '#include "event_data.h"\n' + driver.HOOK
     for anchor, code in [

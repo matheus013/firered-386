@@ -1269,6 +1269,7 @@ PalletTown_ProfessorOaksLab_EventScript_Aide1::
 
 PalletTown_ProfessorOaksLab_EventScript_Aide1GameClear::
 	famechecker FAMECHECKER_OAK, 5
+	call KantoRoutes
 	msgbox PalletTown_ProfessorOaksLab_Text_OakIsGoingToHaveRadioShow
 	release
 	end
@@ -1283,6 +1284,7 @@ PalletTown_ProfessorOaksLab_EventScript_Aide2::
 
 PalletTown_ProfessorOaksLab_EventScript_Aide2GameClear::
 	famechecker FAMECHECKER_DAISY, 0
+	call KantoSightings
 	msgbox PalletTown_ProfessorOaksLab_Text_DaisyWillGroomMons
 	release
 	end
@@ -1321,3 +1323,75 @@ PalletTown_ProfessorOaksLab_EventScript_RightSignAlt::
 
 Oak_TeamExp::
 	.string "EXP. SHARE is on! Your whole\nteam can earn EXP.\pUse it in KEY ITEMS to switch\nit off or back on.$"
+
+KantoRoutes::
+    msgbox KantoRoutes_Ask, MSGBOX_YESNO
+    goto_if_ne VAR_RESULT, YES, EventScript_Return
+    msgbox KantoRoutes_Port, MSGBOX_DEFAULT
+    goto_if_set FLAG_WORLD_MAP_GOLDENROD_CITY, KantoRoutes_Train
+    msgbox Johto_GoldenrodCity_TrainStation_Text_Visit, MSGBOX_DEFAULT
+    goto KantoRoutes_Pass
+KantoRoutes_Train:
+    msgbox KantoRoutes_Rail, MSGBOX_DEFAULT
+KantoRoutes_Pass:
+    goto_if_lt VAR_JOHTO_STORY, 3, KantoRoutes_Silver
+    msgbox KantoRoutes_Gate, MSGBOX_DEFAULT
+    goto KantoRoutes_Sea
+KantoRoutes_Silver:
+    msgbox KantoRoutes_Rival, MSGBOX_DEFAULT
+KantoRoutes_Sea:
+    goto_if_lt VAR_0x40FC, 3, KantoRoutes_Beacon
+    msgbox KantoRoutes_Ferry, MSGBOX_DEFAULT
+    return
+KantoRoutes_Beacon:
+    msgbox KantoRoutes_Pier, MSGBOX_DEFAULT
+    return
+
+KantoSightings::
+    msgbox KantoSightings_Ask, MSGBOX_YESNO
+    goto_if_ne VAR_RESULT, YES, EventScript_Return
+    msgbox KantoSightings_Birds, MSGBOX_DEFAULT
+    goto_if_set FLAG_SYS_CAN_LINK_WITH_RS, KantoSightings_Cave
+    msgbox KantoSightings_Celio, MSGBOX_DEFAULT
+    goto KantoSightings_Islands
+KantoSightings_Cave:
+    msgbox KantoSightings_Mewtwo, MSGBOX_DEFAULT
+KantoSightings_Islands:
+    msgbox KantoSightings_Diary, MSGBOX_DEFAULT
+    return
+
+KantoRoutes_Ask::
+    .string "Want a rundown of the routes\nbetween regions?$"
+
+KantoRoutes_Port::
+    .string "At VERMILION, sail to NEW BARK\nor LITTLEROOT.\pThe same sailors bring you\nback to KANTO.$"
+
+KantoRoutes_Rail::
+    .string "The train links GOLDENROD to\nthe ROUTE 5 gate north of\lSAFFRON.$"
+
+KantoRoutes_Rival::
+    .string "Face SILVER in NEW BARK to\nopen the JOHTO mountain pass.$"
+
+KantoRoutes_Gate::
+    .string "The JOHTO gate connects to\nROUTE 22 and VICTORY ROAD 2F.$"
+
+KantoRoutes_Pier::
+    .string "Ask at OLIVINE port about the\nbeacon for the LILYCOVE ferry.$"
+
+KantoRoutes_Ferry::
+    .string "The beacon is lit! Sail between\nOLIVINE beach and LILYCOVE.$"
+
+KantoSightings_Ask::
+    .string "Want my notes on rare sightings?$"
+
+KantoSightings_Birds::
+    .string "Ice below SEAFOAM. Lightning\nat the POWER PLANT.\pA flame at the summit of\nMT. EMBER. Three birds!$"
+
+KantoSightings_Celio::
+    .string "Help CELIO on ONE ISLAND fix\nthe network before exploring\lCERULEAN CAVE.$"
+
+KantoSightings_Mewtwo::
+    .string "Search the basement of\nCERULEAN CAVE for MEWTWO.$"
+
+KantoSightings_Diary::
+    .string "A diary on CINNABAR points to\nSLATEPORT.\pFor news from space, ask at\nMOSSDEEP SPACE CENTER.$"

@@ -7,8 +7,7 @@ FiveIsland_WaterLabyrinth_Text_LetMeTakeLookAtMons::
     .string "… … …   … … …$"
 
 FiveIsland_WaterLabyrinth_Text_HmmISeeIsee::
-    .string "Ah, hmm…\n"
-    .string "I see, I see…$"
+    .string "Come back with a trusted friend\nleading your team.\pI entrust my EGG only to a pair\nwith maximum friendship.$"
 
 FiveIsland_WaterLabyrinth_Text_TreatMonRightHaveThis::
     .string "Oh, impressive.\n"

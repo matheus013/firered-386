@@ -51,15 +51,15 @@ PowerPlant_EventScript_Zapdos::
 	waitstate
 	clearflag FLAG_SYS_SPECIAL_WILD_BATTLE
 	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_WON, PowerPlant_EventScript_DefeatedZapdos
 	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, PowerPlant_EventScript_RanFromZapdos
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, PowerPlant_EventScript_RanFromZapdos
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, PowerPlant_EventScript_DefeatedZapdos
 	setflag FLAG_FOUGHT_ZAPDOS
 	release
 	end
 
 PowerPlant_EventScript_DefeatedZapdos::
-	setflag FLAG_FOUGHT_ZAPDOS
+	@ Leave the encounter available on the next map entry.
 	goto EventScript_RemoveStaticMon
 	end
 

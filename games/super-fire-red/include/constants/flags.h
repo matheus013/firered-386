@@ -502,7 +502,7 @@
 #define FLAG_ALPH_GLYPH_4           0x149
 #define FLAG_ALPH_ARCHIVE        0x14A
 #define FLAG_0x14B               0x14B
-#define FLAG_0x14C               0x14C
+#define FLAG_CELIO_RUBY_INSTALLED               0x14C
 #define FLAG_0x14D               0x14D
 #define FLAG_0x14E               0x14E
 #define FLAG_0x14F               0x14F

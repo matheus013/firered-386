@@ -80,7 +80,7 @@ Crossing_West::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, Crossing_Locked
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Crossing_League
 	goto_if_lt VAR_JOHTO_STORY, 3, Crossing_Locked
 	msgbox Crossing_WestText, MSGBOX_YESNO
 	goto_if_ne VAR_RESULT, YES, JohtoLeague_End
@@ -96,7 +96,7 @@ Crossing_WestBack::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, Crossing_Locked
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Crossing_League
 	goto_if_lt VAR_JOHTO_STORY, 3, Crossing_Locked
 	msgbox Crossing_WestBackText, MSGBOX_YESNO
 	goto_if_ne VAR_RESULT, YES, JohtoLeague_End
@@ -112,7 +112,7 @@ Crossing_East::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, Crossing_Locked
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Crossing_League
 	goto_if_lt VAR_JOHTO_STORY, 3, Crossing_Locked
 	msgbox Crossing_EastText, MSGBOX_YESNO
 	goto_if_ne VAR_RESULT, YES, JohtoLeague_End
@@ -128,7 +128,7 @@ Crossing_EastBack::
 	goto_if_questlog EventScript_ReleaseEnd
 	lock
 	faceplayer
-	goto_if_unset FLAG_SYS_GAME_CLEAR, Crossing_Locked
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Crossing_League
 	goto_if_lt VAR_JOHTO_STORY, 3, Crossing_Locked
 	msgbox Crossing_EastBackText, MSGBOX_YESNO
 	goto_if_ne VAR_RESULT, YES, JohtoLeague_End
@@ -140,9 +140,16 @@ Crossing_EastBack::
 Crossing_EastBackText::
 	.string "Return to the JOHTO gate?$"
 
+Crossing_League:
+	msgbox Crossing_LeagueText, MSGBOX_DEFAULT
+	goto JohtoLeague_End
+
 Crossing_Locked:
 	msgbox Crossing_LockedText, MSGBOX_DEFAULT
 	goto JohtoLeague_End
 
 Crossing_LockedText::
-	.string "Win the KANTO LEAGUE and beat\nSILVER to unlock this pass.$"
+	.string "Face SILVER in NEW BARK TOWN.\pSail there from VERMILION to\nopen the pass.$"
+
+Crossing_LeagueText::
+	.string "Win the KANTO LEAGUE first.\pThen sail from VERMILION to\nNEW BARK and face SILVER.$"

@@ -49,7 +49,13 @@ Faraway_Board::
 	faceplayer
 	goto_if_unset FLAG_SYS_GAME_CLEAR, Faraway_Closed
 	goto_if_eq VAR_0x406D, 0, Faraway_Closed
+	checkitem ITEM_OLD_SEA_MAP
+	goto_if_eq VAR_RESULT, TRUE, Faraway_ShowMap
+	msgbox Faraway_Recall, MSGBOX_YESNO
+	goto Faraway_Answer
+Faraway_ShowMap:
 	msgbox Faraway_Text_Sail, MSGBOX_YESNO
+Faraway_Answer:
 	goto_if_ne VAR_RESULT, YES, Faraway_Stay
 	closemessage
 	warp MAP_HOENN_FARAWAY_ISLAND_ENTRANCE, 13, 38
@@ -64,10 +70,13 @@ Faraway_Stay::
 	end
 
 Faraway_Text_Chart::
-	.string "A chart falls out of the diary!\nA ship sailed to MEW's island.\pShow it to the sailor on the\nright at SLATEPORT HARBOR.$"
+	.string "A chart falls out of the diary!\nA ship sailed to MEW's island.\pTell the sailor on the right\nat SLATEPORT HARBOR the route.$"
 
 Faraway_Text_Clue::
 	.string "After the LEAGUE, read the\ndiary on 3F of the POKéMON\lMANSION on CINNABAR ISLAND.$"
 
 Faraway_Text_Sail::
 	.string "I know this chart!\nSail to FARAWAY ISLAND?$"
+
+Faraway_Recall::
+    .string "I can follow the course you\ncopied from the diary.\pSail to FARAWAY ISLAND?$"

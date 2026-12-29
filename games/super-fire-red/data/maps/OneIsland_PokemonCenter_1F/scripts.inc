@@ -7,6 +7,7 @@ OneIsland_PokemonCenter_1F_MapScripts::
 
 OneIsland_PokemonCenter_1F_OnLoad::
 	call_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, OneIsland_PokemonCenter_1F_EventScript_SetRubyMetatile
+	call_if_set FLAG_CELIO_RUBY_INSTALLED, OneIsland_PokemonCenter_1F_EventScript_SetRubyMetatile
 	call_if_set FLAG_SYS_CAN_LINK_WITH_RS, OneIsland_PokemonCenter_1F_EventScript_SetNetworkMachineOn
 	end
 
@@ -202,6 +203,7 @@ OneIsland_PokemonCenter_1F_EventScript_Celio::
 	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 6, OneIsland_PokemonCenter_1F_EventScript_CelioJustGivenSapphire
 	goto_if_set FLAG_RECOVERED_SAPPHIRE, OneIsland_PokemonCenter_1F_EventScript_GiveCelioSapphire
 	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, OneIsland_PokemonCenter_1F_EventScript_ExplainRainbowPass
+	goto_if_set FLAG_CELIO_RUBY_INSTALLED, Celio_NextRequest
 	goto_if_set FLAG_GOT_RUBY, OneIsland_PokemonCenter_1F_EventScript_GiveCelioRuby
 	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 4, OneIsland_PokemonCenter_1F_EventScript_CelioWaitingForRuby
 	goto_if_unset FLAG_SYS_GAME_CLEAR, OneIsland_PokemonCenter_1F_EventScript_PreLeagueNetwork
@@ -304,20 +306,22 @@ OneIsland_PokemonCenter_1F_EventScript_GiveCelioRuby::
 	delay 30
 	applymovement LOCALID_CELIO, Common_Movement_FacePlayer
 	waitmovement 0
+	removeitem ITEM_RUBY
+	setflag FLAG_CELIO_RUBY_INSTALLED
+Celio_NextRequest::
 	msgbox OneIsland_PokemonCenter_1F_Text_MayIAskOneMoreFavor, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_DeclineHelpCelio
 	goto OneIsland_PokemonCenter_1F_EventScript_GiveRainbowPass
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_DeclineHelpCelio::
-	msgbox OneIsland_PokemonCenter_1F_Text_PleaseINeedYourHelp, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_DeclineHelpCelio
-	goto OneIsland_PokemonCenter_1F_EventScript_GiveRainbowPass
+	msgbox Celio_ReturnLater, MSGBOX_DEFAULT
+	release
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_GiveRainbowPass::
 	msgbox OneIsland_PokemonCenter_1F_Text_AnotherGemstoneInSeviiIslands
-	removeitem ITEM_RUBY
+	clearflag FLAG_CELIO_RUBY_INSTALLED
 	removeitem ITEM_TRI_PASS
 	setvar VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5
 	additem ITEM_RAINBOW_PASS
@@ -571,3 +575,6 @@ OneIsland_PokemonCenter_1F_Movement_BillExit::
 	walk_left
 	walk_down
 	step_end
+
+Celio_ReturnLater::
+    .string "The RUBY is in place.\nKeep your TRI-PASS for now.\pCome back when you are ready\nto search for the second gem.$"

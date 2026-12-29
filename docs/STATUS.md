@@ -1,6 +1,6 @@
 # 1. Progresso por área
 
-Etapa 101. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). Geografia mede cobertura do catálogo da etapa 98 e conexão dos mapas registrados. Os percentuais não certificam equivalência visual ou travessia integral. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
+Etapa 102. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](JOHTO_STORY_AUDIT.md) e [Hoenn](HOENN_STORY_AUDIT.md). Geografia mede cobertura do catálogo da etapa 98 e conexão dos mapas registrados. Os percentuais não certificam equivalência visual ou travessia integral. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
 
 | Área | Progresso | Status |
 |---|---:|:---:|
@@ -8,14 +8,14 @@ Etapa 101. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](J
 | Geografia de Kanto | 100% | 🟢 |
 | Geografia de Johto | 100%¹ | 🟢 |
 | Geografia de Hoenn | 100%¹ | 🟢 |
-| Conexões entre regiões | 92% | 🟢 |
+| Conexões entre regiões | 100%⁶ | 🟢 |
 | Interiores e edificações | 100%³ | 🟢 |
 | Cavernas e puzzles | 100%⁴ | 🟢 |
-| História de Kanto | 95% | 🟢 |
+| História de Kanto | 100%⁶ | 🟢 |
 | História de Johto | 100%² | 🟢 |
 | História de Hoenn | 100%² | 🟢 |
 | Integração das campanhas | 100%⁵ | 🟢 |
-| Eventos de lendários | 90% | 🟢 |
+| Eventos de lendários | 100%⁶ | 🟢 |
 | Distribuição dos 386 Pokémon | 100% | 🟢 |
 | Ginásios e Liga | 85% | 🟡 |
 | Safari Zones | 95% | 🟢 |
@@ -48,3 +48,5 @@ Etapa 101. [Auditoria dos 604 mapas](GEOGRAPHY.md) e das histórias de [Johto](J
 - Sprites direcionais mede cobertura com o pacote local Merrp, 386/386 espécies. A revisão visual continua.
 - Testes completos mede regiões concluídas desde Pallet no mesmo save sem teleportes, 0/3. O painel anterior estimava 40% para testes em andamento. As campanhas completas ficam para a fase de balanceamento. Por enquanto, executar apenas testes pontuais. O percurso documentado chegou a Cerulean com uma insígnia.
 - Preparação da release acompanha o trabalho de publicação. Os módulos têm pesos diferentes e não há média geral validada.
+
+⁶ [Cobertura do catálogo da etapa 102](KANTO.md). O percentual mede presença dos marcos listados, quatro grupos de conexões testados e 21 espécies com eventos fixos. A campanha contínua segue no backlog.
