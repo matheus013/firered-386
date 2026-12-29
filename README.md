@@ -6,7 +6,9 @@ Expansão de FireRed para GBA e PC nativo. A meta da versão 1.0 é completar Ka
 
 **Comece um novo jogo.** A v0.6.0 é a última publicação da série anterior. A tabela acompanha o desenvolvimento na `main`.
 
-## Andamento por módulo · etapa 87
+## Andamento por módulo · etapa 88
+
+[Progresso por área](docs/STATUS.md)
 
 | Módulo | Progresso confirmado | Próxima validação |
 |---|---|---|

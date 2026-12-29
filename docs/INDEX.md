@@ -84,3 +84,5 @@ A versão em `main` inclui a expansão de Johto e Hoenn em desenvolvimento. Para
 - [Pokémon FireRed and LeafGreen](../games/super-fire-red/README.md)
 - [Bugs and Glitches](../games/super-fire-red/docs/bugs_and_glitches.md)
 - [Setting up WSL1 (Legacy Portion)](../games/super-fire-red/docs/legacy_WSL1_INSTALL.md)
+
+[Progresso por área](STATUS.md)

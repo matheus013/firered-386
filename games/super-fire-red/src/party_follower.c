@@ -313,7 +313,14 @@ const u8 *GetPartyFollowerInteraction(s16 x, s16 y)
 }
 
 #ifdef GWORLD_PARTNERS
-extern const u8 gPartnerFrames[][6][ICON_BYTES];
+struct PartnerSheet
+{
+    u8 frames[6][ICON_BYTES];
+    u16 palettes[2][16];
+    u8 northClearance;
+    u8 padding[3];
+};
+extern const struct PartnerSheet gPartnerFrames[];
 static bool8 HasPartnerFrames(u16 icon)
 {
     return (icon > 0 && icon <= SPECIES_UNOWN_QMARK && icon != SPECIES_EGG
@@ -333,11 +340,13 @@ static struct Sprite *NewFollower(u16 icon, s16 x, s16 y)
     slot = AllocSpritePalette(TAG_FOLLOWER);
     if (slot == 0xFF)
         return NULL;
+#ifdef GWORLD_PARTNERS
     if (HasPartnerFrames(icon))
-        LoadCompressedPalette(GetMonSpritePalFromSpeciesAndPersonality(
-            GetMonData(&gPlayerParty[0], MON_DATA_SPECIES), GetMonData(&gPlayerParty[0], MON_DATA_OT_ID),
-            GetMonData(&gPlayerParty[0], MON_DATA_PERSONALITY)), OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
-    else if (info && info->paletteTag != TAG_NONE)
+        LoadPalette(gPartnerFrames[icon].palettes[IsMonShiny(&gPlayerParty[0]) ? 1 : 0],
+                    OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
+    else
+#endif
+    if (info && info->paletteTag != TAG_NONE)
         PatchObjectPalette(info->paletteTag, slot);
     else
         LoadPalette(gMonIconPaletteTable[gMonIconPaletteIndices[icon]].data, OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
@@ -1359,7 +1368,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         if (HasPartnerFrames(sprite->sIcon))
         {
             u8 stride = remaining >= 5 && remaining <= 12;
-            tiles = gPartnerFrames[sprite->sIcon][frame * 2 + stride];
+            tiles = gPartnerFrames[sprite->sIcon].frames[frame * 2 + stride];
             size = ICON_BYTES;
         }
         else
@@ -1495,14 +1504,18 @@ static void SpaceLargePartner(struct Sprite *sprite, s16 remaining)
     s16 ax = abs(x);
     s16 ay = abs(y);
     s16 distance = ax > ay ? ax + ay / 2 : ay + ax / 2;
+    s16 vertical = y > 0 ? 25 + gPartnerFrames[sprite->sIcon].northClearance : 22;
     if (ax + ay != 16 || !distance)
         return;
-    sprite->x += x * (22 - distance) / distance;
-    sprite->y += y * ((y > 0 ? 25 : 22) - distance) / distance;
+    sprite->x += x * (22 + gPartnerFrames[sprite->sIcon].northClearance * 2 / 3 - distance) / distance;
+    // A diagonal shortens the apparent stride most for the tallest poses.
+    if (y > 0 && x)
+        vertical += gPartnerFrames[sprite->sIcon].northClearance * (ax < ay ? ax : ay) / 8;
+    sprite->y += y * (vertical - distance) / distance;
     // At an outside corner the old trail can share a foreground roof tile.
     // Keep the partner visible until it crosses the edge of that tile.
-    if (sprite->oam.priority && x && y
-        && (IsFieldBird(sprite->sIcon) || (sprite->sFromX && y > 0
+    if (sprite->oam.priority && y
+        && ((x && IsFieldBird(sprite->sIcon)) || (sprite->sFromX && y > 0
             && MapGridGetCollisionAt(sprite->sTrailX + sprite->sFromX, sprite->sTrailY + 1))))
         sprite->oam.priority--;
 }

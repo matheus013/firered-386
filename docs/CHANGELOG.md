@@ -174,3 +174,7 @@ O travamento de saída das lojas desta etapa foi corrigido em v0.3.0-dev.
 - Escolha Normal/Hardcore ao criar o save, com persistência das regras.
 
 O histórico resume as etapas. O [README](../README.md) descreve o estado atual e as funcionalidades ainda pendentes.
+
+## Etapa 88 · Acompanhantes
+
+Ajuste de distância e paletas normal e shiny do pacote local. GBA inicializado por 900 quadros. Seis testes nativos passaram em cada plataforma, Windows e Linux. [Detalhes](MULTIREGION_WORKLOG.md) · [Progresso](STATUS.md)

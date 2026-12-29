@@ -1,10 +1,10 @@
 # Pacote local Merrp
 
-A etapa 87 usa a pasta `graphics` de uma cópia local de [PokemonSanFran/merrp](https://github.com/PokemonSanFran/merrp/tree/followers-expanded-id). Veja os [créditos](CREDITS.md). Os arquivos fornecidos, capturas e executáveis permanecem fora do Git. A release v0.6.0 não foi alterada.
+A etapa 88 usa a pasta `graphics` de uma cópia local de [PokemonSanFran/merrp](https://github.com/PokemonSanFran/merrp/tree/followers-expanded-id). Veja os [créditos](CREDITS.md). Os arquivos fornecidos, capturas e executáveis permanecem fora do Git. A release v0.6.0 não foi alterada.
 
 ## Preparação
 
-Execute na raiz do projeto com Python e Pillow. Substitua o argumento pela pasta que contém `object_events`, `items` e `field_effects`.
+Execute na raiz do projeto com Python e Pillow. Substitua o argumento pela pasta que contém `object_events`, `items`, `pokemon` e `field_effects`. Gere o pacote novamente após atualizar da etapa 87. Cada registro agora ocupa 3.140 bytes.
 
 ```sh
 python scripts/prepare_merrp.py "/caminho/para/merrp/graphics"
@@ -16,7 +16,7 @@ O preparador gera `games/super-fire-red/output/partners.4bpp` e `games/super-fir
 
 ## Conteúdo
 
-- 386 espécies e 27 formas adicionais de Unown. São 413 folhas de 192×32, com dois quadros para cada direção de origem. A paleta vem do Pokémon da equipe. O perfil direito é espelhado.
+- 386 espécies e 27 formas adicionais de Unown. São 413 folhas de 192×32, com dois quadros para cada direção de origem. O acompanhante usa a paleta normal ou shiny do Merrp conforme o Pokémon da equipe. O perfil direito é espelhado.
 - Cinco NPCs usam as cores do FireRed. A grama tem cinco quadros e as setas brancas e douradas têm oito. Ondas e respingos equivalentes já tinham os mesmos pixels.
 - Os 375 identificadores comuns conservam a lógica de G World. O Exp. Share continua ativável para o time inteiro. O Retro Mail custa 50. Os oito HMs têm ícone próprio.
 - Emblema Magma (375) e Mapa Antigo (376) são itens-chave. O jogador pode voltar ao registro Magma ou ao diário da Mansão para recuperar uma entrega pendente. A posse não é exigida para liberar o transporte nem para retomar a história.

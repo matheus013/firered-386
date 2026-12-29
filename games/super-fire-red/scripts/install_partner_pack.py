@@ -11,8 +11,8 @@ def main():
     if args.build.resolve() == Path(__file__).resolve().parents[1]:
         parser.error('Use a disposable build')
     data = args.pack.read_bytes()
-    if len(data) != 440*3072:
-        parser.error('Expected 440 slots with six frames per slot')
+    if len(data) != 440*3140:
+        parser.error('Regenerate with scripts/prepare_merrp.py (palette and spacing data required)')
     overlay = args.pack.parent/'merrp'
     if overlay.is_dir():
         # Never copy arbitrary scripts from the graphics directory.

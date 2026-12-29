@@ -234,7 +234,7 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
             probe = probe.replace('i = gPilotResult[23]++;', 'i = gPilotResult[23]++ - 80;')
     if bank == 'regional-pack' and not baseline:
         probe = probe.replace('sample[0] = 1;', '''sample[0] = size == 512 && sprite->oam.size == SPRITE_SIZE(32x32)
-            && tiles == gPartnerFrames[sprite->sIcon][animationFrame] && animationFrame < 6;''')
+            && tiles == gPartnerFrames[sprite->sIcon].frames[animationFrame] && animationFrame < 6;''')
     (build / 'src/party_follower.c').write_text(journey.replace_once(source.read_text(), anchor, anchor + probe))
     with (out / 'build.log').open('w') as log:
         subprocess.run(['make', '-j4'], cwd=build, stdout=log, stderr=subprocess.STDOUT, check=True)

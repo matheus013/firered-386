@@ -3036,3 +3036,9 @@ O inventário continua em 120 espécies de 16×16 e nenhuma com três poses de 3
 O [guia do pacote](MERRP.md) descreve a instalação e as decisões de compatibilidade. A curva em Dewford foi executada em dois builds de teste no mGBA. Foram conferidos 16 instantes por espécie, com todas as 386 espécies usando o quadro de 512 bytes esperado na versão nova. A galeria compara dois instantes de cada execução, totalizando 1.544 imagens. A inspeção visual foi amostral. A mudança de prioridade evita que o telhado esconda o acompanhante durante a curva testada.
 
 O boot de 900 quadros passou. A ROM GBA de desenvolvimento tem SHA-256 `35d4b3f5a2c46c3a1152728e73e3a138e1532871f35d1967e0a0e2d19c021b52`. A sequência de 1.351.680 bytes do pacote foi localizada integralmente na ROM e nos dois executáveis nativos. Os testes incrementais de Windows e Linux passaram em seis casos por plataforma, com uma cópia do save de Cerulean. As cenas isoladas de conversa em Dewford cobriram dois valores de amizade em dois idiomas. Os três testes dos itens regionais verificam os scripts estaticamente. Falta confirmar as entregas e a recuperação com mochila cheia no percurso normal.
+
+## Etapa 88 · Acompanhantes
+
+A distância ao norte considera a altura das duas poses. A correção de paletas remove o magenta visível de Togetic. Foram conferidas 413 folhas de seis quadros nas duas paletas, sem a cor 0x7C1F nos índices opacos usados. SHA-256 local de partners.4bpp `5d0313304f8622b224bd226e7b58f6d02b7e44cd0e9e8a4ec0ff655ef4758225`.
+
+O comando `python scripts/gallery_campaign88.py` usa capturas locais de checked87 e test88 em output. Compara os quadros 0 e 6 em Dewford para Steelix, Rayquaza, Togetic, Dratini, Azurill e Pikachu. Faltam os demais terrenos, direções e revisão visual de variantes shiny.
