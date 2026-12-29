@@ -13,6 +13,13 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / 'games/super-fire-red'
 P = r'\p'
 PT = {
+    'EcruteakSailor_Text_Dark': 'O navio do meu filho atrasou. O farol de OLIVINE apagou!\\pSiga a oeste pela ROTA 38 e ao sul pela 39. Veja o 3F do farol!',
+    'EcruteakSailor_Text_Herbs': 'AMPHAROS adoeceu? Na ROTA 41, navegue a oeste até CIANWOOD.\\pA herbalista mora a nordeste do ginásio.',
+    'EcruteakSailor_Text_Return': 'Você achou o remédio! Leve ao 3F do farol de OLIVINE.',
+    'EcruteakSailor_Text_Home': 'Meu filho voltou! AMPHAROS guiou o navio na chuva.\\pEle trouxe esta pedra e pediu que eu entregasse a você!',
+    'FieryResearch_Text_Heat': 'O vapor está mais quente! Pegue o teleférico da ROTA 112 e veja o MONTE CHIMNEY.',
+    'FieryResearch_Text_Stone': 'Depois da sua ajuda no MONTE CHIMNEY, o vapor esfriou.\\pAchei uma FIRE STONE nas cinzas. É sua!',
+    'FieryResearch_Text_Exit': 'A temperatura voltou ao normal. Siga para o norte até o outro lado da ROTA 112.',
     'AzaleaRain_Text_Request': 'Dizem que o bocejo de um SLOWPOKE trouxe chuva a AZALEA.\\pConsegue ouvir? Veja a margem a oeste da escada no B1F do POÇO SLOWPOKE.',
     'AzaleaRain_Text_Thanks': 'Você ouviu também! Vou contar a KURT que a lenda ainda vive.\\pLeve estas NET BALLS para a próxima visita ao poço.',
     'AzaleaRain_Text_Echo': 'Um bocejo ecoa pelo poço! Gotas caem na água.\\pAvise o montanhista na casa em AZALEA.',
