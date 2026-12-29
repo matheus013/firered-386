@@ -347,7 +347,7 @@
   "PLAYER: {DYNAMIC 0x00}": "JOGADOR: {DYNAMIC 0x00}",
   "This document is issued in\nrecognition of your magnificent\nachievement - the completion of\nthe {DYNAMIC 0x01} POKéDEX.": "Este diploma reconhece sua\ngrande conquista ao completar\na Pokédex {DYNAMIC 0x01}.",
   "GAME FREAK": "GAME FREAK",
-  "Clear all save data areas?": "Apagar todos os dados salvos?",
+  "Clear all save data areas?\nThis cannot be undone.": "Apagar todos os dados salvos?\nNão é possível desfazer.",
   "Clearing data‥\nPlease wait.": "Apagando dados‥\nAguarde.",
   "Would you like to nickname the newly\nhatched {STR_VAR_1}?": "Quer dar um apelido ao\n{STR_VAR_1} que acabou de nascer?",
   "You've run out of COINS.\nGame over!": "Suas fichas acabaram.\nFim de jogo!",

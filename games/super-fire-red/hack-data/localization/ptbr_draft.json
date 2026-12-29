@@ -12184,7 +12184,7 @@
       ]
     },
     {
-      "en": "Clear all save data areas?",
+      "en": "Clear all save data areas?\nThis cannot be undone.",
       "pt": "▁Limpar▁todas as▁áreas de▁dados de▁salvamento?",
       "sources": [
         "src\\strings.c"

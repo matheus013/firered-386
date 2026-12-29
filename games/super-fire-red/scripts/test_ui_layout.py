@@ -33,6 +33,7 @@ hook = r'''
 #include "constants/moves.h"
 extern void CB2_InitBattle(void);
 extern void TrainingUiAudit(void);
+extern void AuditTildes(void);
 EWRAM_DATA volatile u32 gLayoutCase = 0, gLayoutDone = 0, gLayoutCount = 0;
 EWRAM_DATA u16 gLayoutRows[64][5] = {0};
 EWRAM_DATA u32 gLayoutOverflow = 0;
@@ -78,6 +79,7 @@ static void LayoutBoot(void)
         LayoutMeasure(6,2,GetStringWidth(FONT_SMALL,gText_PokeSum_PageName_PokemonSkills,0),104);
         LayoutMeasure(6,3,GetStringWidth(FONT_SMALL,gText_PokeSum_PageName_KnownMoves,0),104);
         TrainingUiAudit();
+        AuditTildes();
     }
     GameSettings_SetLanguage((gLayoutCase-1)%2);gLayoutDone=1;
     CreateMon(&gPlayerParty[0],SPECIES_CLEFABLE,50,31,FALSE,0,OT_ID_PLAYER_ID,0);
@@ -105,6 +107,41 @@ main = main.replace('static void InitMainCallbacks(void)\n{', hook + '\nstatic v
 (fixture / 'src/main.c').write_text(main)
 player=(source/'src/battle_controller_player.c').read_text().replace('HandleInputChooseAction','LayoutHandleInputChooseAction')
 (fixture/'src/battle_controller_player.c').write_text(player)
+glyphs = (source/'src/text.c').read_text()+r'''
+extern void LayoutMeasure(u16 kind,u16 id,s32 width,u16 budget);
+void AuditTildes(void)
+{
+    static void (*const draw[])(u16,bool32) = {
+        DecompressGlyph_Small, DecompressGlyph_Normal, DecompressGlyph_NormalCopy1,
+        DecompressGlyph_NormalCopy2, DecompressGlyph_Male, DecompressGlyph_Female};
+    static const u8 plain[] = {CHAR_A, CHAR_O, CHAR_a, CHAR_o};
+    u8 ref[32], tilde[32];
+    int f, i, j;
+    GenerateFontHalfRowLookupTable(1, 0, 2);
+    for (f = 0; f < ARRAY_COUNT(draw); f++)
+    {
+        for (i = 0; i < 4; i++)
+        {
+            int cut = i < 2 ? 12 : 24;
+            int diff = 0, bad = 0;
+            int width;
+            draw[f](plain[i], FALSE);
+            width = gGlyphInfo.width;
+            for (j=0;j<32;j++) ref[j] = gGlyphInfo.pixels[j];
+            draw[f](i < 2 ? CHAR_N_TILDE : CHAR_n_TILDE, FALSE);
+            for (j=0;j<32;j++) tilde[j] = gGlyphInfo.pixels[j];
+            draw[f](CHAR_A_TILDE+i, FALSE);
+            for (j=0;j<32;j++)
+            {
+                diff |= gGlyphInfo.pixels[j] != ref[j];
+                bad |= gGlyphInfo.pixels[j] != (j < cut ? tilde[j] : ref[j]);
+            }
+            LayoutMeasure(9,4*f+i,bad || !diff || width != gGlyphInfo.width,0);
+        }
+    }
+}
+'''
+(fixture/'src/text.c').write_text(glyphs)
 training=(source/'src/training_screen.c').read_text()+r'''
 extern void LayoutMeasure(u16 kind,u16 id,s32 width,u16 budget);
 void TrainingUiAudit(void)
@@ -132,7 +169,7 @@ run=subprocess.run([str(runner),str(fixture/'pokefirered.gba'),str(OUT/'screen')
 assert run.returncode==0,run.stderr[-2000:]
 failures=[list(map(int,m)) for m in re.findall(r'overflow=(\d+),(\d+),(\d+),(\d+),(\d+)',run.stdout)]
 assert hashlib.sha256((ROOT/'games/super-fire-red/output/firered-386-dev.gba').read_bytes()).hexdigest()==sha
-report={'rom_sha256':sha,'status':'failed' if failures else 'passed','measured_fields':int(re.search(r'measured=(\d+)',run.stdout)[1]),'failures':failures,'failure_columns':['kind','move_or_control','width_or_lines','budget','language'],'kinds':['battle_move_name','summary_move_name','battle_category_type','summary_category','summary_controls','tm_description_lines','titles','training_labels','party_prompt'],'scope':'native fonts, all move names/categories/types, summary controls, training labels and 58 TM/HM descriptions; real battle/TM screenshots require inspection'}
+report={'rom_sha256':sha,'status':'failed' if failures else 'passed','measured_fields':int(re.search(r'measured=(\d+)',run.stdout)[1]),'failures':failures,'failure_columns':['kind','move_or_control','width_or_lines','budget','language'],'kinds':['battle_move_name','summary_move_name','battle_category_type','summary_category','summary_controls','tm_description_lines','titles','training_labels','party_prompt','tilde_shape_and_width'],'scope':'native fonts, all move names/categories/types, summary controls, training labels and 58 TM/HM descriptions; real battle/TM screenshots require inspection'}
 (OUT/'results.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))
 assert not failures,'UI text exceeds its pixel budget'

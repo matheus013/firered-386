@@ -54,6 +54,10 @@
 #define CHAR_SEMICOLON         0x36
 #define CHAR_BARD_WORD_DELIMIT 0x37 // Empty space to separate words in Bard's song
 //
+#define CHAR_A_TILDE           0x38
+#define CHAR_O_TILDE           0x39
+#define CHAR_a_TILDE           0x3A
+#define CHAR_o_TILDE           0x3B
 #define CHAR_EMPTY_RECT        0x50
 #define CHAR_INV_QUESTION_MARK 0x51
 #define CHAR_INV_EXCL_MARK     0x52

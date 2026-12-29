@@ -113,7 +113,7 @@ Nas hordas, dois guardas precedem o líder capturável. As raids são individuai
 | Recurso | Implementado | O que ainda precisa de validação |
 |---|---|---|
 | Interface · 85% | Categoria dos golpes no resumo, batalha e TM Case. Treino com prévia e custo, identificação de Alpha e prévia de raid. Cartão, caixas, teclado, Easy Chat e cassino com rótulos PT-BR. 4.814 campos passaram na medição. | Telas dinâmicas, mensagens longas e navegação nas duas plataformas. |
-| PT-BR · 88% | Idioma no início e em Opções. 10.765 substituições revisadas em 12.250 chaves. Pokédex com 386/386 descrições revisadas, 273 categorias, altura em metros e peso em kg. | As 6.191 pendências do catálogo foram tratadas. Falta validar todas as telas em contexto. A fonte simplifica alguns acentos. [Auditoria](docs/ETAPA_107.md). |
+| PT-BR · 88% | Idioma no início e em Opções. 10.765 substituições revisadas em 12.250 chaves. Pokédex com 386/386 descrições revisadas, 273 categorias, altura em metros e peso em kg. | As 6.191 pendências do catálogo foram tratadas. Falta validar todas as telas em contexto. A fonte preserva o til em Ã, Õ, ã e õ. [Auditoria](docs/ETAPA_107.md). |
 | Sprites · 100% | 386 espécies com poses direcionais de 32×32 no pacote local. Cinco NPCs recoloridos, grama, setas e ícones atualizados. Exp. Share e funções dos itens seguem as regras do G World. | [Origem e créditos de Merrp](docs/MERRP.md). O pacote local é necessário para reproduzir o visual. |
 | Animações · 100% do conjunto testado | Acompanhante do primeiro lugar, curvas, reações, formas e efeitos de terreno. 416 folhas, 386 curvas e 48 cenários de terreno, forma e clima. | Observar posicionamento em outros percursos. [Bateria visual](docs/ETAPA_104.md). |
 | Gráficos · 100% do conjunto testado | PC com saída original, 2× e 4× via F6. Em Opções → Velocidade, selecione de 1× a 10×. As teclas 1–9 e 0 mudam a velocidade. Espaço ou RT acelera temporariamente para 10×. Renderização 3840×2160 em alvo Direct3D 11 na RTX 4070 Ti. | O teste 4K usou uma cena fixa em monitor 1080p. Desempenho sustentado em outras GPUs continua em aberto. |
@@ -123,6 +123,8 @@ Nas hordas, dois guardas precedem o líder capturável. As raids são individuai
 ### Versões e testes
 
 **Multiplayer experimental no PC** · Abra `Jogar-LAN.cmd` em dois PCs na mesma rede privada. F8 abre Pokémon Jump, F9 abre Dodrio Berry Picking e F10 abre Berry Crush. [Preparação e limites](docs/LINK_72.md#lan).
+
+[Revisão 132](docs/QA_132.md) · A fonte agora exibe Ã, Õ, ã e õ. A tela de exclusão avisa que a ação é irreversível e mantém a opção NÃO selecionada. Novos testes cobrem armazenamento, cancelamento da exclusão e revisitas.
 
 [Revisão 131](docs/QA_131.md) · Troca em batalha, cura e consumo de Poções verificados. Foram testadas 28 interações com NPCs e três minijogos entre Windows e Linux. No controle Xbox, B e X permitem voltar.
 

@@ -101,6 +101,7 @@ static void Task_DrawClearSaveDataScreen(u8 taskId)
         SaveClearScreen_GpuInit();
         break;
     case 3:
+        FillPalette(RGB(3, 6, 11), 0, sizeof(u16));
         LoadStdWindowGfx(0, 0x001, BG_PLTT_ID(15));
         LoadStdWindowGfx(1, 0x001, BG_PLTT_ID(15));
         break;

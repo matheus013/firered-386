@@ -1365,6 +1365,31 @@ u8 GetKeypadIconHeight(u8 keypadIconId)
     return sKeypadIcons[keypadIconId].height;
 }
 
+// Only Latin fonts use these four slots. The tilde occupies the same rows
+// as in Ñ/ñ, above the vowel. All remaining tiles come from the base letter.
+static const u16 *DrawLatinFirstTile(const u16 *font, u16 glyphId, u8 stride)
+{
+    const u16 *base;
+    static const u8 vowels[] = {CHAR_A, CHAR_O, CHAR_a, CHAR_o};
+    if (glyphId >= CHAR_A_TILDE && glyphId <= CHAR_o_TILDE)
+    {
+        u16 tile[8];
+        bool32 lower = glyphId >= CHAR_a_TILDE;
+        const u16 *accent = font + stride * (lower ? CHAR_n_TILDE : CHAR_N_TILDE);
+        int i;
+        base = font + stride * vowels[glyphId - CHAR_A_TILDE];
+        for (i = 0; i < 8; i++)
+            tile[i] = i < (lower ? 6 : 3) ? accent[i] : base[i];
+        DecompressGlyphTile(tile, (u16 *)gGlyphInfo.pixels);
+    }
+    else
+    {
+        base = font + stride * glyphId;
+        DecompressGlyphTile(base, (u16 *)gGlyphInfo.pixels);
+    }
+    return base;
+}
+
 void DecompressGlyph_Small(u16 glyphId, bool32 isJapanese)
 {
     const u16 *glyphs;
@@ -1379,8 +1404,7 @@ void DecompressGlyph_Small(u16 glyphId, bool32 isJapanese)
     }
     else
     {
-        glyphs = sFontSmallLatinGlyphs + (0x10 * glyphId);
-        DecompressGlyphTile(glyphs, (u16 *)gGlyphInfo.pixels);
+        glyphs = DrawLatinFirstTile(sFontSmallLatinGlyphs, glyphId, 0x10);
         DecompressGlyphTile(glyphs + 0x8, (u16 *)(gGlyphInfo.pixels + 0x40));
         gGlyphInfo.width = sFontSmallLatinGlyphWidths[glyphId];
         gGlyphInfo.height = 13;
@@ -1411,8 +1435,7 @@ static void DecompressGlyph_NormalCopy1(u16 glyphId, bool32 isJapanese)
     }
     else
     {
-        glyphs = sFontNormalCopy1LatinGlyphs + (0x20 * glyphId);
-        DecompressGlyphTile(glyphs, (u16 *)gGlyphInfo.pixels);
+        glyphs = DrawLatinFirstTile(sFontNormalCopy1LatinGlyphs, glyphId, 0x20);
         DecompressGlyphTile(glyphs + 0x8, (u16 *)(gGlyphInfo.pixels + 0x20));
         DecompressGlyphTile(glyphs + 0x10, (u16 *)(gGlyphInfo.pixels + 0x40));
         DecompressGlyphTile(glyphs + 0x18, (u16 *)(gGlyphInfo.pixels + 0x60));
@@ -1476,8 +1499,7 @@ void DecompressGlyph_Normal(u16 glyphId, bool32 isJapanese)
         }
         else
         {
-            glyphs = sFontNormalLatinGlyphs + (0x20 * glyphId);
-            DecompressGlyphTile(glyphs, (u16 *)gGlyphInfo.pixels);
+            glyphs = DrawLatinFirstTile(sFontNormalLatinGlyphs, glyphId, 0x20);
             DecompressGlyphTile(glyphs + 0x8, (u16 *)(gGlyphInfo.pixels + 0x20));
             DecompressGlyphTile(glyphs + 0x10, (u16 *)(gGlyphInfo.pixels + 0x40));
             DecompressGlyphTile(glyphs + 0x18, (u16 *)(gGlyphInfo.pixels + 0x60));
@@ -1592,8 +1614,7 @@ static void DecompressGlyph_Male(u16 glyphId, bool32 isJapanese)
         }
         else
         {
-            glyphs = sFontMaleLatinGlyphs + (0x20 * glyphId);
-            DecompressGlyphTile(glyphs, (u16 *)gGlyphInfo.pixels);
+            glyphs = DrawLatinFirstTile(sFontMaleLatinGlyphs, glyphId, 0x20);
             DecompressGlyphTile(glyphs + 0x8, (u16 *)(gGlyphInfo.pixels + 0x20));
             DecompressGlyphTile(glyphs + 0x10, (u16 *)(gGlyphInfo.pixels + 0x40));
             DecompressGlyphTile(glyphs + 0x18, (u16 *)(gGlyphInfo.pixels + 0x60));
@@ -1663,8 +1684,7 @@ void DecompressGlyph_Female(u16 glyphId, bool32 isJapanese)
         }
         else
         {
-            glyphs = sFontFemaleLatinGlyphs + (0x20 * glyphId);
-            DecompressGlyphTile(glyphs, (u16 *)gGlyphInfo.pixels);
+            glyphs = DrawLatinFirstTile(sFontFemaleLatinGlyphs, glyphId, 0x20);
             DecompressGlyphTile(glyphs + 0x8, (u16 *)(gGlyphInfo.pixels + 0x20));
             DecompressGlyphTile(glyphs + 0x10, (u16 *)(gGlyphInfo.pixels + 0x40));
             DecompressGlyphTile(glyphs + 0x18, (u16 *)(gGlyphInfo.pixels + 0x60));
