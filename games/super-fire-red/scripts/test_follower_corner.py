@@ -94,6 +94,7 @@ def bound_probe(x, y, dx, dy):
         '                | (sprite->oam.matrixNum ? 3 : ((sprite->sPose >> 5) & 3));')
 
 
+WADDLERS = ["psyduck", "slowpoke", "slowbro", "seel"]
 POUNCERS = ["meowth", "nidoran_f", "nidoran_m", "nidorino"]
 BIRDS = ["pidgey", "pidgeot", "fearow", "spearow"]
 GLIDE = ["lapras", "omanyte", "kabuto", "voltorb"]
@@ -334,6 +335,9 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
             rise = int(2 <= i <= 14) + int(6 <= i <= 10)
             if not baseline:
                 rise += int(6 <= i <= 13) + int(8 <= i <= 11)
+        elif bank in WADDLERS:
+            turn = 4 if baseline else 8
+            rise = int(2 <= i <= 14) + int(6 <= i <= 10) if baseline else int(2 <= i <= 6 or 10 <= i <= 14)
         elif bank in GLIDE:
             turn = 4 if baseline else 8
             rise = (int(2 <= i <= 14) + int(6 <= i <= 10)) if baseline else int(4 <= i <= 12)
@@ -360,11 +364,11 @@ if __name__ == '__main__':
     parser.add_argument('--twirl', choices=['clefairy', 'jigglypuff', 'wigglytuff'])
     parser.add_argument('--peek', choices=POUNCERS)
     parser.add_argument('--spar', choices=['machop', 'machoke', 'poliwrath', 'cubone'])
-    parser.add_argument('--waddle', choices=['psyduck', 'slowpoke', 'slowbro', 'seel'])
+    parser.add_argument('--waddle', choices=WADDLERS)
     parser.add_argument('--bound', choices=HOPPERS + GLIDE + BIRDS)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     parser.add_argument('--glance', action='store_true', help='Verify the second 80 frames of --bound')
-    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS, help='Check directional movement into a bend')
+    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS + WADDLERS, help='Check directional movement into a bend')
     args = parser.parse_args()
     if args.bank and any((args.bound, args.icon, args.idle, args.greeting, args.bird, args.hover,
                           args.twirl, args.peek, args.spar, args.waddle)):
