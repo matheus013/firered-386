@@ -3370,6 +3370,12 @@ Fonte: tabela `gHoennSafariZone_North_Pilot` de `games/super-fire-red/src/data/w
 | Heracross | 27, 29 | 5% | 27 (4%); 29 (1%) |
 | Xatu | 29, 31 | 5% | 29 (4%); 31 (1%) |
 
+### Rock Smash
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Geodude | 5–30 | 100% | 5–10 (30%); 10–15 (60%); 15–20 (5%); 20–25 (4%); 25–30 (1%) |
+
 
 <a id="hoenn-safarizone-northeast"></a>
 
@@ -3389,6 +3395,12 @@ Fonte: tabela `gHoennSafariZone_Northeast_Pilot` de `games/super-fire-red/src/da
 | Houndour | 36, 39 | 5% | 36 (4%); 39 (1%) |
 | Miltank | 37, 40 | 5% | 37 (4%); 40 (1%) |
 | Pineco | 34 | 5% | 34 (5%) |
+
+### Rock Smash
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Shuckle | 20–40 | 100% | 20–25 (30%); 25–30 (60%); 30–35 (9%); 35–40 (1%) |
 
 
 <a id="hoenn-safarizone-northwest"></a>

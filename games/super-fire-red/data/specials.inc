@@ -466,4 +466,5 @@ gSpecials::
 	def_special StartWildBattle
 	def_special DeclineRaid
 	def_special IsHoennSafariHabitat
+	def_special FillHoennSafariFeeder
 gSpecialsEnd::

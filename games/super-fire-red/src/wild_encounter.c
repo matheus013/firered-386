@@ -10,6 +10,7 @@
 #include "roamer.h"
 #include "field_player_avatar.h"
 #include "battle_setup.h"
+#include "safari_zone.h"
 #include "overworld.h"
 #include "metatile_behavior.h"
 #include "event_scripts.h"
@@ -463,7 +464,8 @@ bool8 StandardWildEncounter(u32 currMetatileAttrs, u16 previousMetatileBehavior)
                 return FALSE;
             else if (previousMetatileBehavior != ExtractMetatileAttribute(currMetatileAttrs, METATILE_ATTRIBUTE_BEHAVIOR) && !DoGlobalWildEncounterDiceRoll())
                 return FALSE;
-            if (DoWildEncounterRateTest(gWildMonHeaders[headerId].landMonsInfo->encounterRate, FALSE) != TRUE)
+            if (DoWildEncounterRateTest(gWildMonHeaders[headerId].landMonsInfo->encounterRate
+                                        * (HoennSafariFeederActive() ? 2 : 1), FALSE) != TRUE)
             {
                 AddToWildEncounterRateBuff(gWildMonHeaders[headerId].landMonsInfo->encounterRate);
                 return FALSE;

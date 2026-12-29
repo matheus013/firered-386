@@ -1,5 +1,7 @@
 #include "global.h"
 #include "battle.h"
+#include "field_player_avatar.h"
+#include "fieldmap.h"
 #include "event_scripts.h"
 #include "overworld.h"
 #include "script.h"
@@ -34,8 +36,54 @@ void ResetSafariZoneFlag(void)
     FlagClear(FLAG_SYS_SAFARI_MODE);
 }
 
+EWRAM_DATA static u8 sFeederSteps = 0;
+EWRAM_DATA static u8 sFeederMap = 0;
+EWRAM_DATA static bool8 sRentalBike = FALSE;
+
+void FillHoennSafariFeeder(void)
+{
+    sFeederSteps = 100;
+    sFeederMap = gSaveBlock1Ptr->location.mapNum;
+}
+
+bool8 HoennSafariFeederActive(void)
+{
+    return sFeederSteps && GetSafariZoneFlag()
+        && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_SAFARI_ZONE_SOUTH)
+        && gSaveBlock1Ptr->location.mapNum == sFeederMap;
+}
+
+// FireRed has one bicycle. Loan it only on the reserve's rails and slopes.
+static void UpdateSafariBike(void)
+{
+    s16 x, y;
+    u16 tile;
+    bool8 onTrack = FALSE;
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_HOENN_SAFARI_ZONE_SOUTH))
+        return;
+    PlayerGetDestCoords(&x, &y);
+    tile = MapGridGetMetatileIdAt(x, y);
+    if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_SAFARI_ZONE_SOUTH))
+        onTrack = (tile >= 652 && tile <= 654) || tile == 656 || tile == 663 || tile == 664;
+    if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_SAFARI_ZONE_NORTH))
+        onTrack = tile == 657 || tile == 665 || tile == 669;
+    if (onTrack && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ON_FOOT))
+    {
+        SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_MACH_BIKE);
+        sRentalBike = TRUE;
+    }
+    else if (!onTrack && sRentalBike)
+    {
+        if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE))
+            SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
+        sRentalBike = FALSE;
+    }
+}
+
 void EnterSafariMode(void)
 {
+    sFeederSteps = 0;
+    sRentalBike = FALSE;
     IncrementGameStat(GAME_STAT_ENTERED_SAFARI_ZONE);
     SetSafariZoneFlag();
     gNumSafariBalls = 30;
@@ -44,6 +92,8 @@ void EnterSafariMode(void)
 
 void ExitSafariMode(void)
 {
+    sFeederSteps = 0;
+    sRentalBike = FALSE;
     ResetSafariZoneFlag();
     gNumSafariBalls = 0;
     gSafariZoneStepCounter = 0;
@@ -53,6 +103,9 @@ bool8 SafariZoneTakeStep(void)
 {
     if (GetSafariZoneFlag() == FALSE)
         return FALSE;
+    if (sFeederSteps)
+        sFeederSteps--;
+    UpdateSafariBike();
     gSafariZoneStepCounter--;
     if (gSafariZoneStepCounter == 0)
     {

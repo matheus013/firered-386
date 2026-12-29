@@ -49,7 +49,11 @@ SafariReception::
 	end
 
 SafariLodge::
-	msgbox SafariLodge_Text_Tip, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox SafariLodge_Text_Tip, MSGBOX_DEFAULT
+	msgbox HoennSafari_Text_Bike, MSGBOX_DEFAULT
+	release
 	end
 
 SafariReception_Text_Start::
@@ -57,3 +61,17 @@ SafariReception_Text_Start::
 
 SafariLodge_Text_Tip::
 	.string "Six habitats share one visit.\nYour remaining steps and BALLS\lcarry over between them.$"
+
+HoennSafari_Feeder::
+	goto_if_questlog EventScript_ReleaseEnd
+	lockall
+	special FillHoennSafariFeeder
+	msgbox HoennSafari_Text_Feed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+HoennSafari_Text_Feed::
+	.string "Bait in the feeder!\pGrass encounter rates double\nhere for 100 steps.$"
+
+HoennSafari_Text_Bike::
+	.string "Borrow a bike automatically\non rails and steep slopes.\pUse ROCK SMASH in the north\nto find wild POKéMON.$"

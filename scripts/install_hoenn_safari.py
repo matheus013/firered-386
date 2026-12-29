@@ -38,7 +38,7 @@ def install():
         room = read(maps/('Hoenn_PacifidlogTown_House1' if lodge else 'Hoenn_Route121')/'map.json')
         room.update(name=name, id=ref['id'].replace('MAP_', 'MAP_HOENN_', 1), connections=ref['connections'],
                     object_events=[], bg_events=[], coord_events=[], region_map_section='MAPSEC_SAFARI_ZONE',
-                    allow_cycling=False, allow_escaping=False, show_map_name=False)
+                    allow_cycling=not lodge, allow_escaping=False, show_map_name=False)
         for edge in room['connections'] or ():
             edge['map'] = edge['map'].replace('MAP_', 'MAP_HOENN_', 1)
         if lodge:
@@ -58,6 +58,15 @@ def install():
                                           for v in words((SOURCE/src[field]).read_bytes())))
             if not any(l.get('id') == layout['id'] for l in layouts['layouts']):
                 layouts['layouts'].append(layout)
+            room['bg_events'] = [dict(type='sign', x=i % 40, y=i // 40, elevation=0,
+                player_facing_dir='BG_EVENT_PLAYER_FACING_ANY', script='HoennSafari_Feeder')
+                for i, value in enumerate(words((GAME/layout['blockdata_filepath']).read_bytes()))
+                if value & 1023 == 651]
+            room['object_events'] = [obj for obj in ref['object_events']
+                                     if obj['graphics_id']=='OBJ_EVENT_GFX_BREAKABLE_ROCK']
+            for obj in room['object_events']:
+                obj.update(type='object', graphics_id='OBJ_EVENT_GFX_ROCK_SMASH_ROCK',
+                           movement_type='MOVEMENT_TYPE_FACE_DOWN', movement_range_x=0, movement_range_y=0)
         for warp in room['warp_events']:
             warp['dest_map'] = ('MAP_HOENN_SAFARI_ZONE_SOUTHWEST' if lodge else
                                 warp['dest_map'].replace('MAP_', 'MAP_HOENN_', 1))
@@ -81,10 +90,11 @@ def install():
             continue
         table['map'] = table['map'].replace('MAP_', 'MAP_HOENN_', 1)
         table['base_label'] = 'gHoenn'+table['base_label'][1:]+'_Pilot'
-        # Rock smash spots aren't installed; retain ordinary land, Surf and rod slots.
-        table.pop('rock_smash_mons', None)
-        if not any(t['map']==table['map'] for t in dest):
+        existing = next((t for t in dest if t['map']==table['map']), None)
+        if existing is None:
             dest.append(table)
+        elif 'rock_smash_mons' in table:
+            existing['rock_smash_mons'] = table['rock_smash_mons']
     write(out, wild)
 
 
