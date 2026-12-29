@@ -114,3 +114,17 @@ python3 -B test_pallet_parcel.py /tmp/all65 /tmp/replay78 --forest
 PASS em 93.326 quadros desde o início e 1.780 após reiniciar. Somente botões, sem teleporte. Na floresta (39,56), o teste descarta o estado do emulador e abre o save nativo. Compara posição, personalidade e treinador de cada integrante na ordem original e verifica Pokédex e Exp. Share.
 
 Na continuação manual da partida de Pallet, Squirtle caiu contra Shroomish, Wurmple assumiu e a equipe chegou a (11,26). A derrota contra Caterpie devolveu o jogador ao Centro de Viridian, onde salvamos novamente. Esse trecho posterior ao Continue não faz parte do teste automatizado. A travessia até Pewter em test_viridian_road.py passou com 246 movimentos, Repel e treinadores já vencidos em outro cenário. Falta vencer o caminho na campanha e alcançar Johto e Hoenn no mesmo save.
+
+## Etapa 79 — Pallet até Pewter no mesmo save
+
+O save nativo de Viridian da etapa 78 continuou em modo Normal com encontros e treinadores ativos. Após perder para Sammy, capturamos Weedle e Caterpie e voltamos à luta. A segunda derrota devolveu a equipe ao Centro de Viridian. O atalho R do editor de EVs abriu a Ajuda. A correção 0b808cd6 reserva os botões de ombro enquanto o editor está aberto. Reiniciamos com o mesmo save do Centro e treinamos Ataque e Velocidade pela interface. R marcou 252 e voltou a abrir a Ajuda fora do editor.
+
+A terceira tentativa venceu Sammy e passou pelo portão norte e pela Rota 2 até o Centro de Pewter. Cinco integrantes, posição (7,4), grupo 6, mapa 5. Nenhum teleporte ou edição do save. Uma repetição de 46.304 quadros a partir do checkpoint privado após a segunda derrota gerou o mesmo arquivo nativo de Pewter byte a byte. O Continue após reiniciar voltou ao Centro.
+
+Em games/super-fire-red/scripts com a build 0b808cd6, o ELF correspondente e o checkpoint local específico, execute:
+
+```sh
+python3 -B test_pewter_continue.py /tmp/all65 /host/output/center79.sav
+```
+
+O replay cobre a terceira tentativa a partir do Centro de Viridian. As duas primeiras foram conduzidas separadamente na mesma partida. O save local para continuar é output/pewter79.sav. Brock, o restante de Kanto e as duas expansões permanecem pendentes nesta partida.

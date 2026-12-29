@@ -390,3 +390,7 @@ Clefairy, Jigglypuff e Wigglytuff flutuam ao virar a dez pixels do destino. Mach
 ## Etapa 78 — Insetos
 
 Caterpie, Metapod, Butterfree, Weedle, Kakuna, Beedrill, Wurmple, Silcoon, Beautifly, Cascoon e Dustox elevam a cobertura a 110/386 (28,5%). Restam 276. Laterais espelhadas, sem passadas independentes. O banco bugs passou no mGBA antes e depois. scripts/gallery_campaign78.py incorpora as 176 capturas de comparação e seis da campanha a partir dos arquivos locais.
+
+## Etapa 79 — Ledyba e Ledian
+
+112/386 espécies (29,0%) com poses direcionais. Restam 274. Banco ladybugs no mGBA com poses laterais espelhadas. Os 16 pares de capturas diferem. O script scripts/gallery_campaign79.py usa arquivos locais e inclui também a comparação do editor de EVs, a campanha e o boletim em cenários separados.

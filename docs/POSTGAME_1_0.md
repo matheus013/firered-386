@@ -1,8 +1,14 @@
 # Pokémon G World — O último boletim
 
-Proposta de dez agentes de design para a 1.0. Os eventos abaixo ainda não estão implementados. O objetivo é dar ao jogador motivos para viajar, resolver problemas e usar a equipe que criou, mesmo com a Pokédex completa. A campanha das três regiões permanece prioritária.
+Proposta de dez agentes de design para a 1.0. A primeira investigação de Slateport já está na branch. Os demais eventos continuam em planejamento. O objetivo é dar ao jogador motivos para viajar, resolver problemas e usar a equipe que criou, mesmo com a Pokédex completa. A campanha das três regiões permanece prioritária.
 
-## A primeira sessão
+## Disponível na etapa 79
+
+Converse com o marinheiro à esquerda no segundo andar do estaleiro de Slateport. A missão usa os marcos disponíveis na expansão, com Kanto concluída, VAR_HOENN_STORY a partir de 19, VAR_0x40FD a partir de 3 e o administrador Rocket de Johto derrotado. Ainda falta validar esses marcos no percurso contínuo.
+
+Leia as placas do mercado e do museu em qualquer ordem. Volte ao marinheiro e use as pistas para selecionar a frequência. Uma escolha incorreta permite repetir. A recompensa única de dois Max Repels fica pendente se faltar espaço. O teste test_last_bulletin.py passou em 13 cenários por idioma no mGBA, com saves preparados. A alternativa de raid, os outros portos e o histórico continuam pendentes.
+
+## A primeira sessão planejada
 
 Ao sair do porto, um marinheiro entrega um recado de Goldenrod. “A boia de Slateport voltou a transmitir. Mas a boia está aqui, desligada.” O jogador abre o último boletim com o atendente de qualquer porto participante. O texto informa a cidade, uma pista e a opção de pedir uma dica direta.
 

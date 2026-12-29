@@ -2978,3 +2978,7 @@ A branch chegou a 504 mapas de expansão com o [boletim e a Safari Zone](map-aud
 ## Etapa 78 — Floresta, acompanhantes e pós-jogo
 
 Build de produção com 249.660 bytes de EWRAM, 29.824 de IWRAM e 16.805.072 de ROM. Boot de 900 quadros aprovado. [Campanha](CAMPAIGN_TEST_RESULTS.md) até a floresta com Continue real e [110 acompanhantes direcionais](FOLLOWER_CORNER.md). O [plano de pós-jogo](POSTGAME_1_0.md) reúne dez análises de design. Nenhum evento novo desse plano entrou na ROM.
+
+## Etapa 79 — Pewter e boletim de Slateport
+
+A [campanha](CAMPAIGN_TEST_RESULTS.md) avançou até o Centro de Pewter. A build com Ledyba, Ledian, editor de EVs corrigido e [investigação de Slateport](POSTGAME_1_0.md) ocupou 16.807.704 bytes de ROM, 249.660 de EWRAM e 29.824 de IWRAM. Boot aprovado por 900 quadros. Os 26 testes do boletim usaram cenários preparados. A missão ainda precisa ser alcançada na partida de Pallet.
