@@ -3107,3 +3107,15 @@ O guia no segundo andar do farol de Olivine indica como chegar à casa do herbor
 Passaram 40 testes unitários e 38 casos no mGBA com estados preparados, incluindo as oito decisões novas. A resposta azul em PT-BR ocupa uma linha adicional e foi capturada até a última palavra. GBA iniciou por 900 quadros. Windows e Linux passaram nos seis casos por sistema, com SHA-256 do GBA `71a30e3aa80e89a5d57900c9de283d142ae4fdcdf4e9bbc9db20db2f68b94404`. O percurso completo e a persistência dos eventos após reiniciar permanecem pendentes.
 
 O gerador scripts/gallery_campaign95.py usa before95, after95 e mem95 em output. A galeria abriu no Chrome com 17 espécies e 17 capturas de diálogo. Mudaram 66 de 136 pares de quadros nas curvas, sem alteração no primeiro quadro de cada espécie.
+
+## Etapa 96 · O primeiro barco e as marés de Lilycove
+
+Depois da cura de Ampharos, o guia de Olivine 1F oferece um bilhete da primeira tripulação que retornou ou uma descrição dos sinais luminosos. A missão do boletim mantém prioridade. Em Lilycove o pescador orienta a investigação no 1F do esconderijo Aqua ou no 4F do esconderijo Magma, de acordo com o progresso. Referências de cenário [Olivine](https://github.com/pret/pokecrystal/blob/master/maps/OlivineLighthouse6F.asm) e [Lilycove](https://github.com/pret/pokeemerald/blob/master/data/maps/LilycoveCity/scripts.inc).
+
+Passaram 46 testes unitários, 44 cenários preparados no mGBA, 900 quadros de inicialização e seis testes nativos por sistema. A ROM local corresponde ao SHA-256 `5f129f7fe1231de19a5891d1556452f39cf5849859fb036c3a8748ed99630d01` dos manifestos Windows e Linux. A persistência em save de campanha e a travessia completa não foram testadas.
+
+A galeria scripts/gallery_campaign96.py usa as capturas locais before96, after96 e mem96. Foram comparados 144 pares em 18 espécies com cinco variações de movimento. Houve diferença em 97 pares, mantendo as poses iniciais.
+
+### Revisão das etapas 91 a 96
+
+Execute `python -B scripts/gallery_night96.py` com as pastas de capturas das seis etapas em output. O Chrome abriu output/galeria91-96.html com 91 espécies distintas, 728 pares de quadros e 61 imagens de diálogos em seis capítulos. Cada espécie é comparada na etapa em que mudou. Os números não medem a conclusão de todas as animações nem o progresso geral da campanha.

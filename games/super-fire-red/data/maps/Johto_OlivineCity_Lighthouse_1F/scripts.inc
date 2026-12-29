@@ -26,8 +26,30 @@ LightEcho_End::
 	end
 
 LightEcho_Default:
+	goto_if_eq VAR_0x40F8, 3, FirstBoat_Offer
 	msgbox Johto_OlivineCity_Lighthouse_1F_Text_Hint, MSGBOX_NPC
 	end
+
+FirstBoat_Offer:
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	msgbox FirstBoat_Text_Offer, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, FirstBoat_Pier
+	msgbox FirstBoat_Text_Note, MSGBOX_DEFAULT
+	goto LightEcho_End
+FirstBoat_Pier:
+	msgbox FirstBoat_Text_Pier, MSGBOX_DEFAULT
+	goto LightEcho_End
+
+FirstBoat_Text_Offer::
+	.string "The first boat is back!\nThe crew left a note.\pRead it? Say NO to watch\nthe lights on the pier.$"
+
+FirstBoat_Text_Note::
+	.string "We saw that tail light\njust in time to turn.\pTell AMPHAROS we all made\nit home for supper!$"
+
+FirstBoat_Text_Pier::
+	.string "One by one, the boats flash\ntheir lamps at the tower.\pHigh above, AMPHAROS\nflashes back!$"
 
 Johto_OlivineCity_Lighthouse_1F_Text_Hint::
 	.string "OLIVINE LIGHTHOUSE is open.\nMeet the keeper on the top floor.$"

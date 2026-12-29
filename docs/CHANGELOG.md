@@ -206,3 +206,7 @@ A rádio de Goldenrod volta ao ar com notícias do Lago da Fúria. Em Slateport,
 ## Etapa 95 · O farol e a fornalha
 
 A guia do farol orienta a busca e a entrega do remédio de Ampharos. No Monte Chimney é possível testar a válvula na maquete e seguir pistas da equipe Magma após o resgate. Novas passadas nas curvas de quatro grupos de acompanhantes.
+
+## Etapa 96 · O primeiro barco
+
+Após a cura de Ampharos, confira o bilhete da tripulação ou os sinais vindos do cais. Em Lilycove, o pescador orienta a investigação nos esconderijos Aqua e Magma. Cinco grupos de acompanhantes receberam ritmos próprios nas curvas.

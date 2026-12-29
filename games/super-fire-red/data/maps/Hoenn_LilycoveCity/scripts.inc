@@ -20,8 +20,40 @@ Hoenn_LilycoveCity_EventScript_Object4::
 	end
 
 Hoenn_LilycoveCity_EventScript_Object6::
+	goto_if_eq VAR_HOENN_STORY, 12, LilyTide_Offer
+	goto_if_eq VAR_HOENN_STORY, 13, LilyTide_Offer
 	msgbox Hoenn_LilycoveCity_Text_SeaRemainsForeverYoung, MSGBOX_NPC
 	end
+
+LilyTide_Offer:
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	msgbox LilyTide_Text_Offer, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, LilyTide_Memory
+	goto_if_eq VAR_HOENN_STORY, 13, LilyTide_Vent
+	msgbox LilyTide_Text_Crate, MSGBOX_DEFAULT
+	goto LilyTide_End
+LilyTide_Vent:
+	msgbox LilyTide_Text_Vent, MSGBOX_DEFAULT
+	goto LilyTide_End
+LilyTide_Memory:
+	msgbox LilyTide_Text_Memory, MSGBOX_DEFAULT
+LilyTide_End:
+	release
+	end
+
+LilyTide_Text_Offer::
+	.string "I used to chart these tides.\pWant my advice? Say NO for\na tale from my fishing days.$"
+
+LilyTide_Text_Crate::
+	.string "The AQUA HIDEOUT lies off\nthis coast.\pShow the log to the scientist\non 1F. Check the crate!$"
+
+LilyTide_Text_Vent::
+	.string "Those charts show a fault\nunder JAGGED PASS!\pFind the scientist on 4F of\nthe MAGMA HIDEOUT.$"
+
+LilyTide_Text_Memory::
+	.string "I lost my charts in a storm.\nMy wife took the helm.\pShe knew every reef by heart.\nWe made it home by dawn.$"
 
 Hoenn_LilycoveCity_EventScript_Object7::
 	msgbox Hoenn_LilycoveCity_Text_SixtyYearsAgoHusbandProposed, MSGBOX_NPC

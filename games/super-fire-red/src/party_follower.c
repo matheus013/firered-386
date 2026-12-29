@@ -1392,6 +1392,33 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
                 else
                     stride = remaining >= 5 && remaining <= 13;
             }
+            else if (gait == MOTION_HEAVE || gait == MOTION_SHUFFLE)
+            {
+                // Heavy partners take a long planted step before changing
+                // direction. Shufflers keep their feet close to the ground.
+                customLift = TRUE;
+                turnAt = gait == MOTION_HEAVE ? 5 : 8;
+                stride = (remaining >= 9 && remaining <= 14) || (remaining >= 2 && remaining <= 4);
+                if (gait == MOTION_HEAVE)
+                    sprite->y -= remaining >= 10 && remaining <= 12;
+            }
+            else if (gait == MOTION_SCAN || gait == MOTION_FEINT)
+            {
+                // Look into the next leg early. A feint adds a short push-off.
+                customLift = TRUE;
+                turnAt = 11;
+                stride = remaining >= 6 && remaining <= 13;
+                if (gait == MOTION_FEINT)
+                    sprite->y -= stride + (remaining >= 9 && remaining <= 11);
+            }
+            else if (gait == MOTION_PERCH)
+            {
+                // Fold the wings on landing and let the feet settle.
+                customLift = TRUE;
+                turnAt = 7;
+                stride = remaining >= 6 && remaining <= 11;
+                sprite->y -= stride + (remaining >= 8 && remaining <= 9);
+            }
             else if (gait == MOTION_PULSE)
             {
                 // Compress through the bend and stretch on exit, keeping

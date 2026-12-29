@@ -23,6 +23,9 @@ CHART = ('MAP_HOENN_SLATEPORT_CITY', 20, 38)
 LIGHTHOUSE = ('MAP_JOHTO_OLIVINE_CITY_LIGHTHOUSE_2F', 10, 7)
 CHIMNEY = ('MAP_HOENN_MT_CHIMNEY', 13, 7)
 
+FIRST_BOAT = ('MAP_JOHTO_OLIVINE_CITY_LIGHTHOUSE_1F', 3, 8)
+TIDES = ('MAP_HOENN_LILYCOVE_CITY', 35, 38)
+
 INPUT = """
     if (sCoastIndex == sStops[gPilotCase - 1] + 1 && sCoastFrames <= 1050)
     {
@@ -52,7 +55,14 @@ INPUT = """
             gPilotKeys = B_BUTTON;
         if (sCoastFrames == 1050)
         {
-            if (gPilotCase >= 31)
+            if (gPilotCase >= 39)
+            {
+                if (!field || VarGet(VAR_0x40F8) != 3
+                    || VarGet(VAR_SLATEPORT_BULLETIN) != 0
+                    || VarGet(VAR_HOENN_STORY) != (gPilotCase >= 43 ? 13 : 12))
+                    gPilotResult[7] = 13;
+            }
+            else if (gPilotCase >= 31)
             {
                 if (!field || VarGet(VAR_0x40F8) != (gPilotCase >= 33 ? 2 : 1)
                     || VarGet(VAR_OLIVINE_BULLETIN) != 0
@@ -106,7 +116,13 @@ CONFIG = """
     VarSet(VAR_0x402E, 1);
     FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
     VarSet(VAR_HOENN_STORY, gPilotCase >= 11 ? 16 : 17);
-    if (gPilotCase >= 31)
+    if (gPilotCase >= 39)
+    {
+        VarSet(VAR_SLATEPORT_BULLETIN, 0);
+        VarSet(VAR_0x40F8, 3);
+        VarSet(VAR_HOENN_STORY, gPilotCase >= 43 ? 13 : 12);
+    }
+    else if (gPilotCase >= 31)
     {
         VarSet(VAR_OLIVINE_BULLETIN, 0);
         VarSet(VAR_0x40F8, gPilotCase >= 33 ? 2 : 1);
@@ -142,7 +158,7 @@ def main():
     (build/'memories-pt').mkdir(exist_ok=True)
     starts = [VIOLET]*3 + [MUSEUM]*3 + [LAKE]*2 + [YARD]*2 + [TOWER]*2 + [SPACE]*2
     starts += [TOWER]*4 + [BEACH]*4 + [DESK]*4 + [CHART]*4
-    starts += [LIGHTHOUSE]*4 + [CHIMNEY]*4
+    starts += [LIGHTHOUSE]*4 + [CHIMNEY]*4 + [FIRST_BOAT]*2 + [TIDES]*4
     paths = [[start, ('RIGHT' if start == VIOLET else 'UP', *start)] for start in starts]
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook = '#include "battle_setup.h"\n#include "item.h"\n#include "event_data.h"\n#include "constants/items.h"\n' + driver.replace_once(driver.HOOK, anchor, INPUT + anchor)
@@ -152,7 +168,7 @@ def main():
         run_paths(build, build/'memories-pt', paths)
     pairs = [(7, 8, 22)] + [(i, i+1, 21) for i in range(9, len(starts), 2)]
     # Listening and identification must also change after the first battle.
-    for a, b, shot in pairs + [(16, 18, 21), (20, 22, 21), (24, 26, 21), (28, 30, 21), (32, 34, 21), (36, 38, 21)]:
+    for a, b, shot in pairs + [(16, 18, 21), (20, 22, 21), (24, 26, 21), (28, 30, 21), (32, 34, 21), (36, 38, 21), (42, 44, 21)]:
         frames = [(build/'memories-pt'/f'sea-case{i}-step{shot}.png').read_bytes() for i in (a, b)]
         if frames[0] == frames[1]:
             raise RuntimeError(f'No visible dialogue change between cases {a} and {b}')
