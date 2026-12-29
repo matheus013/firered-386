@@ -3042,3 +3042,11 @@ O boot de 900 quadros passou. A ROM GBA de desenvolvimento tem SHA-256 `35d4b3f5
 A distância ao norte considera a altura das duas poses. A correção de paletas remove o magenta visível de Togetic. Foram conferidas 413 folhas de seis quadros nas duas paletas, sem a cor 0x7C1F nos índices opacos usados. SHA-256 local de partners.4bpp `5d0313304f8622b224bd226e7b58f6d02b7e44cd0e9e8a4ec0ff655ef4758225`.
 
 O comando `python scripts/gallery_campaign88.py` usa capturas locais de checked87 e test88 em output. Compara os quadros 0 e 6 em Dewford para Steelix, Rayquaza, Togetic, Dratini, Azurill e Pikachu. Faltam os demais terrenos, direções e revisão visual de variantes shiny.
+
+## Etapa 89 · Pistas regionais e curvas
+
+As cinco pistas de Violet acompanham o rádio até o Lake of Rage. As seis de Slateport cobrem sete estados, do estaleiro até a viagem a Goldenrod. Nenhuma altera progresso. O gerador preserva os dois textos do Mapa Antigo.
+
+Execute `python -B scripts/gallery_campaign89.py` com as capturas locais de output/test88 e output/test89. São 16 pares de quadros de seis espécies no mGBA em Dewford. A galeria não valida todos os terrenos. [Referências e backlog](GITHUB_REFERENCES.md).
+
+Testes pontuais da etapa 89 passaram para a inicialização de 900 quadros no GBA e seis casos em cada port nativo (Windows e Linux). SHA-256 do GBA nos dois manifestos `6ec76e209129a2e89f420c10b2d3f7674103ed3c862ff3b25772fa64d071416a`. As verificações dos diálogos foram estáticas.

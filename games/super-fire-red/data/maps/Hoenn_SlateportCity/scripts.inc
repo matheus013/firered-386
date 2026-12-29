@@ -12,8 +12,47 @@ Hoenn_SlateportCity_EventScript_Object0::
 	end
 
 Hoenn_SlateportCity_EventScript_Object1::
+	goto_if_eq VAR_HOENN_STORY, 5, SternWatch_Engineer
+	goto_if_eq VAR_HOENN_STORY, 6, SternWatch_Radio
+	goto_if_eq VAR_HOENN_STORY, 7, SternWatch_Scouts
+	goto_if_eq VAR_HOENN_STORY, 8, SternWatch_Scouts
+	goto_if_eq VAR_HOENN_STORY, 16, SternWatch_Convoy
+	goto_if_eq VAR_HOENN_STORY, 17, SternWatch_League
+	goto_if_eq VAR_HOENN_STORY, 18, SternWatch_Tower
 	msgbox Hoenn_SlateportCity_Text_EveryoneCallsHimCaptStern, MSGBOX_NPC
 	end
+
+SternWatch_Engineer:
+	msgbox SternWatch_Text_Engineer, MSGBOX_NPC
+	end
+SternWatch_Radio:
+	msgbox SternWatch_Text_Radio, MSGBOX_NPC
+	end
+SternWatch_Scouts:
+	msgbox SternWatch_Text_Scouts, MSGBOX_NPC
+	end
+SternWatch_Convoy:
+	msgbox SternWatch_Text_Convoy, MSGBOX_NPC
+	end
+SternWatch_League:
+	msgbox SternWatch_Text_League, MSGBOX_NPC
+	end
+SternWatch_Tower:
+	msgbox SternWatch_Text_Tower, MSGBOX_NPC
+	end
+
+SternWatch_Text_Engineer::
+	.string "Two lights on the same reef?\pTell the engineer on the right\nat STERN'S SHIPYARD, 1F.$"
+SternWatch_Text_Radio::
+	.string "The fog swallowed the pier!\pTell the navigator which light\nto trust at the SHIPYARD, 2F.$"
+SternWatch_Text_Scouts::
+	.string "Someone stole our charts!\pBring two fit POKéMON to the\nnavigator at the SHIPYARD, 2F.$"
+SternWatch_Text_Convoy::
+	.string "I can see the sails again!\pTake the SPACE CENTER report\nto the SHIPYARD navigator on 2F.$"
+SternWatch_Text_League::
+	.string "Every ship made it home!\pOnce you beat the LEAGUE, sign\nthe HOENN HALL OF FAME book.$"
+SternWatch_Text_Tower::
+	.string "We heard your name on the air!\pThe DJ wants you on 5F of\nGOLDENROD RADIO TOWER.$"
 
 Hoenn_SlateportCity_EventScript_Object2::
 	msgbox Hoenn_SlateportCity_Text_GoingToCompeteInBattleTent, MSGBOX_NPC

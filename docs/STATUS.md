@@ -1,6 +1,6 @@
 # 1. Progresso por área
 
-Etapa 88. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
+Etapa 89. Estimativas históricas do painel de referência, sem nova auditoria por módulo. As linhas de sprites e campanha usam as medidas descritas abaixo. Conserve esta ordem e estas três colunas nos relatórios de status geral.
 
 | Área | Progresso | Status |
 |---|---:|:---:|
@@ -29,12 +29,12 @@ Etapa 88. Estimativas históricas do painel de referência, sem nova auditoria p
 | Animações padrão HeartGold | 35% | 🔴 |
 | Balanceamento das três regiões | 15% | 🟣 |
 | Inteligência artificial e times | 45% | 🟣 |
-| Testes completos de campanha | 0% | 🔴 |
+| Testes completos de campanha | 0% | 🟣 |
 | Documentação | 90% | 🟢 |
 | Preparação da release 1.0 | 65% | 🟡 |
 
 🟢 90–100% · 🟡 60–89% · 🔴 abaixo de 60% · 🟣 adiado por decisão de projeto.
 
 - Sprites direcionais mede cobertura com o pacote local Merrp, 386/386 espécies. A revisão visual continua.
-- Testes completos mede regiões concluídas desde Pallet no mesmo save sem teleportes, 0/3. O painel anterior estimava 40% para testes em andamento. O percurso documentado chegou a Cerulean com uma insígnia.
+- Testes completos mede regiões concluídas desde Pallet no mesmo save sem teleportes, 0/3. O painel anterior estimava 40% para testes em andamento. As campanhas completas ficam para a fase de balanceamento. Por enquanto, executar apenas testes pontuais. O percurso documentado chegou a Cerulean com uma insígnia.
 - Preparação da release acompanha o trabalho de publicação. Os módulos têm pesos diferentes e não há média geral validada.

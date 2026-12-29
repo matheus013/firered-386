@@ -12,8 +12,55 @@ Johto_VioletCity_EventScript_Object0::
 	end
 
 Johto_VioletCity_EventScript_Object1::
+	goto_if_lt VAR_JOHTO_STORY, 3, VioletRadio_Academy
+	goto_if_eq VAR_0x402D, 0, VioletRadio_Static
+	goto_if_eq VAR_0x402D, 1, VioletRadio_Frequency
+	goto_if_eq VAR_0x402D, 2, VioletRadio_Studio
+	goto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, VioletRadio_Distress
+	goto_if_eq VAR_0x402E, 0, VioletRadio_Lake
+VioletRadio_Academy:
 	msgbox Johto_VioletCity_Text_Boy, MSGBOX_NPC
 	end
+
+VioletRadio_Static:
+	msgbox VioletRadio_Text_Static, MSGBOX_NPC
+	end
+
+VioletRadio_Frequency:
+	msgbox VioletRadio_Text_Frequency, MSGBOX_NPC
+	end
+
+VioletRadio_Studio:
+	msgbox VioletRadio_Text_Studio, MSGBOX_NPC
+	end
+
+VioletRadio_Distress:
+	msgbox VioletRadio_Text_Distress, MSGBOX_NPC
+	end
+
+VioletRadio_Lake:
+	msgbox VioletRadio_Text_Lake, MSGBOX_NPC
+	end
+
+VioletRadio_Text_Static::
+	.string "We traced the static in class!\nIt comes from MAHOGANY.\p"
+	.string "Check the panel on B1F\nunder the MART.$"
+
+VioletRadio_Text_Frequency::
+	.string "91.3 MHz! We got that too!\p"
+	.string "Tell the technician on B3F\nunder the MAHOGANY MART!$"
+
+VioletRadio_Text_Studio::
+	.string "Our radio works again!\nThe DJ wants to thank you.\p"
+	.string "Try the fifth floor of the\nRADIO TOWER in GOLDENROD.$"
+
+VioletRadio_Text_Distress::
+	.string "Shh! Our DJ is calling for\nhelp from GOLDENROD!\p"
+	.string "TEAM ROCKET is in the east\nstudio! RADIO TOWER, 5F!$"
+
+VioletRadio_Text_Lake::
+	.string "The DJ just read a letter\nfrom the LAKE OF RAGE!\p"
+	.string "An old man on the south shore\nsaw something in the water.$"
 
 Johto_VioletCity_EventScript_Object2::
 	msgbox Johto_VioletCity_Text_Gramps, MSGBOX_NPC

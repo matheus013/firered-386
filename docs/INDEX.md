@@ -86,3 +86,5 @@ A versão em `main` inclui a expansão de Johto e Hoenn em desenvolvimento. Para
 - [Setting up WSL1 (Legacy Portion)](../games/super-fire-red/docs/legacy_WSL1_INSTALL.md)
 
 [Progresso por área](STATUS.md)
+
+[Pendências e referências no GitHub](GITHUB_REFERENCES.md)

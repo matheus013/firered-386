@@ -1246,6 +1246,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     // Only lift on a right-angle turn. Keep straight steps and reversals level.
     s16 dot = sprite->sFromX * dx + sprite->sFromY * dy;
     u8 turnAt = 4;
+    bool8 stride = remaining >= 5 && remaining <= 12;
     bool8 gliding = FALSE;
     bool8 waddling = FALSE;
     bool8 planting = FALSE;
@@ -1279,12 +1280,14 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
             // Ease into the new heading at mid-stride with a low, level glide.
             gliding = TRUE;
             turnAt = 8;
+            stride = remaining >= 3 && remaining <= 13;
         }
         else if (IsFieldWaddler(sprite->sIcon))
         {
             // Two short steps with a grounded pivot between them.
             waddling = TRUE;
             turnAt = 8;
+            stride = (remaining >= 2 && remaining <= 6) || (remaining >= 10 && remaining <= 14);
         }
         else if (IsFieldTwirl(sprite->sIcon))
         {
@@ -1297,6 +1300,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
             // Plant one foot to pivot, then push off into the new heading.
             planting = TRUE;
             turnAt = 8;
+            stride = (remaining >= 10 && remaining <= 13) || (remaining >= 2 && remaining <= 6);
         }
         else if (IsFieldPouncer(sprite->sIcon))
         {
@@ -1308,7 +1312,15 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         {
             // A short spring into the new heading, landing before the tile edge.
             turnAt = 6;
+            stride = remaining >= 3 && remaining <= 9;
             sprite->y -= (remaining >= 3 && remaining <= 9) + (remaining >= 5 && remaining <= 7);
+        }
+        else if (HasPartnerFrames(sprite->sIcon))
+        {
+            // Plant through the pivot, then push off along the second leg.
+            // Distance keeps both beats visible at walking and running speeds.
+            turnAt = 8;
+            stride = (remaining >= 10 && remaining <= 14) || (remaining >= 2 && remaining <= 6);
         }
     }
 
@@ -1367,7 +1379,6 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
 #ifdef GWORLD_PARTNERS
         if (HasPartnerFrames(sprite->sIcon))
         {
-            u8 stride = remaining >= 5 && remaining <= 12;
             tiles = gPartnerFrames[sprite->sIcon].frames[frame * 2 + stride];
             size = ICON_BYTES;
         }
@@ -1432,7 +1443,7 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     // The sprite uses manual tile copies with its animation paused.
     animationFrame = frame;
     if (HasPartnerFrames(sprite->sIcon))
-        animationFrame = frame * 2 + (remaining >= 5 && remaining <= 12);
+        animationFrame = frame * 2 + stride;
     if (sprite->invisible || sprite->animCmdIndex != animationFrame)
         RequestSpriteCopy(tiles, (u8 *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), size);
     sprite->animCmdIndex = animationFrame;

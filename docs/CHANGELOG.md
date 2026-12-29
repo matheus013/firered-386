@@ -178,3 +178,7 @@ O histórico resume as etapas. O [README](../README.md) descreve o estado atual 
 ## Etapa 88 · Acompanhantes
 
 Ajuste de distância e paletas normal e shiny do pacote local. GBA inicializado por 900 quadros. Seis testes nativos passaram em cada plataforma, Windows e Linux. [Detalhes](MULTIREGION_WORKLOG.md) · [Progresso](STATUS.md)
+
+## Etapa 89 · Pistas regionais e curvas
+
+Violet e Slateport receberam 11 pistas bilíngues. Acompanhantes de 32×32 sincronizam a passada com a curva.
