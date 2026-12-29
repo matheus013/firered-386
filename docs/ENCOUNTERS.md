@@ -7205,6 +7205,7 @@ A espécie é fixa (100% ao acionar o evento disponível); isso não garante cap
 | Hoenn — Route 101 | Zigzagoon | 84 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
 | Hoenn — Seafloor Cavern — Room 9 | Kyogre | 70 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
 | Hoenn — Sky Pillar — Top | Rayquaza | 70 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
+| Hoenn — Slateport City | Sharpedo | 80 | Combate opcional do boletim de Slateport. Vencer ou capturar conclui o objetivo. |
 | Johto — Burned Tower — B1 F | Raikou | 65 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
 | Johto — Burned Tower — B1 F | Entei | 65 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
 | Johto — Burned Tower — B1 F | Suicune | 65 | Consulte o [roteiro dos lendários](map-audits/legendary-access.md). |
@@ -7344,6 +7345,6 @@ Fonte: tabela `sSixIslandAlteringCave_9_FireRed` de `games/super-fire-red/src/da
 
 ## Cobertura e atualização
 
-200 mapas com tabelas comuns de FireRed, 26 entradas de rotas (Route 21 separada em Norte/Sul), 8 tabelas alternativas de Altering Cave e 30 ocorrências fixas/eventos catalogadas. As tabelas de LeafGreen não entram neste guia. Áreas sem tabela aleatória não recebem encontros inventados.
+200 mapas com tabelas comuns de FireRed, 26 entradas de rotas (Route 21 separada em Norte/Sul), 8 tabelas alternativas de Altering Cave e 31 ocorrências fixas/eventos catalogadas. As tabelas de LeafGreen não entram neste guia. Áreas sem tabela aleatória não recebem encontros inventados.
 
 Distribuição reproduzível: `python3 games/super-fire-red/scripts/balance_encounters.py --check`, com cobertura por espécie em `games/super-fire-red/hack-data/encounter_distribution.json`. Gerar novamente os guias: `python3 games/super-fire-red/scripts/generate_guides.py`. Conferir sem escrever: `python3 games/super-fire-red/scripts/generate_guides.py --check`. O gerador valida soma de 100% por método, número de slots, separação das varas, formas de Unown e duplicação somente em Altering Cave. Não altera a ROM.

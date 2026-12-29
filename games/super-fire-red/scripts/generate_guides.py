@@ -80,7 +80,7 @@ def challenge_guide():
         body = re.search(r'sParty_RivalOaksLab' + suffix + r'\[\] = \{(.*?)\n\};', parties, re.S)[1]
         lab[suffix] = [{'species': re.search(r'\.species = SPECIES_(\w+)', body)[1], 'level': int(re.search(r'\.lvl = (\d+)', body)[1])}]
     out = [START, '## Times dos desafios em sequência', '',
-           'Roteiro sugerido dos desafios principais e opcionais de destaque da versão atual. A exploração permite mudar algumas ordens; os tetos continuam seguindo a sequência de insígnias. Os demais treinadores e a Torre estão em [TRAINER_REVIEW.md](docs/TRAINER_REVIEW.md).', '',
+           'Roteiro sugerido dos desafios principais e opcionais de destaque da versão atual. A exploração permite mudar algumas ordens; os tetos continuam seguindo a sequência de insígnias. Os demais treinadores e a Torre estão em [TRAINER_REVIEW.md](TRAINER_REVIEW.md).', '',
            'Cada equipe aparece na ordem do elenco: nas duplas, os dois primeiros abrem a luta. No rival e no Campeão, **a variante indica o inicial do rival**, não o seu: você escolhe Bulbasaur → rival Charmander; Charmander → rival Squirtle; Squirtle → rival Bulbasaur. Não existe equipe única comum às três variantes.', '',
            'Os detalhes de golpes, itens e treinamento de cada adversário estão no catálogo completo; abaixo, espécies e níveis extraídos dos mesmos dados usados na ROM.', '']
     for n, (title, key, note) in enumerate(sequence, 1):
@@ -100,7 +100,7 @@ def challenge_guide():
             assert team and all(1 <= mon['level'] <= 100 for mon in team)
             out.append('| ' + (pretty(variant) if variant != 'Equipe' else variant) + ' | ' + ' → '.join(f"{pretty(m['species'])} **{m['level']}**" for m in team) + ' |')
         out.append('')
-    out += ['As novas revanches de líderes ainda não foram implementadas; por isso, não há times de revanche de ginásio inventados neste roteiro. Para planejar capturas, consulte [ENCOUNTERS.md](docs/ENCOUNTERS.md).', '', END]
+    out += ['As novas revanches de líderes ainda não foram implementadas; por isso, não há times de revanche de ginásio inventados neste roteiro. Para planejar capturas, consulte [ENCOUNTERS.md](ENCOUNTERS.md).', '', END]
     return '\n'.join(out), len(sequence)
 
 
@@ -229,6 +229,8 @@ def encounters_guide():
             if species == 'MEWTWO': note = 'Pós-jogo; concluir a rede de Celio libera Cerulean Cave.'
             if path.parent.name.startswith(('Johto_', 'Hoenn_')):
                 note = 'Consulte o [roteiro dos lendários](map-audits/legendary-access.md).'
+            if path.parent.name == 'Hoenn_SlateportCity' and species == 'SHARPEDO':
+                note = 'Combate opcional do boletim de Slateport. Vencer ou capturar conclui o objetivo.'
             if path.parent.name.startswith('NavelRock_'):
                 note = 'Exige evento de acesso. Também pode ser encontrado em Johto.'
             if species == 'DEOXYS':
@@ -271,7 +273,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    readme = read(ROOT/'README.md')
+    readme = read(ROOT/'docs/CHALLENGE_TEAMS.md')
     section, challenges = challenge_guide()
     if START in readme:
         a, tail = readme.split(START, 1)
@@ -282,7 +284,7 @@ def main():
     encounters, count, methods = encounters_guide()
     distribution = json.loads(read(ROOT/'games/super-fire-red/hack-data/encounter_distribution.json'))
     maps={json.loads(read(p))['id']:p.parent.name for p in (GAME/'data/maps').glob('*/map.json')}
-    index=['# Onde capturar as 386 espécies — v0.4.0-dev','','Distribuição introduzida na v0.3.0-dev e mantida na v0.4.0-dev com randomizer desligado. Uma opção de captura direta por espécie, escolhida entre as áreas de menor etapa de acesso da distribuição. Todas as opções são independentes de inicial, troca, reprodução ou ticket. Mais locais e faixas de níveis estão no [guia de encontros](ENCOUNTERS.md).','',
+    index=['# Onde capturar as 386 espécies — Pokémon G World','','Referência para partidas com o randomizer desligado. Uma opção de captura direta por espécie, escolhida entre as áreas de menor etapa de acesso da distribuição. Todas as opções são independentes de inicial, troca, reprodução ou ticket. Mais locais e faixas de níveis estão no [guia de encontros](ENCOUNTERS.md).','',
            'A coluna de chance soma os slots da espécie no mesmo método, antes dos modificadores de encontro. No Hardcore, a regra de captura por seção pode impedir a coleção completa. Lendários/míticos aleatórios exigem a primeira vitória na Liga; eventos fixos originais conservam seus requisitos.','',
            '| Nº Nacional | Pokémon | Um local de captura | Método | Níveis | Chance |','|---:|---|---|---|---:|---:|']
     for row in distribution['species']:
@@ -297,7 +299,7 @@ def main():
         folder=maps[map_id]
         index.append(f"| {row['national_dex']:03d} | {pretty(row['species'])} | [{area_name(folder)}](ENCOUNTERS.md#{slug(folder)}) | {method} | {range_text(e['levels'])} | {e['weight']}% |")
     species_index='\n'.join(index)+'\n'
-    for path, content in ((ROOT/'README.md', readme), (ROOT/'docs/ENCOUNTERS.md', encounters), (ROOT/'docs/SPECIES_LOCATIONS.md',species_index)):
+    for path, content in ((ROOT/'docs/CHALLENGE_TEAMS.md', readme), (ROOT/'docs/ENCOUNTERS.md', encounters), (ROOT/'docs/SPECIES_LOCATIONS.md',species_index)):
         if args.check:
             assert read(path) == content, f'Out of date: {path.name}'
         else:

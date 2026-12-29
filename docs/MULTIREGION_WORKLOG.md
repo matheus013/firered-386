@@ -3006,3 +3006,11 @@ O [epílogo conjunto](POSTGAME_1_0.md#etapa-83) liga New Bark, Littleroot, Golde
 As 72 verificações de eventos usaram cenários isolados no mGBA. Ainda falta chegar ao epílogo na campanha contínua. A galeria da etapa inclui 57 capturas, das quais 32 comparam Surskit e Masquerain. A tabela de PT-BR passou na conferência de 10.153 entradas. Boot GBA de 900 quadros aprovado. ROM antes do preenchimento com 16.820.848 bytes, EWRAM 95,24% e IWRAM 91,02%.
 
 Windows e Linux nativos da etapa 83 passaram em 6/6 testes cada (abertura, Normal, Hardcore, Randomizer, importação e ciclo de gravação e leitura). Ambos os builds registram o SHA-256 da ROM GBA `40bcea2a4c08b7d45359fc8e8a9ed9c33fa9a2d11ec728f12a0cb82dad4b20f9`. Os testes de PC ainda não cobrem o epílogo nem os sensores da Devon.
+
+## Etapa 84 — Pistas da torre e curvas em voo
+
+A recepção indica o 5F no estágio 18. No estágio 19, o DJ direciona o jogador conforme os relatórios já entregues. O teste estático cobre os destinos do 5F. O mGBA validou oito cenários isolados da recepção em PT-BR. O percurso completo até o DJ ainda precisa de validação.
+
+Spearow vira a seis pixels do destino e Fearow a dez. A comparação com a v0.6.0 usa as poses existentes. O teste de curva com `--bank sparrows` registra as duas espécies, e `scripts/gallery_campaign84.py` compara capturas locais, omitindo quadros idênticos. A cobertura segue em 120 de 386 espécies.
+
+O GBA passou em 900 quadros. Windows e Linux registraram o mesmo SHA-256 do GBA, `6591436d0bb6ea8236764374661a81452084911112b2b5a857d5e76bf1d668ef`. Ambos passaram nos seis testes de abertura, Normal, Hardcore, Randomizer, importação e gravação com releitura. Esses testes não cobrem a campanha completa.

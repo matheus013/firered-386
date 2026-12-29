@@ -1,6 +1,12 @@
 # Histórico de versões
 
-## Pokémon G World · próximo ciclo
+## Pokémon G World · etapa 84 em desenvolvimento
+
+- A recepção da Radio Tower indica o DJ no quinto andar. Após a transmissão, o DJ orienta a entrega dos relatórios de Johto e Hoenn.
+- Spearow e Fearow passam a virar em momentos diferentes e seguem arcos de voo próprios.
+- Os [times dos desafios](CHALLENGE_TEAMS.md) e os [guias detalhados](INDEX.md) ficam em docs. O emulador passou para um repositório independente.
+
+### Política de versões
 
 A partir da próxima publicação, as tags seguem o formato `gworld-vX.Y.Z`. O GitHub mantém as cinco releases publicadas mais recentes dessa linha, incluindo prévias. Rascunhos, tags Git e versões históricas ficam fora da limpeza. A [v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) permanece disponível em caráter permanente.
 

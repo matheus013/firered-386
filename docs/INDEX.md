@@ -10,6 +10,11 @@ A versão em `main` inclui a expansão de Johto e Hoenn em desenvolvimento. Para
 
 ## Guias e planejamento
 
+- [Recursos e configuração do jogo](GAME_GUIDE.md)
+- [Times dos desafios em sequência](CHALLENGE_TEAMS.md)
+- [Histórico da expansão e validações anteriores](REGIONAL_HISTORY.md)
+- [Compilação, estrutura e testes históricos](BUILD_REFERENCE.md)
+
 - [Pokémon G World](../README.md)
 - [Histórico de versões](CHANGELOG.md)
 - [Créditos de mapas e gráficos regionais](CREDITS.md)
@@ -27,7 +32,6 @@ A versão em `main` inclui a expansão de Johto e Hoenn em desenvolvimento. Para
 - [Plano de remaster para desktop em Godot — Pokémon G World](REMASTER_PLAN.md)
 - [Idioma, randomizer e interface — v0.4.0-dev](SETTINGS.md)
 - [Onde capturar as 386 espécies — v0.4.0-dev](SPECIES_LOCATIONS.md)
-- [Saída ampliada no VBA Link para Windows](VBA_GPU.md)
 
 ## Revisões e evidências por versão
 
@@ -46,7 +50,6 @@ A versão em `main` inclui a expansão de Johto e Hoenn em desenvolvimento. Para
 - [Checklist de testes — Pokémon G World](TEST_CHECKLIST.md)
 - [Revisão dos treinadores para duplas](TRAINER_REVIEW.md)
 - [Revisão da interface — 23/10/2026](UI_REVIEW.md)
-- [Avaliação do VBA Link](VBA_LINK_AUDIT.md)
 - [Coleção, randomizer, economia e pós-jogo](review-collection.md)
 - [Revisão de combate e dificuldade](review-combat.md)
 - [Revisão de design do Hardcore e dos recursos](review-hardcore.md)
@@ -73,11 +76,8 @@ A versão em `main` inclui a expansão de Johto e Hoenn em desenvolvimento. Para
 - [Capturas e acesso aos lendários](map-audits/legendary-access.md)
 - [Interiores de Johto e Hoenn](map-audits/region-interiors.md)
 
-## Compilação e emulador
+## Referências técnicas da base
 
-- [VBA Link 1.8](../emulator/README.md)
-- [VBA Link 1.8 com SDL2](../emulator/modern/BUILD.md)
-- [Mods no VBA Link Modern](../emulator/modern/MODS.md)
 - [Instructions](../games/super-fire-red/INSTALL.md)
 - [Pokémon FireRed and LeafGreen](../games/super-fire-red/README.md)
 - [Bugs and Glitches](../games/super-fire-red/docs/bugs_and_glitches.md)
