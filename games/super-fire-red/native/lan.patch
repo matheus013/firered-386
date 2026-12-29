@@ -1,0 +1,277 @@
+--- a/src/link.c
++++ b/src/link.c
+@@ -1,4 +1,5 @@
+ #include "global.h"
++#include "lan.h"
+ #include "gflib.h"
+ #include "m4a.h"
+ #include "scanline_effect.h"
+@@ -758,6 +759,7 @@
+ 
+ u8 GetLinkPlayerCount(void)
+ {
++    if (LanActive()) return 2;
+     if (gWirelessCommType)
+         return Rfu_GetLinkPlayerCount();
+ 
+@@ -964,6 +966,7 @@
+ 
+ u8 GetMultiplayerId(void)
+ {
++    if (LanActive()) return LanId();
+     if (gWirelessCommType == 1)
+         return Rfu_GetMultiplayerId();
+ 
+@@ -980,6 +983,7 @@
+ 
+ bool8 SendBlock(u8 unused, const void *src, u16 size)
+ {
++    if (LanActive()) return LanBlock(src, size);
+     if (gWirelessCommType == 1)
+         return Rfu_InitBlockSend(src, size);
+ 
+@@ -1002,6 +1006,7 @@
+ 
+ bool8 IsLinkTaskFinished(void)
+ {
++    if (LanActive()) return LanReady();
+     if (gWirelessCommType == 1)
+         return IsLinkRfuTaskFinished();
+ 
+@@ -1010,6 +1015,7 @@
+ 
+ u8 GetBlockReceivedStatus(void)
+ {
++    if (LanActive()) return LanBlocks();
+     if (gWirelessCommType == 1)
+         return Rfu_GetBlockReceivedStatus();
+ 
+@@ -1026,6 +1032,7 @@
+ 
+ void ResetBlockReceivedFlags(void)
+ {
++    if (LanActive()) { LanClear(3); return; }
+     int i;
+ 
+     if (gWirelessCommType == 1)
+@@ -1042,6 +1049,7 @@
+ 
+ void ResetBlockReceivedFlag(u8 who)
+ {
++    if (LanActive()) { LanClear(1 << who); return; }
+     if (gWirelessCommType == 1)
+         Rfu_ResetBlockReceivedFlag(who);
+     else if (gBlockReceivedStatus[who])
+@@ -1297,6 +1305,7 @@
+ 
+ void SetCloseLinkCallback(void)
+ {
++    if (LanActive()) { LanFinish(); return; }
+     if (gWirelessCommType == 1)
+     {
+         Rfu_SetCloseLinkCallback();
+@@ -1637,6 +1646,7 @@
+ // When this function returns TRUE the callbacks are skipped
+ bool8 HandleLinkConnection(void)
+ {
++    if (LanActive()) { LanTick(); return FALSE; }
+     bool32 main1Failed;
+     bool32 main2Failed;
+ 
+--- a/src/link_rfu_2.c
++++ b/src/link_rfu_2.c
+@@ -1,4 +1,5 @@
+ #include "global.h"
++#include "lan.h"
+ #include "gflib.h"
+ #include "librfu.h"
+ #include "battle.h"
+@@ -1323,6 +1324,7 @@
+ 
+ void Rfu_SendPacket(void *data)
+ {
++    if (LanActive()) { LanPacket(data); return; }
+     if (IsSendCmdComplete() && !RfuHasErrored())
+     {
+         memcpy(gRfu.packet, data, sizeof(gRfu.packet));
+@@ -1594,6 +1596,7 @@
+ 
+ void Rfu_SetLinkStandbyCallback(void)
+ {
++    if (LanActive()) { LanBarrier(); return; }
+     if (gRfu.callback == NULL)
+     {
+         gRfu.callback = Rfu_LinkStandby;
+@@ -2637,6 +2640,7 @@
+ 
+ void RfuVSync(void)
+ {
++    if (LanActive()) return;
+     rfu_LMAN_syncVBlank();
+ }
+ 
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -1,4 +1,5 @@
+ #include "global.h"
++#include "lan.h"
+ #include "party_follower.h"
+ #include "nuzlocke.h"
+ #include "gflib.h"
+@@ -1488,6 +1489,8 @@
+ 
+ void CB1_Overworld(void)
+ {
++    if (gMain.callback2 == CB2_Overworld && !ArePlayerFieldControlsLocked() && gQuestLogState != QL_STATE_PLAYBACK && QL_GetPlaybackState() != QL_PLAYBACK_STATE_RUNNING && LanStart())
++        return;
+     if (gMain.callback2 == CB2_Overworld)
+     {
+         if (QL_GetPlaybackState() == QL_PLAYBACK_STATE_RUNNING || gQuestLogState == QL_STATE_PLAYBACK)
+--- a/src/link_rfu_3.c
++++ b/src/link_rfu_3.c
+@@ -1,4 +1,5 @@
+ #include "global.h"
++#include "lan.h"
+ #include "gflib.h"
+ #include "decompress.h"
+ #include "event_data.h"
+@@ -948,6 +949,7 @@
+ 
+ void CreateWirelessStatusIndicatorSprite(u8 x, u8 y)
+ {
++    if (LanActive()) return;
+     u8 sprId;
+ 
+     if (x == 0 && y == 0)
+@@ -974,6 +976,7 @@
+ 
+ void DestroyWirelessStatusIndicatorSprite(void)
+ {
++    if (LanActive()) return;
+     if (gSprites[sWirelessStatusIndicatorSpriteId].sValidator == STATUS_INDICATOR_ACTIVE)
+     {
+         gSprites[sWirelessStatusIndicatorSpriteId].sValidator = 0;
+@@ -985,6 +988,7 @@
+ 
+ void LoadWirelessStatusIndicatorSpriteGfx(void)
+ {
++    if (LanActive()) return;
+     if (GetSpriteTileStartByTag(sWirelessStatusIndicatorSpriteSheet.tag) == 0xFFFF)
+         LoadCompressedSpriteSheet(&sWirelessStatusIndicatorSpriteSheet);
+     LoadSpritePalette(&sWirelessStatusIndicatorSpritePalette);
+@@ -1006,6 +1010,7 @@
+ 
+ static void SetAndRestartWirelessStatusIndicatorAnim(struct Sprite *sprite, s32 animNum)
+ {
++    if (LanActive()) return;
+     if (sprite->sCurrAnimNum != animNum)
+     {
+         sprite->sCurrAnimNum = animNum;
+@@ -1016,6 +1021,7 @@
+ 
+ void UpdateWirelessStatusIndicatorSprite(void)
+ {
++    if (LanActive()) return;
+     if (sWirelessStatusIndicatorSpriteId != SPRITE_NONE && gSprites[sWirelessStatusIndicatorSpriteId].sValidator == STATUS_INDICATOR_ACTIVE)
+     {
+         struct Sprite *sprite = &gSprites[sWirelessStatusIndicatorSpriteId];
+--- a/src/dodrio_berry_picking.c
++++ b/src/dodrio_berry_picking.c
+@@ -1,4 +1,5 @@
+ #include "global.h"
++#include "lan.h"
+ #include "gflib.h"
+ #include "dodrio_berry_picking.h"
+ #include "dynamic_placeholder_text_util.h"
+@@ -1481,7 +1482,9 @@
+         if (sGame->playersReceived >= sGame->numPlayers)
+         {
+             DestroyTask(taskId);
+-            SetGfxFuncById(GFXFUNC_ERASE_MSG);
++            // LAN has no RFU waiting message. InitGameGfx runs next tick.
++            if (!LanActive())
++                SetGfxFuncById(GFXFUNC_ERASE_MSG);
+             sGame->state++;
+         }
+         break;
+--- a/src/save.c
++++ b/src/save.c
+@@ -1,4 +1,5 @@
+ #include "global.h"
++#include "lan.h"
+ #include "save.h"
+ #include "decompress.h"
+ #include "overworld.h"
+@@ -881,6 +882,12 @@
+ 
+ void Task_LinkFullSave(u8 taskId)
+ {
++    // LAN starts in the field without a cable-club return warp.
++    if (LanActive())
++    {
++        DestroyTask(taskId);
++        return;
++    }
+     switch (gTasks[taskId].data[0])
+     {
+     case 0:
+--- a/src/berry_crush.c
++++ b/src/berry_crush.c
+@@ -1117,7 +1117,9 @@
+     if (sGame->cmdCallback != NULL)
+         sGame->cmdCallback(sGame, sGame->commandParams);
+ 
+-    UpdateGame(sGame);
++    // Cmd_Quit releases sGame during the callback.
++    if (sGame != NULL)
++        UpdateGame(sGame);
+ }
+ 
+ static void SetNamesAndTextSpeed(struct BerryCrushGame *game)
+@@ -2024,7 +2026,7 @@
+     case 3:
+         memset(&game->results, 0, sizeof(struct BerryCrushGame_Results));
+         game->results.time = game->timer;
+-        game->results.targetPressesPerSec = game->targetAPresses / (game->timer / 60);
++        game->results.targetPressesPerSec = game->targetAPresses / (game->timer < 60 ? 1 : game->timer / 60);
+ 
+         // Calculate silkiness
+         // Silkiness is the percentage of times big sparkles were produced when possible,
+@@ -2822,7 +2824,7 @@
+                 gfx->sparkleSprites[i]->callback = SpriteCB_Sparkle_Init;
+                 gfx->sparkleSprites[i]->x = sSparkleCoords[i][0] + 120;
+                 gfx->sparkleSprites[i]->y = sSparkleCoords[i][1] + 136 - (yModifier * 4);
+-                gfx->sparkleSprites[i]->x2 = sSparkleCoords[i][0] + (sSparkleCoords[i][0] / (xModifier * 4));
++                gfx->sparkleSprites[i]->x2 = sSparkleCoords[i][0] + (xModifier ? sSparkleCoords[i][0] / (xModifier * 4) : 0);
+                 gfx->sparkleSprites[i]->y2 = sSparkleCoords[i][1];
+                 if (linkState->bigSparkle)
+                     StartSpriteAnim(gfx->sparkleSprites[i], 1);
+--- a/src/dodrio_berry_picking_comm.c
++++ b/src/dodrio_berry_picking_comm.c
+@@ -83,7 +83,7 @@
+ {
+     struct ReadyToStartPacket *packet;
+ 
+-    if ((gRecvCmds[0][0] & RFUCMD_MASK) != RFUCMD_SEND_PACKET)
++    if ((gRecvCmds[playerId][0] & RFUCMD_MASK) != RFUCMD_SEND_PACKET)
+         return FALSE;
+ 
+     packet = (void *)&gRecvCmds[playerId][1];
+@@ -238,7 +238,7 @@
+ {
+     struct PickStatePacket * packet;
+ 
+-    if ((gRecvCmds[0][0] & RFUCMD_MASK) != RFUCMD_SEND_PACKET)
++    if ((gRecvCmds[playerId][0] & RFUCMD_MASK) != RFUCMD_SEND_PACKET)
+         return FALSE;
+ 
+     packet = (void *)&gRecvCmds[playerId][1];
+@@ -263,7 +263,7 @@
+ {
+     struct ReadyToEndPacket * packet;
+ 
+-    if ((gRecvCmds[0][0] & RFUCMD_MASK) != RFUCMD_SEND_PACKET)
++    if ((gRecvCmds[playerId][0] & RFUCMD_MASK) != RFUCMD_SEND_PACKET)
+         return FALSE;
+ 
+     packet = (void *)&gRecvCmds[playerId][1];

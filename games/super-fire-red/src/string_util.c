@@ -3,7 +3,8 @@
 #include "gflib.h"
 
 EWRAM_DATA u8 gStringVar1[32] = {};
-EWRAM_DATA u8 gStringVar2[20] = {};
+// Quest Log location names include PEWTER MUSEUM OF SCIENCE (24 glyphs).
+EWRAM_DATA u8 gStringVar2[32] = {};
 EWRAM_DATA u8 gStringVar3[20] = {};
 EWRAM_DATA u8 gStringVar4[1000] = {};
 #if REVISION >= 0xA

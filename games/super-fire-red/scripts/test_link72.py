@@ -7,8 +7,8 @@ import tempfile
 
 GAME = Path(__file__).resolve().parents[1]
 SYMBOLS = dict(PLAYER='gPlayerParty',ENEMY='gEnemyParty', COUNT='gPlayerPartyCount',
-               ECNT='gEnemyPartyCount', TRADE='CB2_StartCreateTradeMenu', TRADEMENU='CB2_TradeMenu',
-               RETURN='CB2_ReturnToFieldLink', MAIN='gMain', SAVE='gSaveBlock2Ptr', PLAYERS='gLinkPlayers',
+               ECNT='gEnemyPartyCount', SAVE1='gSaveBlock1Ptr', FIELD='CB2_Overworld', TRADEMENU='CB2_TradeMenu',
+               OBJECTS='gObjectEvents', AVATAR='gPlayerAvatar', NEWGAME='CB2_NewGame', LOADMAP='CB2_LoadMap', MAIN='gMain', SAVE='gSaveBlock2Ptr', PLAYERS='gLinkPlayers',
                TEST='LinkTestScreen', STATUS='gLinkStatus', REMOTE='gReceivedRemoteLinkPlayers')
 
 

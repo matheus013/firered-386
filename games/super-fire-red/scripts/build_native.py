@@ -23,6 +23,7 @@ for p in source.rglob('*'):
 patch=cache/'port.patch';patch.write_bytes((ROOT/'games/super-fire-red/native/port.patch').read_bytes().replace(b'\r\n',b'\n'))
 subprocess.run(['git','apply','--check',str(patch)],cwd=source,check=True)
 subprocess.run(['git','apply',str(patch)],cwd=source,check=True)
+subprocess.run(['git','apply','--ignore-space-change',str(ROOT/'games/super-fire-red/native/lan.patch')],cwd=source,check=True)
 shutil.copytree(ROOT/'games/super-fire-red/native/runtime',source,dirs_exist_ok=True)
 
 def preserve_apcs_struct_alignment(path):
@@ -143,7 +144,7 @@ out=ROOT/'games/super-fire-red/output/pc'/args.platform;out.mkdir(parents=True,e
 exe='pokemon-g-world.exe' if windows else 'pokemon-g-world'
 response=cache/'objects.rsp';response.write_text('\n'.join(str(p) for p in compiled))
 link=[cc,'-m32','-Wl,--gc-sections','-o',str(cache/exe),'@'+str(response)]
-link+=['-L'+str(sdk/'lib'),'-lSDL2','-lxinput9_1_0','-lm'] if windows else ['-no-pie','-L/usr/lib/i386-linux-gnu','-lSDL2','-lm']
+link+=['-L'+str(sdk/'lib'),'-lSDL2','-lxinput9_1_0','-lws2_32','-lm'] if windows else ['-no-pie','-L/usr/lib/i386-linux-gnu','-lSDL2','-lm']
 try:run(link)
 except Exception as error:(logs/'link.log').write_text(str(error));print(str(error));raise SystemExit(1)
 if hashlib.sha256(rom.read_bytes()).hexdigest() != rom_hash:
@@ -151,6 +152,7 @@ if hashlib.sha256(rom.read_bytes()).hexdigest() != rom_hash:
 shutil.copy2(cache/exe,out/exe)
 if windows:
     shutil.copy2(sdk/'bin/SDL2.dll',out/'SDL2.dll')
+    shutil.copy2(ROOT/'games/super-fire-red/native/Jogar-LAN.cmd',out/'Jogar-LAN.cmd')
     shutil.copy2(sdk.parent/'LICENSE.txt',out/'SDL2-LICENSE.txt')
 shutil.copytree(ROOT/'games/super-fire-red/native/licenses',out/'licenses',dirs_exist_ok=True)
 manifest = dict(platform=args.platform, gba_sha256=rom_hash,

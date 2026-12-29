@@ -116,7 +116,7 @@ def compile_probe(work, dest, platform, source, encounters=True):
         objects[index] = str(work/obj)
     rsp = work/'objects.rsp'
     rsp.write_text('\n'.join(objects))
-    link = ['-L'+str(sdk/'lib'),'-lSDL2','-lxinput9_1_0','-lm'] if windows else ['-no-pie','-L/usr/lib/i386-linux-gnu','-lSDL2','-lm']
+    link = ['-L'+str(sdk/'lib'),'-lSDL2','-lxinput9_1_0','-lws2_32','-lm'] if windows else ['-no-pie','-L/usr/lib/i386-linux-gnu','-lSDL2','-lm']
     linked = work / dest.name
     subprocess.run([cc,'-m32','-Wl,--gc-sections','-o',linked,'@'+str(rsp),*link],check=True,cwd=source)
     shutil.copy2(linked, dest)

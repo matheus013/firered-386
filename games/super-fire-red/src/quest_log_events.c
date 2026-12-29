@@ -3,6 +3,7 @@
 #include "battle.h"
 #include "data.h"
 #include "dynamic_placeholder_text_util.h"
+#include "localization.h"
 #include "event_data.h"
 #include "event_scripts.h"
 #include "menu_helpers.h"
@@ -546,6 +547,13 @@ void SetQuestLogEvent(u16 eventId, const u16 * data)
     if (sStepRecordingMode == STEP_RECORDING_MODE_ENABLED)
         return;
     QL_FinishRecordingScene();
+}
+
+// Only complete log templates use the 1000-byte message buffer. Leave
+// short temporary buffers and player-supplied names untouched.
+static void ExpandQuestLogText(const u8 *template)
+{
+    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, L10n_GetText(template));
 }
 
 static bool8 InQuestLogDisabledLocation(void)
@@ -1319,7 +1327,7 @@ static const u16 *LoadEvent_LinkBattledSingle(const u16 *eventData)
     TranslateLinkPartnersName(gStringVar1);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, gStringVar1);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(1, sBattleOutcomeTexts[rOutcome]);
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_SingleBattleWithPersonResultedInOutcome);
+    ExpandQuestLogText(gText_QuestLog_SingleBattleWithPersonResultedInOutcome);
     return (const u16 *)(record + 1 + PLAYER_NAME_LENGTH);
 }
 
@@ -1346,7 +1354,7 @@ static const u16 *LoadEvent_LinkBattledDouble(const u16 *eventData)
     TranslateLinkPartnersName(gStringVar1);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, gStringVar1);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(1, sBattleOutcomeTexts[rOutcome]);
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_DoubleBattleWithPersonResultedInOutcome);
+    ExpandQuestLogText(gText_QuestLog_DoubleBattleWithPersonResultedInOutcome);
     return (const u16 *)(record + 1 + PLAYER_NAME_LENGTH);
 }
 
@@ -1384,7 +1392,7 @@ static const u16 *LoadEvent_LinkBattledMulti(const u16 *eventData)
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(2, gStringVar2); // opponent 1
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(3, gStringVar3); // opponent 2
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(4, sBattleOutcomeTexts[rOutcome]);
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_MultiBattleWithPeopleResultedInOutcome);
+    ExpandQuestLogText(gText_QuestLog_MultiBattleWithPeopleResultedInOutcome);
     return (const u16 *)(record + 1 + PLAYER_NAME_LENGTH * 3);
 }
 
@@ -1492,7 +1500,7 @@ static const u16 *LoadEvent_SwitchedMonsBetweenBoxes(const u16 *eventData)
     QuestLog_GetSpeciesName(r0[0], NULL, 1);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(2, GetBoxNamePtr(boxIdxs[1]));
     QuestLog_GetSpeciesName(r0[1], NULL, 3);
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_SwitchedMonsBetweenBoxes);
+    ExpandQuestLogText(gText_QuestLog_SwitchedMonsBetweenBoxes);
     return r0 + 3;
 }
 
@@ -1516,7 +1524,7 @@ static const u16 *LoadEvent_SwitchedMonsWithinBox(const u16 *eventData)
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, GetBoxNamePtr(boxIdxs[0]));
     QuestLog_GetSpeciesName(eventData[0], NULL, 1);
     QuestLog_GetSpeciesName(eventData[1], NULL, 2);
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_SwitchedMonsWithinBox);
+    ExpandQuestLogText(gText_QuestLog_SwitchedMonsWithinBox);
     return eventData + 3;
 }
 
@@ -1552,7 +1560,7 @@ static const u16 *LoadEvent_SwitchedPartyMonForPCMon(const u16 *eventData)
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, GetBoxNamePtr(boxIdxs[0]));
     QuestLog_GetSpeciesName(eventData[0], NULL, 1);
     QuestLog_GetSpeciesName(eventData[1], NULL, 2);
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_SwitchedPartyMonForPCMon);
+    ExpandQuestLogText(gText_QuestLog_SwitchedPartyMonForPCMon);
     return eventData + 3;
 }
 
@@ -1579,7 +1587,7 @@ static const u16 *LoadEvent_MovedMonBetweenBoxes(const u16 *eventData)
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, GetBoxNamePtr(boxIdxs[0]));
     QuestLog_GetSpeciesName(eventData[0], NULL, 1);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(2, GetBoxNamePtr(boxIdxs[1]));
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_MovedMonToNewBox);
+    ExpandQuestLogText(gText_QuestLog_MovedMonToNewBox);
     return (const u16 *)boxIdxs + 1;
 }
 
@@ -1602,7 +1610,7 @@ static const u16 *LoadEvent_MovedMonWithinBox(const u16 *eventData)
     DynamicPlaceholderTextUtil_Reset();
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, GetBoxNamePtr(boxIdxs[0]));
     QuestLog_GetSpeciesName(eventData[0], NULL, 1);
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_MovedMonWithinBox);
+    ExpandQuestLogText(gText_QuestLog_MovedMonWithinBox);
     return (const u16 *)boxIdxs + 1;
 }
 
@@ -1625,7 +1633,7 @@ static const u16 *LoadEvent_WithdrewMonFromPC(const u16 *eventData)
     DynamicPlaceholderTextUtil_Reset();
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, GetBoxNamePtr(boxIdxs[0]));
     QuestLog_GetSpeciesName(eventData[0], NULL, 1);
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_WithdrewMonFromPC);
+    ExpandQuestLogText(gText_QuestLog_WithdrewMonFromPC);
     return (const u16 *)boxIdxs + 1;
 }
 
@@ -1648,7 +1656,7 @@ static const u16 *LoadEvent_DepositedMonInPC(const u16 *eventData)
     DynamicPlaceholderTextUtil_Reset();
     QuestLog_GetSpeciesName(eventData[0], NULL, 0);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(1, GetBoxNamePtr(boxIdxs[0]));
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_DepositedMonInPC);
+    ExpandQuestLogText(gText_QuestLog_DepositedMonInPC);
     return (const u16 *)boxIdxs + 1;
 }
 
@@ -1672,7 +1680,7 @@ static const u16 *LoadEvent_SwitchedMultipleMons(const u16 *eventData)
         DynamicPlaceholderTextUtil_SetPlaceholderPtr(1, gText_QuestLog_ADifferentSpot);
     else
         DynamicPlaceholderTextUtil_SetPlaceholderPtr(1, GetBoxNamePtr(*((const u8 *)r4 + 1)));
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_SwitchedMultipleMons);
+    ExpandQuestLogText(gText_QuestLog_SwitchedMultipleMons);
     return r4 + 1;
 }
 
@@ -1756,7 +1764,7 @@ static const u16 *LoadEvent_DefeatedGymLeader(const u16 *eventData)
     QuestLog_GetSpeciesName(eventData[0], 0, 2);
     QuestLog_GetSpeciesName(eventData[1], 0, 3);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(4, sDefeatedOpponentFlavorTexts[r6[1]]);
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_TookOnGymLeadersMonWithMonAndWon);
+    ExpandQuestLogText(gText_QuestLog_TookOnGymLeadersMonWithMonAndWon);
     return eventData + 4;
 }
 
@@ -1803,30 +1811,30 @@ static const u16 *LoadEvent_DefeatedWildMon(const u16 *a0)
     if (data[0] == 0)
     {
         if (data[1] == 1)
-            DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_CaughtWildMon);
+            ExpandQuestLogText(gText_QuestLog_CaughtWildMon);
         else
-            DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_CaughtWildMons);
+            ExpandQuestLogText(gText_QuestLog_CaughtWildMons);
     }
     else if (data[1] == 0)
     {
         if (data[0] == 1)
-            DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_DefeatedWildMon);
+            ExpandQuestLogText(gText_QuestLog_DefeatedWildMon);
         else
-            DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_DefeatedWildMons);
+            ExpandQuestLogText(gText_QuestLog_DefeatedWildMons);
     }
     else if (data[0] == 1)
     {
         if (data[1] == 1)
-            DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_DefeatedWildMonAndCaughtWildMon);
+            ExpandQuestLogText(gText_QuestLog_DefeatedWildMonAndCaughtWildMon);
         else
-            DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_DefeatedWildMonAndCaughtWildMons);
+            ExpandQuestLogText(gText_QuestLog_DefeatedWildMonAndCaughtWildMons);
     }
     else
     {
         if (data[1] == 1)
-            DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_DefeatedWildMonsAndCaughtWildMon);
+            ExpandQuestLogText(gText_QuestLog_DefeatedWildMonsAndCaughtWildMon);
         else
-            DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_DefeatedWildMonsAndCaughtWildMons);
+            ExpandQuestLogText(gText_QuestLog_DefeatedWildMonsAndCaughtWildMons);
     }
     return (const u16 *)(data + 4);
 }
@@ -1864,7 +1872,7 @@ static const u16 *LoadEvent_DefeatedEliteFourMember(const u16 *eventData)
     QuestLog_GetSpeciesName(eventData[0], NULL, 1);
     QuestLog_GetSpeciesName(eventData[1], NULL, 2);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(3, sDefeatedOpponentFlavorTexts[r5[1]]);
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_TookOnEliteFoursMonWithMonAndWon);
+    ExpandQuestLogText(gText_QuestLog_TookOnEliteFoursMonWithMonAndWon);
     return eventData + 4;
 }
 
@@ -1895,18 +1903,18 @@ static const u16 *LoadEvent_DefeatedChampion(const u16 *a0)
     case 0:
         DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, gSaveBlock2Ptr->playerName);
         DynamicPlaceholderTextUtil_SetPlaceholderPtr(1, gSaveBlock1Ptr->rivalName);
-        DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_PlayerBattledChampionRival);
+        ExpandQuestLogText(gText_QuestLog_PlayerBattledChampionRival);
         break;
     case 1:
         DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, gSaveBlock1Ptr->rivalName);
         QuestLog_GetSpeciesName(a0[2], NULL, 1);
         DynamicPlaceholderTextUtil_SetPlaceholderPtr(2, gSaveBlock2Ptr->playerName);
         QuestLog_GetSpeciesName(a0[3], NULL, 3);
-        DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_PlayerSentOutMon1RivalSentOutMon2);
+        ExpandQuestLogText(gText_QuestLog_PlayerSentOutMon1RivalSentOutMon2);
         break;
     case 2:
         DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, sDefeatedChampionFlavorTexts[r5[0]]);
-        DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_WonTheMatchAsAResult);
+        ExpandQuestLogText(gText_QuestLog_WonTheMatchAsAResult);
         break;
     }
     return (const u16 *)(r5 + 2);
@@ -1936,7 +1944,7 @@ static const u16 *LoadEvent_DefeatedTrainer(const u16 *eventData)
     QuestLog_GetSpeciesName(r5[0], NULL, 2);
     QuestLog_GetSpeciesName(r5[1], NULL, 3);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(4, sDefeatedOpponentFlavorTexts[r6[1]]);
-    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_TookOnTrainersMonWithMonAndWon);
+    ExpandQuestLogText(gText_QuestLog_TookOnTrainersMonWithMonAndWon);
     return (const u16 *)(r6 + 2);
 }
 
@@ -1970,6 +1978,7 @@ static const u16 *LoadEvent_DepartedLocation(const u16 *eventData)
 
     locationId = rLocationId;
     GetMapNameGeneric(gStringVar1, rMapSec);
+    // StringExpandPlaceholders localizes this source label recursively.
     StringCopy(gStringVar2, sLocationNameTexts[locationId]);
     if (sLocationToDepartedTextId[locationId] == QL_DEPARTED_GYM)
     {
@@ -2096,12 +2105,12 @@ static const u16 *LoadEvent_BoughtItem(const u16 *eventData)
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, gStringVar1);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(1, ItemId_GetName(r4[0]));
     if (r4[1] < 2)
-        DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_BoughtItem);
+        ExpandQuestLogText(gText_QuestLog_BoughtItem);
     else
     {
         ConvertIntToDecimalStringN(gStringVar2, r6, STR_CONV_MODE_LEFT_ALIGN, 6);
         DynamicPlaceholderTextUtil_SetPlaceholderPtr(2, gStringVar2);
-        DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_BoughtItemsIncludingItem);
+        ExpandQuestLogText(gText_QuestLog_BoughtItemsIncludingItem);
     }
     return (const u16 *)(r7 + 2);
 }
@@ -2140,7 +2149,7 @@ static const u16 *LoadEvent_SoldItem(const u16 *eventData)
             DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar3, gText_QuestLog_Num);
             DynamicPlaceholderTextUtil_SetPlaceholderPtr(3, gStringVar3);
         }
-        DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_SoldNumOfItem);
+        ExpandQuestLogText(gText_QuestLog_SoldNumOfItem);
     }
     else
     {
@@ -2148,7 +2157,7 @@ static const u16 *LoadEvent_SoldItem(const u16 *eventData)
         DynamicPlaceholderTextUtil_SetPlaceholderPtr(1, ItemId_GetName(r5[0]));
         ConvertIntToDecimalStringN(gStringVar2, r6, STR_CONV_MODE_LEFT_ALIGN, 6);
         DynamicPlaceholderTextUtil_SetPlaceholderPtr(2, gStringVar2);
-        DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, gText_QuestLog_SoldItemsIncludingItem);
+        ExpandQuestLogText(gText_QuestLog_SoldItemsIncludingItem);
     }
     return (const u16 *)(r7 + 2);
 }

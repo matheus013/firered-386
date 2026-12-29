@@ -2,7 +2,7 @@
 
 Explore Kanto, Johto e Hoenn no mesmo save de FireRed. Monte uma equipe entre 386 espécies, enfrente treinadores em duplas e viaje entre regiões para resolver investigações, buscar Alphas e disputar raids.
 
-**Desenvolvimento na `main` · etapa 110 · GBA e PC nativo.** Comece um jogo novo. Saves e estados de emulador de versões anteriores são incompatíveis. A [v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) é a última versão da série anterior. As mudanças abaixo descrevem o código atual.
+**Desenvolvimento na `main` · etapa 111 · GBA e PC nativo.** Comece um jogo novo. Saves e estados de emulador de versões anteriores são incompatíveis. A [v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) é a última versão da série anterior. As mudanças abaixo descrevem o código atual.
 
 [Progresso](#progresso-por-área) · [Mudanças da ROM](#mudanças-da-rom) · [Roadmap](#roadmap) · [Documentação](docs/INDEX.md) · [Histórico](docs/CHANGELOG.md) · [Issues](https://github.com/matheus013/pokemon-g-world/issues)
 
@@ -122,13 +122,17 @@ Nas hordas, dois guardas precedem o líder capturável. As raids são individuai
 
 ### Versões e testes
 
+**Multiplayer experimental no PC** · Abra `Jogar-LAN.cmd` em dois PCs na mesma rede privada. F8 abre Pokémon Jump, F9 abre Dodrio Berry Picking e F10 abre Berry Crush. [Preparação e limites](docs/LINK_72.md#lan).
+
+O Diário de Jornada recebeu sete ajustes de texto em português e correção da expansão das mensagens dinâmicas. A auditoria encontrou 10.761 entradas compiladas e nenhuma chave ausente. A revisão linguística e a navegação integral com controle continuam em aberto.
+
 A ROM GBA e o PC nativo compartilham fontes. As builds nativas de Windows e Linux têm **6/6 casos de inicialização, seleção de modo e save** por sistema. Os testes instrumentados de encontros cobrem 12 cenários por idioma e sistema. Esse conjunto não mede a campanha completa, áudio, multiplayer ou todos os combates. [Compilar para PC](docs/NATIVE_BUILD.md) · [Checklist](docs/TEST_CHECKLIST.md) · [Auditoria 107](docs/ETAPA_107.md).
 
 ## Roadmap
 
 | Ordem | Entrega | Progresso de referência | Critério para encerrar |
 |---|---|---|---|
-| 1 | Interface e português | 85% e 88% | [Interface, controle e missões](docs/UI_UX_110.md) · [#72](https://github.com/matheus013/pokemon-g-world/issues/72) · Validar minijogos sem fio e variantes de eventos. [Teste de cabo](docs/LINK_72.md). |
+| 1 | Interface e português | 85% e 88% | [Interface, controle e missões](docs/UI_UX_110.md) · [#72](https://github.com/matheus013/pokemon-g-world/issues/72) · Revisar variantes de eventos e controle físico. [Minijogos LAN no PC](docs/LINK_72.md#lan). [Teste de cabo](docs/LINK_72.md). |
 | 2 | Safari, raids, hordas e Alphas | 95% e 90% | Ampliar os testes de captura do PC para outras áreas Safari e saves de campanha. |
 | 3 | Refinamento das três regiões | 100% do roteiro principal | Corrigir pistas, revisitas, diálogos e missões opcionais ainda nas [issues abertas](https://github.com/matheus013/pokemon-g-world/issues). |
 | 4 | Sistemas, modos e conveniência | 90–95% por área | Rever limites, serviços, revanches e persistência dos modos. |
