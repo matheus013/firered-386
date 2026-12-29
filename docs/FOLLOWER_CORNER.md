@@ -402,3 +402,7 @@ Caterpie, Metapod, Butterfree, Weedle, Kakuna, Beedrill, Wurmple, Silcoon, Beaut
 ## Etapa 81 — Venonat e Venomoth
 
 116/386 espécies (30,1%) com poses direcionais e 270 restantes. O banco moths usa TWIRL no solo e GLIDE em voo, com laterais espelhadas. As 16 comparações de imagem mudaram. O gerador da galeria agrupa as etapas 80 e 81.
+
+## Etapa 82 — Paras e Parasect
+
+118 de 386 espécies com poses direcionais (30,6%). Os testes do banco mushrooms no mGBA confirmaram o movimento de solo TWIRL antes e depois. As 16 comparações mostram mudanças. O movimento usa três poses com espelhamento lateral.

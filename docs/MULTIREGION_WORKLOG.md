@@ -2988,3 +2988,11 @@ A [campanha](CAMPAIGN_TEST_RESULTS.md) avançou até o Centro de Pewter. A build
 Brock vencido na quinta tentativa. A campanha está pausada em Mt. Moon. O último save em disco fica na Rota 4. [Boletins](POSTGAME_1_0.md) de Slateport, Olivine e Vermilion com homenagem em Goldenrod. Foram 78 casos isolados em dois builds e dois idiomas. A placa de Vermilion antes da missão mantém o inglês original. Acompanhantes direcionais em 116/386 espécies. scripts/gallery_campaign81.py reúne as duas etapas e capturas de PC.
 
 Build GBA de 16.812.856 bytes antes do preenchimento, EWRAM 95,24%, IWRAM 91,02%, boot aprovado em 900 quadros. [Compilação nativa](NATIVE_BUILD.md) conferida em Windows e Linux com os seis testes por plataforma. Arquivos privados e binários ficam locais.
+
+## Etapa 82 — Contratos e combate de Slateport
+
+Contratos repetíveis na Rota 121 e confronto alternativo com Sharpedo em Slateport. No mGBA, 20 cenários de diálogo e dois combates de contrato aprovados. Outros 16 casos de Slateport passaram, incluindo vitória sem captura e recusa. Os cenários são preparados e não substituem o percurso desde Pallet. A placa original do porto de Vermilion entrou na tabela PT-BR. A checagem técnica passou em 10.124 entradas. A revisão linguística completa está pendente.
+
+Paras e Parasect elevam a cobertura a 118/386. A galeria local da etapa traz 44 imagens. Boot GBA de 900 quadros, ROM antes do preenchimento de 16.815.356 bytes, EWRAM 95,24% e IWRAM 91,02%. Windows e Linux compilados com a mesma referência GBA 83c477847996432951a1e60c7703e62ee202b8391c18035443e957668f5aa2b1. Seis testes por plataforma passaram, incluindo gravação e recarga do save de Brock. Os novos eventos não foram percorridos no PC.
+
+A regressão do enigma original de Slateport passou em mais 26 casos, somando 64 testes isolados de eventos nesta etapa. Captura e fuga contra Sharpedo continuam sem verificação direta.

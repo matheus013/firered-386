@@ -2,11 +2,23 @@
 
 **A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
 
+## Status da expansão · etapa 82
+
+| Frente | Progresso observado | O que falta |
+|---|---|---|
+| Campanha desde Pallet | 1 de 8 insígnias de Kanto, chegada ao Mt. Moon | Fóssil, Cerulean e restante das três regiões no mesmo save |
+| Geografia | 222 mapas de Johto e 282 de Hoenn registrados | Validar os trajetos e interiores no jogo |
+| Pós-jogo | 3 de 3 boletins, combate opcional e 2 tipos de contrato | Validar o ciclo completo desde a campanha e ampliar a variedade |
+| Acompanhantes | 118 de 386 espécies com poses direcionais (30,6%) | 268 ainda usam ícones |
+| Plataformas | GBA, Windows e Linux | Campanha integral no port, áudio e controles físicos |
+
+Cada indicador mede uma parte diferente do projeto. A contagem de mapas inclui interiores e os testes isolados não certificam o percurso completo.
+
 ## Caminho até a versão 1.0
 
 A meta da [versão 1.0](docs/MULTIREGION_ROADMAP.md) é reunir Kanto, Johto e Hoenn com as três campanhas completas. Depois da 1.0, cada expansão regional acrescentará uma região por vez. A próxima região ainda está em aberto.
 
-[Plano de pós-jogo da 1.0](docs/POSTGAME_1_0.md) — Investigações de Slateport, Olivine e Vermilion implementadas, com homenagem em Goldenrod. Contratos e alternativa de combate pendentes.
+[Plano de pós-jogo da 1.0](docs/POSTGAME_1_0.md) — Investigações de Slateport, Olivine e Vermilion implementadas, com homenagem em Goldenrod. Contratos repetíveis na Rota 121 e alternativa de combate em Slateport disponíveis na branch.
 
 [Compilação nativa para PC](docs/NATIVE_BUILD.md) — Use `make -C games/super-fire-red -f hack.mk pc` para gerar a ROM e o executável da mesma versão. Use `check-pc` para conferir os dois arquivos.
 
@@ -33,7 +45,7 @@ Os testes usam cópias locais e a versão publicada permanece em separado.
 |---|---|---|
 | [Memória e mapas](docs/MULTIREGION_ROADMAP.md#capacidade-para-os-próximos-interiores) | 12.492 bytes de EWRAM estática livres. Os novos interiores de Johto usam o grupo 46. | A Ajuda requer um bloco temporário de 16 KiB no heap. Quatro casos de restauração no mGBA. |
 | [Serviços e interiores](docs/map-audits/region-interiors.md) | Sete ginásios com puzzles e corredor livre em Olivine, Devon e lojas de departamentos | Compras, retornos e saves em locais específicos no mGBA. Elm e Birch indicam a outra região e compartilham pistas de Jirachi e Mew. Ainda faltam eventos de história. |
-| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 116 com sprites direcionais de campo e 270 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
+| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 118 com sprites direcionais de campo e 268 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
 | [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.416 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
 
 | Marco | Estado | Critério de conclusão |
