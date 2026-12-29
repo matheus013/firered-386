@@ -1,6 +1,6 @@
 """Compile the shared game C sources for a 32-bit desktop host, without ARM emulation."""
 from pathlib import Path
-import argparse, concurrent.futures, hashlib, os, re, shutil, subprocess, sys
+import argparse, concurrent.futures, hashlib, json, os, re, shutil, subprocess, sys
 
 ROOT=Path(__file__).resolve().parents[3]
 parser=argparse.ArgumentParser();parser.add_argument('--platform',choices=['linux','windows'],default='linux');args=parser.parse_args()
@@ -10,6 +10,8 @@ source=cache/'source';objects=cache/'objects';logs=ROOT/'games/super-fire-red/ou
 cache.mkdir(parents=True,exist_ok=True);objects.mkdir(exist_ok=True);logs.mkdir(parents=True,exist_ok=True)
 gba=Path((ROOT/'games/super-fire-red/output/hack-build-path.txt').read_text(encoding='utf-8').strip())
 assert (gba/'tools/preproc/preproc').exists(),'Run make gba first'
+rom = gba / 'pokefirered.gba'
+rom_hash = hashlib.sha256(rom.read_bytes()).hexdigest()
 if source.exists():
     assert source.parent==cache and source.name=='source'
     shutil.rmtree(source)
@@ -144,9 +146,15 @@ link=[cc,'-m32','-Wl,--gc-sections','-o',str(cache/exe),'@'+str(response)]
 link+=['-L'+str(sdk/'lib'),'-lSDL2','-lxinput9_1_0','-lm'] if windows else ['-no-pie','-L/usr/lib/i386-linux-gnu','-lSDL2','-lm']
 try:run(link)
 except Exception as error:(logs/'link.log').write_text(str(error));print(str(error));raise SystemExit(1)
+if hashlib.sha256(rom.read_bytes()).hexdigest() != rom_hash:
+    raise SystemExit('The GBA build changed during compilation. Rebuild the PC target.')
 shutil.copy2(cache/exe,out/exe)
 if windows:
     shutil.copy2(sdk/'bin/SDL2.dll',out/'SDL2.dll')
     shutil.copy2(sdk.parent/'LICENSE.txt',out/'SDL2-LICENSE.txt')
 shutil.copytree(ROOT/'games/super-fire-red/native/licenses',out/'licenses',dirs_exist_ok=True)
+manifest = dict(platform=args.platform, gba_sha256=rom_hash,
+                executable_sha256=hashlib.sha256((out/exe).read_bytes()).hexdigest(),
+                c_units=len(files), assembly_units=len(asm_files))
+(out/'build.json').write_text(json.dumps(manifest, indent=2)+'\n', encoding='utf-8')
 print('Built native PC game:',out/exe,flush=True)

@@ -6,7 +6,9 @@
 
 A meta da [versão 1.0](docs/MULTIREGION_ROADMAP.md) é reunir Kanto, Johto e Hoenn com as três campanhas completas. Depois da 1.0, cada expansão regional acrescentará uma região por vez. A próxima região ainda está em aberto.
 
-[Plano de pós-jogo da 1.0](docs/POSTGAME_1_0.md) — Primeira investigação de Slateport implementada. Contratos e outros portos em estudo.
+[Plano de pós-jogo da 1.0](docs/POSTGAME_1_0.md) — Investigações de Slateport, Olivine e Vermilion implementadas, com homenagem em Goldenrod. Contratos e alternativa de combate pendentes.
+
+[Compilação nativa para PC](docs/NATIVE_BUILD.md) — Use `make -C games/super-fire-red -f hack.mk pc` para gerar a ROM e o executável da mesma versão. Use `check-pc` para conferir os dois arquivos.
 
 ## Johto e Hoenn em desenvolvimento
 
@@ -23,7 +25,7 @@ A branch inclui [Alphas, hordas e raids](docs/RAIDS_HORDAS_ALPHA.md), a lenda de
 A [Safari Zone de Hoenn e a transmissão entre as regiões](docs/map-audits/region-interiors.md#safari-zone-de-hoenn-e-boletim-costeiro) agora incluem comedouros, bicicleta nos trilhos, Rock Smash e uma missão de resgate entre Goldenrod, Olivine e Mossdeep.
 O [resgate de Olivine a Mossdeep](docs/map-audits/region-interiors.md#resgate-pela-rota-124) passou em 412 passos contínuos com repelente. A [missão do transmissor](docs/map-audits/region-interiors.md#transmissor-reserva) passou em 2.195 passos contínuos pelos esconderijos Rocket, Magma e Aqua. O [Ovo Misterioso](docs/map-audits/region-interiors.md#ovo-misterioso) foi acompanhado da casa do Sr. Pokémon à eclosão. A [vitória de Hoenn](docs/map-audits/region-interiors.md#registro-e-transmissão-da-vitória) foi registrada no Hall da Fama e anunciada em Goldenrod em 1.449 comandos contínuos no mGBA, com as vitórias anteriores preparadas.
 
-[Testes de campanha](docs/CAMPAIGN_TEST_RESULTS.md) cobrem um jogo novo até o Centro de Pewter com reinício pelo save e duas partidas separadas de Vermilion até o Sr. Pokémon e a Devon. Ainda falta ligar os percursos no mesmo save.
+[Testes de campanha](docs/CAMPAIGN_TEST_RESULTS.md) cobrem um jogo novo até Mt. Moon com a primeira insígnia e save na Rota 4 e duas partidas separadas de Vermilion até o Sr. Pokémon e a Devon. Ainda falta ligar os percursos no mesmo save.
 
 Os testes usam cópias locais e a versão publicada permanece em separado.
 
@@ -31,7 +33,7 @@ Os testes usam cópias locais e a versão publicada permanece em separado.
 |---|---|---|
 | [Memória e mapas](docs/MULTIREGION_ROADMAP.md#capacidade-para-os-próximos-interiores) | 12.492 bytes de EWRAM estática livres. Os novos interiores de Johto usam o grupo 46. | A Ajuda requer um bloco temporário de 16 KiB no heap. Quatro casos de restauração no mGBA. |
 | [Serviços e interiores](docs/map-audits/region-interiors.md) | Sete ginásios com puzzles e corredor livre em Olivine, Devon e lojas de departamentos | Compras, retornos e saves em locais específicos no mGBA. Elm e Birch indicam a outra região e compartilham pistas de Jirachi e Mew. Ainda faltam eventos de história. |
-| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 112 com sprites direcionais de campo e 274 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
+| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 116 com sprites direcionais de campo e 270 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
 | [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.416 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
 
 | Marco | Estado | Critério de conclusão |

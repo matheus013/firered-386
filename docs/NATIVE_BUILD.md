@@ -114,3 +114,18 @@ execute `cc scripts/test_pixel_hd.c -o /tmp/test_hd && /tmp/test_hd`.
 Para comparar uma captura de 240 × 160 nas duas escalas, compile
 `cc -I native/runtime/src/platform scripts/preview_desktop_hd.c -lSDL2 -lpng -o /tmp/preview_hd`
 e execute `/tmp/preview_hd entrada.png original.png suave.png`.
+
+## Etapa 81 — Sincronização com a expansão
+
+A compilação de PC grava build.json ao lado do executável. O arquivo registra plataforma, SHA-256 da ROM de origem, SHA-256 do executável e contagem das unidades compiladas. Na raiz, use o mesmo PC_PLATFORM nos dois comandos.
+
+```sh
+make -C games/super-fire-red -f hack.mk pc PC_PLATFORM=windows
+make -C games/super-fire-red -f hack.mk check-pc PC_PLATFORM=windows
+```
+
+Execute a verificação do Windows no próprio Windows. Para Linux, use PC_PLATFORM=linux em Linux. O alvo check-pc compara os arquivos existentes antes de executar os testes. Para importar um save em diretório temporário, use também a opção --save do test_native.py com --check-gba e o caminho da ROM. Os hashes verificam a correspondência dos artefatos, sem avaliar se o checkout mudou depois da compilação.
+
+Na etapa 81, o build foi executado no contêiner Debian com SDL2 e MinGW, usando a árvore de produção gerada para GBA. Windows e Linux compilaram 309 unidades C e 361 de dados. A ROM de referência tem SHA-256 0033caf9e4e209d4c8bc66c5495158aa648f12f365472ea0dbdd26d016a171f4. As duas plataformas passaram nos testes de abertura, Normal, Hardcore, randomizer, importação e nova gravação com reinício. A cópia do save da campanha após Brock voltou ao ginásio com seis integrantes e contador de gravação de 8 para 9. O teste dispensa diálogos de retomada antes de abrir o menu. Uma entrada incompatível foi rejeitada.
+
+O executável Windows contém os símbolos dos três boletins. Os testes de roteiro dos boletins ocorreram no mGBA. Áudio, controles físicos e campanha integral em PC permanecem sem validação. Os registros de outubro acima são históricos.

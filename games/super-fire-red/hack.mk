@@ -3,7 +3,7 @@
 .DEFAULT_GOAL := gba
 .NOTPARALLEL:
 
-.PHONY: help gba baseline setup setup-native guides pc native
+.PHONY: help gba baseline setup setup-native guides pc native check-pc
 
 ifeq ($(OS),Windows_NT)
 GBA_BUILD = powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
@@ -23,6 +23,7 @@ help:
 	@echo "make -C games/super-fire-red -f hack.mk gba       Build the GBA ROM (default)"
 	@echo "make -C games/super-fire-red -f hack.mk baseline  Build and verify the original GBA reference"
 	@echo "make -C games/super-fire-red -f hack.mk pc        Build native PC game (PC_PLATFORM=windows or linux)"
+	@echo "make -C games/super-fire-red -f hack.mk check-pc  Verify the PC/GBA pair and run native smoke tests"
 	@echo "make -C games/super-fire-red -f hack.mk setup-native Install native build dependencies on Ubuntu/WSL"
 	@echo "make -C games/super-fire-red -f hack.mk native    Alias for the PC target"
 	@echo "make -C games/super-fire-red -f hack.mk setup     Check bundled sources"
@@ -45,3 +46,6 @@ setup-native:
 
 pc native: gba
 	$(PC_BUILD)
+
+check-pc:
+	$(PYTHON) scripts/test_native.py --platform $(PC_PLATFORM) --check-gba output/pokemon-g-world-dev.gba

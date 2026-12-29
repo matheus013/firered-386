@@ -2982,3 +2982,9 @@ Build de produção com 249.660 bytes de EWRAM, 29.824 de IWRAM e 16.805.072 de 
 ## Etapa 79 — Pewter e boletim de Slateport
 
 A [campanha](CAMPAIGN_TEST_RESULTS.md) avançou até o Centro de Pewter. A build com Ledyba, Ledian, editor de EVs corrigido e [investigação de Slateport](POSTGAME_1_0.md) ocupou 16.807.704 bytes de ROM, 249.660 de EWRAM e 29.824 de IWRAM. Boot aprovado por 900 quadros. Os 26 testes do boletim usaram cenários preparados. A missão ainda precisa ser alcançada na partida de Pallet.
+
+## Etapas 80 e 81 — Três portos e versão nativa
+
+Brock vencido na quinta tentativa. A campanha está pausada em Mt. Moon. O último save em disco fica na Rota 4. [Boletins](POSTGAME_1_0.md) de Slateport, Olivine e Vermilion com homenagem em Goldenrod. Foram 78 casos isolados em dois builds e dois idiomas. A placa de Vermilion antes da missão mantém o inglês original. Acompanhantes direcionais em 116/386 espécies. scripts/gallery_campaign81.py reúne as duas etapas e capturas de PC.
+
+Build GBA de 16.812.856 bytes antes do preenchimento, EWRAM 95,24%, IWRAM 91,02%, boot aprovado em 900 quadros. [Compilação nativa](NATIVE_BUILD.md) conferida em Windows e Linux com os seis testes por plataforma. Arquivos privados e binários ficam locais.
