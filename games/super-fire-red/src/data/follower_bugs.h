@@ -418,3 +418,60 @@ static const struct ObjectEventGraphicsInfo sSpinarakFamily[] = {
     [SPECIES_SPINARAK - SPECIES_SPINARAK] = {.paletteTag = TAG_NONE, .images = sSpinarakFollowerImages},
     [SPECIES_ARIADOS - SPECIES_SPINARAK] = {.paletteTag = TAG_NONE, .images = sAriadosFollowerImages},
 };
+
+static const u32 sVenonatFollowerTiles[3][32] = {
+    {
+        0x000ff000, 0x00f3f000, 0xff2f0000, 0x888ff000, 0x89888f00, 0x88ffff00, 0x8f6b33f0, 0x9f6bb3f0,
+        0x000ff000, 0x000f3f00, 0x0000f2ff, 0x000ff888, 0x00f88898, 0x00ffff88, 0x0f33b6f8, 0x0f3bb6f9,
+        0x6f6666f0, 0x63ffff00, 0x9fbf99f0, 0x99fe9fe0, 0x999fee00, 0x99ee0000, 0xeebbe000, 0x0eeee000,
+        0x0f6666f6, 0x00ffff36, 0x0f99fbf9, 0x0ef9ef99, 0x00eef999, 0x0000ee99, 0x000ebbee, 0x000eeee0,
+    },
+    {
+        0x000ff000, 0x00f3f000, 0xff2f0000, 0x888ff000, 0x88988f00, 0x89888f00, 0x888898f0, 0x889888f0,
+        0x000ff000, 0x000f3f00, 0x0000f2ff, 0x000ff888, 0x00f88988, 0x00f88898, 0x0f898888, 0x0f888988,
+        0x888898f0, 0x88998f00, 0x988899f0, 0x88999fe0, 0x999fee00, 0x99ee0000, 0xeebbe000, 0x0eeee000,
+        0x0f898888, 0x00f89988, 0x0f998889, 0x0ef99988, 0x00eef999, 0x0000ee99, 0x000ebbee, 0x000eeee0,
+    },
+    {
+        0xff00ff00, 0x3f0f3f00, 0x2ff2f000, 0x888ff000, 0x88888f00, 0x98ffff00, 0x8f6b33f0, 0x9f6bb3f0,
+        0x00000000, 0x0000000f, 0x00000fff, 0x000ff988, 0x000f8888, 0x00f98888, 0x0f998888, 0x00f99888,
+        0x8f6666f0, 0x99ffff00, 0xf9f63f00, 0xef93fe00, 0x999ee000, 0x99ee0000, 0xeebbe000, 0x0eeee000,
+        0x0f999998, 0x00f99999, 0x00f999fb, 0x00ef99fe, 0x000ee999, 0x00000ee9, 0x0000ebbe, 0x0000eeee,
+    },
+};
+static const struct SpriteFrameImage sVenonatFollowerImages[] = {
+    {(const u8 *)sVenonatFollowerTiles[0], sizeof(sVenonatFollowerTiles[0])},
+    {(const u8 *)sVenonatFollowerTiles[1], sizeof(sVenonatFollowerTiles[1])},
+    {(const u8 *)sVenonatFollowerTiles[2], sizeof(sVenonatFollowerTiles[2])},
+};
+
+static const u32 sVenomothFollowerTiles[3][32] = {
+    {
+        0xf0000000, 0x5f000000, 0xb5fff000, 0xfff55ff0, 0x555fbb5f, 0x55f4fc5f, 0x5f34ffbf, 0xbf44fb5f,
+        0x0000000f, 0x000000f5, 0x000fff5b, 0x0ff55fff, 0xf5bbf555, 0xf5cf4f55, 0xfbff43f5, 0xf5bf44fb,
+        0xbbff5bf0, 0xf3fbff00, 0x7fccbf00, 0x6fcbb5f0, 0x7effccf0, 0x6e00ee00, 0xe0000000, 0x00000000,
+        0x0fb5ffbb, 0x00ffbf3f, 0x00fbccf7, 0x0f5bbcf6, 0x0fccffe7, 0x00ee00e6, 0x0000000e, 0x00000000,
+    },
+    {
+        0xf0000000, 0x5f000000, 0xb5fff000, 0xfff55ff0, 0x55fbbb5f, 0x55fbcc5f, 0xbbfbcbbf, 0x4f4cbb5f,
+        0x0000000f, 0x000000f5, 0x000fff5b, 0x0ff55fff, 0xf5bbbf55, 0xf5ccbf55, 0xfbbcbfbb, 0xf5bbc4f4,
+        0xbfcb5bf0, 0xbbfbff00, 0x7fccbf00, 0x6fcbb5f0, 0x7effccf0, 0x6e00ee00, 0xe0000000, 0x00000000,
+        0x0fb5bcfb, 0x00ffbfbb, 0x00fbccf7, 0x0f5bbcf6, 0x0fccffe7, 0x00ee00e6, 0x0000000e, 0x00000000,
+    },
+    {
+        0x000f0000, 0x00f5f000, 0x00fb5f00, 0xffffbf00, 0xfb5f5f00, 0x5f555ff0, 0xb5f55f4f, 0xbbf5f34f,
+        0x00000000, 0x00000000, 0x00ffff00, 0x0f555fff, 0x0fbcbb55, 0x0fbcccbb, 0x00fbbcbb, 0x000fcbcc,
+        0xbcfbf44f, 0xbbfbbbf0, 0xfbff3f00, 0x7f6ee000, 0x66e00000, 0xee000000, 0x00000000, 0x00000000,
+        0x0000fbcc, 0x00000fff, 0x000eebbf, 0x0eccccbf, 0x00eeeeef, 0x00000e67, 0x00000eee, 0x00000000,
+    },
+};
+static const struct SpriteFrameImage sVenomothFollowerImages[] = {
+    {(const u8 *)sVenomothFollowerTiles[0], sizeof(sVenomothFollowerTiles[0])},
+    {(const u8 *)sVenomothFollowerTiles[1], sizeof(sVenomothFollowerTiles[1])},
+    {(const u8 *)sVenomothFollowerTiles[2], sizeof(sVenomothFollowerTiles[2])},
+};
+
+static const struct ObjectEventGraphicsInfo sVenonatFamily[] = {
+    [SPECIES_VENONAT - SPECIES_VENONAT] = {.paletteTag = TAG_NONE, .images = sVenonatFollowerImages},
+    [SPECIES_VENOMOTH - SPECIES_VENONAT] = {.paletteTag = TAG_NONE, .images = sVenomothFollowerImages},
+};

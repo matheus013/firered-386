@@ -104,14 +104,27 @@ GARDEN = 'oddish gloom vileplume bellossom bellsprout weepinbell victreebel hopp
 BUGS = 'caterpie metapod butterfree weedle kakuna beedrill wurmple silcoon beautifly cascoon dustox'.split()
 SPIDERS = ["spinarak", "ariados"]
 LADYBUGS = ["ledyba", "ledian"]
-WINGED_BUGS = LADYBUGS + ["butterfree", "beedrill", "beautifly", "dustox"]
-TWIRL = SPIDERS + [name for name in BUGS if name not in WINGED_BUGS] + GARDEN + ['cleffa', 'clefable', 'igglybuff', 'clefairy', 'jigglypuff', 'wigglytuff']
+MOTHS = ["venonat", "venomoth"]
+WINGED_BUGS = LADYBUGS + ["venomoth", "butterfree", "beedrill", "beautifly", "dustox"]
+TWIRL = SPIDERS + [name for name in BUGS + MOTHS if name not in WINGED_BUGS] + GARDEN + ['cleffa', 'clefable', 'igglybuff', 'clefairy', 'jigglypuff', 'wigglytuff']
 SPAR = ['machop', 'machoke', 'poliwrath', 'cubone']
 WADDLERS = ["togepi", "psyduck", "slowpoke", "slowbro", "seel"]
 POUNCERS = [n for n in ROUTE_FAMILIES if n != "pidgeotto"] + ["eevee", "vaporeon", "jolteon", "flareon", "espeon", "umbreon", "meowth", "nidoran_f", "nidoran_m", "nidorino"]
 BIRDS = ["pidgeotto", "pidgey", "pidgeot", "fearow", "spearow"]
 GLIDE = WINGED_BUGS + ["togetic", "lapras", "omanyte", "kabuto", "voltorb"]
 HOPPERS = ["pichu", "raichu", "pikachu", "chansey", "kangaskhan", "doduo"]
+
+BANKS = {
+    'new-starters': [name for group in (GRASS, FIRE, WATER) for name in group[-6:]],
+    'families': FAMILIES,
+    'routes': ROUTE_FAMILIES,
+    'garden': GARDEN,
+    'bugs': BUGS,
+    'ladybugs': LADYBUGS,
+    'spiders': SPIDERS,
+    'moths': MOTHS,
+}
+
 
 def check_bound(row, out, species, direction, baseline, glance):
     def pose(x, y):
@@ -162,7 +175,7 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     facing, dx, dy = DIRECTIONS[direction]
     steps.append((facing, 'POS', map_id, 5+dx, 7+dy, 0))
     species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_PLUSLE' if icon else 'SPECIES_PIKACHU'
-    batch = bank in ('new-starters', 'families', 'routes', 'garden', 'bugs', 'ladybugs', 'spiders')
+    batch = bank in BANKS
     if bank:
         species = 'SPECIES_' + bank.upper()
     if bird:
@@ -170,8 +183,7 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     if twirl or peek or spar or waddle or bound:
         species = 'SPECIES_' + (twirl or peek or spar or waddle or bound).upper()
     if batch:
-        names = {'families': FAMILIES, 'routes': ROUTE_FAMILIES, 'garden': GARDEN, 'bugs': BUGS, 'ladybugs': LADYBUGS, 'spiders': SPIDERS,
-                 'new-starters': [name for group in (GRASS, FIRE, WATER) for name in group[-6:]]}[bank]
+        names = BANKS[bank]
         ids = ', '.join('SPECIES_' + name.upper() for name in names)
         species = 'sCornerRoster[gPilotCase - 1]'
     setup = journey.SETUP.replace('SPECIES_BLASTOISE', species)
@@ -356,7 +368,7 @@ def check_corner(row, out, bank, baseline, icon):
         if baseline and bank in WINGED_BUGS:
             assert samples[i] == [-i, 22 - i - int(i < 6 or i >= 10), int(i >= 8), 8], (i, samples[i])
             continue
-        if baseline and bank in STARTERS + FAMILIES + ROUTE_FAMILIES + GARDEN + BUGS + SPIDERS:
+        if baseline and bank in STARTERS + FAMILIES + ROUTE_FAMILIES + GARDEN + BUGS + SPIDERS + MOTHS:
             assert samples[i] == [-i, 22 - i - int(9 <= i <= 14), int(0 < i <= 8), 8], (i, samples[i])
             continue
         if icon:
@@ -419,7 +431,7 @@ if __name__ == '__main__':
     parser.add_argument('--bound', choices=HOPPERS + GLIDE + BIRDS)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     parser.add_argument('--glance', action='store_true', help='Verify the second 80 frames of --bound')
-    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS + WADDLERS + TWIRL + SPAR + STARTERS + ['new-starters', 'families', 'routes', 'garden', 'bugs', 'ladybugs', 'spiders'], help='Check directional movement into a bend')
+    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS + WADDLERS + TWIRL + SPAR + STARTERS + list(BANKS), help='Check directional movement into a bend')
     args = parser.parse_args()
     if args.bank and any((args.bound, args.icon, args.idle, args.greeting, args.bird, args.hover,
                           args.twirl, args.peek, args.spar, args.waddle)):

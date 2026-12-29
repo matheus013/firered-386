@@ -58,6 +58,8 @@ static const struct ObjectEventGraphicsInfo *BugGraphics(u16 icon)
         return &sCaterpieFamily[icon - SPECIES_CATERPIE];
     if (icon >= SPECIES_WEEDLE && icon <= SPECIES_BEEDRILL)
         return &sWeedleFamily[icon - SPECIES_WEEDLE];
+    if (icon >= SPECIES_VENONAT && icon <= SPECIES_VENOMOTH)
+        return &sVenonatFamily[icon - SPECIES_VENONAT];
     if (icon >= SPECIES_LEDYBA && icon <= SPECIES_LEDIAN)
         return &sLedybaFamily[icon - SPECIES_LEDYBA];
     if (icon >= SPECIES_SPINARAK && icon <= SPECIES_ARIADOS)
@@ -69,7 +71,7 @@ static const struct ObjectEventGraphicsInfo *BugGraphics(u16 icon)
 
 static bool8 IsWingedBug(u16 species)
 {
-    return species == SPECIES_BUTTERFREE || species == SPECIES_BEEDRILL
+    return species == SPECIES_BUTTERFREE || species == SPECIES_BEEDRILL || species == SPECIES_VENOMOTH
         || species == SPECIES_BEAUTIFLY || species == SPECIES_DUSTOX
         || species == SPECIES_LEDYBA || species == SPECIES_LEDIAN;
 }
@@ -432,7 +434,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_SMOOCHUM] = MOTION_SHIVER,
     [SPECIES_ELEKID] = MOTION_SHIVER,
     [SPECIES_MAGBY] = MOTION_SHIVER,
-    [SPECIES_VENONAT] = MOTION_SHIVER,
     [SPECIES_SHROOMISH] = MOTION_SHIVER,
     [SPECIES_WYNAUT] = MOTION_SHIVER,
     [SPECIES_WHISMUR] = MOTION_SHIVER,
@@ -558,7 +559,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_SWELLOW] = FLIGHT_GLIDE,
     [SPECIES_WINGULL] = FLIGHT_GLIDE,
     [SPECIES_SWABLU] = FLIGHT_GLIDE,
-    [SPECIES_VENOMOTH] = FLIGHT_FLUTTER,
     [SPECIES_YANMA] = FLIGHT_FLUTTER,
     [SPECIES_NINJASK] = FLIGHT_FLUTTER,
     [SPECIES_MASQUERAIN] = FLIGHT_FLUTTER,
