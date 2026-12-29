@@ -76,6 +76,7 @@ static const s8 sSeag[][4] = {
     [SEAGALLOP_NEW_BARK]        = {MAP(MAP_JOHTO_NEW_BARK_TOWN),   24, 13},
     [SEAGALLOP_SLATEPORT]       = {MAP(MAP_HOENN_SLATEPORT_CITY_HARBOR), 8, 11},
     [SEAGALLOP_LILYCOVE]        = {MAP(MAP_HOENN_LILYCOVE_CITY_HARBOR), 8, 11},
+    [SEAGALLOP_OLIVINE]         = {MAP(MAP_JOHTO_OLIVINE_CITY), 32, 46},
 };
 
 // Bitpacked array.  In the commented section, right-most bit is the
@@ -106,6 +107,7 @@ static const u16 sTravelDirectionMatrix[] = {
     [SEAGALLOP_NEW_BARK]        = 0x001, // 0000000000001
     [SEAGALLOP_SLATEPORT]       = (1 << SEAGALLOP_LILYCOVE),
     [SEAGALLOP_LILYCOVE]        = 0,
+    [SEAGALLOP_OLIVINE]         = (1 << SEAGALLOP_LILYCOVE),
 };
 STATIC_ASSERT(NELEMS(sTravelDirectionMatrix) == NELEMS(sSeag), SeagallopDestinationCount);
 STATIC_ASSERT(NELEMS(sSeag) <= 16, SeagallopDirectionMaskWidth);

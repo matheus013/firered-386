@@ -1,6 +1,16 @@
-# Super FireRed: Johto e Hoenn como prioridade
+# Pokémon G World
 
-Pesquisa de 07/11/2026. Histórico passo a passo, com verificações e pendências: [MULTIREGION_WORKLOG.md](MULTIREGION_WORKLOG.md). Escopo autorizado: manter Super FireRed e acrescentar os mapas
+## Meta da versão 1.0
+
+A primeira versão completa reúne Kanto, Johto e Hoenn. Antes de lançar, concluir a história e os interiores, conferir a travessia entre regiões e testar do início ao pós-jogo em Normal e Hardcore. A revisão final de times e balanceamento fica para depois das demais funcionalidades. O número de mapas registrados mede cobertura geográfica e não atesta a conclusão da campanha.
+
+## Depois da versão 1.0
+
+Cada expansão principal acrescentará **uma região por vez**. A ordem ainda está aberta. A proposta é validar mapa, história, progressão, capturas, salvamento e retorno às regiões anteriores antes de começar a próxima. Correções e melhorias podem sair entre as expansões. O teto de nível ampliado continua no backlog.
+
+## Origem do projeto
+
+Pesquisa de 07/11/2026. Histórico passo a passo, com verificações e pendências: [MULTIREGION_WORKLOG.md](MULTIREGION_WORKLOG.md). Escopo autorizado: manter Pokémon G World e acrescentar os mapas
 completos de Johto e Hoenn. A preservação anterior dos mapas deixa de ser uma restrição
 à expansão. Não implica remover Kanto ou trocar a engine por Emerald.
 
@@ -15,7 +25,7 @@ completos de Johto e Hoenn. A preservação anterior dos mapas deixa de ser uma 
 | [HoboAstronaut/pokeemerald-definitive](https://github.com/HoboAstronaut/pokeemerald-definitive) | README descreve exteriores de Johto em desenvolvimento | Referência multirregional, não prova de Johto completa |
 
 Contagens abrangem TODOS os mapas dos repositórios, não apenas uma região. Não
-comprovam completude, qualidade nem funcionamento no Super FireRed. Foram conferidos
+comprovam completude, qualidade nem funcionamento no Pokémon G World. Foram conferidos
 metadados e exemplos de mapas, não percorridas campanhas.
 
 Pins consultados:
@@ -63,7 +73,7 @@ Um teste sintético verifica detecção de arquivos ausentes, tamanho incorreto,
 destino inexistente, conflito de IDs e aceitação do sentinel MAP_DYNAMIC.
 
 As fontes foram clonadas fora do repositório em `../map-references/`.
-Nenhum mapa/asset original foi copiado para o Super FireRed nesta etapa.
+Nenhum mapa/asset original foi copiado para o Pokémon G World nesta etapa.
 
 ### Conversão piloto iniciada
 
@@ -434,9 +444,9 @@ e `games/super-fire-red/output/tests/region-pilot-maps/results.json`.
 | Região | Mapas registrados | Evidência atual | Próxima verificação |
 |---|---:|---|---|
 | Johto | 222 | 94 conexões direcionadas e 594 saídas. Trainer Hill na Rota 40. Trio da Burned Tower, Ho-Oh e Lugia. [Invasão e confrontos](map-audits/region-interiors.md#invasão-e-confrontos). [Missões e fazenda](map-audits/region-interiors.md#missões-e-fazenda). [Safari, Mt. Silver e Equipe Rocket](map-audits/region-interiors.md#safari-mt-silver-e-equipe-rocket) com percursos de ida e volta. [Cavernas e ilhas](map-audits/region-interiors.md#cavernas-e-ilhas) com quatro acessos pela Rota 41. [Ruínas de Alph e torres](map-audits/region-interiors.md#ruínas-de-alph-e-torres-de-ecruteak) validadas por percursos locais. [Rotas 28, 47 e 48](JOHTO_ROUTES.md) em dois percursos de ida e volta com 538 comandos. | Repetir [New Bark a Violet](JOHTO_JOURNEY.md) com encontros ativos. |
-| Hoenn | 271 | 114 conexões de borda, 12 de mergulho e 803 saídas. Sky Pillar, Latios, Latias e as três ruínas dos Regis. Jagged Pass, os dois esconderijos, Groudon e Kyogre. [Teleférico e válvulas](map-audits/region-interiors.md#lago-teleférico-e-válvulas). [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
+| Hoenn | 282 | 128 conexões de borda, 12 de mergulho e 822 saídas. Sky Pillar, Latios, Latias e as três ruínas dos Regis. Jagged Pass, os dois esconderijos, Groudon e Kyogre. [Teleférico e válvulas](map-audits/region-interiors.md#lago-teleférico-e-válvulas). [Liga de Hoenn](map-audits/hoenn-league.md) com cinco batalhas em dupla. [Sootopolis via Rota 126](map-audits/hoenn-underwater.md) validada no mGBA. [Lilycove a 125 via Mossdeep](map-audits/hoenn-east-coast.md) em 266 movimentos de ida e volta. | Testar as correntes até Slateport e incluir combates na [costa oeste](map-audits/hoenn-west-coast.md). |
 
-Os 493 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
+Os 504 mapas incluem interiores. As 57 rotas numeradas do escopo estão registradas
 (26–48 e 101–134). Essa contagem não mede a conclusão da campanha.
 A análise da costa oeste encontrou um caminho de 210 movimentos por sentido
 entre a Rota 104 e o Centro de Dewford. Os testes de geometria não simulam
@@ -557,7 +567,7 @@ mudanças de grupo, a reinstalação e a recusa quando faltam IDs de grupo.
 | 44 · Johto | 127 | 0 |
 | 45 · Interiores de Hoenn | 127 | 0 |
 | 46 · Interiores de Johto | 95 | 32 |
-| 47 · Interiores de Hoenn 2 | 18 | 109 |
+| 47 · Interiores de Hoenn 2 | 29 | 98 |
 
 ### Memória e restauração da tela
 

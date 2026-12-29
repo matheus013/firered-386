@@ -1,5 +1,37 @@
 # Passos e curvas do acompanhante em terra
 
+## Famílias de tipo Planta
+
+As famílias de Oddish, Bellsprout, Hoppip, Sunkern, Lotad, Seedot e Cacnea somam 20 novas espécies e 60 poses. A cobertura atingiu 99 de 386 espécies (25,6%). Restam 287 com ícones. O perfil é espelhado e os pés ainda não têm quadros independentes.
+
+O teste `test_follower_corner.py --bank garden` verificou 640 amostras em 40 execuções antes e depois. O gerador local `scripts/gallery_campaign77.py` incorpora os PNGs das capturas em HTML para abrir offline. Os arquivos locais de imagem são necessários para gerar a galeria.
+
+## Famílias das primeiras rotas
+
+Rattata, Raticate, Sentret, Furret, Poochyena, Mightyena, Zigzagoon, Linoone, Sandshrew, Sandslash, Persian e Pidgeotto ganharam poses direcionais. A cobertura chegou a 79 das 386 espécies. Outras 307 usam ícones.
+
+O teste `test_follower_corner.py --bank routes` avaliou 384 amostras em 24 execuções antes e depois. Cada espécie tem três desenhos de 16 × 16 pixels. O perfil espelhado representa a quarta direção. Faltam quadros separados para os pés.
+
+## Togepi, Eevee e famílias relacionadas
+
+Togepi, Togetic, Pichu, Raichu, Cleffa, Clefable, Igglybuff, Eevee, Vaporeon, Jolteon, Flareon, Espeon e Umbreon receberam 39 poses. A cobertura chegou a 67 de 386 espécies. Outras 319 ainda usam ícones. O teste `test_follower_corner.py --bank families` verificou 416 amostras de movimento em 26 execuções antes e depois da mudança. Os perfis são espelhados e os pés ainda não têm quadros separados.
+
+## Famílias de Johto e Hoenn
+
+As 18 espécies das famílias de Chikorita, Cyndaquil, Totodile, Treecko, Torchic e Mudkip ganharam 54 poses. As três regiões somam 54 espécies direcionais e 332 representadas por ícones. As poses usam 16 × 16 pixels, perfil espelhado e a paleta de cada ícone. Faltam quadros independentes para os pés.
+
+O teste `test_follower_corner.py --bank new-starters` verificou 576 amostras antes e depois. Sentret teve 16 amostras de regressão. A compactação da tabela e a retirada de animação obsoleta pouparam 9.644 bytes em relação à primeira implementação deste lote.
+
+## Famílias de Kanto
+
+As nove formas dos iniciais de Kanto agora têm sprites direcionais. Ivysaur, Venusaur, Charmeleon, Charizard, Wartortle e Blastoise acrescentaram 18 poses. A cobertura chegou a 36 de 386 espécies (350 com ícones). O mGBA registrou 192 amostras em 12 execuções na curva de Dewford, mais 16 para verificar Cyndaquil. Os perfis usam espelhamento e os pés ainda não têm quadros separados.
+
+## Iniciais de Kanto
+
+Bulbasaur, Charmander e Squirtle usam desenhos de 16 × 16 pixels com as paletas dos próprios ícones. O jogo escolhe frente, costas ou perfil e espelha o perfil para o outro lado. O movimento de cada passo usa a animação do grupo de cada espécie. Ainda faltam poses independentes para os dois pés.
+
+O primeiro lote atingiu 30 de 386 espécies. Em Dewford, sete execuções de `test_follower_corner.py` no mGBA registraram 112 amostras, incluindo os três pares antes/depois e uma regressão com Charmeleon, que ainda usa ícone. A verificação automática de cobertura confere atribuição e quadros distintos. Naquele lote, 356 espécies ainda usavam ícones.
+
 O acompanhante segue as casas por onde o jogador passou. Em uma curva de
 90 graus, começa a olhar na nova direção quando faltam quatro pixels para
 o fim da passada. As coordenadas seguem o trajeto ortogonal. Os sprites de
@@ -338,3 +370,43 @@ Os valores se referem ao teste isolado, antes de outras alterações de memória
 ## Curvas com salto
 
 Pikachu, Chansey, Kangaskhan e Doduo iniciam a virada a seis pixels do destino em curvas de 90 graus. O salto acrescenta até dois pixels de altura visual. A posição de colisão continua seguindo o trajeto original. O teste `test_follower_corner.py --bank` verificou 16 amostras por espécie no mGBA e usou Pidgey como controle. A cobertura segue em 27 espécies com folhas direcionais e 359 com ícones.
+
+## Deslizamento nas curvas
+
+Lapras, Kabuto, Omanyte e Voltorb viram a oito pixels do destino e sobem um pixel ao deslizar pela curva. O mGBA verificou 16 amostras de movimento por espécie, com Pikachu como controle. A mudança usa as folhas direcionais existentes.
+
+## Bote nas curvas
+
+Meowth, Nidoran♀, Nidoran♂ e Nidorino começam a virar a nove pixels do destino e ganham até dois pixels de altura. Foram verificadas 16 amostras por espécie e Pikachu serviu de controle. As 27 folhas direcionais já existentes foram mantidas.
+
+## Passos alternados nas curvas
+
+Psyduck, Slowpoke, Slowbro e Seel viram a oito pixels do destino e fazem dois movimentos de um pixel com apoio no meio da curva. A trajetória permanece igual. O mGBA verificou 16 amostras por espécie, com Meowth como controle. A cobertura segue em 27 folhas direcionais.
+
+## Curvas das últimas sete folhas disponíveis
+
+Clefairy, Jigglypuff e Wigglytuff flutuam ao virar a dez pixels do destino. Machop, Machoke, Poliwrath e Cubone apoiam o pé e tomam impulso aos oito pixels. O teste no mGBA registrou 160 amostras entre sete espécies, duas referências anteriores e Psyduck como controle. As 27 espécies com folhas direcionais agora têm perfis de curva em sete grupos. As demais 359 usam ícones.
+
+## Etapa 78 — Insetos
+
+Caterpie, Metapod, Butterfree, Weedle, Kakuna, Beedrill, Wurmple, Silcoon, Beautifly, Cascoon e Dustox elevam a cobertura a 110/386 (28,5%). Restam 276. Laterais espelhadas, sem passadas independentes. O banco bugs passou no mGBA antes e depois. scripts/gallery_campaign78.py incorpora as 176 capturas de comparação e seis da campanha a partir dos arquivos locais.
+
+## Etapa 79 — Ledyba e Ledian
+
+112/386 espécies (29,0%) com poses direcionais. Restam 274. Banco ladybugs no mGBA com poses laterais espelhadas. Os 16 pares de capturas diferem. O script scripts/gallery_campaign79.py usa arquivos locais e inclui também a comparação do editor de EVs, a campanha e o boletim em cenários separados.
+
+## Etapa 80 — Spinarak e Ariados
+
+114/386 espécies (29,5%) com poses direcionais e 272 restantes. O banco spiders passou antes e depois no mGBA, com 16 amostras de movimento por espécie. As 16 comparações de PNG mostram diferenças. As laterais usam espelhamento. O gerador scripts/gallery_campaign80.py incorpora os pares disponíveis em output/f80pre e output/f80post.
+
+## Etapa 81 — Venonat e Venomoth
+
+116/386 espécies (30,1%) com poses direcionais e 270 restantes. O banco moths usa TWIRL no solo e GLIDE em voo, com laterais espelhadas. As 16 comparações de imagem mudaram. O gerador da galeria agrupa as etapas 80 e 81.
+
+## Etapa 82 — Paras e Parasect
+
+118 de 386 espécies com poses direcionais (30,6%). Os testes do banco mushrooms no mGBA confirmaram o movimento de solo TWIRL antes e depois. As 16 comparações mostram mudanças. O movimento usa três poses com espelhamento lateral.
+
+## Etapa 83 — Surskit e Masquerain
+
+120/386 espécies com poses direcionais (31,1%). Restam 266. O banco skaters usa TWIRL para Surskit e GLIDE para Masquerain, com laterais espelhadas. As 16 comparações de captura mudaram entre as duas versões. Na Devon 2F, o puzzle também aceita companheiros com ícone. A interação foi testada com Blastoise e Ditto.

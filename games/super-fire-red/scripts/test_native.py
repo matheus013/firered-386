@@ -6,8 +6,19 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--platform', choices=['windows', 'linux'], default='windows' if os.name == 'nt' else 'linux')
 parser.add_argument('--save', type=Path, help='Optional existing GBA save to import into an isolated test directory')
 parser.add_argument('--case', help='Run only one named case')
+parser.add_argument('--check-gba', type=Path, help='Verify the native build against this exact GBA file')
 args = parser.parse_args()
-exe = ROOT / 'games/super-fire-red/output/pc' / args.platform / ('firered-386.exe' if args.platform == 'windows' else 'firered-386')
+exe = ROOT / 'games/super-fire-red/output/pc' / args.platform / ('pokemon-g-world.exe' if args.platform == 'windows' else 'pokemon-g-world')
+if args.check_gba:
+    path = exe.parent / 'build.json'
+    if not path.is_file():
+        parser.error('Missing build.json. Rebuild the native target.')
+    manifest = json.loads(path.read_text(encoding='utf-8'))
+    if manifest.get('platform') != args.platform or manifest.get('executable_sha256') != hashlib.sha256(exe.read_bytes()).hexdigest():
+        parser.error('Native executable does not match build.json')
+    if manifest.get('gba_sha256') != hashlib.sha256(args.check_gba.read_bytes()).hexdigest():
+        parser.error('GBA file differs from the native build. Rebuild the PC target.')
+    print('PASS native executable and GBA match build.json')
 base = ROOT / 'games/super-fire-red/output/native-tests' / args.platform
 base.mkdir(parents=True, exist_ok=True)
 base_keys = [(180, 183, 8), (300, 303, 8), (450, 453, 1), (600, 603, 1), (800, 803, 1)]
@@ -20,9 +31,10 @@ cases = [
 import_keys = [(180, 183, 8), (300, 303, 8), (450, 453, 1), (800, 803, 1), (1100, 1103, 2), (1300, 1303, 1), (1600, 1603, 2)]
 if args.save:
     cases.append(('import-save', import_keys, 2200, None))
-    cases.append(('save-roundtrip', import_keys + [(2300, 2303, 8), (2400, 2403, 64),
-        (2450, 2453, 64), (2500, 2503, 64), (2600, 2603, 1), (3100, 3103, 1),
-        (3400, 3403, 1), (3800, 3803, 1)], 4200, None))
+    resume = import_keys + [(i, i+3, 2) for i in range(1700, 2800, 40)]
+    cases.append(('save-roundtrip', resume + [(2900, 2903, 8), (3000, 3003, 64),
+        (3050, 3053, 64), (3100, 3103, 64), (3200, 3203, 1), (3500, 3503, 1),
+        (3800, 3803, 1), (4100, 4103, 1)], 4600, None))
 if args.case:
     cases = [row for row in cases if row[0] == args.case]
     if not cases: parser.error('Unknown case or --save missing')

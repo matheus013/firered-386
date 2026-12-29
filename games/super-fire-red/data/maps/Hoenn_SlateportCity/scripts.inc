@@ -36,8 +36,37 @@ Hoenn_SlateportCity_EventScript_Object7::
 	end
 
 Hoenn_SlateportCity_EventScript_Object11::
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 0, Bulletin_SailorIdle
+	goto_if_ge VAR_SLATEPORT_BULLETIN, 5, Bulletin_SailorIdle
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	msgbox Bulletin_Text_Guard, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Bulletin_End
+	closemessage
+	setwildbattle SPECIES_SHARPEDO, 80
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, Bulletin_Clear
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, Bulletin_Clear
+	msgbox Bulletin_Text_Retry, MSGBOX_DEFAULT
+	goto Bulletin_End
+Bulletin_Clear:
+	setvar VAR_SLATEPORT_BULLETIN, 5
+	msgbox Bulletin_Text_Clear, MSGBOX_DEFAULT
+	goto Bulletin_End
+Bulletin_SailorIdle:
 	msgbox Hoenn_SlateportCity_Text_SeaIsSoWet, MSGBOX_NPC
 	end
+
+Bulletin_Text_Guard::
+	.string "MAY spotted a Lv. 80 SHARPEDO!\nThe ship cannot dock.\pA win is enough. Battle it?$"
+
+Bulletin_Text_Clear::
+	.string "MAY cleared the way! See the\npilot on 2F of the shipyard.$"
+
+Bulletin_Text_Retry::
+	.string "The signal is still there.\nRetry or follow the clues.$"
 
 Hoenn_SlateportCity_EventScript_Object12::
 	msgbox Hoenn_SlateportCity_Text_SinkOldBoats, MSGBOX_NPC
@@ -68,10 +97,36 @@ Hoenn_SlateportCity_EventScript_Sign0::
 	end
 
 Hoenn_SlateportCity_EventScript_Sign6::
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 0, Bulletin_MarketSign
+	goto_if_ge VAR_SLATEPORT_BULLETIN, 5, Bulletin_MarketSign
+	goto_if_questlog EventScript_ReleaseEnd
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 3, Bulletin_MarketBoth
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 4, Bulletin_MarketRead
+	setvar VAR_SLATEPORT_BULLETIN, 2
+	goto Bulletin_MarketRead
+Bulletin_MarketBoth:
+	setvar VAR_SLATEPORT_BULLETIN, 4
+Bulletin_MarketRead:
+	msgbox Bulletin_Text_Market, MSGBOX_SIGN
+	end
+Bulletin_MarketSign:
 	msgbox Hoenn_SlateportCity_Text_MarketSign, MSGBOX_SIGN
 	end
 
 Hoenn_SlateportCity_EventScript_Sign7::
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 0, Bulletin_MuseumSign
+	goto_if_ge VAR_SLATEPORT_BULLETIN, 5, Bulletin_MuseumSign
+	goto_if_questlog EventScript_ReleaseEnd
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 2, Bulletin_MuseumBoth
+	goto_if_eq VAR_SLATEPORT_BULLETIN, 4, Bulletin_MuseumRead
+	setvar VAR_SLATEPORT_BULLETIN, 3
+	goto Bulletin_MuseumRead
+Bulletin_MuseumBoth:
+	setvar VAR_SLATEPORT_BULLETIN, 4
+Bulletin_MuseumRead:
+	msgbox Bulletin_Text_Museum, MSGBOX_SIGN
+	end
+Bulletin_MuseumSign:
 	msgbox Hoenn_SlateportCity_Text_OceanicMuseumSign, MSGBOX_SIGN
 	end
 

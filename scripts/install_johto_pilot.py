@@ -357,7 +357,17 @@ def main():
         name = target_map(m)
         layout_id = 'LAYOUT_JOHTO_' + header['layout'][len('LAYOUT_'):]
         (g / f'data/layouts/{name}').mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(h / layout['blockdata_filepath'], g / f'data/layouts/{name}/map.bin')
+        blocks = bytearray((h / layout['blockdata_filepath']).read_bytes())
+        # Water arrow warps are regular Surf tiles here. Open the nine lanes
+        # behind both arrows so riders can reach the actual map connection.
+        if m in ('Route40', 'Route41'):
+            x, y, expected = (12, 61, 0x052B) if m == 'Route40' else (37, 11, 0x06BE)
+            for col in range(x, x + 9):
+                offset = (layout['width'] * y + col) * 2
+                if struct.unpack_from('<H', blocks, offset)[0] != expected:
+                    raise ValueError(f'Unexpected water barrier in {m} at {col}, {y}')
+                struct.pack_into('<H', blocks, offset, 0x112B)
+        (g / f'data/layouts/{name}/map.bin').write_bytes(blocks)
         shutil.copyfile(h / layout['border_filepath'], g / f'data/layouts/{name}/border.bin')
         if layout_id not in known:
             fr_layouts['layouts'].append({

@@ -270,7 +270,7 @@ int main(int argc, char **argv)
         windowFlags |= SDL_WINDOW_OPENGL;
     }
 #endif
-    sdlWindow = SDL_CreateWindow("FireRed 386", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1280, 720, windowFlags);
+    sdlWindow = SDL_CreateWindow("Pokémon G World", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1280, 720, windowFlags);
 #else
     Uint32 androidWindowFlags = SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE;
     if (gVoxelModeEnabled)

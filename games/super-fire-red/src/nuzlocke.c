@@ -1,4 +1,5 @@
 #include "global.h"
+#include "alpha_battle.h"
 #include "game_settings.h"
 #include "nuzlocke.h"
 #include "pokemon.h"
@@ -71,7 +72,7 @@ void Nuzlocke_OnBattleStart(void)
         return;
 
     sCanCatch = FALSE;
-    species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES);
+    species = GetMonData(&gEnemyParty[gAlphaEncounter == ALPHA_HORDE ? HORDE_LEADER_SLOT : 0], MON_DATA_SPECIES);
     // Already caught species do not consume a new area's eligible encounter.
     if (species == SPECIES_NONE || GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
         return;

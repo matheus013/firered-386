@@ -51,6 +51,19 @@ JohtoInvasion_Safe::
 	goto_if_eq VAR_0x402F, 0, DragonRadio_Start
 	goto_if_eq VAR_0x402F, 1, DragonRadio_Repeat
 	goto_if_eq VAR_0x402F, 2, DragonRadio_Report
+	goto_if_lt VAR_HOENN_STORY, 17, CoastDJ_Resume
+	goto_if_eq VAR_0x40FC, 0, CoastDJ_Request
+	goto_if_eq VAR_0x40FC, 1, CoastDJ_Test
+	goto_if_eq VAR_0x40FC, 2, BeaconDJ_Tower
+	goto_if_eq VAR_0x40FC, 3, BeaconDJ_Lab
+	goto_if_ge VAR_HOENN_STORY, 19, LeagueCast_Replay
+	goto_if_eq VAR_HOENN_STORY, 18, LeagueCast_Check
+	goto_if_defeated TRAINER_LEADER_WALLACE, LeagueGuide_Record
+	msgbox CoastDJ_Text_Live, MSGBOX_DEFAULT
+	release
+	end
+
+CoastDJ_Resume::
 	msgbox JohtoRelay_Text_Air, MSGBOX_DEFAULT
 	release
 	end
@@ -156,3 +169,128 @@ DragonRadio_Text_Repeat::
 DragonRadio_Text_Report::
 	.string "We're live! A lesson from\nthe DRAGON'S DEN...\p"
 	.string "Real strength is protecting\neven a rival in danger!$"
+
+CoastDJ_Request::
+	msgbox CoastDJ_Text_Request, MSGBOX_DEFAULT
+	release
+	end
+
+CoastDJ_Test::
+	msgbox CoastDJ_Text_Test, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, CoastDJ_Wrong
+	msgbox CoastDJ_Text_Link, MSGBOX_DEFAULT
+	giveitem ITEM_PP_MAX
+	goto_if_eq VAR_RESULT, FALSE, JohtoRelay_Full
+	setvar VAR_0x40FC, 2
+	release
+	end
+
+CoastDJ_Wrong::
+	msgbox CoastDJ_Text_Wrong, MSGBOX_DEFAULT
+	release
+	end
+
+CoastDJ_Text_Request::
+	.string "The SLATEPORT fleet is safe!\nCan we relay its rescue code?\pAsk the scientist on 2F of\nthe MOSSDEEP SPACE CENTER.$"
+
+CoastDJ_Text_Test::
+	.string "We are on air! Do two flashes\nmark the safe passage?$"
+
+CoastDJ_Text_Wrong::
+	.string "Wait! Three flashes mean reef.\nLet's try the bulletin again.$"
+
+CoastDJ_Text_Link::
+	.string "Two flashes! Both coasts can\nhear our warning now.\pThe fleet sent you a PP MAX!$"
+
+CoastDJ_Text_Live::
+	.string "JOHTO and HOENN coast report!\nTwo flashes mean safe waters.$"
+
+BeaconDJ_Tower::
+	msgbox BeaconDJ_Text_Tower, MSGBOX_DEFAULT
+	release
+	end
+
+BeaconDJ_Lab::
+	msgbox BeaconDJ_Text_Lab, MSGBOX_DEFAULT
+	release
+	end
+
+BeaconDJ_Text_Tower::
+	.string "A ship lost its radio in fog!\pAsk the keeper on 3F of the\nOLIVINE LIGHTHOUSE for help.$"
+
+BeaconDJ_Text_Lab::
+	.string "Two lights in the fog!\pThe sailor west of the OLIVINE\nlighthouse sails to LILYCOVE.\pSurf east and see the scientist\non 2F of MOSSDEEP SPACE CENTER.$"
+
+LeagueCast_Sign::
+	msgbox LeagueCast_Text_Sign, MSGBOX_DEFAULT
+	release
+	end
+
+LeagueCast_Check::
+	goto_if_lt VAR_0x40FD, 3, LeagueCast_Static
+	msgbox LeagueCast_Text_Ready, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, LeagueCast_End
+	closemessage
+	playse SE_PIN
+	delay 24
+	setvar VAR_HOENN_STORY, 19
+LeagueCast_Replay:
+	msgbox LeagueBook_Text_Final, MSGBOX_DEFAULT
+LeagueCast_End:
+	release
+	end
+
+LeagueCast_Static:
+	goto_if_eq VAR_0x40FD, 1, LeagueGuide_Magma
+	goto_if_eq VAR_0x40FD, 2, Backup_Dock
+	msgbox LeagueCast_Text_Static, MSGBOX_DEFAULT
+	release
+	end
+
+@ Both lab aides offer directions without starting events or giving rewards.
+LeagueGuide::
+	goto_if_ge VAR_HOENN_STORY, 19, LeagueCast_Replay
+	goto_if_eq VAR_0x402D, 0, ElmRelay
+	goto_if_eq VAR_0x402D, 1, ElmTech
+	goto_if_eq VAR_0x402D, 2, ElmRadio
+	goto_if_not_defeated TRAINER_JOHTO_ROCKET_SCOUT, ElmScout
+	goto_if_not_defeated TRAINER_JOHTO_ROCKET_ADMIN, ElmAdmin
+	goto_if_eq VAR_0x402F, 0, ElmShow
+	goto_if_eq VAR_0x402F, 1, ElmElder
+	goto_if_eq VAR_0x402F, 2, ElmReturn
+	goto_if_eq VAR_0x40FC, 0, CoastDJ_Request
+	goto_if_eq VAR_0x40FC, 1, ElmRadio
+	goto_if_eq VAR_0x40FC, 2, BeaconDJ_Tower
+	goto_if_eq VAR_0x40FC, 3, BeaconDJ_Lab
+	goto_if_lt VAR_0x40FD, 3, LeagueCast_Static
+	goto_if_ge VAR_HOENN_STORY, 18, ElmRadio
+LeagueGuide_Record:
+	goto_if_not_defeated TRAINER_ELITE_FOUR_SIDNEY, LeagueGuide_Battle
+	goto_if_not_defeated TRAINER_ELITE_FOUR_PHOEBE, LeagueGuide_Battle
+	goto_if_not_defeated TRAINER_ELITE_FOUR_GLACIA, LeagueGuide_Battle
+	goto_if_not_defeated TRAINER_ELITE_FOUR_DRAKE, LeagueGuide_Battle
+	goto_if_defeated TRAINER_LEADER_WALLACE, LeagueCast_Sign
+LeagueGuide_Battle:
+	msgbox LeagueGuide_Text_Battle, MSGBOX_DEFAULT
+	release
+	end
+
+LeagueGuide_Magma:
+	msgbox LeagueGuide_Text_Magma, MSGBOX_DEFAULT
+	release
+	end
+
+LeagueGuide_Text_Battle::
+	.string "Challenge the ELITE FOUR and\nWALLACE at EVER GRANDE CITY!$"
+
+LeagueGuide_Text_Magma::
+	.string "Tune the 4F MAGMA HIDEOUT\nreceiver to 91.3 MHz!$"
+
+LeagueCast_Text_Sign::
+	.string "Sign the terminal at the back\nof the HOENN HALL OF FAME!$"
+
+LeagueCast_Text_Ready::
+	.string "Both regions are listening!\nAnnounce your victory now?$"
+
+LeagueCast_Text_Static::
+	.string "Static again! Check the ROCKET\nrelay under MAHOGANY, B3F.$"

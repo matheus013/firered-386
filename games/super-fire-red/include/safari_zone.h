@@ -10,6 +10,7 @@ bool32 GetSafariZoneFlag(void);
 void SetSafariZoneFlag(void);
 void ResetSafariZoneFlag(void);
 
+bool8 HoennSafariFeederActive(void);
 void EnterSafariMode(void);
 void ExitSafariMode(void);
 

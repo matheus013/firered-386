@@ -1,4 +1,22 @@
-# Campanha e pós-jogo — testes assistidos da v0.3.1-dev
+# Validação da campanha de Pokémon G World
+
+Os três testes são independentes. A passagem da Liga de Kanto às duas expansões no mesmo save ainda não foi validada.
+
+| Percurso | Resultado e limites |
+|---|---|
+| Jogo novo até a encomenda de Oak | Em `test_pallet_parcel.py`, o mGBA executa 74.462 quadros de botões na ROM de produção sem escrever na memória. O roteiro escolhe Squirtle, perde para o rival, volta para casa após derrotas na Rota 1, alcança Viridian, usa o Centro, retira a encomenda e volta ao laboratório. O teste verifica posição final, tamanho da equipe e desbloqueios da Pokédex e do Exp. Share. |
+| Vermilion até a Rota 30 | `test_johto_departure.py` percorre 278 comandos, recebe Chikorita, vence Silver e dez encontros selvagens e aceita o estudo do Sr. Pokémon. |
+| Vermilion até Rustboro | `test_hoenn_arrival.py` percorre 496 comandos, recebe Treecko, salva Birch, vence May e chega à recepção da Devon. Foram seis batalhas de treinador e doze selvagens. |
+
+Os dois testes regionais preparam a vitória na Liga de Kanto e dois Pokémon de nível 100 com atributos elevados. Usam encontros ativos e não marcam previamente os adversários locais como derrotados. Avaliam o avanço dos eventos. A dificuldade com uma equipe comum permanece em aberto.
+
+Para reproduzir o início de Kanto, use Linux com Python 3.10+, GCC, libmgba, libpng e arm-none-eabi-nm. Passe o diretório que contém a ROM e o ELF da mesma build e uma pasta para a captura final. A gravação depende da temporização da ROM. Se falhar, confira a imagem e as mudanças de eventos antes de concluir que existe um bloqueio.
+
+```sh
+python3 games/super-fire-red/scripts/test_pallet_parcel.py /tmp/build /tmp/parcel
+```
+
+## Histórico de testes assistidos da v0.3.1-dev
 
 **A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
 
@@ -84,3 +102,37 @@ python3 games/super-fire-red/scripts/run_campaign_validation.py
 O runner executa eventos da história, carrega seu save na sequência assistida, testa os rivais e audita os mapas/saves. Pode levar vários minutos. Os logs e ROMs/saves descartáveis ficam em `games/super-fire-red/output/tests/`; não devem ser usados como progresso legítimo do jogador. Qualquer falha retorna código diferente de zero. `--collect-only` apenas confere e reúne resultados já completos para o SHA atual.
 
 O [checklist](TEST_CHECKLIST.md) mantém abertos os percursos e condições ainda não homologados. Esta auditoria adicionou testes e documentação; não gerou uma nova versão do jogo.
+
+## Etapa 78 — Save real na Floresta de Viridian
+
+Na build de produção com os insetos, execute em games/super-fire-red/scripts com mGBA e o ELF correspondente.
+
+```sh
+python3 -B test_pallet_parcel.py /tmp/all65 /tmp/replay78 --forest
+```
+
+PASS em 93.326 quadros desde o início e 1.780 após reiniciar. Somente botões, sem teleporte. Na floresta (39,56), o teste descarta o estado do emulador e abre o save nativo. Compara posição, personalidade e treinador de cada integrante na ordem original e verifica Pokédex e Exp. Share.
+
+Na continuação manual da partida de Pallet, Squirtle caiu contra Shroomish, Wurmple assumiu e a equipe chegou a (11,26). A derrota contra Caterpie devolveu o jogador ao Centro de Viridian, onde salvamos novamente. Esse trecho posterior ao Continue não faz parte do teste automatizado. A travessia até Pewter em test_viridian_road.py passou com 246 movimentos, Repel e treinadores já vencidos em outro cenário. Falta vencer o caminho na campanha e alcançar Johto e Hoenn no mesmo save.
+
+## Etapa 79 — Pallet até Pewter no mesmo save
+
+O save nativo de Viridian da etapa 78 continuou em modo Normal com encontros e treinadores ativos. Após perder para Sammy, capturamos Weedle e Caterpie e voltamos à luta. A segunda derrota devolveu a equipe ao Centro de Viridian. O atalho R do editor de EVs abriu a Ajuda. A correção 0b808cd6 reserva os botões de ombro enquanto o editor está aberto. Reiniciamos com o mesmo save do Centro e treinamos Ataque e Velocidade pela interface. R marcou 252 e voltou a abrir a Ajuda fora do editor.
+
+A terceira tentativa venceu Sammy e passou pelo portão norte e pela Rota 2 até o Centro de Pewter. Cinco integrantes, posição (7,4), grupo 6, mapa 5. Nenhum teleporte ou edição do save. Uma repetição de 46.304 quadros a partir do checkpoint privado após a segunda derrota gerou o mesmo arquivo nativo de Pewter byte a byte. O Continue após reiniciar voltou ao Centro.
+
+Em games/super-fire-red/scripts com a build 0b808cd6, o ELF correspondente e o checkpoint local específico, execute:
+
+```sh
+python3 -B test_pewter_continue.py /tmp/all65 /host/output/center79.sav
+```
+
+O replay cobre a terceira tentativa a partir do Centro de Viridian. As duas primeiras foram conduzidas separadamente na mesma partida. O save local para continuar é output/pewter79.sav. Brock, o restante de Kanto e as duas expansões permanecem pendentes nesta partida.
+
+## Etapa 80 — Brock e Mt. Moon
+
+Mesmo save de Pallet no modo Normal, na build GBA da etapa 79. Derrotamos Liam, capturamos Bellsprout na Rota 2, treinamos com encontros selvagens e usamos o editor de EVs de Pewter. A quinta tentativa contra Brock começou com Wartortle e Butterfree no nível 18. A vitória registrou a primeira insígnia. A equipe tinha também Bellsprout, Pidgeotto, Dustox e Beedrill.
+
+Seguimos pela Rota 3, salvamos no Centro da Rota 4 e derrotamos o Rocket em Mt. Moon B2F. O teste foi pausado no caminho de volta após recuperar a equipe, numa batalha em Mt. Moon 1F. O checkpoint nativo output/route480.sav é anterior à caverna. O estado local de emulação em /tmp/run80 requer a mesma ROM. Miguel, fóssil e Cerulean seguem pendentes. Nenhum teleporte ou edição do save.
+
+Uma cópia do save com a insígnia no ginásio foi importada no PC para testar gravação e reinício. Esses testes separados não provam que a campanha foi percorrida no port.

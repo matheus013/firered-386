@@ -7,7 +7,7 @@ make -C games/super-fire-red -f hack.mk gba
 make -C games/super-fire-red -f hack.mk pc
 ```
 
-`make -C games/super-fire-red -f hack.mk` sem argumento equivale a `make -C games/super-fire-red -f hack.mk gba`; `make -C games/super-fire-red -f hack.mk native` equivale a `make -C games/super-fire-red -f hack.mk pc`. A ROM fica em `games/super-fire-red/output/firered-386-dev.gba`. O executável fica em `games/super-fire-red/output/pc/windows/firered-386.exe` ou `games/super-fire-red/output/pc/linux/firered-386`.
+`make -C games/super-fire-red -f hack.mk` sem argumento equivale a `make -C games/super-fire-red -f hack.mk gba`; `make -C games/super-fire-red -f hack.mk native` equivale a `make -C games/super-fire-red -f hack.mk pc`. A ROM fica em `games/super-fire-red/output/pokemon-g-world-dev.gba`. O executável fica em `games/super-fire-red/output/pc/windows/pokemon-g-world.exe` ou `games/super-fire-red/output/pc/linux/pokemon-g-world`.
 
 A versão PC é um **port nativo experimental**: compila os fontes C da engine para x86 de 32 bits e usa SDL2 para janela, entrada e áudio, com renderização da plataforma em C. Não inclui um interpretador de CPU ARM nem exige abrir uma ROM em tempo de execução. O build GBA é usado como etapa intermediária para gerar os mesmos recursos gráficos, de áudio e scripts.
 
@@ -48,7 +48,7 @@ No Windows, mantenha `SDL2.dll` ao lado do executável. No Linux, instale o runt
 
 O port herda suporte a controle XInput no Windows. Compatibilidade com controles físicos e qualidade do áudio precisam de validação manual.
 
-Saves e configurações ficam no diretório retornado por SDL_GetPrefPath, sob `matheus013/firered-386`, separados dos saves de emuladores. `FIRERED_PC_SAVE_DIR` permite escolher um diretório existente. O compilador verifica tamanhos e offsets essenciais do save. A memória adicional usada pelo deslocamento dos blocos de save é reservada explicitamente no host.
+O nome dos executáveis mudou para `pokemon-g-world`. O identificador interno foi preservado para manter os caminhos de dados. Saves e configurações ficam no diretório retornado por SDL_GetPrefPath, sob `matheus013/firered-386`, separados dos saves de emuladores. `FIRERED_PC_SAVE_DIR` permite escolher um diretório existente. O compilador verifica tamanhos e offsets essenciais do save. A memória adicional usada pelo deslocamento dos blocos de save é reservada explicitamente no host.
 
 Para importar um save, use uma cópia chamada `firered-386.sav`; a compatibilidade completa entre versões e plataformas ainda não foi validada.
 
@@ -99,7 +99,7 @@ $env:FIRERED_HD = '1'
 & '.\games\super-fire-red\output\pc\windows\firered-386.exe'
 ```
 
-No Linux, use `FIRERED_HD=1 games/super-fire-red/output/pc/linux/firered-386`.
+No Linux, use `FIRERED_HD=1 games/super-fire-red/output/pc/linux/pokemon-g-world`.
 Com a variável ausente ou em 0, o port usa a apresentação clássica.
 
 O filtro trata a imagem após a composição dos sprites, fundos e textos. A CPU
@@ -114,3 +114,18 @@ execute `cc scripts/test_pixel_hd.c -o /tmp/test_hd && /tmp/test_hd`.
 Para comparar uma captura de 240 × 160 nas duas escalas, compile
 `cc -I native/runtime/src/platform scripts/preview_desktop_hd.c -lSDL2 -lpng -o /tmp/preview_hd`
 e execute `/tmp/preview_hd entrada.png original.png suave.png`.
+
+## Etapa 81 — Sincronização com a expansão
+
+A compilação de PC grava build.json ao lado do executável. O arquivo registra plataforma, SHA-256 da ROM de origem, SHA-256 do executável e contagem das unidades compiladas. Na raiz, use o mesmo PC_PLATFORM nos dois comandos.
+
+```sh
+make -C games/super-fire-red -f hack.mk pc PC_PLATFORM=windows
+make -C games/super-fire-red -f hack.mk check-pc PC_PLATFORM=windows
+```
+
+Execute a verificação do Windows no próprio Windows. Para Linux, use PC_PLATFORM=linux em Linux. O alvo check-pc compara os arquivos existentes antes de executar os testes. Para importar um save em diretório temporário, use também a opção --save do test_native.py com --check-gba e o caminho da ROM. Os hashes verificam a correspondência dos artefatos, sem avaliar se o checkout mudou depois da compilação.
+
+Na etapa 81, o build foi executado no contêiner Debian com SDL2 e MinGW, usando a árvore de produção gerada para GBA. Windows e Linux compilaram 309 unidades C e 361 de dados. A ROM de referência tem SHA-256 0033caf9e4e209d4c8bc66c5495158aa648f12f365472ea0dbdd26d016a171f4. As duas plataformas passaram nos testes de abertura, Normal, Hardcore, randomizer, importação e nova gravação com reinício. A cópia do save da campanha após Brock voltou ao ginásio com seis integrantes e contador de gravação de 8 para 9. O teste dispensa diálogos de retomada antes de abrir o menu. Uma entrada incompatível foi rejeitada.
+
+O executável Windows contém os símbolos dos três boletins. Os testes de roteiro dos boletins ocorreram no mGBA. Áudio, controles físicos e campanha integral em PC permanecem sem validação. Os registros de outubro acima são históricos.

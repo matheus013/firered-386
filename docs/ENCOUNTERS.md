@@ -1,6 +1,6 @@
-# Encontros por rota e área — FireRed 386
+# Encontros por rota e área — Pokémon G World
 
-Guia dos encontros válido para v0.4.0-dev com randomizer desligado. A distribuição foi introduzida na v0.3.0-dev: as 386 espécies estão distribuídas e podem ser capturadas diretamente no modo Normal, sem troca, reprodução ou tickets de evento. Veja também o [índice das 386 espécies](SPECIES_LOCATIONS.md). No Hardcore, os mesmos encontros existem, mas a cota por seção limita as capturas da tentativa; não é possível prometer a coleção completa sob essa regra.
+Guia de Pokémon G World com Randomizer desligado. Inclui os mapas da expansão. As probabilidades são das tabelas base, antes dos [encontros especiais](RAIDS_HORDAS_ALPHA.md). A distribuição foi introduzida na v0.3.0-dev: as 386 espécies estão distribuídas e podem ser capturadas diretamente no modo Normal, sem troca, reprodução ou tickets de evento. Veja também o [índice das 386 espécies](SPECIES_LOCATIONS.md). No Hardcore, os mesmos encontros existem, mas a cota por seção limita as capturas da tentativa; não é possível prometer a coleção completa sob essa regra.
 
 ## Como ler as probabilidades
 
@@ -77,6 +77,82 @@ Os caminhos `games/super-fire-red/...` citados abaixo apontam para os fontes com
 - [Four Island — Icefall Cave — Back](#fourisland-icefallcave-back)
 - [Four Island — Icefall Cave — Entrance](#fourisland-icefallcave-entrance)
 - [Fuchsia City](#fuchsiacity)
+- [Hoenn — Dewford Town](#hoenn-dewfordtown)
+- [Hoenn — Lilycove City](#hoenn-lilycovecity)
+- [Hoenn — Petalburg City](#hoenn-petalburgcity)
+- [Hoenn — Petalburg Woods](#hoenn-petalburgwoods)
+- [Hoenn — Route 101](#hoenn-route101)
+- [Hoenn — Route 102](#hoenn-route102)
+- [Hoenn — Route 103](#hoenn-route103)
+- [Hoenn — Route 104](#hoenn-route104)
+- [Hoenn — Route 105](#hoenn-route105)
+- [Hoenn — Route 106](#hoenn-route106)
+- [Hoenn — Route 107](#hoenn-route107)
+- [Hoenn — Route 108](#hoenn-route108)
+- [Hoenn — Route 109](#hoenn-route109)
+- [Hoenn — Route 110](#hoenn-route110)
+- [Hoenn — Route 111](#hoenn-route111)
+- [Hoenn — Route 112](#hoenn-route112)
+- [Hoenn — Route 113](#hoenn-route113)
+- [Hoenn — Route 114](#hoenn-route114)
+- [Hoenn — Route 115](#hoenn-route115)
+- [Hoenn — Route 116](#hoenn-route116)
+- [Hoenn — Route 117](#hoenn-route117)
+- [Hoenn — Route 118](#hoenn-route118)
+- [Hoenn — Route 119](#hoenn-route119)
+- [Hoenn — Route 120](#hoenn-route120)
+- [Hoenn — Route 121](#hoenn-route121)
+- [Hoenn — Route 122](#hoenn-route122)
+- [Hoenn — Route 123](#hoenn-route123)
+- [Hoenn — Rusturf Tunnel](#hoenn-rusturftunnel)
+- [Hoenn — Safari Zone — North](#hoenn-safarizone-north)
+- [Hoenn — Safari Zone — Northeast](#hoenn-safarizone-northeast)
+- [Hoenn — Safari Zone — Northwest](#hoenn-safarizone-northwest)
+- [Hoenn — Safari Zone — South](#hoenn-safarizone-south)
+- [Hoenn — Safari Zone — Southeast](#hoenn-safarizone-southeast)
+- [Hoenn — Safari Zone — Southwest](#hoenn-safarizone-southwest)
+- [Hoenn — Slateport City](#hoenn-slateportcity)
+- [Johto — Blackthorn City](#johto-blackthorncity)
+- [Johto — Cherrygrove City](#johto-cherrygrovecity)
+- [Johto — Cianwood City](#johto-cianwoodcity)
+- [Johto — Dark Cave — North Side](#johto-darkcave-northside)
+- [Johto — Dark Cave — South Side](#johto-darkcave-southside)
+- [Johto — Ecruteak City](#johto-ecruteakcity)
+- [Johto — Ice Path — 1 F](#johto-icepath-1f)
+- [Johto — Ilex Forest](#johto-ilexforest)
+- [Johto — Lake Of Rage](#johto-lakeofrage)
+- [Johto — Mt Mortar — 1 F — North](#johto-mtmortar-1f-north)
+- [Johto — Mt Mortar — 1 F — South](#johto-mtmortar-1f-south)
+- [Johto — New Bark Town](#johto-newbarktown)
+- [Johto — Route 26](#johto-route26)
+- [Johto — Route 27](#johto-route27)
+- [Johto — Route 29](#johto-route29)
+- [Johto — Route 30](#johto-route30)
+- [Johto — Route 31](#johto-route31)
+- [Johto — Route 32](#johto-route32)
+- [Johto — Route 33](#johto-route33)
+- [Johto — Route 34](#johto-route34)
+- [Johto — Route 35](#johto-route35)
+- [Johto — Route 36](#johto-route36)
+- [Johto — Route 37](#johto-route37)
+- [Johto — Route 38](#johto-route38)
+- [Johto — Route 39](#johto-route39)
+- [Johto — Route 40](#johto-route40)
+- [Johto — Route 41](#johto-route41)
+- [Johto — Route 42](#johto-route42)
+- [Johto — Route 43](#johto-route43)
+- [Johto — Route 44](#johto-route44)
+- [Johto — Route 45](#johto-route45)
+- [Johto — Route 46](#johto-route46)
+- [Johto — Safari Zone — Low — Left](#johto-safarizone-low-left)
+- [Johto — Safari Zone — Low — Mid](#johto-safarizone-low-mid)
+- [Johto — Safari Zone — Low — Right](#johto-safarizone-low-right)
+- [Johto — Safari Zone — Top — Left](#johto-safarizone-top-left)
+- [Johto — Safari Zone — Top — Mid](#johto-safarizone-top-mid)
+- [Johto — Safari Zone — Top — Right](#johto-safarizone-top-right)
+- [Johto — Tohjo Falls — Cavern](#johto-tohjofalls-cavern)
+- [Johto — Union Cave — 1 F](#johto-unioncave-1f)
+- [Johto — Violet City](#johto-violetcity)
 - [Mt Ember — Exterior](#mtember-exterior)
 - [Mt Ember — Ruby Path — 1 F](#mtember-rubypath-1f)
 - [Mt Ember — Ruby Path — B1 F](#mtember-rubypath-b1f)
@@ -2277,6 +2353,2719 @@ Fonte: tabela `sFuchsiaCity_FireRed` de `games/super-fire-red/src/data/wild_enco
 | Lanturn | 44–50 | 15% | 44–50 (15%) |
 | Huntail | 44–50 | 4% | 44–50 (4%) |
 | Croconaw | 44–50 | 1% | 44–50 (1%) |
+
+
+<a id="hoenn-dewfordtown"></a>
+
+## Hoenn — Dewford Town
+
+Fonte: tabela `gHoennDewfordTown_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_DewfordTown`.
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-lilycovecity"></a>
+
+## Hoenn — Lilycove City
+
+Fonte: tabela `gHoennLilycoveCity_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_LilycoveCity`.
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 25–45 | 85% | 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+| Staryu | 25–30 | 15% | 25–30 (15%) |
+
+
+<a id="hoenn-petalburgcity"></a>
+
+## Hoenn — Petalburg City
+
+Fonte: tabela `gHoennPetalburgCity_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_PetalburgCity`.
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Goldeen | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Corphish | 10–30 | 20% | 10–30 (20%) |
+| Goldeen | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Corphish | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-petalburgwoods"></a>
+
+## Hoenn — Petalburg Woods
+
+Fonte: tabela `gHoennPetalburgWoods_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_PetalburgWoods`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poochyena | 5–6 | 30% | 5 (20%); 6 (10%) |
+| Wurmple | 5–6 | 25% | 5 (20%); 6 (5%) |
+| Shroomish | 5–6 | 15% | 5 (10%); 6 (5%) |
+| Cascoon | 5 | 10% | 5 (10%) |
+| Silcoon | 5 | 10% | 5 (10%) |
+| Slakoth | 5–6 | 5% | 5 (4%); 6 (1%) |
+| Taillow | 5–6 | 5% | 5 (4%); 6 (1%) |
+
+
+<a id="hoenn-route101"></a>
+
+## Hoenn — Route 101
+
+Fonte: tabela `gHoennRoute101_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route101`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poochyena | 2–3 | 45% | 2 (20%); 3 (25%) |
+| Wurmple | 2–3 | 45% | 2 (30%); 3 (15%) |
+| Zigzagoon | 2–3 | 10% | 2 (8%); 3 (2%) |
+
+
+<a id="hoenn-route102"></a>
+
+## Hoenn — Route 102
+
+Fonte: tabela `gHoennRoute102_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route102`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poochyena | 3–4 | 30% | 3 (20%); 4 (10%) |
+| Wurmple | 3–4 | 30% | 3 (20%); 4 (10%) |
+| Lotad | 3–4 | 20% | 3 (10%); 4 (10%) |
+| Zigzagoon | 3–4 | 15% | 3 (10%); 4 (5%) |
+| Ralts | 4 | 4% | 4 (4%) |
+| Seedot | 3 | 1% | 3 (1%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Goldeen | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Corphish | 10–30 | 20% | 10–30 (20%) |
+| Goldeen | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Corphish | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route103"></a>
+
+## Hoenn — Route 103
+
+Fonte: tabela `gHoennRoute103_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route103`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poochyena | 2–4 | 60% | 2 (20%); 3 (30%); 4 (10%) |
+| Wingull | 2–4 | 20% | 2 (11%); 3 (8%); 4 (1%) |
+| Zigzagoon | 3–4 | 20% | 3 (15%); 4 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 25–45 | 60% | 25–30 (15%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+| Sharpedo | 30–35 | 40% | 30–35 (40%) |
+
+
+<a id="hoenn-route104"></a>
+
+## Hoenn — Route 104
+
+Fonte: tabela `gHoennRoute104_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route104`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poochyena | 4–5 | 40% | 4 (20%); 5 (20%) |
+| Marill | 4–5 | 20% | 4 (10%); 5 (10%) |
+| Wurmple | 4 | 20% | 4 (20%) |
+| Taillow | 4–5 | 10% | 4 (5%); 5 (5%) |
+| Wingull | 3–5 | 10% | 3 (1%); 4 (8%); 5 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wingull | 10–30 | 95% | 10–30 (60%); 15–25 (35%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 100% | 5–10 (100%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 100% | 10–30 (100%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route105"></a>
+
+## Hoenn — Route 105
+
+Fonte: tabela `gHoennRoute105_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route105`.
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route106"></a>
+
+## Hoenn — Route 106
+
+Fonte: tabela `gHoennRoute106_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route106`.
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route107"></a>
+
+## Hoenn — Route 107
+
+Fonte: tabela `gHoennRoute107_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route107`.
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route108"></a>
+
+## Hoenn — Route 108
+
+Fonte: tabela `gHoennRoute108_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route108`.
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route109"></a>
+
+## Hoenn — Route 109
+
+Fonte: tabela `gHoennRoute109_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route109`.
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route110"></a>
+
+## Hoenn — Route 110
+
+Fonte: tabela `gHoennRoute110_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route110`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Electrike | 12–13 | 30% | 12 (20%); 13 (10%) |
+| Poochyena | 12 | 20% | 12 (20%) |
+| Gulpin | 12–13 | 15% | 12 (10%); 13 (5%) |
+| Minun | 13 | 15% | 13 (15%) |
+| Oddish | 13 | 10% | 13 (10%) |
+| Wingull | 12 | 8% | 12 (8%) |
+| Plusle | 12–13 | 2% | 12 (1%); 13 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route111"></a>
+
+## Hoenn — Route 111
+
+Fonte: tabela `gHoennRoute111_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route111`.
+
+**Tabela sem terreno de encontro terrestre no layout atual:** estes slots constam nos dados, mas não representam captura por grama/caverna neste mapa.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Sandshrew | 19–21 | 35% | 19 (5%); 20 (20%); 21 (10%) |
+| Trapinch | 19–21 | 35% | 19 (5%); 20 (20%); 21 (10%) |
+| Baltoy | 19–21 | 24% | 19 (10%); 20 (4%); 21 (10%) |
+| Cacnea | 20, 22 | 6% | 20 (4%); 22 (2%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Marill | 5–35 | 99% | 5–10 (4%); 10–20 (30%); 20–30 (60%); 30–35 (5%) |
+| Goldeen | 20–30 | 1% | 20–30 (1%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Goldeen | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Barboach | 10–30 | 20% | 10–30 (20%) |
+| Goldeen | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Barboach | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route112"></a>
+
+## Hoenn — Route 112
+
+Fonte: tabela `gHoennRoute112_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route112`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Numel | 14–16 | 75% | 14 (20%); 15 (40%); 16 (15%) |
+| Marill | 14–16 | 25% | 14 (10%); 15 (10%); 16 (5%) |
+
+
+<a id="hoenn-route113"></a>
+
+## Hoenn — Route 113
+
+Fonte: tabela `gHoennRoute113_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route113`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Spinda | 14–16 | 70% | 14 (20%); 15 (40%); 16 (10%) |
+| Slugma | 14–16 | 25% | 14 (10%); 15 (10%); 16 (5%) |
+| Skarmory | 16 | 5% | 16 (5%) |
+
+
+<a id="hoenn-route114"></a>
+
+## Hoenn — Route 114
+
+Fonte: tabela `gHoennRoute114_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route114`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Swablu | 15–17 | 40% | 15 (10%); 16 (20%); 17 (10%) |
+| Lotad | 15–16 | 30% | 15 (10%); 16 (20%) |
+| Lombre | 16, 18 | 20% | 16 (15%); 18 (5%) |
+| Seviper | 15, 17 | 9% | 15 (4%); 17 (5%) |
+| Nuzleaf | 15 | 1% | 15 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Marill | 5–35 | 99% | 5–10 (4%); 10–20 (30%); 20–30 (60%); 30–35 (5%) |
+| Goldeen | 20–30 | 1% | 20–30 (1%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Goldeen | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Barboach | 10–30 | 20% | 10–30 (20%) |
+| Goldeen | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Barboach | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route115"></a>
+
+## Hoenn — Route 115
+
+Fonte: tabela `gHoennRoute115_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route115`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Taillow | 23–25 | 40% | 23 (20%); 24 (10%); 25 (10%) |
+| Swablu | 23, 25 | 30% | 23 (20%); 25 (10%) |
+| Jigglypuff | 24–25 | 10% | 24 (5%); 25 (5%) |
+| Swellow | 25 | 10% | 25 (10%) |
+| Wingull | 24–26 | 10% | 24 (8%); 25 (1%); 26 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route116"></a>
+
+## Hoenn — Route 116
+
+Fonte: tabela `gHoennRoute116_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route116`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poochyena | 6–8 | 28% | 6 (20%); 7 (4%); 8 (4%) |
+| Nincada | 6–7 | 20% | 6 (10%); 7 (10%) |
+| Taillow | 6–8 | 20% | 6 (10%); 7 (5%); 8 (5%) |
+| Whismur | 6 | 20% | 6 (20%) |
+| Abra | 7 | 10% | 7 (10%) |
+| Skitty | 7–8 | 2% | 7 (1%); 8 (1%) |
+
+
+<a id="hoenn-route117"></a>
+
+## Hoenn — Route 117
+
+Fonte: tabela `gHoennRoute117_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route117`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Oddish | 13–14 | 40% | 13 (30%); 14 (10%) |
+| Poochyena | 13–14 | 30% | 13 (20%); 14 (10%) |
+| Illumise | 13–14 | 18% | 13 (10%); 14 (8%) |
+| Marill | 13 | 10% | 13 (10%) |
+| Seedot | 13 | 1% | 13 (1%) |
+| Volbeat | 13 | 1% | 13 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Marill | 5–35 | 99% | 5–10 (4%); 10–20 (30%); 20–30 (60%); 30–35 (5%) |
+| Goldeen | 20–30 | 1% | 20–30 (1%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Goldeen | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Corphish | 10–30 | 20% | 10–30 (20%) |
+| Goldeen | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Corphish | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route118"></a>
+
+## Hoenn — Route 118
+
+Fonte: tabela `gHoennRoute118_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route118`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Electrike | 24, 26 | 30% | 24 (20%); 26 (10%) |
+| Zigzagoon | 24, 26 | 30% | 24 (20%); 26 (10%) |
+| Wingull | 25–27 | 19% | 25 (10%); 26 (8%); 27 (1%) |
+| Linoone | 26 | 10% | 26 (10%) |
+| Manectric | 26 | 10% | 26 (10%) |
+| Kecleon | 25 | 1% | 25 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Carvanha | 10–30 | 20% | 10–30 (20%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Carvanha | 20–25, 30–45 | 60% | 20–25 (15%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+| Sharpedo | 30–35 | 40% | 30–35 (40%) |
+
+
+<a id="hoenn-route119"></a>
+
+## Hoenn — Route 119
+
+Fonte: tabela `gHoennRoute119_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route119`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Linoone | 25, 27 | 30% | 25 (20%); 27 (10%) |
+| Oddish | 24–27 | 30% | 24 (5%); 25 (10%); 26 (10%); 27 (5%) |
+| Zigzagoon | 25, 27 | 30% | 25 (20%); 27 (10%) |
+| Tropius | 25–27 | 9% | 25 (4%); 26 (4%); 27 (1%) |
+| Kecleon | 25 | 1% | 25 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Carvanha | 10–30 | 20% | 10–30 (20%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Carvanha | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route120"></a>
+
+## Hoenn — Route 120
+
+Fonte: tabela `gHoennRoute120_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route120`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Mightyena | 25, 27 | 30% | 25 (20%); 27 (10%) |
+| Oddish | 25–27 | 25% | 25 (10%); 26 (10%); 27 (5%) |
+| Poochyena | 25 | 20% | 25 (20%) |
+| Marill | 25, 27 | 15% | 25 (10%); 27 (5%) |
+| Absol | 25, 27 | 8% | 25 (4%); 27 (4%) |
+| Kecleon | 25 | 1% | 25 (1%) |
+| Seedot | 25 | 1% | 25 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Marill | 5–35 | 99% | 5–10 (4%); 10–20 (30%); 20–30 (60%); 30–35 (5%) |
+| Goldeen | 20–30 | 1% | 20–30 (1%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Goldeen | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Barboach | 10–30 | 20% | 10–30 (20%) |
+| Goldeen | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Barboach | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route121"></a>
+
+## Hoenn — Route 121
+
+Fonte: tabela `gHoennRoute121_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route121`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Shuppet | 26, 28 | 30% | 26 (20%); 28 (10%) |
+| Mightyena | 26, 28 | 20% | 26 (10%); 28 (10%) |
+| Poochyena | 26 | 20% | 26 (20%) |
+| Oddish | 26, 28 | 15% | 26 (10%); 28 (5%) |
+| Wingull | 26–28 | 9% | 26 (4%); 27 (4%); 28 (1%) |
+| Gloom | 28 | 5% | 28 (5%) |
+| Kecleon | 25 | 1% | 25 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-route122"></a>
+
+## Hoenn — Route 122
+
+Fonte: tabela `gHoennRoute122_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route122`.
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 25–45 | 60% | 25–30 (15%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+| Sharpedo | 30–35 | 40% | 30–35 (40%) |
+
+
+<a id="hoenn-route123"></a>
+
+## Hoenn — Route 123
+
+Fonte: tabela `gHoennRoute123_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_Route123`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Shuppet | 26, 28 | 30% | 26 (20%); 28 (10%) |
+| Mightyena | 26, 28 | 20% | 26 (10%); 28 (10%) |
+| Poochyena | 26 | 20% | 26 (20%) |
+| Oddish | 26, 28 | 15% | 26 (10%); 28 (5%) |
+| Wingull | 26–28 | 9% | 26 (4%); 27 (4%); 28 (1%) |
+| Gloom | 28 | 5% | 28 (5%) |
+| Kecleon | 25 | 1% | 25 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="hoenn-rusturftunnel"></a>
+
+## Hoenn — Rusturf Tunnel
+
+Fonte: tabela `gHoennRusturfTunnel_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_RusturfTunnel`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Whismur | 5–8 | 100% | 5 (10%); 6 (40%); 7 (40%); 8 (10%) |
+
+
+<a id="hoenn-safarizone-north"></a>
+
+## Hoenn — Safari Zone — North
+
+Fonte: tabela `gHoennSafariZone_North_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_SafariZone_North`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Oddish | 27, 29 | 30% | 27 (20%); 29 (10%) |
+| Phanpy | 27, 29 | 30% | 27 (20%); 29 (10%) |
+| Gloom | 29, 31 | 15% | 29 (10%); 31 (5%) |
+| Natu | 27, 29 | 15% | 27 (10%); 29 (5%) |
+| Heracross | 27, 29 | 5% | 27 (4%); 29 (1%) |
+| Xatu | 29, 31 | 5% | 29 (4%); 31 (1%) |
+
+### Rock Smash
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Geodude | 5–30 | 100% | 5–10 (30%); 10–15 (60%); 15–20 (5%); 20–25 (4%); 25–30 (1%) |
+
+
+<a id="hoenn-safarizone-northeast"></a>
+
+## Hoenn — Safari Zone — Northeast
+
+Fonte: tabela `gHoennSafariZone_Northeast_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_SafariZone_Northeast`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Aipom | 33, 35 | 30% | 33 (20%); 35 (10%) |
+| Teddiursa | 34, 36 | 30% | 34 (20%); 36 (10%) |
+| Ledyba | 33 | 10% | 33 (10%) |
+| Sunkern | 34 | 10% | 34 (10%) |
+| Hoothoot | 35 | 5% | 35 (5%) |
+| Houndour | 36, 39 | 5% | 36 (4%); 39 (1%) |
+| Miltank | 37, 40 | 5% | 37 (4%); 40 (1%) |
+| Pineco | 34 | 5% | 34 (5%) |
+
+### Rock Smash
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Shuckle | 20–40 | 100% | 20–25 (30%); 25–30 (60%); 30–35 (9%); 35–40 (1%) |
+
+
+<a id="hoenn-safarizone-northwest"></a>
+
+## Hoenn — Safari Zone — Northwest
+
+Fonte: tabela `gHoennSafariZone_Northwest_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_SafariZone_Northwest`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Oddish | 27, 29 | 30% | 27 (20%); 29 (10%) |
+| Rhyhorn | 27, 29 | 30% | 27 (20%); 29 (10%) |
+| Doduo | 27, 29 | 15% | 27 (10%); 29 (5%) |
+| Gloom | 29, 31 | 15% | 29 (10%); 31 (5%) |
+| Dodrio | 29, 31 | 5% | 29 (4%); 31 (1%) |
+| Pinsir | 27, 29 | 5% | 27 (4%); 29 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Psyduck | 20–35 | 95% | 20–30 (90%); 30–35 (5%) |
+| Golduck | 25–40 | 5% | 25–40 (1%); 30–35 (4%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Goldeen | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Goldeen | 10–30 | 40% | 10–25 (20%); 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Goldeen | 25–35 | 80% | 25–30 (40%); 30–35 (40%) |
+| Seaking | 25–40 | 20% | 25–30 (1%); 30–35 (15%); 35–40 (4%) |
+
+
+<a id="hoenn-safarizone-south"></a>
+
+## Hoenn — Safari Zone — South
+
+Fonte: tabela `gHoennSafariZone_South_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_SafariZone_South`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Oddish | 25, 27 | 40% | 25 (20%); 27 (20%) |
+| Girafarig | 25, 27 | 20% | 25 (10%); 27 (10%) |
+| Doduo | 25 | 10% | 25 (10%) |
+| Natu | 25 | 10% | 25 (10%) |
+| Wobbuffet | 27, 29 | 10% | 27 (9%); 29 (1%) |
+| Gloom | 25 | 5% | 25 (5%) |
+| Pikachu | 25, 27 | 5% | 25 (4%); 27 (1%) |
+
+
+<a id="hoenn-safarizone-southeast"></a>
+
+## Hoenn — Safari Zone — Southeast
+
+Fonte: tabela `gHoennSafariZone_Southeast_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_SafariZone_Southeast`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Mareep | 34, 36 | 30% | 34 (20%); 36 (10%) |
+| Sunkern | 33, 35 | 30% | 33 (20%); 35 (10%) |
+| Aipom | 34 | 10% | 34 (10%) |
+| Spinarak | 33 | 10% | 33 (10%) |
+| Gligar | 37, 40 | 5% | 37 (4%); 40 (1%) |
+| Hoothoot | 35 | 5% | 35 (5%) |
+| Snubbull | 34 | 5% | 34 (5%) |
+| Stantler | 36, 39 | 5% | 36 (4%); 39 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wooper | 25–30 | 60% | 25–30 (60%) |
+| Marill | 25–35 | 39% | 25–30 (35%); 30–35 (4%) |
+| Quagsire | 35–40 | 1% | 35–40 (1%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 25–30 | 70% | 25–30 (70%) |
+| Goldeen | 25–30 | 30% | 25–30 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 25–30 | 60% | 25–30 (60%) |
+| Goldeen | 25–30 | 20% | 25–30 (20%) |
+| Remoraid | 30–35 | 20% | 30–35 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Remoraid | 25–35 | 59% | 25–30 (40%); 30–35 (19%) |
+| Goldeen | 25–30 | 40% | 25–30 (40%) |
+| Octillery | 35–40 | 1% | 35–40 (1%) |
+
+
+<a id="hoenn-safarizone-southwest"></a>
+
+## Hoenn — Safari Zone — Southwest
+
+Fonte: tabela `gHoennSafariZone_Southwest_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_SafariZone_Southwest`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Oddish | 25, 27 | 40% | 25 (20%); 27 (20%) |
+| Girafarig | 25, 27 | 20% | 25 (10%); 27 (10%) |
+| Doduo | 27 | 10% | 27 (10%) |
+| Natu | 25 | 10% | 25 (10%) |
+| Wobbuffet | 27, 29 | 10% | 27 (9%); 29 (1%) |
+| Gloom | 25 | 5% | 25 (5%) |
+| Pikachu | 25, 27 | 5% | 25 (4%); 27 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Psyduck | 20–35 | 100% | 20–30 (90%); 30–35 (10%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Goldeen | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Goldeen | 10–30 | 40% | 10–25 (20%); 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Goldeen | 25–35 | 80% | 25–30 (40%); 30–35 (40%) |
+| Seaking | 25–40 | 20% | 25–30 (1%); 30–35 (15%); 35–40 (4%) |
+
+
+<a id="hoenn-slateportcity"></a>
+
+## Hoenn — Slateport City
+
+Fonte: tabela `gHoennSlateportCity_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Hoenn_SlateportCity`.
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 5–35 | 60% | 5–35 (60%) |
+| Wingull | 10–30 | 35% | 10–30 (30%); 15–25 (5%) |
+| Pelipper | 25–30 | 5% | 25–30 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–10 | 70% | 5–10 (70%) |
+| Tentacool | 5–10 | 30% | 5–10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–30 | 60% | 10–30 (60%) |
+| Tentacool | 10–30 | 20% | 10–30 (20%) |
+| Wailmer | 10–30 | 20% | 10–30 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wailmer | 20–45 | 100% | 20–25 (15%); 25–30 (40%); 30–35 (40%); 35–40 (4%); 40–45 (1%) |
+
+
+<a id="johto-blackthorncity"></a>
+
+## Johto — Blackthorn City
+
+Fonte: tabela `gJohtoBlackthornCity_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_BlackthornCity`.
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Poliwag | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 20 | 80% | 20 (80%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 40 | 81% | 40 (81%) |
+| Magikarp | 40 | 15% | 40 (15%) |
+| Poliwhirl | 40 | 4% | 40 (4%) |
+
+
+<a id="johto-cherrygrovecity"></a>
+
+## Johto — Cherrygrove City
+
+Fonte: tabela `gJohtoCherrygroveCity_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_CherrygroveCity`.
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Krabby | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Krabby | 20 | 60% | 20 (60%) |
+| Corsola | 20 | 20% | 20 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Corsola | 40 | 44% | 40 (44%) |
+| Krabby | 40 | 41% | 40 (41%) |
+| Kingler | 40 | 15% | 40 (15%) |
+
+
+<a id="johto-cianwoodcity"></a>
+
+## Johto — Cianwood City
+
+Fonte: tabela `gJohtoCianwoodCity_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_CianwoodCity`.
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Shellder | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 20 | 60% | 20 (60%) |
+| Chinchou | 20 | 20% | 20 (20%) |
+| Shellder | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Chinchou | 20 | 40% | 20 (40%) |
+| Shellder | 40 | 40% | 40 (40%) |
+| Lanturn | 40 | 15% | 40 (15%) |
+| Tentacruel | 40 | 5% | 40 (5%) |
+
+
+<a id="johto-darkcave-northside"></a>
+
+## Johto — Dark Cave — North Side
+
+Fonte: tabela `gJohtoDarkCaveNorthSide_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_DarkCave_NorthSide`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Geodude | 33 | 30% | 33 (30%) |
+| Zubat | 33 | 30% | 33 (30%) |
+| Ursaring | 30–35 | 16% | 30–35 (5%); 35 (11%) |
+| Graveler | 35 | 15% | 35 (15%) |
+| Golbat | 33 | 9% | 33 (9%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–19 | 100% | 5–19 (100%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Goldeen | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Goldeen | 20, 40 | 80% | 20 (60%); 40 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 40 | 44% | 40 (44%) |
+| Seaking | 40 | 40% | 40 (40%) |
+| Goldeen | 40 | 16% | 40 (16%) |
+
+
+<a id="johto-darkcave-southside"></a>
+
+## Johto — Dark Cave — South Side
+
+Fonte: tabela `gJohtoDarkCaveSouthSide_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_DarkCave_SouthSide`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Zubat | 2–4 | 45% | 2 (40%); 3–4 (5%) |
+| Geodude | 3–4 | 30% | 3–4 (30%) |
+| Teddiursa | 2 | 14% | 2 (14%) |
+| Dunsparce | 2, 4 | 6% | 2 (5%); 4 (1%) |
+| Larvitar | 2, 4 | 5% | 2 (4%); 4 (1%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 5–19 | 100% | 5–19 (100%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Goldeen | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Goldeen | 20, 40 | 80% | 20 (60%); 40 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10, 20, 40 | 59% | 10 (4%); 20 (15%); 40 (40%) |
+| Seaking | 40 | 40% | 40 (40%) |
+| Goldeen | 40 | 1% | 40 (1%) |
+
+
+<a id="johto-ecruteakcity"></a>
+
+## Johto — Ecruteak City
+
+Fonte: tabela `gJohtoEcruteakCity_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_EcruteakCity`.
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Poliwag | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 20 | 80% | 20 (80%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 40 | 81% | 40 (81%) |
+| Magikarp | 40 | 15% | 40 (15%) |
+| Poliwhirl | 40 | 4% | 40 (4%) |
+
+
+<a id="johto-icepath-1f"></a>
+
+## Johto — Ice Path — 1 F
+
+Fonte: tabela `gJohtoIcePath1F_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_IcePath_1F`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Zubat | 22 | 36% | 22 (36%) |
+| Swinub | 21–23 | 35% | 21–23 (35%) |
+| Golbat | 22–24 | 29% | 22–24 (29%) |
+
+
+<a id="johto-ilexforest"></a>
+
+## Johto — Ilex Forest
+
+Fonte: tabela `gJohtoIlexForest_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_IlexForest`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Caterpie | 8 | 30% | 8 (30%) |
+| Weedle | 8 | 30% | 8 (30%) |
+| Paras | 12–13 | 14% | 12–13 (10%); 13 (4%) |
+| Metapod | 12–13 | 10% | 12–13 (10%) |
+| Oddish | 12 | 10% | 12 (10%) |
+| Kakuna | 9 | 6% | 9 (6%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Psyduck | 10–19 | 95% | 10–19 (95%) |
+| Golduck | 15–19 | 5% | 15–19 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Poliwag | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 20, 40 | 80% | 20 (60%); 40 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10, 40 | 44% | 10 (4%); 40 (40%) |
+| Poliwhirl | 40 | 40% | 40 (40%) |
+| Poliwag | 20, 40 | 16% | 20 (15%); 40 (1%) |
+
+
+<a id="johto-lakeofrage"></a>
+
+## Johto — Lake Of Rage
+
+Fonte: tabela `gJohtoLakeOfRage_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_LakeOfRage`.
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 100% | 10 (100%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 20 | 80% | 20 (80%) |
+| Gyarados | 40 | 20% | 40 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Gyarados | 40 | 99% | 40 (99%) |
+| Magikarp | 100 | 1% | 100 (1%) |
+
+
+<a id="johto-mtmortar-1f-north"></a>
+
+## Johto — Mt Mortar — 1 F — North
+
+Fonte: tabela `gJohtoMtMortar1FNorth_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_MtMortar_1F_North`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Geodude | 20 | 30% | 20 (30%) |
+| Zubat | 20 | 30% | 20 (30%) |
+| Golbat | 22 | 15% | 22 (15%) |
+| Machop | 21 | 15% | 21 (15%) |
+| Cubone | 22 | 5% | 22 (5%) |
+| Rhyhorn | 21 | 5% | 21 (5%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Goldeen | 15–19 | 64% | 15–19 (64%) |
+| Marill | 20–24 | 31% | 20–24 (31%) |
+| Seaking | 20–24 | 5% | 20–24 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Goldeen | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Goldeen | 20, 40 | 80% | 20 (60%); 40 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Seaking | 40 | 55% | 40 (55%) |
+| Magikarp | 20, 40 | 41% | 20 (1%); 40 (40%) |
+| Goldeen | 20 | 4% | 20 (4%) |
+
+
+<a id="johto-mtmortar-1f-south"></a>
+
+## Johto — Mt Mortar — 1 F — South
+
+Fonte: tabela `gJohtoMtMortar1FSouth_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_MtMortar_1F_South`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Geodude | 20 | 30% | 20 (30%) |
+| Zubat | 20 | 30% | 20 (30%) |
+| Golbat | 22 | 15% | 22 (15%) |
+| Machop | 21 | 15% | 21 (15%) |
+| Cubone | 22 | 5% | 22 (5%) |
+| Rhyhorn | 21 | 5% | 21 (5%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Goldeen | 15–19 | 64% | 15–19 (64%) |
+| Marill | 20–24 | 31% | 20–24 (31%) |
+| Seaking | 20–24 | 5% | 20–24 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Goldeen | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Goldeen | 20, 40 | 80% | 20 (60%); 40 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Seaking | 40 | 55% | 40 (55%) |
+| Magikarp | 20, 40 | 41% | 20 (1%); 40 (40%) |
+| Goldeen | 20 | 4% | 20 (4%) |
+
+
+<a id="johto-newbarktown"></a>
+
+## Johto — New Bark Town
+
+Fonte: tabela `gJohtoNewBarkTown_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_NewBarkTown`.
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 25–29 | 100% | 25–29 (100%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Tentacool | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 20 | 60% | 20 (60%) |
+| Chinchou | 20 | 20% | 20 (20%) |
+| Tentacool | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Shellder | 20, 40 | 55% | 20 (40%); 40 (15%) |
+| Chinchou | 40 | 40% | 40 (40%) |
+| Tentacruel | 40 | 4% | 40 (4%) |
+| Lanturn | 40 | 1% | 40 (1%) |
+
+
+<a id="johto-route26"></a>
+
+## Johto — Route 26
+
+Fonte: tabela `gJohtoRoute26_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route26`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Dodrio | 38–42 | 34% | 38–42 (34%) |
+| Arbok | 38 | 30% | 38 (30%) |
+| Rapidash | 42 | 14% | 42 (14%) |
+| Ponyta | 39 | 11% | 39 (11%) |
+| Charmander | 5 | 6% | 5 (6%) |
+| Bulbasaur | 5 | 5% | 5 (5%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 25–34 | 99% | 25–34 (99%) |
+| Tentacruel | 30–34 | 1% | 30–34 (1%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Tentacool | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 20 | 60% | 20 (60%) |
+| Tentacool | 20, 40 | 40% | 20 (20%); 40 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 20, 40 | 45% | 20 (4%); 40 (41%) |
+| Tentacruel | 40 | 40% | 40 (40%) |
+| Tentacool | 20 | 15% | 20 (15%) |
+
+
+<a id="johto-route27"></a>
+
+## Johto — Route 27
+
+Fonte: tabela `gJohtoRoute27_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route27`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Dodrio | 38–42 | 34% | 38–42 (34%) |
+| Arbok | 38 | 30% | 38 (30%) |
+| Rapidash | 42 | 14% | 42 (14%) |
+| Ponyta | 39 | 11% | 39 (11%) |
+| Cyndaquil | 5 | 6% | 5 (6%) |
+| Chikorita | 5 | 5% | 5 (5%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 15–24 | 99% | 15–24 (99%) |
+| Tentacruel | 20–24 | 1% | 20–24 (1%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Tentacool | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 20 | 60% | 20 (60%) |
+| Tentacool | 20, 40 | 40% | 20 (20%); 40 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 20, 40 | 45% | 20 (4%); 40 (41%) |
+| Tentacruel | 40 | 40% | 40 (40%) |
+| Tentacool | 20 | 15% | 20 (15%) |
+
+
+<a id="johto-route29"></a>
+
+## Johto — Route 29
+
+Fonte: tabela `gJohtoRoute29_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route29`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Pidgey | 2–3 | 50% | 2–3 (50%) |
+| Sentret | 2–3 | 25% | 2–3 (25%) |
+| Hoppip | 2–3 | 16% | 2 (1%); 2–3 (15%) |
+| Rattata | 2 | 5% | 2 (5%) |
+| Hoothoot | 2 | 4% | 2 (4%) |
+
+
+<a id="johto-route30"></a>
+
+## Johto — Route 30
+
+Fonte: tabela `gJohtoRoute30_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route30`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Caterpie | 3–4 | 50% | 3–4 (50%) |
+| Pidgey | 3–4 | 30% | 3–4 (30%) |
+| Ledyba | 4 | 10% | 4 (10%) |
+| Weedle | 3–4 | 10% | 3–4 (10%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 15–24 | 96% | 15–24 (95%); 20–24 (1%) |
+| Poliwhirl | 20–24 | 4% | 20–24 (4%) |
+
+
+<a id="johto-route31"></a>
+
+## Johto — Route 31
+
+Fonte: tabela `gJohtoRoute31_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route31`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Bellsprout | 4–5 | 30% | 4–5 (30%) |
+| Ledyba | 4 | 30% | 4 (30%) |
+| Caterpie | 5 | 20% | 5 (20%) |
+| Mareep | 5 | 10% | 5 (10%) |
+| Pichu | 5 | 5% | 5 (5%) |
+| Weedle | 4 | 5% | 4 (5%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 15–24 | 96% | 15–24 (95%); 20–24 (1%) |
+| Poliwhirl | 20–24 | 4% | 20–24 (4%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Poliwag | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 20, 40 | 80% | 20 (60%); 40 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10, 40 | 44% | 10 (4%); 40 (40%) |
+| Poliwhirl | 40 | 40% | 40 (40%) |
+| Poliwag | 20, 40 | 16% | 20 (15%); 40 (1%) |
+
+
+<a id="johto-route32"></a>
+
+## Johto — Route 32
+
+Fonte: tabela `gJohtoRoute32_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route32`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Mareep | 5–7 | 50% | 5–7 (50%) |
+| Wooper | 7 | 30% | 7 (30%) |
+| Ekans | 6 | 10% | 6 (10%) |
+| Bellsprout | 7 | 5% | 7 (5%) |
+| Pidgey | 7 | 5% | 7 (5%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 15–19 | 90% | 15–19 (90%) |
+| Quagsire | 20–24 | 6% | 20–24 (6%) |
+| Tentacruel | 20–24 | 4% | 20–24 (4%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Tentacool | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 20 | 60% | 20 (60%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+| Qwilfish | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10, 40 | 44% | 10 (4%); 40 (40%) |
+| Qwilfish | 40 | 40% | 40 (40%) |
+| Tentacool | 20, 40 | 16% | 20 (15%); 40 (1%) |
+
+
+<a id="johto-route33"></a>
+
+## Johto — Route 33
+
+Fonte: tabela `gJohtoRoute33_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route33`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Machop | 8–9 | 40% | 8–9 (40%) |
+| Ekans | 8–9 | 34% | 8–9 (30%); 9 (4%) |
+| Rattata | 8 | 19% | 8 (19%) |
+| Spearow | 8–9 | 7% | 8 (2%); 8–9 (5%) |
+
+
+<a id="johto-route34"></a>
+
+## Johto — Route 34
+
+Fonte: tabela `gJohtoRoute34_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route34`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Abra | 13 | 30% | 13 (30%) |
+| Mankey | 14 | 30% | 14 (30%) |
+| Snubbull | 14 | 20% | 14 (20%) |
+| Grimer | 13 | 10% | 13 (10%) |
+| Ditto | 10 | 5% | 10 (5%) |
+| Jigglypuff | 14 | 5% | 14 (5%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 15–24 | 94% | 15–24 (94%) |
+| Tentacruel | 20–24 | 6% | 20–24 (6%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Krabby | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Krabby | 20 | 60% | 20 (60%) |
+| Corsola | 20 | 20% | 20 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Staryu | 20, 40 | 44% | 20 (40%); 40 (4%) |
+| Krabby | 40 | 40% | 40 (40%) |
+| Corsola | 40 | 15% | 40 (15%) |
+| Kingler | 40 | 1% | 40 (1%) |
+
+
+<a id="johto-route35"></a>
+
+## Johto — Route 35
+
+Fonte: tabela `gJohtoRoute35_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route35`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Pidgey | 15 | 30% | 15 (30%) |
+| Snubbull | 15 | 25% | 15 (25%) |
+| Yanma | 14–18 | 19% | 14–18 (19%) |
+| Abra | 15 | 15% | 15 (15%) |
+| Growlithe | 14–15 | 11% | 14–15 (11%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Psyduck | 15–24 | 96% | 15–24 (96%) |
+| Golduck | 20–24 | 4% | 20–24 (4%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Poliwag | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 20, 40 | 80% | 20 (60%); 40 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10, 40 | 44% | 10 (4%); 40 (40%) |
+| Poliwhirl | 40 | 40% | 40 (40%) |
+| Poliwag | 20, 40 | 16% | 20 (15%); 40 (1%) |
+
+
+<a id="johto-route36"></a>
+
+## Johto — Route 36
+
+Fonte: tabela `gJohtoRoute36_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route36`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Rattata | 4–5 | 35% | 4–5 (35%) |
+| Bellsprout | 4 | 30% | 4 (30%) |
+| Pidgey | 5–6 | 25% | 5–6 (25%) |
+| Growlithe | 5 | 10% | 5 (10%) |
+
+
+<a id="johto-route37"></a>
+
+## Johto — Route 37
+
+Fonte: tabela `gJohtoRoute37_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route37`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Growlithe | 16–18 | 34% | 16–18 (30%); 18 (4%) |
+| Pidgey | 16–18 | 20% | 16–18 (20%) |
+| Vulpix | 16–18 | 20% | 16–18 (20%) |
+| Stantler | 16–18 | 12% | 16–18 (2%); 18 (10%) |
+| Pidgeotto | 18 | 9% | 18 (9%) |
+| Ledian | 16–18 | 5% | 16–18 (5%) |
+
+
+<a id="johto-route38"></a>
+
+## Johto — Route 38
+
+Fonte: tabela `gJohtoRoute38_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route38`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magnemite | 20 | 30% | 20 (30%) |
+| Miltank | 21 | 30% | 21 (30%) |
+| Doduo | 20 | 15% | 20 (15%) |
+| Tauros | 21 | 15% | 21 (15%) |
+| Meowth | 20 | 5% | 20 (5%) |
+| Raticate | 19 | 5% | 19 (5%) |
+
+
+<a id="johto-route39"></a>
+
+## Johto — Route 39
+
+Fonte: tabela `gJohtoRoute39_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route39`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Ponyta | 21 | 30% | 21 (30%) |
+| Raticate | 21 | 30% | 21 (30%) |
+| Doduo | 21 | 15% | 21 (15%) |
+| Magnemite | 21 | 15% | 21 (15%) |
+| Miltank | 21 | 5% | 21 (5%) |
+| Tauros | 21 | 5% | 21 (5%) |
+
+
+<a id="johto-route40"></a>
+
+## Johto — Route 40
+
+Fonte: tabela `gJohtoRoute40_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route40`.
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 20–24 | 64% | 20–24 (64%) |
+| Shellder | 21–25 | 31% | 21–25 (31%) |
+| Tentacruel | 22–26 | 5% | 22–26 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Krabby | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Krabby | 20 | 60% | 20 (60%) |
+| Corsola | 20 | 20% | 20 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Staryu | 20, 40 | 44% | 20 (40%); 40 (4%) |
+| Krabby | 40 | 40% | 40 (40%) |
+| Corsola | 40 | 15% | 40 (15%) |
+| Kingler | 40 | 1% | 40 (1%) |
+
+
+<a id="johto-route41"></a>
+
+## Johto — Route 41
+
+Fonte: tabela `gJohtoRoute41_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route41`.
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tentacool | 20–24 | 64% | 20–24 (64%) |
+| Horsea | 21–25 | 31% | 21–25 (31%) |
+| Mantine | 22–26 | 5% | 22–26 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Shellder | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 20 | 60% | 20 (60%) |
+| Chinchou | 20 | 20% | 20 (20%) |
+| Shellder | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Chinchou | 20 | 40% | 20 (40%) |
+| Shellder | 40 | 40% | 40 (40%) |
+| Lanturn | 40 | 15% | 40 (15%) |
+| Tentacruel | 40 | 5% | 40 (5%) |
+
+
+<a id="johto-route42"></a>
+
+## Johto — Route 42
+
+Fonte: tabela `gJohtoRoute42_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route42`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Fearow | 20, 22 | 34% | 20 (30%); 22 (4%) |
+| Ekans | 20 | 30% | 20 (30%) |
+| Gligar | 21 | 15% | 21 (15%) |
+| Raticate | 21–22 | 15% | 21 (14%); 22 (1%) |
+| Arbok | 22 | 6% | 22 (6%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Remoraid | 21–25 | 64% | 21–25 (64%) |
+| Goldeen | 20–24 | 31% | 20–24 (31%) |
+| Seaking | 25–29 | 5% | 25–29 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Goldeen | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Goldeen | 20, 40 | 80% | 20 (60%); 40 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Seaking | 40 | 55% | 40 (55%) |
+| Magikarp | 20, 40 | 41% | 20 (1%); 40 (40%) |
+| Goldeen | 20 | 4% | 20 (4%) |
+
+
+<a id="johto-route43"></a>
+
+## Johto — Route 43
+
+Fonte: tabela `gJohtoRoute43_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route43`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Furret | 21 | 30% | 21 (30%) |
+| Girafarig | 22 | 30% | 22 (30%) |
+| Flaaffy | 23 | 16% | 23 (16%) |
+| Farfetch’d | 22 | 15% | 22 (15%) |
+| Skarmory | 24 | 5% | 24 (5%) |
+| Raticate | 22 | 4% | 22 (4%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10–24 | 100% | 10–24 (100%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Poliwag | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 20, 40 | 80% | 20 (60%); 40 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 40 | 59% | 40 (59%) |
+| Magikarp | 40 | 41% | 40 (41%) |
+
+
+<a id="johto-route44"></a>
+
+## Johto — Route 44
+
+Fonte: tabela `gJohtoRoute44_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route44`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Tangela | 33 | 31% | 33 (31%) |
+| Lickitung | 32 | 30% | 32 (30%) |
+| Pidgeotto | 34 | 15% | 34 (15%) |
+| Weepinbell | 32 | 15% | 32 (15%) |
+| Electabuzz | 36 | 9% | 36 (9%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 24–29 | 66% | 24–29 (66%) |
+| Poliwhirl | 28–32 | 34% | 28–32 (34%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Poliwag | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 20, 40 | 80% | 20 (60%); 40 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 40 | 59% | 40 (59%) |
+| Magikarp | 40 | 41% | 40 (41%) |
+
+
+<a id="johto-route45"></a>
+
+## Johto — Route 45
+
+Fonte: tabela `gJohtoRoute45_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route45`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Donphan | 34–35 | 31% | 34–35 (31%) |
+| Graveler | 34 | 31% | 34 (31%) |
+| Gligar | 31 | 15% | 31 (15%) |
+| Ursaring | 35 | 14% | 35 (14%) |
+| Skarmory | 37 | 9% | 37 (9%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Dratini | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 80% | 10 (80%) |
+| Dratini | 10 | 20% | 10 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Dratini | 10 | 59% | 10 (59%) |
+| Dragonair | 10 | 40% | 10 (40%) |
+| Magikarp | 10 | 1% | 10 (1%) |
+
+
+<a id="johto-route46"></a>
+
+## Johto — Route 46
+
+Fonte: tabela `gJohtoRoute46_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_Route46`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Geodude | 2–3 | 50% | 2–3 (50%) |
+| Spearow | 2 | 30% | 2 (30%) |
+| Rattata | 2–3 | 15% | 2–3 (15%) |
+| Phanpy | 2–3 | 5% | 2–3 (5%) |
+
+
+<a id="johto-safarizone-low-left"></a>
+
+## Johto — Safari Zone — Low — Left
+
+Fonte: tabela `gJohtoSafariZone_Low_Left_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_SafariZone_Low_Left`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Sandshrew | 19–26 | 20% | 19–26 (20%) |
+| Sandslash | 19–26 | 20% | 19–26 (20%) |
+| Gligar | 19–26 | 19% | 19–26 (19%) |
+| Cubone | 19–26 | 15% | 19–26 (15%) |
+| Fearow | 19–26 | 10% | 19–26 (10%) |
+| Rhyhorn | 19–26 | 10% | 19–26 (10%) |
+| Kangaskhan | 19–26 | 5% | 19–26 (5%) |
+| Larvitar | 19–26 | 1% | 19–26 (1%) |
+
+
+<a id="johto-safarizone-low-mid"></a>
+
+## Johto — Safari Zone — Low — Mid
+
+Fonte: tabela `gJohtoSafariZone_Low_Mid_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_SafariZone_Low_Mid`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Geodude | 19–26 | 20% | 19–26 (20%) |
+| Graveler | 19–26 | 20% | 19–26 (20%) |
+| Magnemite | 19–26 | 10% | 19–26 (10%) |
+| Magneton | 19–26 | 10% | 19–26 (10%) |
+| Rhyhorn | 19–26 | 10% | 19–26 (10%) |
+| Tauros | 19–26 | 10% | 19–26 (10%) |
+| Machop | 19–26 | 5% | 19–26 (5%) |
+| Nidorina | 19–26 | 5% | 19–26 (5%) |
+| Nidorino | 19–26 | 5% | 19–26 (5%) |
+| Onix | 19–26 | 5% | 19–26 (5%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 19–26 | 60% | 19–26 (60%) |
+| Remoraid | 19–26 | 30% | 19–26 (30%) |
+| Poliwhirl | 19–26 | 10% | 19–26 (10%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 19–26 | 100% | 19–26 (100%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 19–26 | 60% | 19–26 (60%) |
+| Goldeen | 19–26 | 20% | 19–26 (20%) |
+| Krabby | 19–26 | 20% | 19–26 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Kingler | 19–26 | 40% | 19–26 (40%) |
+| Seaking | 19–26 | 40% | 19–26 (40%) |
+| Remoraid | 19–26 | 20% | 19–26 (20%) |
+
+
+<a id="johto-safarizone-low-right"></a>
+
+## Johto — Safari Zone — Low — Right
+
+Fonte: tabela `gJohtoSafariZone_Low_Right_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_SafariZone_Low_Right`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wooper | 19–26 | 44% | 19–26 (44%) |
+| Golduck | 19–26 | 20% | 19–26 (20%) |
+| Quagsire | 19–26 | 20% | 19–26 (20%) |
+| Dratini | 19–26 | 10% | 19–26 (10%) |
+| Larvitar | 19–26 | 6% | 19–26 (6%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 19–26 | 60% | 19–26 (60%) |
+| Remoraid | 19–26 | 30% | 19–26 (30%) |
+| Poliwhirl | 19–26 | 10% | 19–26 (10%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 19–26 | 100% | 19–26 (100%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 19–26 | 60% | 19–26 (60%) |
+| Dratini | 19–26 | 40% | 19–26 (40%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Quagsire | 19–26 | 80% | 19–26 (80%) |
+| Dragonair | 19–26 | 20% | 19–26 (20%) |
+
+
+<a id="johto-safarizone-top-left"></a>
+
+## Johto — Safari Zone — Top — Left
+
+Fonte: tabela `gJohtoSafariZone_Top_Left_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_SafariZone_Top_Left`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Ekans | 19–26 | 20% | 19–26 (20%) |
+| Ponyta | 19–26 | 20% | 19–26 (20%) |
+| Yanma | 19–26 | 20% | 19–26 (20%) |
+| Pinsir | 19–26 | 15% | 19–26 (15%) |
+| Scyther | 19–26 | 15% | 19–26 (15%) |
+| Kangaskhan | 19–26 | 10% | 19–26 (10%) |
+
+
+<a id="johto-safarizone-top-mid"></a>
+
+## Johto — Safari Zone — Top — Mid
+
+Fonte: tabela `gJohtoSafariZone_Top_Mid_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_SafariZone_Top_Mid`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Haunter | 19–26 | 20% | 19–26 (20%) |
+| Misdreavus | 19–26 | 20% | 19–26 (20%) |
+| Pidgeotto | 19–26 | 20% | 19–26 (20%) |
+| Weepinbell | 19–26 | 20% | 19–26 (20%) |
+| Murkrow | 19–26 | 10% | 19–26 (10%) |
+| Arbok | 19–26 | 5% | 19–26 (5%) |
+| Mr. Mime | 19–26 | 5% | 19–26 (5%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 19–26 | 60% | 19–26 (60%) |
+| Remoraid | 19–26 | 30% | 19–26 (30%) |
+| Poliwhirl | 19–26 | 10% | 19–26 (10%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 19–26 | 100% | 19–26 (100%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 19–26 | 60% | 19–26 (60%) |
+| Goldeen | 19–26 | 20% | 19–26 (20%) |
+| Krabby | 19–26 | 20% | 19–26 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Kingler | 19–26 | 40% | 19–26 (40%) |
+| Seaking | 19–26 | 40% | 19–26 (40%) |
+| Remoraid | 19–26 | 20% | 19–26 (20%) |
+
+
+<a id="johto-safarizone-top-right"></a>
+
+## Johto — Safari Zone — Top — Right
+
+Fonte: tabela `gJohtoSafariZone_Top_Right_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_SafariZone_Top_Right`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Rattata | 19–26 | 30% | 19–26 (30%) |
+| Krabby | 19–26 | 20% | 19–26 (20%) |
+| Exeggcute | 19–26 | 15% | 19–26 (15%) |
+| Psyduck | 19–26 | 10% | 19–26 (10%) |
+| Raticate | 19–26 | 10% | 19–26 (10%) |
+| Tauros | 19–26 | 10% | 19–26 (10%) |
+| Kingler | 19–26 | 5% | 19–26 (5%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Horsea | 19–26 | 60% | 19–26 (60%) |
+| Gyarados | 19–26 | 30% | 19–26 (30%) |
+| Seadra | 19–26 | 10% | 19–26 (10%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 19–26 | 100% | 19–26 (100%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 19–26 | 60% | 19–26 (60%) |
+| Horsea | 19–26 | 20% | 19–26 (20%) |
+| Krabby | 19–26 | 20% | 19–26 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Seadra | 19–26 | 60% | 19–26 (60%) |
+| Kingler | 19–26 | 40% | 19–26 (40%) |
+
+
+<a id="johto-tohjofalls-cavern"></a>
+
+## Johto — Tohjo Falls — Cavern
+
+Fonte: tabela `gJohtoTohjoFalls_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_TohjoFalls_Cavern`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Raticate | 30 | 30% | 30 (30%) |
+| Zubat | 30 | 30% | 30 (30%) |
+| Slowpoke | 28–30 | 19% | 28–30 (19%) |
+| Golbat | 30 | 15% | 30 (15%) |
+| Rattata | 30 | 6% | 30 (6%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Goldeen | 20–24 | 90% | 20–24 (90%) |
+| Slowpoke | 20–24 | 9% | 20–24 (9%) |
+| Seaking | 20–24 | 1% | 20–24 (1%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Goldeen | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Goldeen | 20–24 | 60% | 20–24 (60%) |
+| Magikarp | 20–24 | 20% | 20–24 (20%) |
+| Seaking | 24 | 20% | 24 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Goldeen | 10 | 40% | 10 (40%) |
+| Magikarp | 10 | 40% | 10 (40%) |
+| Seaking | 24 | 15% | 24 (15%) |
+| Slowpoke | 20–24 | 5% | 20–24 (4%); 24 (1%) |
+
+
+<a id="johto-unioncave-1f"></a>
+
+## Johto — Union Cave — 1 F
+
+Fonte: tabela `gJohtoUnionCave1F_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_UnionCave_1F`.
+
+### Grama / caverna
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Geodude | 8–9 | 40% | 8–9 (40%) |
+| Sandshrew | 8 | 30% | 8 (30%) |
+| Zubat | 9 | 16% | 9 (16%) |
+| Onix | 8–9 | 8% | 8–9 (8%) |
+| Cubone | 8 | 6% | 8 (6%) |
+
+### Surf
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Wooper | 15–19 | 95% | 15–19 (95%) |
+| Quagsire | 15–24 | 5% | 15–24 (5%) |
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Goldeen | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Goldeen | 20, 40 | 80% | 20 (60%); 40 (20%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10, 40 | 44% | 10 (4%); 40 (40%) |
+| Seaking | 40 | 40% | 40 (40%) |
+| Goldeen | 20, 40 | 16% | 20 (15%); 40 (1%) |
+
+
+<a id="johto-violetcity"></a>
+
+## Johto — Violet City
+
+Fonte: tabela `gJohtoVioletCity_Pilot` de `games/super-fire-red/src/data/wild_encounters.json`; mapa `Johto_VioletCity`.
+
+### Old Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Magikarp | 10 | 70% | 10 (70%) |
+| Poliwag | 10 | 30% | 10 (30%) |
+
+### Good Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 20 | 80% | 20 (80%) |
+| Magikarp | 20 | 20% | 20 (20%) |
+
+### Super Rod
+
+| Pokémon | Níveis possíveis | Chance | Níveis por slot (peso) |
+|---|---|---:|---|
+| Poliwag | 40 | 81% | 40 (81%) |
+| Magikarp | 40 | 15% | 40 (15%) |
+| Poliwhirl | 40 | 4% | 40 (4%) |
 
 
 <a id="mtember-exterior"></a>
@@ -4555,6 +7344,6 @@ Fonte: tabela `sSixIslandAlteringCave_9_FireRed` de `games/super-fire-red/src/da
 
 ## Cobertura e atualização
 
-124 mapas com tabelas comuns de FireRed, 26 entradas de rotas (Route 21 separada em Norte/Sul), 8 tabelas alternativas de Altering Cave e 30 ocorrências fixas/eventos catalogadas. As tabelas de LeafGreen não entram neste guia. Áreas sem tabela aleatória não recebem encontros inventados.
+200 mapas com tabelas comuns de FireRed, 26 entradas de rotas (Route 21 separada em Norte/Sul), 8 tabelas alternativas de Altering Cave e 30 ocorrências fixas/eventos catalogadas. As tabelas de LeafGreen não entram neste guia. Áreas sem tabela aleatória não recebem encontros inventados.
 
 Distribuição reproduzível: `python3 games/super-fire-red/scripts/balance_encounters.py --check`, com cobertura por espécie em `games/super-fire-red/hack-data/encounter_distribution.json`. Gerar novamente os guias: `python3 games/super-fire-red/scripts/generate_guides.py`. Conferir sem escrever: `python3 games/super-fire-red/scripts/generate_guides.py --check`. O gerador valida soma de 100% por método, número de slots, separação das varas, formas de Unown e duplicação somente em Altering Cave. Não altera a ROM.

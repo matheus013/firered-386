@@ -1,6 +1,6 @@
 # Revisão da tradução PT-BR
 
-A expansão inclui os relatórios de Elm e Birch e as pistas da Rota 114. O gerador conferiu 10.005 entradas e zero textos de fallback. A revisão visual dos relatórios cobre nove diálogos distintos. As métricas abaixo pertencem às respectivas versões.
+A expansão inclui os relatórios de Elm e Birch e as pistas da Rota 114, a missão de Ampharos, o diário de bordo e a Trick House. O gerador conferiu 10.041 entradas e zero textos de fallback. A revisão visual dos relatórios cobre nove diálogos distintos. As métricas abaixo pertencem às respectivas versões.
 
 Prévia v0.5.0-preview.3. O catálogo contém 7.865 entradas traduzidas e 1.202 substituições revisadas. A tradução completa da campanha ainda não foi revisada linguisticamente: muitos diálogos secundários continuam vindo do rascunho automático. [Cobertura](../games/super-fire-red/hack-data/localization/coverage.json) · [Resultados desta ROM](../games/super-fire-red/hack-data/ptbr_validation.json).
 

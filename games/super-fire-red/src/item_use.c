@@ -1,4 +1,6 @@
 #include "global.h"
+#include "alpha_battle.h"
+#include "game_settings.h"
 #include "gflib.h"
 #include "battle.h"
 #include "berry_pouch.h"
@@ -761,7 +763,12 @@ void Task_ItemUse_CloseMessageBoxAndReturnToField_VsSeeker(u8 taskId)
 
 void BattleUseFunc_PokeBallEtc(u8 taskId)
 {
-    if (!IsPlayerPartyAndPokemonStorageFull())
+    static const u8 sGuard[] = _("Defeat both guards before\nyou catch the ALPHA!");
+    static const u8 sGuardPt[] = _("Vença os dois guardas antes\nde capturar o ALPHA!");
+
+    if (IsHordeGuardActive())
+        DisplayItemMessageInBag(taskId, FONT_NORMAL, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sGuardPt : sGuard, Task_ReturnToBagFromContextMenu);
+    else if (!IsPlayerPartyAndPokemonStorageFull())
     {
         RemoveBagItem(gSpecialVar_ItemId, 1);
         Bag_BeginCloseWin0Animation();

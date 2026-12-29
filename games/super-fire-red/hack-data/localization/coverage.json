@@ -1,13 +1,13 @@
 {
   "status": "ptbr_beta_reviewed_gameplay_with_machine_draft_dialogue",
-  "catalog_strings": 11592,
-  "translated_entries": 10005,
-  "reviewed_overrides": 3427,
+  "catalog_strings": 11739,
+  "translated_entries": 10153,
+  "reviewed_overrides": 3578,
   "reviewed_move_descriptions": 577,
   "reviewed_item_descriptions": 288,
   "protected_identifiers": 721,
-  "wrapped_map_dialogues": 4023,
-  "fallback_unchanged": 1587,
+  "wrapped_map_dialogues": 4165,
+  "fallback_unchanged": 1586,
   "skipped": [],
   "font_policy": "Unsupported accented glyphs (including a/o with tilde) are transliterated; supported accents, controls and placeholders preserved.",
   "linguistic_review_complete": false

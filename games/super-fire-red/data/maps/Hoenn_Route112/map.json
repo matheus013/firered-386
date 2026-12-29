@@ -171,6 +171,20 @@
       "elevation": 0,
       "dest_map": "MAP_HOENN_JAGGED_PASS",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 11,
+      "y": 36,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_FIERY_PATH",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_HOENN_FIERY_PATH",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

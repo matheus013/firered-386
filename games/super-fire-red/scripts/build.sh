@@ -40,6 +40,8 @@ if [[ "$mode" == baseline ]]; then
     cp "$source_dir/pokefirered.gba" "$project_dir/games/super-fire-red/output/baseline.gba"
 else
     (cd "$source_dir" && make -j4) > "$project_dir/games/super-fire-red/output/hack-build.log" 2>&1
+    cp "$source_dir/pokefirered.gba" "$project_dir/games/super-fire-red/output/pokemon-g-world-dev.gba"
+    # Compatibility path used by existing regression runners.
     cp "$source_dir/pokefirered.gba" "$project_dir/games/super-fire-red/output/firered-386-dev.gba"
 fi
 printf 'Build completed: %s\n' "$mode"

@@ -1,25 +1,53 @@
-# FireRed 386
+# Pokémon G World
 
 **A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
 
-## Expansão de Super FireRed para Johto e Hoenn
+## Status da expansão · etapa 83
+
+| Frente | Progresso observado | O que falta |
+|---|---|---|
+| Campanha desde Pallet | 1 de 8 insígnias de Kanto, chegada ao Mt. Moon | Fóssil, Cerulean e restante das três regiões no mesmo save |
+| Geografia | 222 mapas de Johto e 282 de Hoenn registrados | Validar os trajetos e interiores no jogo |
+| História | [Epílogo de Johto e Hoenn](docs/POSTGAME_1_0.md#etapa-83) com duas dedicatórias e pistas na torre de rádio | Alcançar o final em campanha contínua |
+| Pós-jogo | Puzzle da Devon, 3 boletins, combate opcional e 2 tipos de contrato | Validar o ciclo completo desde a campanha e ampliar a variedade |
+| Acompanhantes | 120 de 386 espécies com poses direcionais (31,1%) | 266 ainda usam ícones |
+| Plataformas | GBA, Windows e Linux | Campanha integral no port, áudio e controles físicos |
+
+Cada indicador mede uma parte diferente do projeto. A contagem de mapas inclui interiores e os testes isolados não certificam o percurso completo.
+
+## Caminho até a versão 1.0
+
+A meta da [versão 1.0](docs/MULTIREGION_ROADMAP.md) é reunir Kanto, Johto e Hoenn com as três campanhas completas. Depois da 1.0, cada expansão regional acrescentará uma região por vez. A próxima região ainda está em aberto.
+
+[Plano de pós-jogo da 1.0](docs/POSTGAME_1_0.md) — Investigações de Slateport, Olivine e Vermilion implementadas, com homenagem em Goldenrod. Contratos repetíveis na Rota 121 e alternativa de combate em Slateport disponíveis na branch.
+
+[Compilação nativa para PC](docs/NATIVE_BUILD.md) — Use `make -C games/super-fire-red -f hack.mk pc` para gerar a ROM e o executável da mesma versão. Use `check-pc` para conferir os dois arquivos.
+
+## Johto e Hoenn em desenvolvimento
 
 [Índice da documentação](docs/INDEX.md) · [Histórico](docs/CHANGELOG.md) · [Testes pendentes](docs/TEST_CHECKLIST.md)
 
-O código em `main` tem **493 mapas registrados**, incluindo
-222 em Johto e 271 em Hoenn. A contagem inclui interiores e as 57 rotas
+A branch de expansão, após a prévia v0.6.0-preview.1, tem **504 mapas registrados**, incluindo
+222 em Johto e 282 em Hoenn. A contagem inclui interiores e as 57 rotas
 numeradas das duas regiões. As campanhas regionais continuam em desenvolvimento.
 [Veja os encontros, a descida e os testes de save](docs/map-audits/region-interiors.md#lendários-e-esconderijos).
 [Veja a cobertura de captura das 386 espécies e as exceções dos lendários](docs/map-audits/legendary-access.md).
 Mew em Faraway Island, Jirachi em Mossdeep e Deoxys em Birth Island completam os eventos fixos das 21 espécies lendárias e míticas.
+[Missão do farol, diário do navio e Trick House](docs/map-audits/region-interiors.md#farol-diário-de-bordo-e-trick-house) estão em desenvolvimento após a prévia.
+A branch inclui [Alphas, hordas e raids](docs/RAIDS_HORDAS_ALPHA.md), a lenda de Azalea, o posto da Rota 121 e [novos eventos em Ecruteak e Fiery Path](docs/map-audits/region-interiors.md#ecruteak-e-fiery-path). Após a Liga, raids lendárias garantem um dos 17 lendários no nível 85.
+A [Safari Zone de Hoenn e a transmissão entre as regiões](docs/map-audits/region-interiors.md#safari-zone-de-hoenn-e-boletim-costeiro) agora incluem comedouros, bicicleta nos trilhos, Rock Smash e uma missão de resgate entre Goldenrod, Olivine e Mossdeep.
+O [resgate de Olivine a Mossdeep](docs/map-audits/region-interiors.md#resgate-pela-rota-124) passou em 412 passos contínuos com repelente. A [missão do transmissor](docs/map-audits/region-interiors.md#transmissor-reserva) passou em 2.195 passos contínuos pelos esconderijos Rocket, Magma e Aqua. O [Ovo Misterioso](docs/map-audits/region-interiors.md#ovo-misterioso) foi acompanhado da casa do Sr. Pokémon à eclosão. A [vitória de Hoenn](docs/map-audits/region-interiors.md#registro-e-transmissão-da-vitória) foi registrada no Hall da Fama e anunciada em Goldenrod em 1.449 comandos contínuos no mGBA, com as vitórias anteriores preparadas.
+
+[Testes de campanha](docs/CAMPAIGN_TEST_RESULTS.md) cobrem um jogo novo até Mt. Moon com a primeira insígnia e save na Rota 4 e duas partidas separadas de Vermilion até o Sr. Pokémon e a Devon. Ainda falta ligar os percursos no mesmo save.
+
 Os testes usam cópias locais e a versão publicada permanece em separado.
 
 | Área | O que já funciona | Evidência e limites |
 |---|---|---|
 | [Memória e mapas](docs/MULTIREGION_ROADMAP.md#capacidade-para-os-próximos-interiores) | 12.492 bytes de EWRAM estática livres. Os novos interiores de Johto usam o grupo 46. | A Ajuda requer um bloco temporário de 16 KiB no heap. Quatro casos de restauração no mGBA. |
 | [Serviços e interiores](docs/map-audits/region-interiors.md) | Sete ginásios com puzzles e corredor livre em Olivine, Devon e lojas de departamentos | Compras, retornos e saves em locais específicos no mGBA. Elm e Birch indicam a outra região e compartilham pistas de Jirachi e Mew. Ainda faltam eventos de história. |
-| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 27 com sprites de campo e passos laterais e 359 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
-| [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.397 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
+| [Acompanhantes](docs/FOLLOWER_CORNER.md) | 386 espécies com movimentos atribuídos, 120 com sprites direcionais de campo e 266 com ícones, incluindo as 28 formas de Unown | Animações com os dois quadros de cada ícone. Oclusão parcial perto de telhados. |
+| [Geografia](docs/MULTIREGION_ROADMAP.md) | 1.416 saídas registradas, balsa Slateport–Lilycove e ciclovia da Rota 110 | A ciclovia passou nos dois sentidos a pé e de bicicleta, sem batalhas. |
 
 | Marco | Estado | Critério de conclusão |
 |---|---|---|
@@ -27,7 +55,7 @@ Os testes usam cópias locais e a versão publicada permanece em separado.
 | Inventário técnico | 518/957 mapas auditados; 13/100 IDs coincidentes | Classificar regiões e resolver dependências antes da importação |
 | Importação piloto | Pilotos e percurso contínuo inicial validados | Ampliar os testes à geografia e campanha completas |
 | Johto | 222 mapas, Trainer Hill pela Rota 40, programa de rádio com o ancião de Dragon’s Den, evento de Celebi e cinco encontros lendários fixos, Gyarados vermelho, creche da Rota 34, casas nas Rotas 26 a 28 e no Lake of Rage, fazenda e celeiro da Rota 39, capturas na Safari Zone, Centros no portão da Safari e no Mt. Silver, esconderijo de Mahogany, Radio Tower até o 5º andar, Slowpoke Well, Mt. Mortar, Whirl Islands, Ruínas de Alph ligadas a Union Cave, Burned Tower, Bell Tower, oito ginásios com percurso até o pedestal e volta, trem Goldenrod–Saffron, subterrâneo de Goldenrod e interiores de cidades | Completar interiores, andares restantes, eventos e percurso |
-| Hoenn | 271 mapas, Scorched Slab, Altering Cave, Rayquaza, Latios, Latias, as três ruínas dos Regis, Jagged Pass, 11 mapas dos esconderijos Aqua e Magma, Groudon e Kyogre, teleférico da Rota 112, Mt. Chimney, creche da Rota 117, Granite Cave, oito ginásios, Liga, portos e áreas subaquáticas | Completar áreas restantes, interiores, eventos e travessias aquáticas |
+| Hoenn | 282 mapas, Scorched Slab, Altering Cave, Rayquaza, Latios, Latias, as três ruínas dos Regis, Jagged Pass, 11 mapas dos esconderijos Aqua e Magma, Groudon e Kyogre, teleférico da Rota 112, Mt. Chimney, creche da Rota 117, Granite Cave, oito ginásios, Liga, portos e áreas subaquáticas | Completar áreas restantes, interiores, eventos e travessias aquáticas |
 | Integração multirregional | Balsa, mapas regionais, Fly, cura e save/Continue implementados | Ampliar cobertura das cidades, quest log e saves antigos |
 | Eventos e progressão | May e Silver em duplas, interferência em Mahogany, invasão da Radio Tower, boia falsa e confrontos Aqua e Magma em Slateport e resgate após Rayquaza | Desafios completos e percurso de campanha sem bloqueios |
 
@@ -48,7 +76,8 @@ repositório e arquivados externamente. Seus workflows também foram retirados.
 
 O README fica na raiz; os guias, relatórios de testes e o histórico de mudanças ficam em `docs/`. Os comandos de reprodução continuam sendo executados na raiz do projeto.
 
-**Prévia atual: [v0.5.0-preview.6](https://github.com/matheus013/firered-386/releases/tag/v0.5.0-preview.6)** — veneno fora de batalha para em 1 HP e é curado, sem desmaios. Inclui Pickup por faixa de nível, aviso de item na captura, cores de natureza no resumo e no editor, e Pokémon selvagens sempre com item quando a espécie tem um. Mantém Fada, 223 golpes novos e EVs desde o início no Normal. [Histórico](docs/CHANGELOG.md). A migração completa para as regras modernas continua em desenvolvimento.
+**[Prévia publicada v0.6.0-preview.1](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0-preview.1)**. A prévia foi publicada com o nome anterior, Super FireRed 386. O nome Pokémon G World e os recursos recentes desta branch chegam em uma versão futura. [Histórico](docs/CHANGELOG.md).
+
 
 **Desenvolvimento após v0.4.0:** há revisão da IA/ginásios, categorias por golpe, correção de sobreposição e importação parcial dos learnsets recentes. Estas mudanças ainda não completam a geração IX nem atualizam automaticamente a Release antiga. [Estado exato, testes e pendências](docs/MODERNIZATION.md). [Revisão da IA dos líderes/E4](docs/AI_REVIEW.md).
 
@@ -67,19 +96,13 @@ make -C games/super-fire-red -f hack.mk gba   # ROM GBA
 make -C games/super-fire-red -f hack.mk pc    # executável nativo: Windows no WSL, Linux fora do WSL
 ```
 
-No Windows, execute pela raiz com `wsl -d Ubuntu -u root -- make -C games/super-fire-red -f hack.mk pc`. Instale as dependências adicionais uma vez com `make -C games/super-fire-red -f hack.mk setup-native`. Saídas: `games/super-fire-red/output/firered-386-dev.gba` e `games/super-fire-red/output/pc/windows/firered-386.exe` (ou `games/super-fire-red/output/pc/linux/firered-386`). O port PC compila a engine em C para x86, usa SDL2 e está em fase experimental; a campanha completa e a conectividade ainda não foram validadas nele. [Instalação, comandos, controles e testes](docs/NATIVE_BUILD.md).
+No Windows, execute pela raiz com `wsl -d Ubuntu -u root -- make -C games/super-fire-red -f hack.mk pc`. Instale as dependências adicionais uma vez com `make -C games/super-fire-red -f hack.mk setup-native`. Saídas: `games/super-fire-red/output/pokemon-g-world-dev.gba` e `games/super-fire-red/output/pc/windows/pokemon-g-world.exe` (ou `games/super-fire-red/output/pc/linux/pokemon-g-world`). O port PC compila a engine em C para x86, usa SDL2 e está em fase experimental; a campanha completa e a conectividade ainda não foram validadas nele. [Instalação, comandos, controles e testes](docs/NATIVE_BUILD.md).
 
 ## Download
 
-Prévia atual: **[v0.5.0-preview.6](https://github.com/matheus013/firered-386/releases/tag/v0.5.0-preview.6)** — [baixar o .gba](https://github.com/matheus013/firered-386/releases/download/v0.5.0-preview.6/firered-386-v0.5.0-preview.6.gba). **Ainda não contém todos os golpes nem todas as TMs da geração IX.** [Testes e limites](docs/MODERNIZATION.md).
+[Ver a prévia v0.6.0-preview.1](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0-preview.1). Inicie um novo jogo. Não use saves de prévias anteriores. Para continuar uma partida da mesma versão, mantenha o mesmo nome-base para a ROM e o save.
 
-As releases anteriores foram removidas; o código de cada versão continua nas tags (v0.1.0-dev a v0.5.0-preview.4); a v0.5.0-preview.5 continua publicada. Veja o [histórico de versões](docs/CHANGELOG.md).
-
-Baixe o **`.gba`** em [Releases](https://github.com/matheus013/firered-386/releases) e abra em um emulador de GBA. Também estão disponíveis um patch `.ips`, o patch de fontes e checksums SHA-256.
-
-O IPS exige uma ROM limpa de **FireRed USA 1.0**, SHA-1 `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc`. O `.gba` já compilado dispensa aplicar patches. Para escolher Hardcore, use **NEW GAME**. Saves anteriores à introdução dos modos são tratados como Normal; a escolha já gravada em um Hardcore é preservada. Faça backup do seu save antes de experimentar outra versão.
-
-Para continuar uma partida, preserve uma cópia do `.sav` e use o mesmo nome-base para ROM e save, por exemplo `firered-386.gba` e `firered-386.sav`. O layout do save foi preservado e os testes de gravação/recarga passaram; a migração de saves reais de cada versão anterior ainda precisa ser validada. Os novos encontros passam a valer ao jogar com a ROM atualizada.
+O empacotador usa IPS para imagens de 16 MiB e BPS para imagens de 32 MiB. Para gerar o BPS, instale a versão de linha de comando do [Floating IPS](https://github.com/Alcaro/Flips) como `flips` no PATH. Ele também reaplica o patch para conferir o resultado. A base para ambos é FireRed USA 1.0 com SHA-1 `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc`.
 
 Idioma selecionável em **OPTIONS: ENGLISH / PT-BR**. O português está em beta: 7.865 entradas traduzidas, com 1.202 substituições revisadas, incluindo as 354 descrições de golpes e 288 de itens. Menus, habilidades, mensagens de batalha, Centros Pokémon e diálogos iniciais foram revisados. Muitos diálogos secundários ainda vêm do rascunho automático. Nomes de Pokémon, golpes, habilidades e naturezas permanecem em inglês; caracteres sem suporte na fonte são simplificados. [Revisão, exemplos e testes do PT-BR](docs/PTBR_REVIEW.md).
 
@@ -498,7 +521,6 @@ Estas funcionalidades **não estão disponíveis nesta release**:
 - Lembrete de golpes gratuito e acessível cedo; itens de batalha renováveis.
 - Informações sobre espécies encontradas por área.
 - Restrição de mochila dos dois lados em batalhas importantes; atualmente o Hardcore restringe o jogador, enquanto os adversários mantêm seus itens.
-- Alphas raros e raids aleatórias opcionais em mapas existentes, limitados pela progressão. Formato, captura, recompensas e persistência ainda exigem implementação.
 
 Mega Evolução, Z-Moves, Dynamax/Gigantamax e Terastalização e os golpes dependentes dessas mecânicas estão fora do escopo aprovado. Novas formas e espécies após a geração III não estão automaticamente incluídas. Não há versão nativa para PC ou multiplayer de raids implementados. O planejamento completo está em [DESIGN.md](docs/DESIGN.md).
 
@@ -511,13 +533,13 @@ No Linux ou Ubuntu/WSL:
 ```bash
 sudo apt update
 sudo apt install build-essential binutils-arm-none-eabi libpng-dev pkg-config git ca-certificates python3
-git clone https://github.com/matheus013/firered-386.git
-cd firered-386
+git clone https://github.com/matheus013/pokemon-g-world.git
+cd pokemon-g-world
 bash games/super-fire-red/scripts/setup.sh
 bash games/super-fire-red/scripts/build.sh hack
 ```
 
-Resultado: `games/super-fire-red/output/firered-386-dev.gba`. `bash games/super-fire-red/scripts/build.sh baseline` compila a base original e verifica seu checksum. O build usa cache no sistema de arquivos Linux e deixa logs em `games/super-fire-red/output/`. No Windows, execute pelo Ubuntu/WSL; wrappers PowerShell existentes usam a distribuição `Ubuntu`.
+Resultado: `games/super-fire-red/output/pokemon-g-world-dev.gba`. `bash games/super-fire-red/scripts/build.sh baseline` compila a base original e verifica seu checksum. O build usa cache no sistema de arquivos Linux e deixa logs em `games/super-fire-red/output/`. No Windows, execute pelo Ubuntu/WSL; wrappers PowerShell existentes usam a distribuição `Ubuntu`.
 
 `games/super-fire-red/patches/current.patch` é um patch de **fontes**, não de ROM. `0001-initial-improvements.patch` é histórico da primeira etapa: não aplique os dois. Para exportar mudanças locais de `games/super-fire-red/`, use `python3 games/super-fire-red/scripts/export_source_patch.py`. O setup preserva checkouts existentes com mudanças diferentes das esperadas.
 

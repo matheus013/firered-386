@@ -21,6 +21,7 @@ def main():
         {
             u16 power = 3000;
             u8 slot;
+            VarSet(VAR_HOENN_STORY, 17);
             for (slot = 0; slot < 2; slot++)
             {
                 struct Pokemon *mon = &gPlayerParty[slot];
@@ -53,6 +54,22 @@ def main():
     hook = driver.replace_once(hook, "        gPilotKeys = step->keys;", """
         gPilotKeys = step->y == 3 && step->x == 6 && step->keys == DPAD_UP
             && sCoastFrames % 16 == 1 ? A_BUTTON : step->keys;""")
+    # After the fifth real battle, use the register before walking back.
+    anchor = "    if (arrived && field && surf == step->surfing)"
+    hook = '#include "event_data.h"\n' + driver.replace_once(hook, anchor, """
+    if (step->group == MAP_GROUP(MAP_HOENN_EVER_GRANDE_CITY_HALL_OF_FAME)
+        && step->map == MAP_NUM(MAP_HOENN_EVER_GRANDE_CITY_HALL_OF_FAME)
+        && step->x == 7 && step->y == 6 && step->keys == DPAD_DOWN)
+    {
+        if (sCoastFrames == 1) gPilotKeys = DPAD_UP;
+        if (sCoastFrames == 50 || sCoastFrames == 240) gPilotKeys = A_BUTTON;
+        if (sCoastFrames == 220) gPilotShot = 110;
+        if (sCoastFrames == 490) gPilotShot = 111;
+        if (!field && sCoastFrames > 500 && sCoastFrames % 12 == 0) gPilotKeys = B_BUTTON;
+        if (sCoastFrames < 940) return;
+        if (VarGet(VAR_HOENN_STORY) != 18) gPilotResult[7] = 15;
+    }
+""" + anchor)
     with patch.object(driver, "HOOK", hook), patch.object(driver, "SETUP", setup), patch.object(driver, "ACTIVE", True):
         driver.instrument(build, steps, (CITY, 18, 6))
     run_cases(build, out, 1)
@@ -63,7 +80,7 @@ def main():
     done = int.from_bytes(row[:2], "little")
     if done != len(steps)+1 or list(row[7:12]) != [0,5,5,5,0] or list(row[20:25]) != [25,26,87,88,86]:
         raise RuntimeError((done, list(row[:25]), steps[done-1] if 0 < done <= len(steps) else None))
-    print("PASS five double battles, Hall of Fame and return")
+    print("PASS five double battles, Hall of Fame registration and return")
 
 
 if __name__ == "__main__":

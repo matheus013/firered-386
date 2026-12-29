@@ -1,6 +1,6 @@
 # Exploração e progressão geográfica
 
-Revisão estática do Super FireRed. Caminhos relativos a `games/super-fire-red`. Os cenários abaixo são testes propostos. Não houve reprodução em emulador nesta revisão. Nenhum P0 confirmado.
+Revisão estática do Pokémon G World. Caminhos relativos a `games/super-fire-red`. Os cenários abaixo são testes propostos. Não houve reprodução em emulador nesta revisão. Nenhum P0 confirmado.
 
 | ID | Criticidade e natureza | Evidência e consequência | Correção e teste de aceite |
 |---|---|---|---|

@@ -74,10 +74,15 @@ int main(int argc, char **argv)
     color_t *pixels = calloc(240 * 160, sizeof(*pixels));
     core->setVideoBuffer(core, pixels, 240);
     core->setAudioBufferSize(core, 1024);
-    core->reset(core);
     char path[4096];
+    bool resume = argc == 4 && !strcmp(argv[3], "continue");
+    if (resume) {
+        snprintf(path, sizeof(path), "%s/resume.sav", argv[2]);
+        if (!mCoreLoadSaveFile(core, path, true)) return 12;
+    }
+    core->reset(core);
     snprintf(path, sizeof(path), "%s/state.bin", argv[2]);
-    struct VFile *state = VFileOpen(path, O_RDONLY);
+    struct VFile *state = resume ? NULL : VFileOpen(path, O_RDONLY);
     if (state) {
         if (!mCoreLoadStateNamed(core, state, SAVESTATE_SAVEDATA | SAVESTATE_RTC)) return 5;
         state->close(state);

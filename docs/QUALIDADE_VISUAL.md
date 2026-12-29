@@ -1,4 +1,4 @@
-# Qualidade visual do Super FireRed
+# Qualidade visual do Pokémon G World
 
 O objetivo é preservar o desenho, as proporções e o estilo de cada região.
 A referência para comparação é a arte original na resolução do jogo.

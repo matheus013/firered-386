@@ -1,5 +1,7 @@
 #include "global.h"
+#include "alpha.h"
 #include "game_settings.h"
+#include "nuzlocke.h"
 #include "random.h"
 #include "wild_encounter.h"
 #include "event_data.h"
@@ -8,6 +10,7 @@
 #include "roamer.h"
 #include "field_player_avatar.h"
 #include "battle_setup.h"
+#include "safari_zone.h"
 #include "overworld.h"
 #include "metatile_behavior.h"
 #include "event_scripts.h"
@@ -225,6 +228,84 @@ static bool8 UnlockedTanobyOrAreNotInTanoby(void)
     return FALSE;
 }
 
+// Roll only after a successful land encounter, never for scripted battles.
+EWRAM_DATA u8 gAlphaEncounter = ALPHA_NONE;
+EWRAM_DATA u8 gAlphaStars = 0;
+
+static const u16 sRaidLegends[] = {
+    SPECIES_ARTICUNO, SPECIES_ZAPDOS, SPECIES_MOLTRES, SPECIES_MEWTWO,
+    SPECIES_RAIKOU, SPECIES_ENTEI, SPECIES_SUICUNE, SPECIES_LUGIA, SPECIES_HO_OH,
+    SPECIES_REGIROCK, SPECIES_REGICE, SPECIES_REGISTEEL, SPECIES_LATIAS,
+    SPECIES_LATIOS, SPECIES_KYOGRE, SPECIES_GROUDON, SPECIES_RAYQUAZA
+};
+
+static void CreateHordeGuard(struct Pokemon *mon, u16 species, u8 level)
+{
+    u32 pid = Random32();
+    CreateMon(mon, species, level, USE_RANDOM_IVS, TRUE, pid, OT_ID_PLAYER_ID, 0);
+    // The two guards cannot be caught. Reserve shiny rolls for the leader.
+    if (IsMonShiny(mon))
+        CreateMon(mon, species, level, USE_RANDOM_IVS, TRUE, pid ^ 0x8000, OT_ID_PLAYER_ID, 0);
+}
+
+void AlphaPrepareEncounter(u16 roll)
+{
+    u8 badges = 0;
+    u8 level;
+    u16 species;
+    bool8 cleared = FlagGet(FLAG_SYS_GAME_CLEAR);
+
+    gAlphaEncounter = ALPHA_NONE;
+    gAlphaStars = 0;
+    if (roll >= 28)
+        return;
+    while (badges < 8 && FlagGet(FLAG_BADGE01_GET + badges))
+        badges++;
+    if (!cleared && badges < 2)
+        return;
+
+    species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES);
+    level = GetMonData(&gEnemyParty[0], MON_DATA_LEVEL);
+    if (!species || IsPostgameWildLegend(species))
+        return;
+
+    if (roll < 4)
+    {
+        u8 cap = Nuzlocke_GetLevelCap();
+        gAlphaStars = cleared ? 3 : badges >= 5 ? 2 : 1;
+        if (cleared && roll == 0)
+        {
+            // Select after randomization. Never remap a legendary into a regular species.
+            species = sRaidLegends[Random() % ARRAY_COUNT(sRaidLegends)];
+            CreateMon(&gEnemyParty[0], species, 85, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
+            gAlphaEncounter = ALPHA_LEGENDARY_RAID;
+        }
+        else
+        {
+            u8 bonus = cleared ? 8 : badges >= 5 ? 5 : 3;
+            gAlphaEncounter = ALPHA_RAID;
+            if (level < cap)
+            {
+                u32 pid = GetMonData(&gEnemyParty[0], MON_DATA_PERSONALITY);
+                level = level + bonus < cap ? level + bonus : cap;
+                CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, TRUE, pid, OT_ID_PLAYER_ID, 0);
+            }
+        }
+    }
+    else if (roll < 12 && (cleared || badges >= 3))
+    {
+        gAlphaEncounter = ALPHA_HORDE;
+        gEnemyParty[2] = gEnemyParty[0];
+        ApplyAlphaTraits(&gEnemyParty[2], 0);
+        CreateHordeGuard(&gEnemyParty[0], species, level);
+        CreateHordeGuard(&gEnemyParty[1], species, level);
+        return;
+    }
+    else
+        gAlphaEncounter = ALPHA_SOLO;
+    ApplyAlphaTraits(&gEnemyParty[0], gAlphaStars);
+}
+
 static void GenerateWildMon(u16 species, u8 level, u8 slot)
 {
     u32 personality;
@@ -383,7 +464,8 @@ bool8 StandardWildEncounter(u32 currMetatileAttrs, u16 previousMetatileBehavior)
                 return FALSE;
             else if (previousMetatileBehavior != ExtractMetatileAttribute(currMetatileAttrs, METATILE_ATTRIBUTE_BEHAVIOR) && !DoGlobalWildEncounterDiceRoll())
                 return FALSE;
-            if (DoWildEncounterRateTest(gWildMonHeaders[headerId].landMonsInfo->encounterRate, FALSE) != TRUE)
+            if (DoWildEncounterRateTest(gWildMonHeaders[headerId].landMonsInfo->encounterRate
+                                        * (HoennSafariFeederActive() ? 2 : 1), FALSE) != TRUE)
             {
                 AddToWildEncounterRateBuff(gWildMonHeaders[headerId].landMonsInfo->encounterRate);
                 return FALSE;
@@ -406,7 +488,7 @@ bool8 StandardWildEncounter(u32 currMetatileAttrs, u16 previousMetatileBehavior)
                 // try a regular wild land encounter
                 if (TryGenerateWildMon(gWildMonHeaders[headerId].landMonsInfo, WILD_AREA_LAND, WILD_CHECK_REPEL) == TRUE)
                 {
-                    StartWildBattle();
+                    StartLandWildBattle();
                     return TRUE;
                 }
                 else

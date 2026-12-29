@@ -1,4 +1,4 @@
-# Diário de trabalho: Johto e Hoenn no Super FireRed
+# Diário de trabalho: Johto e Hoenn no Pokémon G World
 
 Registro cronológico de tudo o que foi feito na branch `codex/firered-johto-hoenn`:
 o que mudou, por quê, como foi verificado e o que ficou pendente. O plano e os
@@ -2918,3 +2918,89 @@ dos testes de caminhada e Surf.
 - A integração atualiza o código. A validação das duas campanhas em sequência e a publicação de uma nova versão permanecem pendentes.
 
 No mGBA, os relatórios dos professores passaram em 14 situações por idioma. O teste comparou o texto dos dois laboratórios em cinco etapas compartilhadas. Os 37 casos anteriores em PT-BR também passaram. A compilação integrada iniciou por 900 quadros. Os testes usam cenas preparadas. O histórico anterior à integração continua registrando as regras da época.
+
+## Após a prévia v0.6.0-preview.1
+
+A [missão do farol, o diário de bordo e a Trick House](map-audits/region-interiors.md#farol-diário-de-bordo-e-trick-house) ampliaram os eventos de Johto e Hoenn. A Rota 110 ganhou dois interiores e seis saídas registradas. Quatro acompanhantes receberam ajustes nas curvas. O mGBA iniciou a compilação integrada por 900 quadros. A suíte regional local executou 58 testes, com 56 aprovados e dois ignorados. As campanhas completas continuam pendentes.
+
+## Poço Slowpoke, Rota 121 e encontros especiais
+
+O percurso de Ampharos passou em 590 comandos contínuos após a correção das Rotas 40 e 41. A expansão chegou a 496 mapas. Consulte [interiores](map-audits/region-interiors.md), [seguidores](FOLLOWER_CORNER.md) e [testes de Alpha, hordas e raids](RAIDS_HORDAS_ALPHA.md). A prévia v0.6.0-preview.1 permanece inalterada.
+
+## Fiery Path, Ecruteak e persistência dos Alphas
+
+A expansão registra 222 mapas de Johto e 275 de Hoenn. Foram validados o [retorno do marinheiro e a travessia da Rota 112](map-audits/region-interiors.md#ecruteak-e-fiery-path), a [persistência dos Alphas](RAIDS_HORDAS_ALPHA.md#persistência-no-pc-e-na-evolução) e os passos de quatro seguidores. A compilação integrada iniciou no mGBA por 900 quadros. Dos 60 testes regionais, 58 passaram e dois foram ignorados. A prévia publicada permanece inalterada.
+
+## Pokémon G World e abertura da Safari Zone de Hoenn
+
+O projeto passou a se chamar Pokémon G World e o repositório mudou para `matheus013/pokemon-g-world`. Os caminhos internos dos saves e configurações do PC permanecem iguais. O nome novo aparece na abertura e na seleção de modo. A meta da versão 1.0 são as três regiões iniciais. Depois será acrescentada uma região por expansão.
+
+A branch chegou a 504 mapas de expansão com o [boletim e a Safari Zone](map-audits/region-interiors.md#safari-zone-de-hoenn-e-boletim-costeiro). O guia passou a ler também as 76 tabelas regionais. A compilação GBA foi verificada no mGBA. Dos 60 testes regionais, 58 passaram e dois foram ignorados.
+
+## Resgate no farol, Safari de Hoenn e iniciais de Kanto
+
+- O [resgate de Olivine](map-audits/region-interiors.md#safari-zone-de-hoenn-e-boletim-costeiro) passou em 20 cenas preparadas em inglês e português. Falta percorrer a sequência completa entre as cidades.
+- O mGBA repetiu o circuito de 464 comandos. Testes separados de bicicleta, duração da isca e Rock Smash cobriram trilho, rampa e batalhas com Geodude e Shuckle. A interface passou a exibir “BOLAS SAFARI” e “Restam 29”. Doze casos de saída em Johto, sul de Hoenn e casa de descanso verificaram o menu e os resultados simulados de tempo e bolas.
+- Os [acompanhantes](FOLLOWER_CORNER.md) chegaram a 30 espécies direcionais. Restam 356 com ícone. A auditoria de IDs preservou 48 grupos e 761 posições de layout. A geração dos guias conferiu 601 tabelas de métodos e 200 mapas de encontros.
+- Build local com 16.764.796 bytes de ROM usados, EWRAM em 95,24% e IWRAM em 91,02%. Inicialização de 900 quadros. O teste de inicialização não valida a campanha.
+
+## Balsa Olivine–Lilycove e transmissor reserva
+
+- [Percurso pelo farol e Rota 124](map-audits/region-interiors.md#resgate-pela-rota-124) em 412 passos. A correção da altura do píer também entrou no instalador de Lilycove. A viagem começou com pré-requisitos preparados e não avaliou batalhas.
+- [Transmissor reserva](map-audits/region-interiors.md#transmissor-reserva) em Mahogany e Hoenn. A localização chegou a 10.058 entradas. Seis evoluções receberam poses direcionais.
+- Build local com 16.768.820 bytes usados, 95,24% de EWRAM e 91,02% de IWRAM. Inicialização por 900 quadros. Auditoria de mapas sem mudanças de IDs. Suíte regional com 58 testes aprovados e dois pulados, mais sete testes aprovados no contêiner.
+
+## Transmissor, Ovo Misterioso e famílias iniciais
+
+- [Missão contínua do transmissor](map-audits/region-interiors.md#transmissor-reserva) e [estudo do ovo](map-audits/region-interiors.md#ovo-misterioso). O trecho isolado de Mahogany ao porto de Lilycove também passou em 351 passos.
+- Acompanhantes direcionais em 54 das 386 espécies. Localização com 10.068 entradas. Auditoria com 48 grupos e 761 posições de layout preservados.
+- A build usa 16.778.080 bytes, 95,24% de EWRAM e 91,02% de IWRAM. O Makefile completa a imagem até 32 MiB. A inicialização passou em 900 quadros. A suíte regional teve 58 testes aprovados e dois ignorados, mais sete aprovados no contêiner.
+- Com Floating IPS ff216a75, o BPS local de 2.127.834 bytes reconstruiu a imagem expandida. O IPS foi conferido em uma imagem de teste de 16 MiB com um byte alterado. Nenhuma release publicada.
+
+## Eclosão, registro da Liga e transmissão em Goldenrod
+
+- [Ovo Misterioso e registro](map-audits/region-interiors.md#ovo-misterioso) com testes separados para a viagem do ovo e as cinco batalhas da Liga. A mensagem de nascimento passou a usar “saiu do OVO”.
+- Acompanhantes direcionais em 67 espécies. Localização com 10.076 entradas e auditoria sem mudanças nos IDs de mapas.
+- ROM com 16.785.100 bytes usados, EWRAM em 95,24% e IWRAM em 91,02%. Inicialização de 900 quadros. A suíte regional registrou 58 testes aprovados e dois pulados. Mais sete passaram no contêiner.
+
+## Percurso da Liga a Goldenrod e pistas dos laboratórios
+
+- [Travessia pelo porto de Lilycove](map-audits/region-interiors.md#do-hall-da-fama-a-goldenrod) em 1.449 comandos sem reposicionar o personagem. A preparação inicial incluiu vitórias e pré-requisitos. A etapa do DJ passou a indicar a base correspondente ao progresso do transmissor.
+- Doze espécies com poses direcionais, total de 79. Localização com 10.078 entradas. A auditoria preservou 48 grupos e 761 posições de layout.
+- ROM com 16.790.852 bytes usados, EWRAM em 95,24% e IWRAM em 91,02%. Inicialização de 900 quadros. A suíte regional passou em 58 casos com dois pulados, além de sete no contêiner.
+
+## Partida nova em Pallet e saídas de Vermilion com encontros ativos
+
+- [Cobertura da campanha](CAMPAIGN_TEST_RESULTS.md) em três partidas. Repetição de 74.462 quadros aprovada na build anterior e na integrada. Testes de Johto e Hoenn com equipes preparadas, sem repelente, totalizando 29 batalhas. Nenhum bloqueio confirmado nesses trechos. Falta concluir Kanto e seguir com o mesmo save.
+- Vinte espécies de sete famílias de tipo Planta. Cobertura direcional de 99 espécies. A galeria local incluiu 86 capturas e o histórico reuniu 675. Nenhuma das 761 imagens estava totalmente preta.
+- Build com 16.799.996 bytes de ROM usados, EWRAM em 95,24% e IWRAM em 91,02%. A auditoria preservou os IDs de mapa. A suíte regional passou em 58 casos com dois pulados, mais sete no contêiner.
+
+## Etapa 78 — Floresta, acompanhantes e pós-jogo
+
+Build de produção com 249.660 bytes de EWRAM, 29.824 de IWRAM e 16.805.072 de ROM. Boot de 900 quadros aprovado. [Campanha](CAMPAIGN_TEST_RESULTS.md) até a floresta com Continue real e [110 acompanhantes direcionais](FOLLOWER_CORNER.md). O [plano de pós-jogo](POSTGAME_1_0.md) reúne dez análises de design. Nenhum evento novo desse plano entrou na ROM.
+
+## Etapa 79 — Pewter e boletim de Slateport
+
+A [campanha](CAMPAIGN_TEST_RESULTS.md) avançou até o Centro de Pewter. A build com Ledyba, Ledian, editor de EVs corrigido e [investigação de Slateport](POSTGAME_1_0.md) ocupou 16.807.704 bytes de ROM, 249.660 de EWRAM e 29.824 de IWRAM. Boot aprovado por 900 quadros. Os 26 testes do boletim usaram cenários preparados. A missão ainda precisa ser alcançada na partida de Pallet.
+
+## Etapas 80 e 81 — Três portos e versão nativa
+
+Brock vencido na quinta tentativa. A campanha está pausada em Mt. Moon. O último save em disco fica na Rota 4. [Boletins](POSTGAME_1_0.md) de Slateport, Olivine e Vermilion com homenagem em Goldenrod. Foram 78 casos isolados em dois builds e dois idiomas. A placa de Vermilion antes da missão mantém o inglês original. Acompanhantes direcionais em 116/386 espécies. scripts/gallery_campaign81.py reúne as duas etapas e capturas de PC.
+
+Build GBA de 16.812.856 bytes antes do preenchimento, EWRAM 95,24%, IWRAM 91,02%, boot aprovado em 900 quadros. [Compilação nativa](NATIVE_BUILD.md) conferida em Windows e Linux com os seis testes por plataforma. Arquivos privados e binários ficam locais.
+
+## Etapa 82 — Contratos e combate de Slateport
+
+Contratos repetíveis na Rota 121 e confronto alternativo com Sharpedo em Slateport. No mGBA, 20 cenários de diálogo e dois combates de contrato aprovados. Outros 16 casos de Slateport passaram, incluindo vitória sem captura e recusa. Os cenários são preparados e não substituem o percurso desde Pallet. A placa original do porto de Vermilion entrou na tabela PT-BR. A checagem técnica passou em 10.124 entradas. A revisão linguística completa está pendente.
+
+Paras e Parasect elevam a cobertura a 118/386. A galeria local da etapa traz 44 imagens. Boot GBA de 900 quadros, ROM antes do preenchimento de 16.815.356 bytes, EWRAM 95,24% e IWRAM 91,02%. Windows e Linux compilados com a mesma referência GBA 83c477847996432951a1e60c7703e62ee202b8391c18035443e957668f5aa2b1. Seis testes por plataforma passaram, incluindo gravação e recarga do save de Brock. Os novos eventos não foram percorridos no PC.
+
+A regressão do enigma original de Slateport passou em mais 26 casos, somando 64 testes isolados de eventos nesta etapa. Captura e fuga contra Sharpedo continuam sem verificação direta.
+
+## Etapa 83 — Dois relatórios e parceria na Devon
+
+O [epílogo conjunto](POSTGAME_1_0.md#etapa-83) liga New Bark, Littleroot, Goldenrod e a Sala da Fama de Hoenn. Foram aprovados 36 cenários de test_homecoming.py, incluindo as duas ordens de visita, a recusa das duas homenagens e a recarga de uma dedicatória. O teste test_radio_desk.py cobriu as oito orientações nos dois idiomas e conferiu que o guia não alterou as variáveis. O teste test_devon_partner.py passou em 20 cenários, com sprite e ícone, ordem dos sensores, reinício e recarga após o prêmio. O teste de recarga no meio do puzzle ainda está pendente.
+
+As 72 verificações de eventos usaram cenários isolados no mGBA. Ainda falta chegar ao epílogo na campanha contínua. A galeria da etapa inclui 57 capturas, das quais 32 comparam Surskit e Masquerain. A tabela de PT-BR passou na conferência de 10.153 entradas. Boot GBA de 900 quadros aprovado. ROM antes do preenchimento com 16.820.848 bytes, EWRAM 95,24% e IWRAM 91,02%.
+
+Windows e Linux nativos da etapa 83 passaram em 6/6 testes cada (abertura, Normal, Hardcore, Randomizer, importação e ciclo de gravação e leitura). Ambos os builds registram o SHA-256 da ROM GBA `40bcea2a4c08b7d45359fc8e8a9ed9c33fa9a2d11ec728f12a0cb82dad4b20f9`. Os testes de PC ainda não cobrem o epílogo nem os sensores da Devon.

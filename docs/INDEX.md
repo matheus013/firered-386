@@ -1,4 +1,4 @@
-# Super FireRed 386
+# Pokémon G World
 
 **A expansão exige um novo jogo.** Saves e estados de emulador de versões anteriores são incompatíveis. Guarde os arquivos antigos separadamente e escolha **NEW GAME**.
 
@@ -8,21 +8,21 @@ A versão em `main` inclui a expansão de Johto e Hoenn em desenvolvimento. Para
 
 ## Guias e planejamento
 
-- [FireRed 386](../README.md)
+- [Pokémon G World](../README.md)
 - [Histórico de versões](CHANGELOG.md)
 - [Créditos de mapas e gráficos regionais](CREDITS.md)
 - [FireRed — projeto de melhorias](DESIGN.md)
 - [Elite Four — adaptações de equipes campeãs](E4_CHAMPIONS.md)
-- [Encontros por rota e área — FireRed 386](ENCOUNTERS.md)
+- [Encontros por rota e área — Pokémon G World](ENCOUNTERS.md)
 - [Passos e curvas do acompanhante em terra](FOLLOWER_CORNER.md)
 - [Normal e Hardcore Nuzlocke](HARDCORE.md)
 - [IA de duplas e migração dos golpes — desenvolvimento](MODERNIZATION.md)
 - [Compilação para GBA e PC](NATIVE_BUILD.md)
 - [Progressão e treinamento — estado em v0.4.0-dev](PROGRESSION.md)
-- [Qualidade visual do Super FireRed](QUALIDADE_VISUAL.md)
+- [Qualidade visual do Pokémon G World](QUALIDADE_VISUAL.md)
 - [Raids, hordas e Pokémon Alpha](RAIDS_HORDAS_ALPHA.md)
-- [Combate em tempo real no Super FireRed](REALTIME_COMBAT.md)
-- [Plano de remaster para desktop em Godot — Super FireRed](REMASTER_PLAN.md)
+- [Combate em tempo real no Pokémon G World](REALTIME_COMBAT.md)
+- [Plano de remaster para desktop em Godot — Pokémon G World](REMASTER_PLAN.md)
 - [Idioma, randomizer e interface — v0.4.0-dev](SETTINGS.md)
 - [Onde capturar as 386 espécies — v0.4.0-dev](SPECIES_LOCATIONS.md)
 - [Saída ampliada no VBA Link para Windows](VBA_GPU.md)
@@ -37,11 +37,11 @@ A versão em `main` inclui a expansão de Johto e Hoenn em desenvolvimento. Para
 - [Equipes e preparação por desafio](CHALLENGE_TEAMS_TESTED.md)
 - [Auditoria de dificuldade e progressão — v0.1.1-dev](DIFFICULTY_REVIEW.md)
 - [Validação das funcionalidades — v0.4.0-dev](FEATURE_TEST_RESULTS.md)
-- [Revisão de game design do Super FireRed](GAME_DESIGN_REVIEW.md)
+- [Revisão de game design do Pokémon G World](GAME_DESIGN_REVIEW.md)
 - [Revisão da tradução PT-BR](PTBR_REVIEW.md)
 - [Regressão de lojas — validada em v0.3.1-dev](SHOP_TEST_RESULTS.md)
-- [Checklist de testes — FireRed 386](TEST_AUDIT_V0_3_0.md)
-- [Checklist de testes — FireRed 386](TEST_CHECKLIST.md)
+- [Checklist de testes — Pokémon G World](TEST_AUDIT_V0_3_0.md)
+- [Checklist de testes — Pokémon G World](TEST_CHECKLIST.md)
 - [Revisão dos treinadores para duplas](TRAINER_REVIEW.md)
 - [Revisão da interface — 23/10/2026](UI_REVIEW.md)
 - [Avaliação do VBA Link](VBA_LINK_AUDIT.md)
@@ -56,8 +56,8 @@ A versão em `main` inclui a expansão de Johto e Hoenn em desenvolvimento. Para
 - [Travessia de Dewford a Slateport e volta](DEWFORD_SLATEPORT.md)
 - [Johto a pé de New Bark a Violet e de volta](JOHTO_JOURNEY.md)
 - [Johto — rotas 28, 47 e 48](JOHTO_ROUTES.md)
-- [Super FireRed: Johto e Hoenn como prioridade](MULTIREGION_ROADMAP.md)
-- [Diário de trabalho: Johto e Hoenn no Super FireRed](MULTIREGION_WORKLOG.md)
+- [Pokémon G World — versão 1.0 e futuras regiões](MULTIREGION_ROADMAP.md)
+- [Diário de trabalho: Johto e Hoenn no Pokémon G World](MULTIREGION_WORKLOG.md)
 - [Desafios dos pilotos regionais](REGION_PILOT_CHALLENGES.md)
 - [Route 108 — persistência do Rare Candy](ROUTE108_HIDDEN_ITEM.md)
 - [Costa leste de Hoenn](map-audits/hoenn-east-coast.md)

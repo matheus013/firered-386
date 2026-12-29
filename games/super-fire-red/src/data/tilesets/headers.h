@@ -2099,3 +2099,58 @@ const struct Tileset gTileset_HoennPilotUnderpass =
     .metatileAttributes = gMetatileAttributes_HoennPilotUnderpass,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_HoennPilotTrickentry =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotTrickentry,
+    .palettes = gTilesetPalettes_HoennPilotTrickentry,
+    .metatiles = gMetatiles_HoennPilotTrickentry,
+    .metatileAttributes = gMetatileAttributes_HoennPilotTrickentry,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotTrickmaze =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotTrickmaze,
+    .palettes = gTilesetPalettes_HoennPilotTrickmaze,
+    .metatiles = gMetatiles_HoennPilotTrickmaze,
+    .metatileAttributes = gMetatileAttributes_HoennPilotTrickmaze,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotSafarystation =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotSafarystation,
+    .palettes = gTilesetPalettes_HoennPilotSafarystation,
+    .metatiles = gMetatiles_HoennPilotSafarystation,
+    .metatileAttributes = gMetatileAttributes_HoennPilotSafarystation,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotFiery =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotFiery,
+    .palettes = gTilesetPalettes_HoennPilotFiery,
+    .metatiles = gMetatiles_HoennPilotFiery,
+    .metatileAttributes = gMetatileAttributes_HoennPilotFiery,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_HoennPilotSafarireserve =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HoennPilotSafarireserve,
+    .palettes = gTilesetPalettes_HoennPilotSafarireserve,
+    .metatiles = gMetatiles_HoennPilotSafarireserve,
+    .metatileAttributes = gMetatileAttributes_HoennPilotSafarireserve,
+    .callback = NULL,
+};

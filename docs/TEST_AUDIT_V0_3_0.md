@@ -1,4 +1,4 @@
-# Checklist de testes — FireRed 386
+# Checklist de testes — Pokémon G World
 
 > **Registro histórico da v0.3.0-dev.** Os três defeitos abaixo foram corrigidos na v0.3.1-dev. Resultados atuais e pendências estão em [TEST_CHECKLIST.md](TEST_CHECKLIST.md). As reprovações foram preservadas para documentar a descoberta.
 

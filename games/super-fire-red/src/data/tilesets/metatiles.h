@@ -555,3 +555,18 @@ const u32 gMetatileAttributes_HoennPilotFossildig[] = INCBIN_U32("data/tilesets/
 
 const u16 gMetatiles_HoennPilotUnderpass[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_underpass/metatiles.bin");
 const u32 gMetatileAttributes_HoennPilotUnderpass[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_underpass/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotTrickentry[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_trickentry/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotTrickentry[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_trickentry/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotTrickmaze[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_trickmaze/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotTrickmaze[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_trickmaze/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotSafarystation[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_safarystation/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotSafarystation[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_safarystation/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotFiery[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_fiery/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotFiery[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_fiery/metatile_attributes.bin");
+
+const u16 gMetatiles_HoennPilotSafarireserve[] = INCBIN_U16("data/tilesets/secondary/hoenn_pilot_safarireserve/metatiles.bin");
+const u32 gMetatileAttributes_HoennPilotSafarireserve[] = INCBIN_U32("data/tilesets/secondary/hoenn_pilot_safarireserve/metatile_attributes.bin");

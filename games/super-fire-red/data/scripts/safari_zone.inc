@@ -1,4 +1,6 @@
 SafariZone_EventScript_OutOfBallsMidBattle::
+	specialvar VAR_RESULT, IsHoennSafariHabitat
+	goto_if_eq VAR_RESULT, TRUE, HoennSafari_SetExit
 	specialvar VAR_RESULT, IsJohtoSafariHabitat
 	goto_if_eq VAR_RESULT, TRUE, JohtoSafari_SetExit
 	setvar VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 3
@@ -7,6 +9,8 @@ SafariZone_EventScript_OutOfBallsMidBattle::
 	end
 
 SafariZone_EventScript_Exit::
+	specialvar VAR_RESULT, IsHoennSafariHabitat
+	goto_if_eq VAR_RESULT, TRUE, HoennSafari_Exit
 	specialvar VAR_RESULT, IsJohtoSafariHabitat
 	goto_if_eq VAR_RESULT, TRUE, JohtoSafari_Exit
 	setvar VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 1
@@ -48,4 +52,15 @@ SafariZone_EventScript_OutOfBalls::
 	playse SE_DING_DONG
 	msgbox SafariZone_Text_OutOfBalls
 	goto SafariZone_EventScript_Exit
+	end
+
+HoennSafari_SetExit::
+	special ExitSafariMode
+	setwarp MAP_HOENN_ROUTE121_SAFARI_ZONE_ENTRANCE, 3, 4
+	end
+
+HoennSafari_Exit::
+	special ExitSafariMode
+	warp MAP_HOENN_ROUTE121_SAFARI_ZONE_ENTRANCE, 3, 4
+	waitstate
 	end

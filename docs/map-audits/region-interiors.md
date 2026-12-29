@@ -337,3 +337,64 @@ As capturas usaram Master Ball em testes instrumentados. Os trechos foram valida
 Entre na casa do pesquisador de fósseis, atravesse o túnel e siga para leste. Quem escolheu Dome no Mt. Moon encontra Helix. Quem escolheu Helix encontra Dome. Sem a escolha de Kanto, a escavação aguarda. A mochila cheia preserva o item para outra tentativa e a coleta bem-sucedida impede uma segunda recompensa.
 
 O mGBA cobriu três transições preparadas em `test_fossil_dig.py` e cinco cenários em `test_underpass_fossil.py`. O NPC mudou de posição na casa. O teste de compatibilidade com o commit `870bffa4` sinaliza essa mudança. A expansão exige uma partida nova.
+
+## Farol, diário de bordo e Trick House
+
+- **Johto.** No 3F do farol de Olivine, descubra por que a luz enfraqueceu. Procure a herbalista na casa a nordeste do ginásio de Cianwood e retorne ao farol. A missão registra o remédio sem ocupar a mochila. O quiz fica disponível após a entrega. Além dos oito cenários por idioma, o teste contínuo abaixo cobre a travessia marítima.
+- **Hoenn.** Após o resgate, fale com o navegador no 2F do estaleiro de Slateport. As quatro pistas acompanham a situação do passe, a pesquisa em Mossdeep, o embarque para Birth Island e o registro de Deoxys. O teste compara quatro telas de diálogo por idioma.
+- **Rota 110.** Na Trick House, entre pelo pergaminho atrás da mesa e procure o mestre no nordeste do labirinto. O PP Max é único. O teste `test_trick_walk.py` começa diante da entrada, chega ao mestre no passo 50 e retorna à rua no passo 100 sem reposicionar o jogador. Os diálogos e a recompensa foram testados à parte em cinco cenários, incluindo mochila cheia e revisita.
+
+## Olivine, Azalea e Rota 121
+
+- `test_ampharos_walk.py` saiu da rua do farol, subiu ao 3F, atravessou as Rotas 40 e 41 por Surf, encontrou a herbalista em Cianwood e retornou pelo mar para entregar o remédio e sair do farol. O mGBA confirmou os estados 1, 2 e 3 da missão em 590 comandos direcionais, sem teleporte após o posicionamento inicial. Repel ativo e treinadores de rota já vencidos. Corrigidas as barreiras de colisão que sobraram dos antigos pontos de transição marítima.
+- Em Azalea, fale com o montanhista em casa, escute o Slowpoke no B1F do poço e volte para receber três Net Balls. Nove cenas por idioma, incluindo bolsa cheia e revisita.
+- Na Rota 121, o posto Safari recebe mantimentos após o resgate de Slateport. O pesquisador entrega um Full Restore uma vez. Duas saídas e cinco cenas de atendimento testadas. A reserva abriu na etapa descrita abaixo.
+
+## Ecruteak e Fiery Path
+
+- Em Ecruteak, entre na casa em (19, 40). O pai de um marinheiro acompanha as quatro etapas do farol de Olivine. Quando o filho retorna, ele oferece uma Thunder Stone. Seis cenários por idioma cobrem progresso, mochila cheia e revisita. A reinstalação das casas preserva as missões de Azalea, Cianwood e Ecruteak.
+- A Fiery Path conecta as duas entradas da Rota 112. O pesquisador indica o Monte Chimney e oferece uma Fire Stone após essa etapa. Cinco cenários em português verificam a recompensa. Em uma execução contínua no mGBA, `test_fiery_walk.py` saiu da entrada sul, alcançou o lado norte no passo 46 e voltou ao início no passo 92. A posição inicial foi preparada com Repel e treinadores vencidos.
+
+## Safari Zone de Hoenn e boletim costeiro
+
+**Rota 121.** Use a saída da esquerda no posto. A entrada é gratuita, com 30 Safari Balls e 600 passos compartilhados pelos seis habitats. A casa de descanso faz parte do percurso. Consulte as [tabelas por área](../ENCOUNTERS.md). Nos 11 comedouros, interaja para dobrar a taxa base de encontros na grama do habitat atual por 100 passos. O contador continua em outras áreas e é zerado na saída. A bicicleta é emprestada automaticamente para trilhos e rampas. Use Rock Smash nas pedras do norte para procurar Geodude e do nordeste para procurar Shuckle. A tabela indica a espécie caso ocorra um encontro.
+
+O teste de saída usa Start e a primeira opção do menu. Também simula limite de passos e dois resultados da última bola. Verifica o portão, os contadores e um passo após a saída.
+
+O mGBA percorreu os seis habitats, entrou na casa de descanso e voltou ao posto em 464 comandos contínuos, sem cobrança. Em uma execução separada, um Natu de encontro natural entrou na equipe com 26 bolas restantes. Os testes de retirada, limite de passos e fim das bolas cobriram quatro cenários em cada uma das reservas de Johto e Hoenn.
+
+**Boletim costeiro.** Após a transmissão sobre Dragon’s Den e o resgate de Slateport, fale com o cientista no 2F do Centro Espacial de Mossdeep e o DJ no 5F da Radio Tower de Goldenrod. A resposta correta rende um PP Max uma vez. Dez cenas por idioma verificaram os estados da missão, erro, mochila cheia e recarga após o prêmio. A viagem entre as regiões ainda precisa de teste contínuo.
+
+**Navio na neblina.** Depois do PP Max, fale com o responsável no 3F do farol de Olivine. Se Ampharos ainda estiver doente, entregue o remédio primeiro. Confirme os dois sinais e volte ao cientista no 2F de Mossdeep para receber um Max Elixir. Se a mochila estiver cheia, libere espaço e fale com ele outra vez. Em `test_coast_beacon.py`, dez cenas preparadas por idioma cobrem recusa, tratamento, resgate, repetição, falta de espaço e recarga do save. Veja abaixo o trecho contínuo validado.
+
+## Resgate pela Rota 124
+
+Após os sinais de Ampharos, fale com o marinheiro a oeste do farol. A balsa gratuita leva ao porto de Lilycove. Siga para leste e use Surf na Rota 124 até Mossdeep. Para voltar a Johto, recuse a passagem para Slateport no porto de Lilycove e aceite a próxima oferta.
+
+Em `test_rescue_journey.py`, a partida em frente ao farol já inclui Liga, boletim, tratamento, Surf, repelente e treinadores vencidos. O mGBA percorreu 412 passos sem reposicionamento pelo teste. Confirmou as etapas 2, 3 e 4, um Max Elixir e movimento depois da entrega. A transição de altura em (35,33) bloqueava a praia. O teste `test_olivine_ferry.py` cobre os dois sentidos dessa passagem, a linha de retorno, Slateport, cancelamento e pré-requisitos.
+
+## Transmissor reserva
+
+Após derrotar o administrador da Radio Tower e abrir a válvula Aqua, investigue o transmissor no B3F da base Rocket de Mahogany. Ajuste o receptor no 4F da base Magma de 93,1 para 91,3 MHz. No cais do B2F Aqua, retire o ímã para desligar o sinal. O jogador recebe Magnet uma vez. Foram 26 cenas preparadas em dois idiomas e 15 regressões. O teste `test_transmitter_journey.py` percorreu 2.195 passos em uma execução no mGBA. O jogador saiu do B3F Rocket, cruzou a Rota 42, Ecruteak, as Rotas 38 e 39 e embarcou em Olivine. Passou por Lilycove e Slateport, seguiu pelas Rotas 110, 111 e 112 e usou o teleférico para chegar à base Magma pelo Jagged Pass. Voltou a Slateport, embarcou para Lilycove e usou Surf até a base Aqua. O teste verificou as etapas 0 a 3, um Magnet e movimento após a entrega.
+
+A partida foi preparada com os eventos anteriores concluídos, Surf, repelente, Liga e treinadores vencidos. O teste não reposicionou o jogador durante a missão. Falta repetir com encontros e batalhas.
+
+## Ovo Misterioso
+
+Depois de vencer Silver, aceite o pedido do Sr. Pokémon na Rota 30 e procure Elm em New Bark. Após vencer May em Hoenn, consulte Birch em Littleroot. Volte a Elm com uma vaga na equipe para receber o ovo de Togepi. O estudo é opcional. A equipe cheia permite nova tentativa. As 24 cenas de `test_mystery_egg.py` e 14 regressões incluem persistência após recarregar. O teste `test_egg_study.py` começa antes de falar com o Sr. Pokémon, com Liga e rivais já vencidos, repelente e treinadores de estrada vencidos. Usa as Rotas 30 e 29 e quatro viagens de balsa via Vermilion. Depois da entrega, o jogador percorre o laboratório de Elm até o nascimento. Foram 2.758 passos com o ovo, sem manipular ciclos ou reposicionar o jogador. O teste confere a personalidade, a espécie, uma eclosão e a retomada dos controles. O teste isolado `test_mystery_hatch.py` começou em Elm e levou 2.815 passos. A fase do contador de passos ao receber o ovo pode variar.
+
+## Registro e transmissão da vitória
+
+Com o comboio em Slateport e as vitórias contra Sidney, Phoebe, Glacia, Drake e Wallace, use o terminal ao fundo do Hall da Fama de Hoenn. Após restaurar o sinal, completar Dragon’s Den, o resgate marítimo e a missão do transmissor, procure o DJ no 5F da Radio Tower de Goldenrod para anunciar o título. O registro avança o estado de Hoenn de 17 para 18 e a transmissão para 19.
+
+O percurso da Liga incluiu as cinco batalhas em dupla, o registro e a saída. A equipe de teste recebeu ataque e velocidade elevados para validar o fluxo. Em 24 cenas de `test_league_finale.py`, os testes cobriram pré-requisitos, recusa, repetição e recarga.
+
+### Do Hall da Fama a Goldenrod
+
+Em `test_league_broadcast.py`, o jogador começa no terminal com as cinco vitórias, insígnias, missões anteriores, repelente e treinadores de estrada vencidos. O roteiro usa os controles do jogo para assinar o registro, sair pela Victory Road, descer a cachoeira de Ever Grande e cruzar as Rotas 128, 127, 126 e 124 com Surf. Em Lilycove, recuse Slateport e aceite a balsa para Olivine.
+
+De Olivine, siga pelas Rotas 39 e 38 até Ecruteak. Atravesse as Rotas 37, 36 e 35, use Corte e entre em Goldenrod pelo norte. Suba ao 5F da torre e fale com o DJ. Em 1.449 comandos contínuos, o teste verificou as etapas 17, 18 e 19 e um passo após o anúncio. A parte de Johto também pode ser executada com `test_olivine_broadcast.py`. A travessia com encontros e batalhas ativos continua pendente.
+
+### Pistas do encerramento
+
+Depois do comboio, os assistentes de Elm e Birch orientam o jogador conforme a etapa da campanha, preservando a entrega dos itens iniciais. Durante a missão do transmissor, o DJ antes indicava Mahogany mesmo após a investigação. Agora encaminha ao receptor de 91,3 MHz no 4F Magma e depois ao cais no B2F Aqua. Os testes cobriram 13 cenários por idioma e 12 regressões do encerramento.

@@ -94,9 +94,41 @@ def bound_probe(x, y, dx, dy):
         '                | (sprite->oam.matrixNum ? 3 : ((sprite->sPose >> 5) & 3));')
 
 
-BIRDS = ["pidgey", "pidgeot", "fearow", "spearow"]
-GLIDE = ["lapras", "omanyte", "kabuto", "voltorb"]
-HOPPERS = ["pikachu", "chansey", "kangaskhan", "doduo"]
+GRASS = ['bulbasaur', 'ivysaur', 'venusaur'] + ['chikorita', 'bayleef', 'meganium', 'treecko', 'grovyle', 'sceptile']
+FIRE = ['charmander', 'charmeleon'] + ['cyndaquil', 'quilava', 'typhlosion', 'torchic', 'combusken', 'blaziken']
+WATER = ['squirtle', 'wartortle', 'blastoise'] + ['totodile', 'croconaw', 'feraligatr', 'mudkip', 'marshtomp', 'swampert']
+STARTERS = GRASS + FIRE + WATER + ['charizard']
+FAMILIES = 'togepi togetic pichu raichu cleffa clefable igglybuff eevee vaporeon jolteon flareon espeon umbreon'.split()
+ROUTE_FAMILIES = 'rattata raticate pidgeotto sentret furret poochyena mightyena zigzagoon linoone sandshrew sandslash persian'.split()
+GARDEN = 'oddish gloom vileplume bellossom bellsprout weepinbell victreebel hoppip skiploom jumpluff sunkern sunflora lotad lombre ludicolo seedot nuzleaf shiftry cacnea cacturne'.split()
+BUGS = 'caterpie metapod butterfree weedle kakuna beedrill wurmple silcoon beautifly cascoon dustox'.split()
+SPIDERS = ["spinarak", "ariados"]
+LADYBUGS = ["ledyba", "ledian"]
+SKATERS = ["surskit", "masquerain"]
+MUSHROOMS = ["paras", "parasect"]
+MOTHS = ["venonat", "venomoth"]
+WINGED_BUGS = LADYBUGS + ["masquerain", "venomoth", "butterfree", "beedrill", "beautifly", "dustox"]
+TWIRL = SPIDERS + MUSHROOMS + [name for name in BUGS + MOTHS + SKATERS if name not in WINGED_BUGS] + GARDEN + ['cleffa', 'clefable', 'igglybuff', 'clefairy', 'jigglypuff', 'wigglytuff']
+SPAR = ['machop', 'machoke', 'poliwrath', 'cubone']
+WADDLERS = ["togepi", "psyduck", "slowpoke", "slowbro", "seel"]
+POUNCERS = [n for n in ROUTE_FAMILIES if n != "pidgeotto"] + ["eevee", "vaporeon", "jolteon", "flareon", "espeon", "umbreon", "meowth", "nidoran_f", "nidoran_m", "nidorino"]
+BIRDS = ["pidgeotto", "pidgey", "pidgeot", "fearow", "spearow"]
+GLIDE = WINGED_BUGS + ["togetic", "lapras", "omanyte", "kabuto", "voltorb"]
+HOPPERS = ["pichu", "raichu", "pikachu", "chansey", "kangaskhan", "doduo"]
+
+BANKS = {
+    'new-starters': [name for group in (GRASS, FIRE, WATER) for name in group[-6:]],
+    'families': FAMILIES,
+    'routes': ROUTE_FAMILIES,
+    'garden': GARDEN,
+    'bugs': BUGS,
+    'ladybugs': LADYBUGS,
+    'spiders': SPIDERS,
+    'moths': MOTHS,
+    'mushrooms': MUSHROOMS,
+    'skaters': SKATERS,
+}
+
 
 def check_bound(row, out, species, direction, baseline, glance):
     def pose(x, y):
@@ -146,14 +178,21 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     steps = [('RIGHT', 'POS', map_id, x, 7, 0) for x in (3, 4, 5)]
     facing, dx, dy = DIRECTIONS[direction]
     steps.append((facing, 'POS', map_id, 5+dx, 7+dy, 0))
-    species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_CHARMANDER' if icon else 'SPECIES_PIKACHU'
+    species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_PLUSLE' if icon else 'SPECIES_PIKACHU'
+    batch = bank in BANKS
     if bank:
         species = 'SPECIES_' + bank.upper()
     if bird:
         species = 'SPECIES_PIDGEY'
     if twirl or peek or spar or waddle or bound:
         species = 'SPECIES_' + (twirl or peek or spar or waddle or bound).upper()
+    if batch:
+        names = BANKS[bank]
+        ids = ', '.join('SPECIES_' + name.upper() for name in names)
+        species = 'sCornerRoster[gPilotCase - 1]'
     setup = journey.SETUP.replace('SPECIES_BLASTOISE', species)
+    if batch:
+        setup = f'extern volatile u32 gPilotCase;\nstatic const u16 sCornerRoster[] = {{{ids}}};\n' + setup
     with patch.object(journey, 'SETUP', setup):
         journey.instrument(build, steps, (map_id, 2, 7))
     main = build / 'src/main.c'
@@ -192,9 +231,19 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         if len(p := line.split()) == 3}
     for old in out.glob('corner-case1-step*.png'):
         old.unlink()
-    result = subprocess.check_output([str(runner), str(build / 'pokefirered.gba'), str(out / 'corner'), '1',
+    result = subprocess.check_output([str(runner), str(build / 'pokefirered.gba'), str(out / 'corner'), str(len(names)) if batch else '1',
         *['0x' + symbols[k] for k in ('gPilotCase', 'gPilotStage', 'gPilotResult', 'gPilotKeys', 'gPilotShot')]],
         timeout=60, text=True)
+    if batch:
+        for case, name in enumerate(names, 1):
+            folder = out / name
+            folder.mkdir(exist_ok=True)
+            for image in out.glob(f'corner-case{case}-step*.png'):
+                image.replace(folder / image.name.replace(f'case{case}-', 'case1-'))
+            row = bytes.fromhex(re.search(f'case={case} stage=3 text=([0-9a-f]+)', result)[1])
+            assert row[:2] == bytes([5, 0]) and row[4:8] == bytes([5+dx, 7+dy, 0, 0]), row[:8]
+            check_corner(row, folder, name, baseline, False)
+        return
     row = bytes.fromhex(re.search('case=1 stage=3 text=([0-9a-f]+)', result)[1])
     assert row[:2] == bytes([5, 0]) and row[4:8] == bytes([5+dx, 7+dy, 0, 0]), row[:8]
     if bound:
@@ -305,6 +354,10 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
         assert lifts == expected
         assert (out / 'corner-case1-step18.png').stat().st_size > 0
         return
+    check_corner(row, out, bank, baseline, icon)
+
+
+def check_corner(row, out, bank, baseline, icon):
     samples = {}
     for i in range(17):
         seen, dx, dy, pose, flip = row[24 + 5*i:29 + 5*i]
@@ -316,6 +369,12 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     for i in range(16):
         if i % 2 == 0:
             assert (out / f'corner-case1-step{i}.png').stat().st_size > 0
+        if baseline and bank in WINGED_BUGS:
+            assert samples[i] == [-i, 22 - i - int(i < 6 or i >= 10), int(i >= 8), 8], (i, samples[i])
+            continue
+        if baseline and bank in STARTERS + FAMILIES + ROUTE_FAMILIES + GARDEN + BUGS + SPIDERS + MOTHS + MUSHROOMS + SKATERS:
+            assert samples[i] == [-i, 22 - i - int(9 <= i <= 14), int(0 < i <= 8), 8], (i, samples[i])
+            continue
         if icon:
             rise = int(not baseline and 9 <= i <= 14)
             flip = 0 if baseline and i <= 4 else 8
@@ -323,11 +382,32 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
             continue
         rise = int(4 <= i <= 12) if baseline else int(2 <= i <= 14) + int(6 <= i <= 10)
         turn = 0 if baseline else 4
-        if bank in HOPPERS or (bank is None and not baseline):
+        if bank in FIRE or bank in HOPPERS or (bank is None and not baseline):
             rise = int(2 <= i <= 14) + int(6 <= i <= 10)
             turn = 4 if baseline else 6
             if not baseline:
                 rise += int(3 <= i <= 9) + int(5 <= i <= 7)
+        elif bank in GRASS or bank in POUNCERS:
+            turn = 4 if baseline else 9
+            rise = int(2 <= i <= 14) + int(6 <= i <= 10)
+            if not baseline:
+                rise += int(6 <= i <= 13) + int(8 <= i <= 11)
+        elif bank in TWIRL:
+            turn = 4 if baseline else 10
+            rise = int(2 <= i <= 14) + int(6 <= i <= 10)
+            if not baseline:
+                rise += int(4 <= i <= 12) + int(6 <= i <= 10)
+        elif bank in SPAR:
+            turn = 4 if baseline else 8
+            rise = int(2 <= i <= 14) + int(6 <= i <= 10)
+            if not baseline:
+                rise = int(10 <= i <= 13 or 2 <= i <= 6) + int(3 <= i <= 5)
+        elif bank in WATER or bank in WADDLERS:
+            turn = 4 if baseline else 8
+            rise = int(2 <= i <= 14) + int(6 <= i <= 10) if baseline else int(2 <= i <= 6 or 10 <= i <= 14)
+        elif bank == "charizard" or bank in GLIDE:
+            turn = 4 if baseline else 8
+            rise = (int(2 <= i <= 14) + int(6 <= i <= 10)) if baseline else int(4 <= i <= 12)
         elif bank:
             rise = int(2 <= i <= 14) + int(6 <= i <= 10)
             turn = 4 if baseline else 8
@@ -343,19 +423,19 @@ if __name__ == '__main__':
     parser.add_argument('out', type=Path)
     parser.add_argument('--source', type=Path, default=journey.GAME / 'src/party_follower.c')
     parser.add_argument('--baseline', action='store_true')
-    parser.add_argument('--icon', action='store_true', help='Check the two-frame Charmander icon')
+    parser.add_argument('--icon', action='store_true', help='Check the two-frame Plusle icon')
     parser.add_argument('--greeting', action='store_true', help='Turn toward the follower twice')
     parser.add_argument('--idle', action='store_true', help='Check both directional glances at rest')
     parser.add_argument('--hover', action='store_true', help='Check a full Magnemite hover cycle')
     parser.add_argument('--bird', action='store_true', help='Check two Pidgey hops at rest')
-    parser.add_argument('--twirl', choices=['clefairy', 'jigglypuff', 'wigglytuff'])
-    parser.add_argument('--peek', choices=['meowth', 'nidoran_f', 'nidoran_m', 'nidorino'])
-    parser.add_argument('--spar', choices=['machop', 'machoke', 'poliwrath', 'cubone'])
-    parser.add_argument('--waddle', choices=['psyduck', 'slowpoke', 'slowbro', 'seel'])
+    parser.add_argument('--twirl', choices=TWIRL)
+    parser.add_argument('--peek', choices=POUNCERS)
+    parser.add_argument('--spar', choices=SPAR)
+    parser.add_argument('--waddle', choices=WADDLERS)
     parser.add_argument('--bound', choices=HOPPERS + GLIDE + BIRDS)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     parser.add_argument('--glance', action='store_true', help='Verify the second 80 frames of --bound')
-    parser.add_argument('--bank', choices=BIRDS + HOPPERS, help='Check a banking bird or a corner hop')
+    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS + WADDLERS + TWIRL + SPAR + STARTERS + list(BANKS), help='Check directional movement into a bend')
     args = parser.parse_args()
     if args.bank and any((args.bound, args.icon, args.idle, args.greeting, args.bird, args.hover,
                           args.twirl, args.peek, args.spar, args.waddle)):

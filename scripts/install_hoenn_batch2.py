@@ -224,6 +224,15 @@ def main():
         else:
             for f in ('map.bin', 'border.bin'):
                 shutil.copyfile(a.staged / src / f, folder / f)
+        if src == 'LilycoveCity':
+            # Join the elevated pier to the sand without changing the artwork.
+            path = folder / 'map.bin'
+            tiles = bytearray(path.read_bytes())
+            offset = 2 * (33 * em_layout['width'] + 35)
+            if tiles[offset:offset+2] not in (bytes([2, 80]), bytes([2, 0])):
+                raise ValueError('Unexpected Lilycove pier tile')
+            tiles[offset+1] = 0
+            path.write_bytes(tiles)
         if not any(l.get('id') == lid for l in layouts['layouts']):
             layouts['layouts'].append({'id': lid, 'name': f'{name}_Layout', 'width': em_layout['width'], 'height': em_layout['height'],
                                        'border_width': 2, 'border_height': 2, 'primary_tileset': 'gTileset_HoennPilotGeneral',

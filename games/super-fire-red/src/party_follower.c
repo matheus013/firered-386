@@ -10,6 +10,10 @@
 #include "pokemon_icon.h"
 #include "script.h"
 #include "constants/map_types.h"
+#include "constants/maps.h"
+#include "event_data.h"
+#include "constants/songs.h"
+#include "sound.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/event_objects.h"
 #include "constants/species.h"
@@ -46,10 +50,95 @@ static const u8 sFieldGraphics[] = {
     [SPECIES_WIGGLYTUFF] = OBJ_EVENT_GFX_WIGGLYTUFF,
 };
 
+#include "data/follower_starters.h"
+#include "data/follower_families.h"
+#include "data/follower_routes.h"
+#include "data/follower_garden.h"
+#include "data/follower_bugs.h"
+
+static const struct ObjectEventGraphicsInfo *BugGraphics(u16 icon)
+{
+    if (icon >= SPECIES_CATERPIE && icon <= SPECIES_BUTTERFREE)
+        return &sCaterpieFamily[icon - SPECIES_CATERPIE];
+    if (icon >= SPECIES_WEEDLE && icon <= SPECIES_BEEDRILL)
+        return &sWeedleFamily[icon - SPECIES_WEEDLE];
+    if (icon >= SPECIES_PARAS && icon <= SPECIES_PARASECT)
+        return &sParasFamily[icon - SPECIES_PARAS];
+    if (icon >= SPECIES_VENONAT && icon <= SPECIES_VENOMOTH)
+        return &sVenonatFamily[icon - SPECIES_VENONAT];
+    if (icon >= SPECIES_LEDYBA && icon <= SPECIES_LEDIAN)
+        return &sLedybaFamily[icon - SPECIES_LEDYBA];
+    if (icon >= SPECIES_SPINARAK && icon <= SPECIES_ARIADOS)
+        return &sSpinarakFamily[icon - SPECIES_SPINARAK];
+    if (icon >= SPECIES_WURMPLE && icon <= SPECIES_DUSTOX)
+        return &sWurmpleFamily[icon - SPECIES_WURMPLE];
+    if (icon >= SPECIES_SURSKIT && icon <= SPECIES_MASQUERAIN)
+        return &sSurskitFamily[icon - SPECIES_SURSKIT];
+    return NULL;
+}
+
+static bool8 IsWingedBug(u16 species)
+{
+    return species == SPECIES_BUTTERFREE || species == SPECIES_BEEDRILL || species == SPECIES_VENOMOTH
+        || species == SPECIES_BEAUTIFLY || species == SPECIES_DUSTOX
+        || species == SPECIES_LEDYBA || species == SPECIES_LEDIAN || species == SPECIES_MASQUERAIN;
+}
+
+static const struct ObjectEventGraphicsInfo *GardenGraphics(u16 icon)
+{
+    if (icon >= SPECIES_ODDISH && icon <= SPECIES_VILEPLUME)
+        return &sOddishFamily[icon - SPECIES_ODDISH];
+    if (icon == SPECIES_BELLOSSOM)
+        return &sBellossomFamily[icon - SPECIES_BELLOSSOM];
+    if (icon >= SPECIES_BELLSPROUT && icon <= SPECIES_VICTREEBEL)
+        return &sBellsproutFamily[icon - SPECIES_BELLSPROUT];
+    if (icon >= SPECIES_HOPPIP && icon <= SPECIES_JUMPLUFF)
+        return &sHoppipFamily[icon - SPECIES_HOPPIP];
+    if (icon >= SPECIES_SUNKERN && icon <= SPECIES_SUNFLORA)
+        return &sSunkernFamily[icon - SPECIES_SUNKERN];
+    if (icon >= SPECIES_LOTAD && icon <= SPECIES_LUDICOLO)
+        return &sLotadFamily[icon - SPECIES_LOTAD];
+    if (icon >= SPECIES_SEEDOT && icon <= SPECIES_SHIFTRY)
+        return &sSeedotFamily[icon - SPECIES_SEEDOT];
+    if (icon >= SPECIES_CACNEA && icon <= SPECIES_CACTURNE)
+        return &sCacneaFamily[icon - SPECIES_CACNEA];
+    return NULL;
+}
+
 static const struct ObjectEventGraphicsInfo *FieldGraphics(u16 icon)
 {
+    if (BugGraphics(icon) != NULL)
+        return BugGraphics(icon);
+    if (icon >= SPECIES_BULBASAUR && icon <= SPECIES_BLASTOISE)
+        return &sKantoStarters[icon - SPECIES_BULBASAUR];
+    if (icon >= SPECIES_CHIKORITA && icon <= SPECIES_FERALIGATR)
+        return &sJohtoStarters[icon - SPECIES_CHIKORITA];
+    if (icon >= SPECIES_TREECKO && icon <= SPECIES_SWAMPERT)
+        return &sHoennStarters[icon - SPECIES_TREECKO];
+    if (icon >= SPECIES_PICHU && icon <= SPECIES_TOGETIC)
+        return &sNursery[icon - SPECIES_PICHU];
+    if (icon >= SPECIES_EEVEE && icon <= SPECIES_FLAREON)
+        return &sStoneEvolutions[icon - SPECIES_EEVEE];
+    if (icon >= SPECIES_ESPEON && icon <= SPECIES_UMBREON)
+        return &sFriendshipEvolutions[icon - SPECIES_ESPEON];
+    if (icon == SPECIES_RAICHU)
+        return &sThunder[icon - SPECIES_RAICHU];
+    if (icon == SPECIES_CLEFABLE)
+        return &sMoon[icon - SPECIES_CLEFABLE];
+    if (icon >= SPECIES_RATTATA && icon <= SPECIES_RATICATE)
+        return &sRouteRats[icon - SPECIES_RATTATA];
+    if (icon == SPECIES_PIDGEOTTO)
+        return &sRouteBird[icon - SPECIES_PIDGEOTTO];
+    if (icon >= SPECIES_SENTRET && icon <= SPECIES_FURRET)
+        return &sRouteScouts[icon - SPECIES_SENTRET];
+    if (icon >= SPECIES_POOCHYENA && icon <= SPECIES_LINOONE)
+        return &sRouteRunners[icon - SPECIES_POOCHYENA];
+    if (icon >= SPECIES_SANDSHREW && icon <= SPECIES_SANDSLASH)
+        return &sRouteShrews[icon - SPECIES_SANDSHREW];
+    if (icon == SPECIES_PERSIAN)
+        return &sRouteCat[icon - SPECIES_PERSIAN];
     if (icon >= ARRAY_COUNT(sFieldGraphics) || !sFieldGraphics[icon])
-        return NULL;
+        return GardenGraphics(icon);
     return GetObjectEventGraphicsInfo(sFieldGraphics[icon]);
 }
 
@@ -86,6 +175,12 @@ static u8 IdleTick(const struct Sprite *sprite)
     return (sprite->sPose & 31) | ((sprite->sPose >> 6) & 0xE0);
 }
 
+static bool8 IsDevonLab(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_RUSTBORO_CITY_DEVON_CORP_2F)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_RUSTBORO_CITY_DEVON_CORP_2F);
+}
+
 static u16 GetWalkingIcon(bool8 gameplay)
 {
     u16 species;
@@ -99,7 +194,7 @@ static u16 GetWalkingIcon(bool8 gameplay)
         || !gSprites[gPlayerAvatar.spriteId].inUse || gSprites[gPlayerAvatar.spriteId].invisible)
         return SPECIES_NONE;
     type = GetCurrentMapType();
-    if (type != MAP_TYPE_TOWN && type != MAP_TYPE_CITY && type != MAP_TYPE_ROUTE)
+    if (type != MAP_TYPE_TOWN && type != MAP_TYPE_CITY && type != MAP_TYPE_ROUTE && !IsDevonLab())
         return SPECIES_NONE;
     species = GetMonData(&gPlayerParty[0], MON_DATA_SPECIES_OR_EGG);
     if (!species || species >= SPECIES_EGG)
@@ -117,7 +212,7 @@ static struct Sprite *NewFollower(u16 icon, s16 x, s16 y)
     slot = AllocSpritePalette(TAG_FOLLOWER);
     if (slot == 0xFF)
         return NULL;
-    if (info)
+    if (info && info->paletteTag != TAG_NONE)
         PatchObjectPalette(info->paletteTag, slot);
     else
         LoadPalette(gMonIconPaletteTable[gMonIconPaletteIndices[icon]].data, OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
@@ -213,7 +308,6 @@ enum {
     FLIGHT_FLUTTER,
 };
 static const u8 sIconMotion[] = {
-    [SPECIES_RATTATA] = MOTION_SHUFFLE,
     [SPECIES_UNOWN] = MOTION_SCAN,
     [SPECIES_LUGIA] = MOTION_SOAR,
     [SPECIES_HO_OH] = MOTION_SOAR,
@@ -236,10 +330,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_SLAKOTH] = MOTION_SHUFFLE,
     [SPECIES_ANORITH] = MOTION_SHUFFLE,
     [SPECIES_EXEGGCUTE] = MOTION_SHUFFLE,
-    [SPECIES_RATICATE] = MOTION_SHUFFLE,
-    [SPECIES_HOPPIP] = MOTION_BREEZE,
-    [SPECIES_SKIPLOOM] = MOTION_BREEZE,
-    [SPECIES_JUMPLUFF] = MOTION_BREEZE,
     [SPECIES_VIBRAVA] = MOTION_BREEZE,
     [SPECIES_FLYGON] = MOTION_BREEZE,
     [SPECIES_LATIAS] = MOTION_BREEZE,
@@ -256,11 +346,9 @@ static const u8 sIconMotion[] = {
     [SPECIES_MEWTWO] = MOTION_SCAN,
     [SPECIES_HOOTHOOT] = MOTION_PERCH,
     [SPECIES_NATU] = MOTION_PERCH,
-    [SPECIES_PIDGEOTTO] = MOTION_PERCH,
     [SPECIES_FARFETCHD] = MOTION_PERCH,
     [SPECIES_DODRIO] = MOTION_PERCH,
     [SPECIES_DELIBIRD] = MOTION_PERCH,
-    [SPECIES_TOGETIC] = MOTION_PERCH,
     [SPECIES_PELIPPER] = MOTION_PERCH,
     [SPECIES_ALTARIA] = MOTION_PERCH,
     [SPECIES_SKARMORY] = MOTION_PERCH,
@@ -276,7 +364,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_BLISSEY] = MOTION_GREET,
     [SPECIES_AMPHAROS] = MOTION_GREET,
     [SPECIES_FLAAFFY] = MOTION_GREET,
-    [SPECIES_CLEFABLE] = MOTION_GREET,
     [SPECIES_NIDORINA] = MOTION_GREET,
     [SPECIES_LICKITUNG] = MOTION_GREET,
     [SPECIES_EXEGGUTOR] = MOTION_GREET,
@@ -316,7 +403,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_HUNTAIL] = MOTION_DRIFT,
     [SPECIES_GOREBYSS] = MOTION_DRIFT,
     [SPECIES_KYOGRE] = MOTION_DRIFT,
-    [SPECIES_SURSKIT] = MOTION_DRIFT,
     [SPECIES_DITTO] = MOTION_PULSE,
     [SPECIES_GRIMER] = MOTION_PULSE,
     [SPECIES_MUK] = MOTION_PULSE,
@@ -341,7 +427,6 @@ static const u8 sIconMotion[] = {
     [SPECIES_MAREEP] = MOTION_PRANCE,
     [SPECIES_MILTANK] = MOTION_PRANCE,
     [SPECIES_NUMEL] = MOTION_PRANCE,
-    [SPECIES_PERSIAN] = MOTION_PRANCE,
     [SPECIES_ARON] = MOTION_PRANCE,
     [SPECIES_ABRA] = MOTION_FOCUS,
     [SPECIES_KADABRA] = MOTION_FOCUS,
@@ -361,11 +446,7 @@ static const u8 sIconMotion[] = {
     [SPECIES_SNORUNT] = MOTION_SHIVER,
     [SPECIES_SMOOCHUM] = MOTION_SHIVER,
     [SPECIES_ELEKID] = MOTION_SHIVER,
-    [SPECIES_CLEFFA] = MOTION_SHIVER,
-    [SPECIES_IGGLYBUFF] = MOTION_SHIVER,
-    [SPECIES_TOGEPI] = MOTION_SHIVER,
     [SPECIES_MAGBY] = MOTION_SHIVER,
-    [SPECIES_VENONAT] = MOTION_SHIVER,
     [SPECIES_SHROOMISH] = MOTION_SHIVER,
     [SPECIES_WYNAUT] = MOTION_SHIVER,
     [SPECIES_WHISMUR] = MOTION_SHIVER,
@@ -380,21 +461,11 @@ static const u8 sIconMotion[] = {
     [SPECIES_FORRETRESS] = MOTION_ROCK,
     [SPECIES_PUPITAR] = MOTION_ROCK,
     [SPECIES_SHELGON] = MOTION_ROCK,
-    [SPECIES_CASCOON] = MOTION_ROCK,
-    [SPECIES_SILCOON] = MOTION_ROCK,
-    [SPECIES_METAPOD] = MOTION_ROCK,
-    [SPECIES_KAKUNA] = MOTION_ROCK,
     [SPECIES_CLAMPERL] = MOTION_ROCK,
     [SPECIES_SHELLDER] = MOTION_ROCK,
     [SPECIES_CLOYSTER] = MOTION_ROCK,
     [SPECIES_PLUSLE] = MOTION_SCURRY,
     [SPECIES_MINUN] = MOTION_SCURRY,
-    [SPECIES_PICHU] = MOTION_SCURRY,
-    [SPECIES_RAICHU] = MOTION_SCURRY,
-    [SPECIES_SENTRET] = MOTION_SCURRY,
-    [SPECIES_FURRET] = MOTION_SCURRY,
-    [SPECIES_SANDSHREW] = MOTION_SCURRY,
-    [SPECIES_SANDSLASH] = MOTION_SCURRY,
     [SPECIES_TEDDIURSA] = MOTION_SCURRY,
     [SPECIES_PHANPY] = MOTION_SCURRY,
     [SPECIES_SWINUB] = MOTION_SCURRY,
@@ -413,21 +484,7 @@ static const u8 sIconMotion[] = {
     [SPECIES_METAGROSS] = MOTION_STOMP,
     [SPECIES_NIDOKING] = MOTION_STOMP,
     [SPECIES_NIDOQUEEN] = MOTION_STOMP,
-    [SPECIES_BELLOSSOM] = MOTION_SWAY,
-    [SPECIES_ODDISH] = MOTION_SWAY,
-    [SPECIES_GLOOM] = MOTION_SWAY,
-    [SPECIES_VILEPLUME] = MOTION_SWAY,
-    [SPECIES_BELLSPROUT] = MOTION_SWAY,
-    [SPECIES_WEEPINBELL] = MOTION_SWAY,
-    [SPECIES_VICTREEBEL] = MOTION_SWAY,
-    [SPECIES_SUNKERN] = MOTION_SWAY,
-    [SPECIES_SUNFLORA] = MOTION_SWAY,
     [SPECIES_ROSELIA] = MOTION_SWAY,
-    [SPECIES_CACNEA] = MOTION_SWAY,
-    [SPECIES_CACTURNE] = MOTION_SWAY,
-    [SPECIES_SEEDOT] = MOTION_SWAY,
-    [SPECIES_NUZLEAF] = MOTION_SWAY,
-    [SPECIES_SHIFTRY] = MOTION_SWAY,
     [SPECIES_TANGELA] = MOTION_SWAY,
     [SPECIES_HITMONCHAN] = MOTION_JAB,
     [SPECIES_HITMONLEE] = MOTION_JAB,
@@ -460,11 +517,7 @@ static const u8 sIconMotion[] = {
     [SPECIES_KINGLER] = MOTION_SIDESTEP,
     [SPECIES_CORPHISH] = MOTION_SIDESTEP,
     [SPECIES_CRAWDAUNT] = MOTION_SIDESTEP,
-    [SPECIES_PARAS] = MOTION_SIDESTEP,
-    [SPECIES_PARASECT] = MOTION_SIDESTEP,
     [SPECIES_SHUCKLE] = MOTION_SIDESTEP,
-    [SPECIES_SPINARAK] = MOTION_SIDESTEP,
-    [SPECIES_ARIADOS] = MOTION_SIDESTEP,
     [SPECIES_SPOINK] = MOTION_LEAP,
     [SPECIES_AZURILL] = MOTION_LEAP,
     [SPECIES_MARILL] = MOTION_LEAP,
@@ -474,35 +527,19 @@ static const u8 sIconMotion[] = {
     [SPECIES_POLITOED] = MOTION_LEAP,
     [SPECIES_WOOPER] = MOTION_LEAP,
     [SPECIES_QUAGSIRE] = MOTION_LEAP,
-    [SPECIES_LOTAD] = MOTION_LEAP,
-    [SPECIES_LOMBRE] = MOTION_LEAP,
-    [SPECIES_LUDICOLO] = MOTION_LEAP,
     [SPECIES_EKANS] = MOTION_SLITHER,
     [SPECIES_ARBOK] = MOTION_SLITHER,
     [SPECIES_SEVIPER] = MOTION_SLITHER,
     [SPECIES_DRATINI] = MOTION_SLITHER,
     [SPECIES_DRAGONAIR] = MOTION_SLITHER,
     [SPECIES_DUNSPARCE] = MOTION_SLITHER,
-    [SPECIES_CATERPIE] = MOTION_SLITHER,
-    [SPECIES_WEEDLE] = MOTION_SLITHER,
-    [SPECIES_WURMPLE] = MOTION_SLITHER,
     [SPECIES_GROWLITHE] = MOTION_TROT,
     [SPECIES_ARCANINE] = MOTION_TROT,
     [SPECIES_HOUNDOUR] = MOTION_TROT,
     [SPECIES_HOUNDOOM] = MOTION_TROT,
-    [SPECIES_POOCHYENA] = MOTION_TROT,
-    [SPECIES_MIGHTYENA] = MOTION_TROT,
-    [SPECIES_ZIGZAGOON] = MOTION_TROT,
-    [SPECIES_LINOONE] = MOTION_TROT,
     [SPECIES_ELECTRIKE] = MOTION_TROT,
     [SPECIES_MANECTRIC] = MOTION_TROT,
     [SPECIES_ABSOL] = MOTION_TROT,
-    [SPECIES_EEVEE] = MOTION_STRETCH,
-    [SPECIES_VAPOREON] = MOTION_STRETCH,
-    [SPECIES_JOLTEON] = MOTION_STRETCH,
-    [SPECIES_FLAREON] = MOTION_STRETCH,
-    [SPECIES_ESPEON] = MOTION_STRETCH,
-    [SPECIES_UMBREON] = MOTION_STRETCH,
     [SPECIES_VULPIX] = MOTION_STRETCH,
     [SPECIES_NINETALES] = MOTION_STRETCH,
     [SPECIES_SKITTY] = MOTION_STRETCH,
@@ -533,16 +570,8 @@ static const u8 sIconMotion[] = {
     [SPECIES_SWELLOW] = FLIGHT_GLIDE,
     [SPECIES_WINGULL] = FLIGHT_GLIDE,
     [SPECIES_SWABLU] = FLIGHT_GLIDE,
-    [SPECIES_BUTTERFREE] = FLIGHT_FLUTTER,
-    [SPECIES_BEEDRILL] = FLIGHT_FLUTTER,
-    [SPECIES_VENOMOTH] = FLIGHT_FLUTTER,
-    [SPECIES_LEDYBA] = FLIGHT_FLUTTER,
-    [SPECIES_LEDIAN] = FLIGHT_FLUTTER,
     [SPECIES_YANMA] = FLIGHT_FLUTTER,
-    [SPECIES_BEAUTIFLY] = FLIGHT_FLUTTER,
-    [SPECIES_DUSTOX] = FLIGHT_FLUTTER,
     [SPECIES_NINJASK] = FLIGHT_FLUTTER,
-    [SPECIES_MASQUERAIN] = FLIGHT_FLUTTER,
     [SPECIES_VOLBEAT] = FLIGHT_FLUTTER,
     [SPECIES_ILLUMISE] = FLIGHT_FLUTTER,
 };
@@ -566,7 +595,7 @@ static u8 FlightHeight(u8 motion, u8 tick, s16 dy, u8 greeting)
 // A short pair of hops during a quiet pause, before the existing glances.
 static bool8 IsFieldBird(u16 species)
 {
-    return species == SPECIES_PIDGEY || species == SPECIES_PIDGEOT
+    return species == SPECIES_PIDGEY || species == SPECIES_PIDGEOTTO || species == SPECIES_PIDGEOT
         || species == SPECIES_SPEAROW || species == SPECIES_FEAROW;
 }
 
@@ -587,6 +616,15 @@ static void DrawBirdHop(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     }
 }
 
+static bool8 IsFieldTwirl(u16 species)
+{
+    return species == SPECIES_CLEFAIRY || species == SPECIES_JIGGLYPUFF
+        || species == SPECIES_WIGGLYTUFF
+        || species == SPECIES_CLEFFA || species == SPECIES_CLEFABLE
+        || species == SPECIES_IGGLYBUFF || GardenGraphics(species) != NULL
+        || (BugGraphics(species) != NULL && !IsWingedBug(species));
+}
+
 // A single twirl, using four existing views rather than rotating the bitmap.
 // Rotate the local facing only. The trail remains anchored to the same tile.
 static void DrawIdleTwirl(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
@@ -595,8 +633,7 @@ static void DrawIdleTwirl(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     s16 oldX = *dx;
     if (tick < 32 || tick >= 56)
         return;
-    if (sprite->sIcon != SPECIES_CLEFAIRY && sprite->sIcon != SPECIES_JIGGLYPUFF
-        && sprite->sIcon != SPECIES_WIGGLYTUFF)
+    if (!IsFieldTwirl(sprite->sIcon))
         return;
     sprite->y -= sHeight[(tick - 32) / 2];
     if (tick >= 40 && tick < 48)
@@ -611,6 +648,23 @@ static void DrawIdleTwirl(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     }
 }
 
+static bool8 IsFieldPouncer(u16 species)
+{
+    return (species >= SPECIES_BULBASAUR && species <= SPECIES_VENUSAUR)
+        || (species >= SPECIES_CHIKORITA && species <= SPECIES_MEGANIUM)
+        || (species >= SPECIES_TREECKO && species <= SPECIES_SCEPTILE)
+        || species == SPECIES_MEOWTH || species == SPECIES_NIDORAN_F
+        || species == SPECIES_NIDORAN_M || species == SPECIES_NIDORINO
+        || species == SPECIES_EEVEE || species == SPECIES_VAPOREON
+        || species == SPECIES_JOLTEON || species == SPECIES_FLAREON
+        || species == SPECIES_ESPEON || species == SPECIES_UMBREON
+        || species == SPECIES_RATTATA || species == SPECIES_RATICATE
+        || species == SPECIES_SANDSHREW || species == SPECIES_SANDSLASH
+        || species == SPECIES_SENTRET || species == SPECIES_FURRET
+        || species == SPECIES_PERSIAN
+        || (species >= SPECIES_POOCHYENA && species <= SPECIES_LINOONE);
+}
+
 // A curious companion peeks to one side, pauses, then springs back.
 // Keep the excursion inside the current tile regardless of initial facing.
 static void DrawIdlePeek(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
@@ -621,8 +675,7 @@ static void DrawIdlePeek(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     u8 phase;
     if (tick < 32 || tick >= 64)
         return;
-    if (sprite->sIcon != SPECIES_MEOWTH && sprite->sIcon != SPECIES_NIDORAN_F
-        && sprite->sIcon != SPECIES_NIDORAN_M && sprite->sIcon != SPECIES_NIDORINO)
+    if (!IsFieldPouncer(sprite->sIcon))
         return;
     sideX = -*dy;
     sideY = *dx;
@@ -635,6 +688,12 @@ static void DrawIdlePeek(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     *dy = tick < 52 ? sideY : -sideY;
 }
 
+static bool8 IsFieldSpar(u16 species)
+{
+    return species == SPECIES_MACHOP || species == SPECIES_MACHOKE
+        || species == SPECIES_POLIWRATH || species == SPECIES_CUBONE;
+}
+
 // Two short practice hops with alternating turns. Only change the drawn pose.
 static void DrawIdleSpar(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 {
@@ -644,8 +703,7 @@ static void DrawIdleSpar(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
     if (tick < 32 || tick >= 64)
         return;
-    if (sprite->sIcon != SPECIES_MACHOP && sprite->sIcon != SPECIES_MACHOKE
-        && sprite->sIcon != SPECIES_POLIWRATH && sprite->sIcon != SPECIES_CUBONE)
+    if (!IsFieldSpar(sprite->sIcon))
         return;
     phase = (tick - 32) % 16;
     if (phase >= 12)
@@ -657,6 +715,16 @@ static void DrawIdleSpar(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     *dy = tick < 48 ? forwardX : -forwardX;
 }
 
+static bool8 IsFieldWaddler(u16 species)
+{
+    return (species >= SPECIES_SQUIRTLE && species <= SPECIES_BLASTOISE)
+        || (species >= SPECIES_TOTODILE && species <= SPECIES_FERALIGATR)
+        || (species >= SPECIES_MUDKIP && species <= SPECIES_SWAMPERT)
+        || species == SPECIES_PSYDUCK || species == SPECIES_SLOWPOKE
+        || species == SPECIES_SLOWBRO || species == SPECIES_SEEL
+        || species == SPECIES_TOGEPI;
+}
+
 // Two slow weight shifts with a pause on each foot. Never move the trail.
 static void DrawIdleWaddle(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 {
@@ -666,8 +734,7 @@ static void DrawIdleWaddle(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
     if (tick < 32 || tick >= 72)
         return;
-    if (sprite->sIcon != SPECIES_PSYDUCK && sprite->sIcon != SPECIES_SLOWPOKE
-        && sprite->sIcon != SPECIES_SLOWBRO && sprite->sIcon != SPECIES_SEEL)
+    if (!IsFieldWaddler(sprite->sIcon))
         return;
     phase = ((tick - 32) % 20) / 2;
     sideX = tick < 52 ? -*dy : *dy;
@@ -683,6 +750,13 @@ static void DrawIdleWaddle(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     }
 }
 
+static bool8 IsFieldGlider(u16 species)
+{
+    return species == SPECIES_CHARIZARD || species == SPECIES_LAPRAS || species == SPECIES_KABUTO
+        || species == SPECIES_OMANYTE || species == SPECIES_VOLTORB
+        || species == SPECIES_TOGETIC || IsWingedBug(species);
+}
+
 // Glide to each side of the trail, turning back before the return stroke.
 static void DrawIdleGlide(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 {
@@ -692,8 +766,7 @@ static void DrawIdleGlide(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
     if (tick < 32 || tick >= 70 || tick == 50 || tick == 51)
         return;
-    if (sprite->sIcon != SPECIES_LAPRAS && sprite->sIcon != SPECIES_KABUTO
-        && sprite->sIcon != SPECIES_OMANYTE && sprite->sIcon != SPECIES_VOLTORB)
+    if (!IsFieldGlider(sprite->sIcon))
         return;
     phase = (tick < 50 ? tick - 32 : tick - 52) / 2;
     sideX = tick < 50 ? -*dy : *dy;
@@ -706,8 +779,12 @@ static void DrawIdleGlide(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
 static bool8 IsFieldHopper(u16 species)
 {
-    return species == SPECIES_PIKACHU || species == SPECIES_CHANSEY
-        || species == SPECIES_KANGASKHAN || species == SPECIES_DODUO;
+    return (species >= SPECIES_CHARMANDER && species <= SPECIES_CHARMELEON)
+        || (species >= SPECIES_CYNDAQUIL && species <= SPECIES_TYPHLOSION)
+        || (species >= SPECIES_TORCHIC && species <= SPECIES_BLAZIKEN)
+        || species == SPECIES_PIKACHU || species == SPECIES_CHANSEY
+        || species == SPECIES_KANGASKHAN || species == SPECIES_DODUO
+        || species == SPECIES_PICHU || species == SPECIES_RAICHU;
 }
 
 // Look to the right, bound sideways and spring back with a smaller hop.
@@ -734,53 +811,6 @@ static void DrawIdleBound(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
     {
         *dx = tick < 46 ? sideX : -sideX;
         *dy = tick < 46 ? sideY : -sideY;
-    }
-}
-
-// Keep the two original icon poses. Move along the last horizontal facing,
-// not toward a hard-coded edge of the screen, and never move the trail.
-static void DrawStarterIdle(struct Sprite *sprite, u8 tick, u8 *frame)
-{
-    static const s8 sSway[] = {0, 1, 2, 2, 2, 2, 2, 1, 1, 0};
-    static const s8 sBounce[] = {0, 1, 2, 3, 4, 4, 3, 2, 1, 0};
-    static const s8 sRipple[] = {0, 0, 0, 1, 1, 2, 2, 2, 1, 0};
-    u16 species = sprite->sIcon;
-    s16 facing = sprite->oam.matrixNum ? 1 : -1;
-    u8 phase;
-
-    if (tick < 28 || tick >= 68)
-        return;
-    // Each region stores the Grass, Fire and Water families consecutively.
-    if (species >= SPECIES_BULBASAUR && species <= SPECIES_BLASTOISE)
-        species -= SPECIES_BULBASAUR;
-    else if (species >= SPECIES_CHIKORITA && species <= SPECIES_FERALIGATR)
-        species -= SPECIES_CHIKORITA;
-    else if (species >= SPECIES_TREECKO && species <= SPECIES_SWAMPERT)
-        species -= SPECIES_TREECKO;
-    else
-        return;
-
-    phase = ((tick - 28) % 20) / 2;
-    if (species < 3)
-    {
-        // Sway in the breeze, first forward and then back.
-        sprite->x += (tick < 48 ? facing : -facing) * sSway[phase];
-        if (phase >= 3 && phase <= 6)
-            sprite->y--;
-        *frame = tick >= 48;
-    }
-    else if (species < 6)
-    {
-        // A quick leap followed by a lower rebound.
-        sprite->y -= tick < 48 ? sBounce[phase] : sBounce[phase] / 2;
-        *frame = phase >= 2 && phase <= 7;
-    }
-    else
-    {
-        // Follow a small wave, with the crest offset from the lateral sway.
-        sprite->x += (tick < 48 ? facing : -facing) * sSway[phase];
-        sprite->y -= sRipple[phase];
-        *frame = phase >= 5;
     }
 }
 
@@ -1080,6 +1110,9 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
     // Only lift on a right-angle turn. Keep straight steps and reversals level.
     s16 dot = sprite->sFromX * dx + sprite->sFromY * dy;
     u8 turnAt = 4;
+    bool8 gliding = FALSE;
+    bool8 waddling = FALSE;
+    bool8 planting = FALSE;
     if (remaining && remaining <= 16 && info && (sprite->sFromX || sprite->sFromY) && !dot)
     {
         if (IsFieldBird(sprite->sIcon))
@@ -1087,6 +1120,36 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
             u8 lift = (remaining < 8 ? remaining : 16 - remaining) / 2;
             sprite->y -= lift > 3 ? 3 : lift;
             turnAt = 8;
+        }
+        else if (IsFieldGlider(sprite->sIcon))
+        {
+            // Ease into the new heading at mid-stride with a low, level glide.
+            gliding = TRUE;
+            turnAt = 8;
+        }
+        else if (IsFieldWaddler(sprite->sIcon))
+        {
+            // Two short steps with a grounded pivot between them.
+            waddling = TRUE;
+            turnAt = 8;
+        }
+        else if (IsFieldTwirl(sprite->sIcon))
+        {
+            // Float across the corner, turning just before the top of the arc.
+            turnAt = 10;
+            sprite->y -= (remaining >= 4 && remaining <= 12) + (remaining >= 6 && remaining <= 10);
+        }
+        else if (IsFieldSpar(sprite->sIcon))
+        {
+            // Plant one foot to pivot, then push off into the new heading.
+            planting = TRUE;
+            turnAt = 8;
+        }
+        else if (IsFieldPouncer(sprite->sIcon))
+        {
+            // Look into the bend near the apex, then land on the original trail.
+            turnAt = 9;
+            sprite->y -= (remaining >= 6 && remaining <= 13) + (remaining >= 8 && remaining <= 11);
         }
         else if (IsFieldHopper(sprite->sIcon))
         {
@@ -1153,10 +1216,20 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
         // The field sheets repeat the standing pose for both feet. Lift
         // gradually by two pixels, using distance so running stays in sync.
         sprite->y += 2;
-        if (remaining >= 2 && remaining <= 14)
-            sprite->y--;
-        if (remaining >= 6 && remaining <= 10)
-            sprite->y--;
+        if (planting)
+            sprite->y -= (remaining >= 10 && remaining <= 13)
+                + (remaining >= 2 && remaining <= 6) + (remaining >= 3 && remaining <= 5);
+        else if (waddling)
+            sprite->y -= (remaining >= 2 && remaining <= 6) || (remaining >= 10 && remaining <= 14);
+        else if (gliding)
+            sprite->y -= remaining >= 4 && remaining <= 12;
+        else
+        {
+            if (remaining >= 2 && remaining <= 14)
+                sprite->y--;
+            if (remaining >= 6 && remaining <= 10)
+                sprite->y--;
+        }
     }
     else
     {
@@ -1185,8 +1258,6 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
                 DrawPawIdle(sprite, motion, tick, &frame);
             else if (motion != MOTION_NONE)
                 DrawGroundIdle(sprite, motion, tick, &frame);
-            else
-                DrawStarterIdle(sprite, tick, &frame);
         }
         tiles = GetMonIconTiles(sprite->sIcon, TRUE) + frame * ICON_BYTES;
         size = ICON_BYTES;
@@ -1227,6 +1298,27 @@ static void EaseEaveOffset(struct Sprite *sprite, s16 remaining)
             sprite->y2++;
         else if (sprite->y2 > target)
             sprite->y2--;
+    }
+}
+
+// The three workstations on the bottom row serve as paired switches.
+// Only count a visible follower after the player finishes a full tile step.
+static void CheckDevonPair(const struct Sprite *sprite)
+{
+    static const s8 seats[] = {6, 14, 10};
+    static const s8 partners[] = {5, 15, 11};
+    u16 stage;
+
+    if (sprite->sLeaderY != MAP_OFFSET + 8 || sprite->sTrailY != MAP_OFFSET + 8 || !IsDevonLab())
+        return;
+    stage = VarGet(VAR_DEVON_PARTNER_TEST);
+    if (stage < 1 || stage > ARRAY_COUNT(seats))
+        return;
+    if (sprite->sLeaderX == MAP_OFFSET + seats[stage - 1]
+        && sprite->sTrailX == MAP_OFFSET + partners[stage - 1])
+    {
+        VarSet(VAR_DEVON_PARTNER_TEST, stage + 1);
+        PlaySE(SE_PIN);
     }
 }
 
@@ -1297,4 +1389,6 @@ void UpdatePartyFollower(bool8 gameplay)
     sprite->subpriority = leader->subpriority + 1;
     EaseEaveOffset(sprite, remaining);
     DrawFollower(sprite, remaining);
+    if (remaining == 0)
+        CheckDevonPair(sprite);
 }

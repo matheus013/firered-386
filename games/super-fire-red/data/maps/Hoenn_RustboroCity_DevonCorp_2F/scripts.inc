@@ -61,3 +61,74 @@ Hoenn_RustboroCity_DevonCorp_2F_Text_EVsLow::
 
 Hoenn_RustboroCity_DevonCorp_2F_Text_EVsMax::
 	.string "Your lead has 510 EVs!\nVisit the ribbon desk on 3F.$"
+
+DevonPair_Console::
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_GAME_CLEAR, DevonPair_Locked
+	goto_if_eq VAR_DEVON_PARTNER_TEST, 5, DevonPair_After
+	goto_if_eq VAR_DEVON_PARTNER_TEST, 4, DevonPair_Reward
+	goto_if_eq VAR_DEVON_PARTNER_TEST, 3, DevonPair_Third
+	goto_if_eq VAR_DEVON_PARTNER_TEST, 2, DevonPair_Second
+	goto_if_eq VAR_DEVON_PARTNER_TEST, 1, DevonPair_Hint
+	msgbox DevonPair_Text_Offer, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, DevonPair_End
+DevonPair_Start:
+	setvar VAR_DEVON_PARTNER_TEST, 1
+DevonPair_Hint:
+	msgbox DevonPair_Text_Hint, MSGBOX_DEFAULT
+	goto DevonPair_End
+DevonPair_Second:
+	msgbox DevonPair_Text_Second, MSGBOX_DEFAULT
+	goto DevonPair_Reset
+DevonPair_Third:
+	msgbox DevonPair_Text_Third, MSGBOX_DEFAULT
+DevonPair_Reset:
+	msgbox DevonPair_Text_Reset, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, DevonPair_Start
+	goto DevonPair_End
+DevonPair_Reward:
+	additem ITEM_RARE_CANDY
+	goto_if_eq VAR_RESULT, FALSE, DevonPair_Full
+	setvar VAR_DEVON_PARTNER_TEST, 5
+	msgbox DevonPair_Text_Done, MSGBOX_DEFAULT
+	goto DevonPair_End
+DevonPair_Full:
+	msgbox DevonPair_Text_Full, MSGBOX_DEFAULT
+	goto DevonPair_End
+DevonPair_After:
+	msgbox DevonPair_Text_After, MSGBOX_DEFAULT
+	goto DevonPair_End
+DevonPair_Locked:
+	msgbox DevonPair_Text_Locked, MSGBOX_DEFAULT
+DevonPair_End:
+	release
+	end
+
+DevonPair_Text_Locked::
+	.string "Come back after winning the\nLeague to test our sensors.$"
+
+DevonPair_Text_Offer::
+	.string "Test the bottom row of seats\nwith your partner?\pLeave the EGG out of first\nplace and walk together.$"
+
+DevonPair_Text_Hint::
+	.string "Sit left, right, then middle.\nEnter the first from the left.\pEnter the next two from the\nright. Your partner must follow!$"
+
+DevonPair_Text_Reset::
+	.string "Reset all three sensors?$"
+
+DevonPair_Text_Second::
+	.string "Left sensor lit! Approach the\nright seat from its right.$"
+
+DevonPair_Text_Third::
+	.string "Two lit! Reach the middle seat\nfrom its right.$"
+
+DevonPair_Text_Full::
+	.string "All three lit! Make room for\na RARE CANDY, then return.$"
+
+DevonPair_Text_Done::
+	.string "Three perfect signals! Your\npartner earned a RARE CANDY!$"
+
+DevonPair_Text_After::
+	.string "The sensors recorded all three\nsteps. Perfect teamwork!$"

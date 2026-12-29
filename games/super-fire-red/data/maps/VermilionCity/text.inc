@@ -134,3 +134,24 @@ VermilionCity_Text_Route2AideHasPackageForYou::
 VermilionCity_Text_RegionSailorDestinations::
     .string "HOENN: LITTLEROOT TOWN\n"
     .string "JOHTO: NEW BARK TOWN$"
+
+HarborClock_Text_Log::
+	.string "VERMILION HARBOR\nA freighter is off course!\pRED left at 6. BLUE left at 8.\nWhich ship needs a tug?\pAsk the old man north of\nthe harbor about the call.$"
+
+HarborClock_Text_Witness::
+	.string "I heard the call at 11.\nThey had sailed three hours!\pUse the radio by the sign\nat VERMILION HARBOR.$"
+
+HarborClock_Text_Ask::
+	.string "RED left at 6. BLUE left at 8.\nSend the tug to RED?$"
+
+HarborClock_Text_Confirm::
+	.string "Send the tug to BLUE?$"
+
+HarborClock_Text_Miss::
+	.string "RED is safe. Subtract the\nhours at sea from call time.$"
+
+HarborClock_Text_Rescue::
+	.string "BLUE is back in port!\nThe tug found a faulty radio.\pVisit GOLDENROD RADIO on 1F\nfor the last bulletin.$"
+
+HarborClock_Text_Visit::
+	.string "BLUE is safe! Visit the\nGOLDENROD RADIO TOWER on 1F.$"
