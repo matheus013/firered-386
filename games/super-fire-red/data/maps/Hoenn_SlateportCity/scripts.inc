@@ -80,8 +80,42 @@ ReefPlaque_Text_Family::
 	.string "My son saw your signature!\pNow he takes his daughter to\nthe MUSEUM, just like I did.$"
 
 Hoenn_SlateportCity_EventScript_Object5::
+	goto_if_eq VAR_HOENN_STORY, 7, DockWitness_Ask
+	goto_if_eq VAR_HOENN_STORY, 8, DockWitness_Ask
 	msgbox Hoenn_SlateportCity_Text_SeaweedFullOfLife, MSGBOX_NPC
 	end
+
+DockWitness_Ask:
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	msgbox DockWitness_Text_Ask, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, DockWitness_Location
+	goto_if_eq VAR_HOENN_STORY, 8, DockWitness_Charts
+	msgbox DockWitness_Text_Beacon, MSGBOX_DEFAULT
+	goto DockWitness_End
+
+DockWitness_Charts:
+	msgbox DockWitness_Text_Charts, MSGBOX_DEFAULT
+	goto DockWitness_End
+
+DockWitness_Location:
+	msgbox DockWitness_Text_Location, MSGBOX_DEFAULT
+DockWitness_End:
+	release
+	end
+
+DockWitness_Text_Ask::
+	.string "I saw two spies on the pier!\pWant a description?\nSay NO for directions.$"
+
+DockWitness_Text_Beacon::
+	.string "A sailor hid a light under\na pile of seaweed.\pLook left of the navigator.\nThat's our fake sailor!$"
+
+DockWitness_Text_Charts::
+	.string "The sailor had an accomplice!\pThe hiker to the sailor's\nright took the charts.$"
+
+DockWitness_Text_Location::
+	.string "Go upstairs at STERN'S\nSHIPYARD in SLATEPORT.\pBring two healthy POKéMON.\nThe spies fight in pairs!$"
 
 Hoenn_SlateportCity_EventScript_Object6::
 	msgbox Hoenn_SlateportCity_Text_HowTownIsBornAndGrows, MSGBOX_NPC

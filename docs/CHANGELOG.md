@@ -194,3 +194,7 @@ O pescador comenta a entrevista de Violet e o engenheiro oferece um exercício d
 ## Etapa 92 · Sinais de rádio
 
 A rádio de Goldenrod reproduz o grito gravado após a entrevista de Violet. Antes do resgate, Mossdeep permite escolher entre a mensagem do comboio e instruções para encontrar o navegador. Novas curvas para nadadores, peixes e grandes voadores.
+
+## Etapa 93 · Invasão da rádio e espiões no cais
+
+Em Goldenrod, escolha entre ouvir uma conversa Rocket e pedir o caminho até o estúdio. Em Slateport, uma testemunha pode descrever o próximo espião ou explicar como chegar ao estaleiro. Acompanhantes gelatinosos, pequenos e arredondados ganharam variações nas curvas.

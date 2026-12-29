@@ -3083,3 +3083,11 @@ Em Goldenrod, a guia da Radio Tower 2F reproduz a gravação após a entrevista 
 Passaram 20 testes unitários e 14 casos preparados em PT-BR no mGBA. As quatro respostas novas foram conferidas nas capturas. Ainda falta avaliar o áudio por escuta, a persistência em save real e o percurso contínuo. GBA iniciou por 900 quadros. Os seis testes nativos passaram em Windows e Linux, com SHA-256 do GBA `336b5a78a0afd4b17fa438863dbd1dff24cda3d0f690a49f4cf1a9f23d4800bc` em ambos os manifestos.
 
 Use scripts/gallery_campaign92.py com as pastas locais output/before92, output/after92 e output/mem92. A galeria abriu no Chrome com 14 espécies e quatro diálogos. As curvas de nadadores, peixes e grandes voadores mudaram em 56 dos 112 pares de quadros. O primeiro quadro de cada espécie permaneceu igual.
+
+## Etapa 93 · Informação durante as invasões
+
+O guia de Goldenrod 2F permite ouvir o microfone do estúdio durante a invasão ou pedir instruções. A conversa muda com a derrota do vigia. A testemunha de Slateport explica a localização do estaleiro ou identifica o marinheiro e o montanhista nos estados 7 e 8. O revisor apontou uma ambiguidade e as duas traduções agora indicam que o montanhista fica à direita do marinheiro. Referências de cenário [Radio Tower](https://github.com/pret/pokecrystal/blob/master/maps/RadioTower4F.asm) e [Slateport](https://github.com/pret/pokeemerald/blob/master/data/maps/SlateportCity/scripts.inc).
+
+Passaram 24 testes unitários, 22 casos preparados no mGBA em PT-BR, 900 quadros de inicialização e seis testes nativos em cada plataforma. Windows e Linux apontam para o SHA-256 do GBA `5755088d2d1db785157448cf6aaae5bd1f1d93877f8cb1c4d497ab861861693b`. O teste confere as respostas e o retorno dos controles sem mudar o estágio ou a derrota dos treinadores. Não percorre o caminho nem enfrenta os treinadores.
+
+A galeria scripts/gallery_campaign93.py usa before93, after93 e mem93 locais em output. Chrome carregou 14 espécies e oito respostas. Os movimentos de pulsação, balanço e passos curtos alteraram 66 de 112 pares em Dewford. O primeiro quadro de cada espécie foi preservado.

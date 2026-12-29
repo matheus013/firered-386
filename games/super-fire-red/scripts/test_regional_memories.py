@@ -1,4 +1,4 @@
-"""Probe the optional Violet and Slateport choices in a disposable mGBA build."""
+"""Probe the regional story choices in a disposable mGBA build."""
 import argparse
 from pathlib import Path
 from unittest.mock import patch
@@ -15,11 +15,13 @@ YARD = ('MAP_HOENN_SLATEPORT_CITY_STERNS_SHIPYARD_1F', 10, 8)
 TOWER = ('MAP_JOHTO_GOLDENROD_CITY_RADIO_TOWER_2F', 10, 7)
 SPACE = ('MAP_HOENN_MOSSDEEP_CITY_SPACE_CENTER_1F', 6, 5)
 
+BEACH = ('MAP_HOENN_SLATEPORT_CITY', 5, 44)
+
 INPUT = """
     if (sCoastIndex == sStops[gPilotCase - 1] + 1 && sCoastFrames <= 1050)
     {
         bool8 violet = gPilotCase <= 3;
-        bool8 accept = gPilotCase == 2 || gPilotCase == 5 || gPilotCase == 10 || gPilotCase == 12 || gPilotCase == 14;
+        bool8 accept = gPilotCase == 2 || gPilotCase == 5 || (gPilotCase >= 10 && !(gPilotCase & 1));
         bool8 replay = gPilotCase == 3 || gPilotCase == 6;
         if (sCoastFrames == 1) gPilotKeys = step->keys;
         if (sCoastFrames == 25) gPilotKeys = A_BUTTON;
@@ -35,7 +37,15 @@ INPUT = """
         if (!field && sCoastFrames >= 640 && sCoastFrames % 15 == 0) gPilotKeys = B_BUTTON;
         if (sCoastFrames == 1050)
         {
-            if (gPilotCase >= 11)
+            if (gPilotCase >= 15)
+            {
+                if (!field || FlagGet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN))
+                    || FlagGet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_SCOUT)) != (gPilotCase == 17 || gPilotCase == 18)
+                    || VarGet(VAR_HOENN_STORY) != (gPilotCase >= 21 ? 8 : 7)
+                    || VarGet(VAR_0x402D) != 3)
+                    gPilotResult[7] = 10;
+            }
+            else if (gPilotCase >= 11)
             {
                 if (!field || FlagGet(FLAG_UNUSED_0x4AF) != (gPilotCase <= 12)
                     || FlagGet(FLAG_0x145) || VarGet(VAR_HOENN_STORY) != 16
@@ -66,6 +76,16 @@ CONFIG = """
     VarSet(VAR_0x402E, 1);
     FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
     VarSet(VAR_HOENN_STORY, gPilotCase >= 11 ? 16 : 17);
+    if (gPilotCase >= 15)
+    {
+        FlagClear(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
+        if (gPilotCase == 17 || gPilotCase == 18)
+            FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_SCOUT));
+        else
+            FlagClear(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_SCOUT));
+        VarSet(VAR_0x402E, 0);
+        VarSet(VAR_HOENN_STORY, gPilotCase >= 21 ? 8 : 7);
+    }
     if (gPilotCase == 3 || gPilotCase == 8 || gPilotCase == 11 || gPilotCase == 12) FlagSet(FLAG_UNUSED_0x4AF);
     if (gPilotCase == 6 || (gPilotCase >= 9 && gPilotCase <= 10)) FlagSet(FLAG_0x145);
 """
@@ -78,14 +98,18 @@ def main():
     if build == driver.GAME or not (build/'pokefirered.elf').exists() or driver.ACTIVE:
         parser.error('Provide a disposable compiled build')
     (build/'memories-pt').mkdir(exist_ok=True)
-    paths = [[start, ('RIGHT' if start == VIOLET else 'UP', *start)] for start in [VIOLET]*3 + [MUSEUM]*3 + [LAKE]*2 + [YARD]*2 + [TOWER]*2 + [SPACE]*2]
+    starts = [VIOLET]*3 + [MUSEUM]*3 + [LAKE]*2 + [YARD]*2 + [TOWER]*2 + [SPACE]*2
+    starts += [TOWER]*4 + [BEACH]*4
+    paths = [[start, ('RIGHT' if start == VIOLET else 'UP', *start)] for start in starts]
     anchor = '    if (arrived && field && surf == step->surfing)'
-    hook = '#include "item.h"\n#include "event_data.h"\n#include "constants/items.h"\n' + driver.replace_once(driver.HOOK, anchor, INPUT + anchor)
+    hook = '#include "battle_setup.h"\n#include "item.h"\n#include "event_data.h"\n#include "constants/items.h"\n' + driver.replace_once(driver.HOOK, anchor, INPUT + anchor)
     setup = '#include "game_settings.h"\n' + driver.SETUP
     setup = setup.rstrip().removesuffix('}') + CONFIG + '}\n'
     with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
         run_paths(build, build/'memories-pt', paths)
-    for a, b, shot in ((7, 8, 22), (9, 10, 21), (11, 12, 21), (13, 14, 21)):
+    pairs = [(7, 8, 22)] + [(i, i+1, 21) for i in range(9, len(starts), 2)]
+    # Listening and identification must also change after the first battle.
+    for a, b, shot in pairs + [(16, 18, 21), (20, 22, 21)]:
         frames = [(build/'memories-pt'/f'sea-case{i}-step{shot}.png').read_bytes() for i in (a, b)]
         if frames[0] == frames[1]:
             raise RuntimeError(f'No visible dialogue change between cases {a} and {b}')

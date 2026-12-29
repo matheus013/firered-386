@@ -1347,6 +1347,29 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
                 sprite->y -= (remaining >= 3 && remaining <= 13)
                     + (gait == MOTION_SOAR && remaining >= 6 && remaining <= 10);
             }
+            else if (gait == MOTION_PULSE)
+            {
+                // Compress through the bend and stretch on exit, keeping
+                // the base on the ground instead of taking two walking steps.
+                customLift = TRUE;
+                turnAt = 7;
+                stride = remaining >= 4 && remaining <= 11;
+            }
+            else if (gait == MOTION_ROCK)
+            {
+                // Roll over the leading edge, settle, then follow through.
+                customLift = TRUE;
+                turnAt = 9;
+                stride = (remaining >= 9 && remaining <= 13) || (remaining >= 2 && remaining <= 5);
+                sprite->y -= (remaining >= 10 && remaining <= 12) || (remaining >= 3 && remaining <= 4);
+            }
+            else if (gait == MOTION_SHIVER)
+            {
+                // Short paired shuffles before and after the change of facing.
+                customLift = TRUE;
+                stride = (remaining >= 11 && remaining <= 12) || (remaining >= 5 && remaining <= 6);
+                sprite->y -= stride;
+            }
             else if (gait == MOTION_SPLASH)
             {
                 // A short tail flick at takeoff and a smaller one on landing.
