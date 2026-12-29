@@ -50,8 +50,42 @@ RadioDesk_Broadcast:
 	msgbox ElmRadio_Text_Hint, MSGBOX_NPC
 	end
 RadioDesk_Default:
+	goto_if_ge VAR_HOENN_STORY, 18, RadioDesk_Quiz
+	goto_if_lt VAR_0x402D, 3, RadioDesk_Quiz
+	goto_if_defeated TRAINER_JOHTO_ROCKET_ADMIN, RadioDesk_Return
+RadioDesk_Quiz:
 	msgbox Johto_GoldenrodCity_RadioTower_1F_Text_Hint, MSGBOX_NPC
 	end
+
+RadioDesk_Return:
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	msgbox RadioDesk_Text_Return, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, RadioDesk_Studio
+	goto_if_eq VAR_0x402E, 1, RadioDesk_Calm
+	msgbox RadioDesk_Text_Waves, MSGBOX_DEFAULT
+	goto RadioDesk_End
+RadioDesk_Calm:
+	msgbox RadioDesk_Text_Calm, MSGBOX_DEFAULT
+	goto RadioDesk_End
+RadioDesk_Studio:
+	msgbox RadioDesk_Text_Studio, MSGBOX_DEFAULT
+RadioDesk_End:
+	release
+	end
+
+RadioDesk_Text_Return::
+	.string "We're back on the air!\pHear the lake report?\nPick NO for studio news.$"
+
+RadioDesk_Text_Waves::
+	.string "Red scales in the waves!\pTalk to the fisherman on the\nsouth shore of LAKE OF RAGE.$"
+
+RadioDesk_Text_Calm::
+	.string "The lake is calm again!\pTalk to the boy in VIOLET\nabout his school radio show.$"
+
+RadioDesk_Text_Studio::
+	.string "Our quiz is on 3F.\pThe DJ on 5F has a show\nabout the DRAGON'S DEN.$"
 
 Johto_GoldenrodCity_RadioTower_1F_Text_Hint::
 	.string "This is GOLDENROD RADIO!\nOur quiz studio is upstairs.$"

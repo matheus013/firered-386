@@ -198,3 +198,7 @@ A rádio de Goldenrod reproduz o grito gravado após a entrevista de Violet. Ant
 ## Etapa 93 · Invasão da rádio e espiões no cais
 
 Em Goldenrod, escolha entre ouvir uma conversa Rocket e pedir o caminho até o estúdio. Em Slateport, uma testemunha pode descrever o próximo espião ou explicar como chegar ao estaleiro. Acompanhantes gelatinosos, pequenos e arredondados ganharam variações nas curvas.
+
+## Etapa 94 · Depois da invasão
+
+A rádio de Goldenrod volta ao ar com notícias do Lago da Fúria. Em Slateport, a carta recuperada traz pistas que mudam após a visita ao pesquisador. Acompanhantes que flutuam, planam ou batem as asas ganharam ritmos de curva próprios.

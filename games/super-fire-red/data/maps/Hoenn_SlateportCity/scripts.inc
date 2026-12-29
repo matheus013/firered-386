@@ -118,8 +118,42 @@ DockWitness_Text_Location::
 	.string "Go upstairs at STERN'S\nSHIPYARD in SLATEPORT.\pBring two healthy POKéMON.\nThe spies fight in pairs!$"
 
 Hoenn_SlateportCity_EventScript_Object6::
+	goto_if_eq VAR_HOENN_STORY, 9, ChartRiddle_Ask
+	goto_if_eq VAR_HOENN_STORY, 10, ChartRiddle_Ask
 	msgbox Hoenn_SlateportCity_Text_HowTownIsBornAndGrows, MSGBOX_NPC
 	end
+
+ChartRiddle_Ask:
+	goto_if_questlog EventScript_ReleaseEnd
+	lock
+	faceplayer
+	msgbox ChartRiddle_Text_Circle, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, ChartRiddle_Trace
+	goto_if_eq VAR_HOENN_STORY, 10, ChartRiddle_Vent
+	msgbox ChartRiddle_Text_Summit, MSGBOX_DEFAULT
+	goto ChartRiddle_End
+
+ChartRiddle_Vent:
+	msgbox ChartRiddle_Text_Vent, MSGBOX_DEFAULT
+	goto ChartRiddle_End
+
+ChartRiddle_Trace:
+	msgbox ChartRiddle_Text_Trace, MSGBOX_DEFAULT
+ChartRiddle_End:
+	release
+	end
+
+ChartRiddle_Text_Circle::
+	.string "See this ring on the chart you\nsaved? It has a trail of ash.\pCould it be a crater?$"
+
+ChartRiddle_Text_Summit::
+	.string "Yes! I rode up MT. CHIMNEY\nas a girl.\pTake the ROUTE 112 cable car.\nShow the researcher your chart.$"
+
+ChartRiddle_Text_Vent::
+	.string "Yes! Now trace the line from\nthe crater to ROUTE 128.\pDive there. Find the BLUE valve\nin SEAFLOOR CAVERN.$"
+
+ChartRiddle_Text_Trace::
+	.string "I thought it was a reef, too!\nBut the ash gave it away.\pLook at the rim of MT. CHIMNEY.\nSame shape, see?$"
 
 Hoenn_SlateportCity_EventScript_Object7::
 	msgbox Hoenn_SlateportCity_Text_SlateportWonderfulPlace, MSGBOX_NPC

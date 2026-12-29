@@ -3091,3 +3091,11 @@ O guia de Goldenrod 2F permite ouvir o microfone do estúdio durante a invasão 
 Passaram 24 testes unitários, 22 casos preparados no mGBA em PT-BR, 900 quadros de inicialização e seis testes nativos em cada plataforma. Windows e Linux apontam para o SHA-256 do GBA `5755088d2d1db785157448cf6aaae5bd1f1d93877f8cb1c4d497ab861861693b`. O teste confere as respostas e o retorno dos controles sem mudar o estágio ou a derrota dos treinadores. Não percorre o caminho nem enfrenta os treinadores.
 
 A galeria scripts/gallery_campaign93.py usa before93, after93 e mem93 locais em output. Chrome carregou 14 espécies e oito respostas. Os movimentos de pulsação, balanço e passos curtos alteraram 66 de 112 pares em Dewford. O primeiro quadro de cada espécie foi preservado.
+
+## Etapa 94 · A volta da rádio e o enigma da carta
+
+Após a retomada da rádio, a guia de Goldenrod 1F oferece notícias do lago ou informações sobre os estúdios. Após a captura ela sugere conversar com o aluno de Violet, sem antecipar a entrevista. Os diálogos do epílogo e do relógio do porto mantêm prioridade. Em Slateport o enigma relaciona cinzas e cratera nos estágios 9 e 10. A pista aponta à Rota 112 antes do pesquisador e à válvula da caverna pela Rota 128 depois. Referências de cenário [rádio](https://github.com/pret/pokecrystal/blob/master/maps/RadioTower4F.asm) e [Slateport](https://github.com/pret/pokeemerald/blob/master/data/maps/SlateportCity/scripts.inc).
+
+Passaram 34 testes unitários, 30 cenários preparados no mGBA, 900 quadros de inicialização e seis testes nativos em cada sistema. A correção de cronologia foi recompilada. SHA-256 final do GBA confirmado nos manifestos Windows e Linux `df192fe39f71a6d298cf3f354361f386ef6c3cd08eb03d65f1fae711f6e862c5`. Os testes verificam escolhas em estados preparados, sem percorrer a campanha ou garantir persistência em save real.
+
+A galeria scripts/gallery_campaign94.py usa before94, after94 e mem94 locais em output. O Chrome carregou 14 espécies e 16 capturas de diálogo PT-BR. A flutuação, o voo planado e as batidas de asa diferem em 66 de 112 pares. Os quadros iniciais foram preservados.

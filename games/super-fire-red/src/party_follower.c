@@ -1347,6 +1347,32 @@ static void DrawFollower(struct Sprite *sprite, s16 remaining)
                 sprite->y -= (remaining >= 3 && remaining <= 13)
                     + (gait == MOTION_SOAR && remaining >= 6 && remaining <= 10);
             }
+            else if (gait == FLIGHT_HOVER || gait == FLIGHT_GLIDE)
+            {
+                // Suspended partners hold their height. Gliders bank into
+                // the new heading before the apex and coast on open wings.
+                customLift = TRUE;
+                if (gait == FLIGHT_HOVER)
+                {
+                    stride = remaining >= 6 && remaining <= 10;
+                    sprite->y -= remaining >= 4 && remaining <= 12;
+                }
+                else
+                {
+                    turnAt = 10;
+                    stride = remaining >= 3 && remaining <= 13;
+                    sprite->y -= (remaining >= 3 && remaining <= 13)
+                        + (remaining >= 7 && remaining <= 11);
+                }
+            }
+            else if (gait == FLIGHT_FLUTTER)
+            {
+                // Three wingbeats with a brief lift through the turn.
+                customLift = TRUE;
+                stride = (remaining >= 12 && remaining <= 14)
+                    || (remaining >= 7 && remaining <= 9) || (remaining >= 2 && remaining <= 4);
+                sprite->y -= stride + (remaining >= 5 && remaining <= 11);
+            }
             else if (gait == MOTION_PULSE)
             {
                 // Compress through the bend and stretch on exit, keeping

@@ -17,6 +17,9 @@ SPACE = ('MAP_HOENN_MOSSDEEP_CITY_SPACE_CENTER_1F', 6, 5)
 
 BEACH = ('MAP_HOENN_SLATEPORT_CITY', 5, 44)
 
+DESK = ('MAP_JOHTO_GOLDENROD_CITY_RADIO_TOWER_1F', 3, 8)
+CHART = ('MAP_HOENN_SLATEPORT_CITY', 20, 38)
+
 INPUT = """
     if (sCoastIndex == sStops[gPilotCase - 1] + 1 && sCoastFrames <= 1050)
     {
@@ -34,10 +37,21 @@ INPUT = """
         if (sCoastFrames == 465) gPilotShot = 21;
         if (!replay && sCoastFrames == 490) gPilotKeys = accept ? A_BUTTON : B_BUTTON;
         if (sCoastFrames == 620) gPilotShot = 22;
-        if (!field && sCoastFrames >= 640 && sCoastFrames % 15 == 0) gPilotKeys = B_BUTTON;
+        if (gPilotCase >= 23 && sCoastFrames == 655) gPilotKeys = A_BUTTON;
+        if (gPilotCase >= 23 && sCoastFrames == 810) gPilotShot = 24;
+        if (!field && sCoastFrames >= (gPilotCase >= 23 ? 825 : 640) && sCoastFrames % 15 == 0)
+            gPilotKeys = B_BUTTON;
         if (sCoastFrames == 1050)
         {
-            if (gPilotCase >= 15)
+            if (gPilotCase >= 23)
+            {
+                if (!field || !FlagGet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN))
+                    || VarGet(VAR_0x402E) != (gPilotCase >= 25)
+                    || VarGet(VAR_HOENN_STORY) != (gPilotCase >= 29 ? 10 : 9)
+                    || VarGet(VAR_0x402D) != 3)
+                    gPilotResult[7] = 11;
+            }
+            else if (gPilotCase >= 15)
             {
                 if (!field || FlagGet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN))
                     || FlagGet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_SCOUT)) != (gPilotCase == 17 || gPilotCase == 18)
@@ -76,7 +90,13 @@ CONFIG = """
     VarSet(VAR_0x402E, 1);
     FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
     VarSet(VAR_HOENN_STORY, gPilotCase >= 11 ? 16 : 17);
-    if (gPilotCase >= 15)
+    if (gPilotCase >= 23)
+    {
+        FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_SCOUT));
+        VarSet(VAR_0x402E, gPilotCase >= 25);
+        VarSet(VAR_HOENN_STORY, gPilotCase >= 29 ? 10 : 9);
+    }
+    else if (gPilotCase >= 15)
     {
         FlagClear(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
         if (gPilotCase == 17 || gPilotCase == 18)
@@ -99,7 +119,7 @@ def main():
         parser.error('Provide a disposable compiled build')
     (build/'memories-pt').mkdir(exist_ok=True)
     starts = [VIOLET]*3 + [MUSEUM]*3 + [LAKE]*2 + [YARD]*2 + [TOWER]*2 + [SPACE]*2
-    starts += [TOWER]*4 + [BEACH]*4
+    starts += [TOWER]*4 + [BEACH]*4 + [DESK]*4 + [CHART]*4
     paths = [[start, ('RIGHT' if start == VIOLET else 'UP', *start)] for start in starts]
     anchor = '    if (arrived && field && surf == step->surfing)'
     hook = '#include "battle_setup.h"\n#include "item.h"\n#include "event_data.h"\n#include "constants/items.h"\n' + driver.replace_once(driver.HOOK, anchor, INPUT + anchor)
@@ -109,7 +129,7 @@ def main():
         run_paths(build, build/'memories-pt', paths)
     pairs = [(7, 8, 22)] + [(i, i+1, 21) for i in range(9, len(starts), 2)]
     # Listening and identification must also change after the first battle.
-    for a, b, shot in pairs + [(16, 18, 21), (20, 22, 21)]:
+    for a, b, shot in pairs + [(16, 18, 21), (20, 22, 21), (24, 26, 21), (28, 30, 21)]:
         frames = [(build/'memories-pt'/f'sea-case{i}-step{shot}.png').read_bytes() for i in (a, b)]
         if frames[0] == frames[1]:
             raise RuntimeError(f'No visible dialogue change between cases {a} and {b}')
