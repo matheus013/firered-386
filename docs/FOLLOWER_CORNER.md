@@ -410,3 +410,9 @@ Caterpie, Metapod, Butterfree, Weedle, Kakuna, Beedrill, Wurmple, Silcoon, Beaut
 ## Etapa 83 — Surskit e Masquerain
 
 120/386 espécies com poses direcionais (31,1%). Restam 266. O banco skaters usa TWIRL para Surskit e GLIDE para Masquerain, com laterais espelhadas. As 16 comparações de captura mudaram entre as duas versões. Na Devon 2F, o puzzle também aceita companheiros com ícone. A interação foi testada com Blastoise e Ditto.
+
+## Etapa 85 · Curva das aves para o norte
+
+Na saída de uma curva horizontal para o norte, o movimento de Pidgey, Pidgeotto, Pidgeot, Spearow e Fearow agora abre espaço para a mochila. A ave sobe de camada durante a curva para que a borda do telhado não oculte suas asas. A posição lógica da trilha permanece igual. A mudança não altera o ponto de parada nem a direção dos quadros.
+
+Para reproduzir, rode `test_follower_corner.py` com `--bank field-birds` nas duas versões, em cópias descartáveis. Para a referência 4c7a18fe, adicione apenas o grupo `'field-birds': BIRDS` a BANKS no teste antigo. Salve as saídas em `output/field85pre` e `output/field85post` e execute `python scripts/gallery_campaign85.py`. As capturas usam a aproximação pela esquerda. A aproximação pela direita ainda precisa de validação visual.

@@ -26,7 +26,24 @@ OlivineDeck_Local:
 	end
 
 Johto_OlivineCity_EventScript_Object2::
+	goto_if_lt VAR_HOENN_STORY, 19, OlivineSailor_Beacon
+	goto_if_eq VAR_REGIONAL_REPORTS, 3, OlivineSailor_Hall
+	goto_if_eq VAR_REGIONAL_REPORTS, 4, OlivineSailor_Keepers
+	goto_if_eq VAR_REGIONAL_REPORTS, 5, OlivineSailor_Crew
+OlivineSailor_Beacon:
 	msgbox Johto_OlivineCity_Text_Sailor1, MSGBOX_NPC
+	end
+
+OlivineSailor_Hall:
+	msgbox Homecoming_Text_Both, MSGBOX_NPC
+	end
+
+OlivineSailor_Keepers:
+	msgbox Homecoming_Text_Light, MSGBOX_NPC
+	end
+
+OlivineSailor_Crew:
+	msgbox Homecoming_Text_Sea, MSGBOX_NPC
 	end
 
 Johto_OlivineCity_EventScript_Sign0::

@@ -1405,6 +1405,25 @@ void UpdatePartyFollower(bool8 gameplay)
     sprite->oam.priority = leader->oam.priority;
     sprite->subpriority = leader->subpriority + 1;
     EaseEaveOffset(sprite, remaining);
+    // On a northbound bend the flight arc otherwise cuts through the
+    // trainer's backpack. Ease back to the trail before the next tile.
+    if (sprite->sFromX && sprite->sLeaderY < sprite->sTrailY && IsFieldBird(sprite->sIcon))
+    {
+        s16 clearance = (16 - remaining) * 2;
+        s16 lateral = 16 - remaining;
+        if (lateral > remaining - 5)
+            lateral = remaining - 5;
+        if (lateral > 0)
+            sprite->x += sprite->sFromX * lateral;
+        // Flying birds pass over the foreground lip during the bank.
+        if (remaining && sprite->oam.priority)
+            sprite->oam.priority--;
+        if (clearance > 12)
+            clearance = 12;
+        if (clearance > remaining * 2)
+            clearance = remaining * 2;
+        sprite->y += clearance;
+    }
     DrawFollower(sprite, remaining);
     if (remaining == 0)
         CheckDevonPair(sprite);

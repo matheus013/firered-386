@@ -127,6 +127,7 @@ BANKS = {
     'moths': MOTHS,
     'mushrooms': MUSHROOMS,
     'skaters': SKATERS,
+    'field-birds': BIRDS,
     'sparrows': ['spearow', 'fearow'],
 }
 
@@ -426,7 +427,11 @@ def check_corner(row, out, bank, baseline, icon):
             if not baseline:
                 rise += min(i // 2, (16-i) // 2, 3)
         facing = [1, 0] if i <= turn else [2, 8]
-        assert samples[i] == [-i, 24 - i - rise, *facing], (i, samples[i])
+        x = -i
+        if not baseline and bank in BIRDS:
+            rise -= min(2 * (16 - i), 2 * i, 12)
+            x -= max(0, min(16 - i, i - 5))
+        assert samples[i] == [x, 24 - i - rise, *facing], (i, samples[i])
 
 
 if __name__ == '__main__':

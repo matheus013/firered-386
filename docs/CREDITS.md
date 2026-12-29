@@ -55,3 +55,7 @@ níveis +40 para o pós-Liga. A adaptação usa as regras de duplas e treino do
 Pokémon G World. A situação de licença e os créditos são os mesmos de HNS acima.
 Arquivos instalados: `graphics/trainers/front_pics/johto_silver.png`,
 `graphics/trainers/palettes/johto_silver.pal` e `hack-data/region_pilot_trainers.json`.
+
+## Acompanhantes · referência técnica externa
+
+A [tabela de seguidores do Merrp](https://github.com/PokemonSanFran/merrp/blob/88cfd9e2673e462bd1f0bee058c20443ccadda3b/src/data/object_events/object_event_graphics_info_followers.h), mantida no fork PokemonSanFran, contém identificadores para as 386 espécies do G World. A comparação foi feita por nome de constante, sem depender da ordem dos índices. Spearow e Fearow usam quadros de 32 × 32 nessa referência e de 16 × 16 no G World. A etapa 85 usa os recursos locais e não incorpora os arquivos gráficos desse repositório.

@@ -34,13 +34,24 @@ class RadioHandoff(unittest.TestCase):
             self.assertIn(f'Homecoming_{target}::\n\tmsgbox Homecoming_Text_{target}, MSGBOX_DEFAULT\n\trelease\n\tend', hall)
         self.assertTrue(replay.strip().endswith('msgbox RadioDesk_Text_Labs, MSGBOX_DEFAULT'))
 
+    def test_olivine_sailor_replays_dedication_without_changing_progress(self):
+        city = script('Johto_OlivineCity')
+        sailor = city.split('Johto_OlivineCity_EventScript_Object2::', 1)[1].split(
+            'Johto_OlivineCity_EventScript_Sign0::', 1)[0].strip()
+        self.assertTrue(sailor.startswith('goto_if_lt VAR_HOENN_STORY, 19, OlivineSailor_Beacon'))
+        self.assertNotRegex(sailor, r'\b(setvar|addvar|setflag|clearflag|warp)\b')
+        self.assertIn('OlivineSailor_Beacon:\n\tmsgbox Johto_OlivineCity_Text_Sailor1, MSGBOX_NPC', sailor)
+        for state, label, text in [(3, 'Hall', 'Both'), (4, 'Keepers', 'Light'), (5, 'Crew', 'Sea')]:
+            self.assertIn(f'goto_if_eq VAR_REGIONAL_REPORTS, {state}, OlivineSailor_{label}', sailor)
+            self.assertIn(f'OlivineSailor_{label}:\n\tmsgbox Homecoming_Text_{text}, MSGBOX_NPC\n\tend', sailor)
+
     def test_portuguese_hints(self):
         translations = json.loads((GAME / 'hack-data/localization/region_pilot_ptbr.json').read_text(encoding='utf-8'))
         for name, labels in (
             ('Johto_NewBarkTown_Lab', ['ElmRadio_Text_Hint']),
             (TOWER + '1F', ['RadioDesk_Text_Labs']),
             ('Hoenn_EverGrandeCity_HallOfFame', ['Homecoming_Text_' + suffix for suffix in
-                                                ('NeedBirch', 'NeedElm', 'Both', 'After')]),
+                                                ('NeedBirch', 'NeedElm', 'Both', 'After', 'Light', 'Sea')]),
         ):
             source = script(name)
             for label in labels:
