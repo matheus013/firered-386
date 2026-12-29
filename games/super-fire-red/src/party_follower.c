@@ -622,7 +622,8 @@ static void DrawIdleTwirl(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
 static bool8 IsFieldPouncer(u16 species)
 {
-    return species == SPECIES_BULBASAUR || species == SPECIES_MEOWTH || species == SPECIES_NIDORAN_F
+    return (species >= SPECIES_BULBASAUR && species <= SPECIES_VENUSAUR)
+        || species == SPECIES_MEOWTH || species == SPECIES_NIDORAN_F
         || species == SPECIES_NIDORAN_M || species == SPECIES_NIDORINO;
 }
 
@@ -678,7 +679,8 @@ static void DrawIdleSpar(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
 static bool8 IsFieldWaddler(u16 species)
 {
-    return species == SPECIES_SQUIRTLE || species == SPECIES_PSYDUCK || species == SPECIES_SLOWPOKE
+    return (species >= SPECIES_SQUIRTLE && species <= SPECIES_BLASTOISE)
+        || species == SPECIES_PSYDUCK || species == SPECIES_SLOWPOKE
         || species == SPECIES_SLOWBRO || species == SPECIES_SEEL;
 }
 
@@ -709,7 +711,7 @@ static void DrawIdleWaddle(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
 static bool8 IsFieldGlider(u16 species)
 {
-    return species == SPECIES_LAPRAS || species == SPECIES_KABUTO
+    return species == SPECIES_CHARIZARD || species == SPECIES_LAPRAS || species == SPECIES_KABUTO
         || species == SPECIES_OMANYTE || species == SPECIES_VOLTORB;
 }
 
@@ -735,7 +737,8 @@ static void DrawIdleGlide(struct Sprite *sprite, u8 tick, s16 *dx, s16 *dy)
 
 static bool8 IsFieldHopper(u16 species)
 {
-    return species == SPECIES_CHARMANDER || species == SPECIES_PIKACHU || species == SPECIES_CHANSEY
+    return (species >= SPECIES_CHARMANDER && species <= SPECIES_CHARMELEON)
+        || species == SPECIES_PIKACHU || species == SPECIES_CHANSEY
         || species == SPECIES_KANGASKHAN || species == SPECIES_DODUO;
 }
 

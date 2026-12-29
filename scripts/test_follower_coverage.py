@@ -18,7 +18,7 @@ class Followers(unittest.TestCase):
         assigned = re.findall(r'\[SPECIES_(\w+)\]\s*=\s*(?:MOTION_|FLIGHT_|OBJ_EVENT_GFX_)', source)
         starters = (GAME/'src/data/follower_starters.h').read_text(encoding='utf-8')
         custom = re.findall(r'\[SPECIES_(\w+)\] = \{.paletteTag = TAG_NONE, .images = s(\w+)FollowerImages', starters)
-        self.assertEqual({name for name, _ in custom}, {'BULBASAUR', 'CHARMANDER', 'SQUIRTLE'})
+        self.assertEqual({name for name, _ in custom}, {name for name in roster if ids[name] <= ids['BLASTOISE']})
         for name, asset in custom:
             self.assertEqual(name, asset.upper())
             tiles = starters.split(f's{asset}FollowerTiles[3][32] = {{', 1)[1].split('};', 1)[0]
