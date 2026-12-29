@@ -136,7 +136,7 @@ A ROM GBA e o PC nativo compartilham fontes. As builds nativas de Windows e Linu
 | 2 | Safari, raids, hordas e Alphas | 95% e 90% | Ampliar os testes de captura do PC para outras áreas Safari e saves de campanha. |
 | 3 | Refinamento das três regiões | 100% do roteiro principal | Corrigir pistas, revisitas, diálogos e missões opcionais ainda nas [issues abertas](https://github.com/matheus013/pokemon-g-world/issues). |
 | 4 | Sistemas, modos e conveniência | 90–95% por área | Rever limites, serviços, revanches e persistência dos modos. |
-| 5 | Balanceamento e IA | 15% e 45% | Revisar curva, itens, sets, duplas e dificuldade em Normal e Hardcore após as demais funcionalidades. |
+| 5 | Balanceamento e IA | 15% e 45% | [Proposta de Kanto e preparação competitiva](docs/PROPOSTA_BALANCEAMENTO.md). Substituição do editor em estudo. |
 | 6 | Campanhas completas | 0/3 regiões concluídas em sequência | Partir de Pallet, completar as três regiões e o pós-jogo sem teleporte de teste, com um save por modo. [Acompanhamento #25](https://github.com/matheus013/pokemon-g-world/issues/25). |
 | 7 | Lançamento 1.0 | 65% de preparação | Resolver bloqueios, validar builds e patches, conferir documentação e publicar notas de versão. |
 
