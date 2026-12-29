@@ -809,6 +809,8 @@ static const struct WindowTemplate sGameModeWindow =
 };
 static const u8 sText_ModeTitle[] = _("Pokémon G World");
 static const u8 sText_ModePrompt[] = _("A: REVIEW");
+static const u8 sText_ConfirmEn[] = _("A: CONFIRM");
+static const u8 sText_ConfirmPt[] = _("A: CONFIRMAR");
 static const u8 sText_ModeNormal[] = _("NORMAL");
 static const u8 sText_ModeHardcore[] = _("HARDCORE NUZLOCKE");
 static const u8 sText_ModeDescription[] = _("Choose this save's game mode.\n\nThis choice cannot be changed.\nNORMAL includes all hack\nimprovements.");
@@ -843,6 +845,9 @@ static void Task_ChooseGameMode(u8 taskId)
     if (input < 0)
         return;
     gTasks[taskId].data[12] = input;
+    TopBarWindowPrintTwoStrings(sText_ModeTitle,
+        GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sText_ConfirmPt : sText_ConfirmEn,
+        FALSE, 0, TRUE);
     FillWindowPixelBuffer(window, PIXEL_FILL(0));
     AddTextPrinterParameterized4(window, FONT_SMALL, 2, 0, 0, 0, sTextColor_White, 0,
         input == GAME_MODE_HARDCORE ? sText_ReviewHardcore : sText_ReviewNormal);
@@ -866,8 +871,6 @@ static void Task_ConfirmGameMode(u8 taskId)
 static const u8 sText_RandomizerTitle[] = _("RANDOMIZER");
 static const u8 sText_RandomizerOffEn[] = _("OFF - FIXED TEAMS");
 static const u8 sText_RandomizerOffPt[] = _("FIXO - SEM SORTEIO");
-static const u8 sText_RandomizerConfirmEn[] = _("A: CONFIRM");
-static const u8 sText_RandomizerConfirmPt[] = _("A: CONFIRMAR");
 static const u8 sText_RandomizerOnEn[] = _("ON - RANDOMIZE POKEMON");
 static const u8 sText_RandomizerOnPt[] = _("SORTEAR POKéMON");
 static const u8 sText_RandomizerInfoEn[] = _("Wild Pokemon, starters and\ntrainer teams change.\nLevels and team sizes stay.\nFixed choices for this save.\n\nA: confirm  B: game mode");
@@ -877,7 +880,7 @@ static void ShowRandomizerChoices(u8 taskId)
     u8 window=sOakSpeechResources->windowIds[0];
     bool8 pt=GameSettings_GetLanguage()==GAME_LANGUAGE_PTBR;
     FillWindowPixelBuffer(window,PIXEL_FILL(0));
-    TopBarWindowPrintTwoStrings(sText_RandomizerTitle,pt?sText_RandomizerConfirmPt:sText_RandomizerConfirmEn,FALSE,0,TRUE);
+    TopBarWindowPrintTwoStrings(sText_RandomizerTitle,pt?sText_ConfirmPt:sText_ConfirmEn,FALSE,0,TRUE);
     AddTextPrinterParameterized4(window,FONT_NORMAL,12,2,1,1,sTextColor_White,0,pt?sText_RandomizerOffPt:sText_RandomizerOffEn);
     AddTextPrinterParameterized4(window,FONT_NORMAL,12,18,1,1,sTextColor_White,0,pt?sText_RandomizerOnPt:sText_RandomizerOnEn);
     AddTextPrinterParameterized4(window,FONT_SMALL,2,48,0,0,sTextColor_White,0,pt?sText_RandomizerInfoPt:sText_RandomizerInfoEn);

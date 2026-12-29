@@ -1,5 +1,9 @@
 # Pokémon G World
 
+## Etapa 107
+
+[Catálogo e testes nativos](ETAPA_107.md) · [Revisão de UI e UX](UI_UX_107.md)
+
 ## Etapa 106
 
 [Resultados](ETAPA_106.md) · [Pokédex](PT_106.md) · [Safari](SAFARI_106.md) · [Hordas e raids](ALPHA_106.md) · [Etapa 105](ETAPA_105.md)

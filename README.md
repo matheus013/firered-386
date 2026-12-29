@@ -2,7 +2,7 @@
 
 Explore Kanto, Johto e Hoenn no mesmo save de FireRed. Monte uma equipe entre 386 espécies, enfrente treinadores em duplas e viaje entre regiões para resolver investigações, buscar Alphas e disputar raids.
 
-**Desenvolvimento na `main` · etapa 106 · GBA e PC nativo.** Comece um jogo novo. Saves e estados de emulador de versões anteriores são incompatíveis. A [v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) é a última versão da série anterior. As mudanças abaixo descrevem o código atual.
+**Desenvolvimento na `main` · etapa 107 · GBA e PC nativo.** Comece um jogo novo. Saves e estados de emulador de versões anteriores são incompatíveis. A [v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) é a última versão da série anterior. As mudanças abaixo descrevem o código atual.
 
 [Progresso](#progresso-por-área) · [Mudanças da ROM](#mudanças-da-rom) · [Roadmap](#roadmap) · [Documentação](docs/INDEX.md) · [Histórico](docs/CHANGELOG.md) · [Issues](https://github.com/matheus013/pokemon-g-world/issues)
 
@@ -113,7 +113,7 @@ Nas hordas, dois guardas precedem o líder capturável. As raids são individuai
 | Recurso | Implementado | O que ainda precisa de validação |
 |---|---|---|
 | Interface · 85% | Categoria dos golpes no resumo, batalha e TM Case. Editor visual de atributos, identificação de Alpha e prévia de raid. 4.814 campos passaram na medição. | Telas dinâmicas, mensagens longas e navegação nas duas plataformas. |
-| PT-BR · 88% | Idioma em Opções. 10.660 substituições, 4.469 marcadas como revisadas. Pokédex com 386/386 descrições revisadas, 273 categorias, altura em metros e peso em kg. | 6.191 substituições ainda sem revisão assinalada. A fonte simplifica alguns acentos. [Auditoria](docs/PT_106.md). |
+| PT-BR · 88% | Idioma em Opções. 10.761 substituições revisadas em 12.246 chaves. Pokédex com 386/386 descrições revisadas, 273 categorias, altura em metros e peso em kg. | As 6.191 pendências do catálogo foram tratadas. Falta validar todas as telas em contexto. A fonte simplifica alguns acentos. [Auditoria](docs/ETAPA_107.md). |
 | Sprites · 100% | 386 espécies com poses direcionais de 32×32 no pacote local. Cinco NPCs recoloridos, grama, setas e ícones atualizados. Exp. Share e funções dos itens seguem as regras do G World. | [Origem e créditos de Merrp](docs/MERRP.md). O pacote local é necessário para reproduzir o visual. |
 | Animações · 100% do conjunto testado | Acompanhante do primeiro lugar, curvas, reações, formas e efeitos de terreno. 416 folhas, 386 curvas e 48 cenários de terreno, forma e clima. | Observar posicionamento em outros percursos. [Bateria visual](docs/ETAPA_104.md). |
 | Gráficos · 100% do conjunto testado | PC com saída original, 2× e 4× via F6. Renderização 3840×2160 em alvo Direct3D 11 na RTX 4070 Ti. | O teste 4K usou uma cena fixa em monitor 1080p. Desempenho sustentado em outras GPUs continua em aberto. |
@@ -122,26 +122,26 @@ Nas hordas, dois guardas precedem o líder capturável. As raids são individuai
 
 ### Versões e testes
 
-A ROM GBA e o PC nativo compartilham fontes. As builds nativas de Windows e Linux têm **6/6 casos de inicialização, seleção de modo e save** por sistema. Esse conjunto não mede a campanha completa, áudio, multiplayer ou todos os combates. [Compilar para PC](docs/NATIVE_BUILD.md) · [Checklist](docs/TEST_CHECKLIST.md) · [Auditoria 106](docs/ETAPA_106.md).
+A ROM GBA e o PC nativo compartilham fontes. As builds nativas de Windows e Linux têm **6/6 casos de inicialização, seleção de modo e save** por sistema. Os testes instrumentados de encontros cobrem 12 cenários por idioma e sistema. Esse conjunto não mede a campanha completa, áudio, multiplayer ou todos os combates. [Compilar para PC](docs/NATIVE_BUILD.md) · [Checklist](docs/TEST_CHECKLIST.md) · [Auditoria 107](docs/ETAPA_107.md).
 
 ## Roadmap
 
 | Ordem | Entrega | Progresso de referência | Critério para encerrar |
 |---|---|---|---|
-| 1 | Interface e português | 85% e 88% | Revisar os textos restantes e conferir os fluxos nas duas plataformas. |
-| 2 | Safari, raids, hordas e Alphas | 95% e 90% | Validar estoque de bolas, derrota, captura frustrada, encontro seguinte e paridade com PC. |
+| 1 | Interface e português | 85% e 88% | Conferir arte com texto, contraste e navegação [#70](https://github.com/matheus013/pokemon-g-world/issues/70). |
+| 2 | Safari, raids, hordas e Alphas | 95% e 90% | Ampliar os testes de captura do PC para outras áreas Safari e saves de campanha. |
 | 3 | Refinamento das três regiões | 100% do roteiro principal | Corrigir pistas, revisitas, diálogos e missões opcionais ainda nas [issues abertas](https://github.com/matheus013/pokemon-g-world/issues). |
 | 4 | Sistemas, modos e conveniência | 90–95% por área | Rever limites, serviços, revanches e persistência dos modos. |
 | 5 | Balanceamento e IA | 15% e 45% | Revisar curva, itens, sets, duplas e dificuldade em Normal e Hardcore após as demais funcionalidades. |
 | 6 | Campanhas completas | 0/3 regiões concluídas em sequência | Partir de Pallet, completar as três regiões e o pós-jogo sem teleporte de teste, com um save por modo. [Acompanhamento #25](https://github.com/matheus013/pokemon-g-world/issues/25). |
 | 7 | Lançamento 1.0 | 65% de preparação | Resolver bloqueios, validar builds e patches, conferir documentação e publicar notas de versão. |
 
-### Pendências acompanhadas no GitHub
+### Tarefas acompanhadas no GitHub
 
-| Grupo | Trabalho aberto |
+| Grupo | Escopo |
 |---|---|
-| Testes de campo | [#68](https://github.com/matheus013/pokemon-g-world/issues/68) · Safari, uso da mochila em hordas, falha de captura, derrota e paridade no PC |
-| Tradução | [#69](https://github.com/matheus013/pokemon-g-world/issues/69) · Revisão em contexto. [#53](https://github.com/matheus013/pokemon-g-world/issues/53) · Seguir as pistas de Olivine e Nova Mauville |
+| Testes de campo | [#68](https://github.com/matheus013/pokemon-g-world/issues/68) · Testado na etapa 107. Safari, uso da mochila em hordas, falha de captura, derrota e paridade no PC |
+| Tradução | [#69](https://github.com/matheus013/pokemon-g-world/issues/69) · Catálogo revisado. [#70](https://github.com/matheus013/pokemon-g-world/issues/70) · Revisão visual. [#53](https://github.com/matheus013/pokemon-g-world/issues/53) · Seguir as pistas de Olivine e Nova Mauville |
 | Kanto | [#40](https://github.com/matheus013/pokemon-g-world/issues/40) · Segunda apresentação da Pokédex Nacional. [#58](https://github.com/matheus013/pokemon-g-world/issues/58) · Explicação das TMs por Brock. [#66](https://github.com/matheus013/pokemon-g-world/issues/66) · Desfecho de Cubone em Lavender |
 | Sevii | [#41](https://github.com/matheus013/pokemon-g-world/issues/41) · Amizade no Water Labyrinth. [#42](https://github.com/matheus013/pokemon-g-world/issues/42) · Memorial Pillar e Celadon. [#61](https://github.com/matheus013/pokemon-g-world/issues/61) · Adiar o pedido de Celio |
 | Johto e Hoenn | [#46](https://github.com/matheus013/pokemon-g-world/issues/46) · Falas de New Bark. [#52](https://github.com/matheus013/pokemon-g-world/issues/52) · Mapa Antigo e embarque em Slateport. [#64](https://github.com/matheus013/pokemon-g-world/issues/64) · Revisitar o Sr. Pokémon com o Ovo |

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "localization.h"
 #include "gflib.h"
 #include "data.h"
 #include "easy_chat.h"
@@ -159,7 +160,12 @@ static const u8 *GetEasyChatWord(u8 groupId, u16 index)
     case EC_GROUP_MOVE_2:
         return gMoveNames[index];
     default:
-        return sEasyChatGroups[groupId].wordData.words[index].text;
+    {
+        const u8 *original = sEasyChatGroups[groupId].wordData.words[index].text;
+        const u8 *word = L10n_GetText(original);
+        // Trainer card profile slots reserve 12 glyphs plus the terminator.
+        return StringLength(word) <= 12 ? word : original;
+    }
     }
 }
 

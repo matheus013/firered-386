@@ -8,7 +8,7 @@
 
 O empacotador usa IPS para imagens de 16 MiB e BPS para imagens de 32 MiB. Para gerar o BPS, instale a versão de linha de comando do [Floating IPS](https://github.com/Alcaro/Flips) como `flips` no PATH. Ele também reaplica o patch para conferir o resultado. A base para ambos é FireRed USA 1.0 com SHA-1 `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc`.
 
-Idioma selecionável em **OPTIONS: ENGLISH / PT-BR**. O português está em beta: 7.865 entradas traduzidas, com 1.202 substituições revisadas, incluindo as 354 descrições de golpes e 288 de itens. Menus, habilidades, mensagens de batalha, Centros Pokémon e diálogos iniciais foram revisados. Muitos diálogos secundários ainda vêm do rascunho automático. Nomes de Pokémon, golpes, habilidades e naturezas permanecem em inglês; caracteres sem suporte na fonte são simplificados. [Revisão, exemplos e testes do PT-BR](PTBR_REVIEW.md).
+Selecione ENGLISH ou PT-BR em **OPTIONS**. O catálogo tem 10.761 substituições revisadas, com 577 descrições de golpes e 290 de itens verificadas. A revisão em tela continua. Nomes próprios são preservados e a fonte simplifica alguns acentos. [Resultados e limites](ETAPA_107.md).
 
 Ao criar o save: **Normal/Hardcore → Randomizer OFF/ON**. O randomizer troca encontros selvagens, iniciais e espécies/golpes dos treinadores, preservando níveis e tamanhos dos elencos; sua semente fica gravada. Encontros roteirizados e presentes permanecem fixos. Os times e locais dos guias representam o randomizer desligado. [Detalhes e limites](SETTINGS.md).
 

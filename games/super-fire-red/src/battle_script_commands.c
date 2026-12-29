@@ -3967,6 +3967,12 @@ static void Cmd_playanimation(void)
 
     gActiveBattler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
     argumentPtr = T2_READ_PTR(gBattlescriptCurrInstr + 3);
+    // The script macros use NULL to indicate that this animation has no argument.
+    if (argumentPtr == NULL)
+    {
+        static const u16 noArgument = 0;
+        argumentPtr = &noArgument;
+    }
 
     if (gBattlescriptCurrInstr[2] == B_ANIM_STATS_CHANGE
      || gBattlescriptCurrInstr[2] == B_ANIM_SNATCH_MOVE
@@ -4012,6 +4018,12 @@ static void Cmd_playanimation_var(void)
     gActiveBattler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
     animationIdPtr = T2_READ_PTR(gBattlescriptCurrInstr + 2);
     argumentPtr = T2_READ_PTR(gBattlescriptCurrInstr + 6);
+    // The script macros use NULL to indicate that this animation has no argument.
+    if (argumentPtr == NULL)
+    {
+        static const u16 noArgument = 0;
+        argumentPtr = &noArgument;
+    }
 
     if (*animationIdPtr == B_ANIM_STATS_CHANGE
      || *animationIdPtr == B_ANIM_SNATCH_MOVE
@@ -9787,6 +9799,8 @@ static void Cmd_handleballthrow(void)
                 break;
             }
         }
+        else if (gLastUsedItem == ITEM_MASTER_BALL)
+            ballMultiplier = 10; // Master Ball precedes the first entry in sBallCatchBonuses.
         else
             ballMultiplier = sBallCatchBonuses[gLastUsedItem - ITEM_ULTRA_BALL];
 
@@ -9828,8 +9842,11 @@ static void Cmd_handleballthrow(void)
         {
             u8 shakes;
 
-            odds = Sqrt(Sqrt(16711680 / odds));
-            odds = 1048560 / odds;
+            if (odds != 0)
+            {
+                odds = Sqrt(Sqrt(16711680 / odds));
+                odds = 1048560 / odds;
+            }
 
             for (shakes = 0; shakes < BALL_3_SHAKES_SUCCESS && Random() < odds; shakes++);
 

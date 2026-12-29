@@ -1,4 +1,5 @@
 #include "global.h"
+#include "localization.h"
 #include "nuzlocke.h"
 #include "gflib.h"
 #include "bag.h"
@@ -643,7 +644,7 @@ static void Bag_BuildListMenuTemplate(u8 pocket)
         sListMenuItems[i].index = i;
     }
     StringCopy(sListMenuItemStrings[i], sListItemTextColor_RegularItem);
-    StringAppend(sListMenuItemStrings[i], gFameCheckerText_Cancel);
+    StringAppend(sListMenuItemStrings[i], L10n_GetText(gFameCheckerText_Cancel));
     sListMenuItems[i].label = sListMenuItemStrings[i];
     sListMenuItems[i].index = i;
     gMultiuseListMenuTemplate.items = sListMenuItems;

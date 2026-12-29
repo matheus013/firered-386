@@ -761,13 +761,25 @@ void Task_ItemUse_CloseMessageBoxAndReturnToField_VsSeeker(u8 taskId)
     Task_ItemUse_CloseMessageBoxAndReturnToField(taskId);
 }
 
+static void Task_WaitForGuardMessage(u8 taskId)
+{
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+        Task_ReturnToBagFromContextMenu(taskId);
+}
+
+static void Task_ShowGuardMessage(u8 taskId)
+{
+    // Do not reuse a press that accelerated the last character of the message.
+    gTasks[taskId].func = Task_WaitForGuardMessage;
+}
+
 void BattleUseFunc_PokeBallEtc(u8 taskId)
 {
     static const u8 sGuard[] = _("Defeat both guards before\nyou catch the ALPHA!");
     static const u8 sGuardPt[] = _("Vença os dois guardas antes\nde capturar o ALPHA!");
 
     if (IsHordeGuardActive())
-        DisplayItemMessageInBag(taskId, FONT_NORMAL, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sGuardPt : sGuard, Task_ReturnToBagFromContextMenu);
+        DisplayItemMessageInBag(taskId, FONT_NORMAL, GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR ? sGuardPt : sGuard, Task_ShowGuardMessage);
     else if (!IsPlayerPartyAndPokemonStorageFull())
     {
         RemoveBagItem(gSpecialVar_ItemId, 1);

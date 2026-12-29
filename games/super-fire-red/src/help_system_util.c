@@ -1,4 +1,5 @@
 #include "global.h"
+#include "localization.h"
 #include "gflib.h"
 #include "decompress.h"
 #include "m4a.h"
@@ -390,6 +391,7 @@ void HelpSystemRenderText(u8 fontId, u8 * dest, const u8 * src, u8 x, u8 y, u8 w
     u8 i = 0;
     s32 clearPixels = 0;
 
+    src = L10n_GetText(src);
     while (1)
     {
         u16 curChar = *src;
@@ -587,7 +589,7 @@ void HelpSystem_PrintTextRightAlign_Row52(const u8 * str)
 {
     s32 left = 0x7C - GetStringWidth(FONT_SMALL, str, 0);
     GenerateFontHalfRowLookupTable(TEXT_COLOR_WHITE, TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_DARK_GRAY);
-    HelpSystemRenderText(0, gDecompressionBuffer + 0x3400, str, left, 2, 16, 2);
+    HelpSystemRenderText(0, gDecompressionBuffer + 0x3400, str, left < 0 ? 0 : left, 2, 16, 2);
 }
 
 void HelpSystem_PrintTextAt(const u8 * str, u8 x, u8 y)

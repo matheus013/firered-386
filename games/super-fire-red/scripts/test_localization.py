@@ -4,6 +4,14 @@ import ast,collections,hashlib,json,re,runpy,sys,warnings
 warnings.filterwarnings('ignore',category=SyntaxWarning)
 root=Path(__file__).resolve().parents[3]
 sys.argv=['generate_locale.py','--check'];locale=runpy.run_path(str(root/'games/super-fire-red/scripts/generate_locale.py'))
+coverage = locale['report']
+assert sum(coverage['unchanged_by_reason'].values()) == coverage['fallback_unchanged']
+assert not coverage['skipped'], coverage['skipped']
+assert coverage['unreviewed_substitutions'] == 0, 'Unreviewed substitutions in compiled catalog'
+controls = re.compile(r'\{(?:PAUSE|FONT|PLAY|COLOR|SHADOW|WAIT|SOUND|RESUME)[^}]*\}')
+for en, pt in locale['review107'].items():
+ assert controls.findall(en) == controls.findall(pt), ('control order', en)
+ assert collections.Counter(re.findall(r'\{[^}]+\}', en)) == collections.Counter(re.findall(r'\{[^}]+\}', pt)), en
 accepted=locale['accepted'];encode=locale['encode'];supported=locale['supported']
 literal=r'"(?:[^"\\]|\\.)*"';corpus=set()
 def decode(value):return ''.join(ast.literal_eval(x) for x in re.findall(literal,value)).removesuffix('$')

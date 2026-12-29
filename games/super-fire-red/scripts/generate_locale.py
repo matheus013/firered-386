@@ -77,6 +77,16 @@ for en in protected:
  if en in rows:rows[en]['pt']=en
 for file in ('ui_reviewed_ptbr.json','ability_descriptions_ptbr.json','story_reviewed_ptbr.json','battle_reviewed_ptbr.json','services_reviewed_ptbr.json'):
  overrides.update(json.loads((folder/file).read_text(encoding='utf-8')))
+review107 = {}
+for file in sorted(folder.glob('review_*107.json')):
+ batch = json.loads(file.read_text(encoding='utf-8'))
+ if batch.keys() - rows.keys() or batch.keys() & review107.keys():
+  raise ValueError(f'Unknown or duplicated review keys: {file}')
+ for en, pt in batch.items():
+  if not pt.strip() or en in protected and pt != en:
+   raise ValueError(f'Invalid review for {en!r}')
+  review107[en] = pt
+overrides.update(review107)
 moves=json.loads((folder/'move_descriptions_ptbr.json').read_text(encoding='utf-8'))
 move_source=(root/'games/super-fire-red/src/move_descriptions.c').read_text(encoding='utf-8')
 descriptions=dict((name,ast.literal_eval(literal)) for name,literal in re.findall(r'gMoveDescription_(\w+)\[\]\s*=\s*_\(\s*("(?:[^"\\]|\\.)*")\s*\)',move_source))
@@ -152,15 +162,49 @@ def clean(pt,en):
   pt=re.sub(r'\b'+old+r'\b',new,pt,flags=re.I)
  if re.search(r'\bparty\b',en,re.I):pt=re.sub(r'\bfesta\b','equipe',pt,flags=re.I)
  return en[:len(en)-len(en.lstrip(' '))]+pt.strip(' ')+en[len(en.rstrip(' ')):]
+# Compact labels are already indexed by dex number. Avoid a second global
+# translation when the renderer receives one of those labels.
+dex_only = {r['en'] for r in rows.values()
+            if set(r['sources']) == {'src/data/pokemon/pokedex_entries.h'}}
+compact_labels = json.loads((folder/'pokedex_categories_ptbr.json').read_text(encoding='utf-8'))
+if dex_only - compact_labels.keys():
+ raise ValueError(f'Unclassified dex labels: {dex_only - compact_labels.keys()}')
+
+def review_wrap(text, help_page=False):
+ # Help screens scroll with \l, while tutorials have explicit step markers.
+ pages = text.split(r'\p')
+ result = []
+ for part in pages:
+  lines = []
+  for step in re.split(r'\n(?=\{CIRCLE_\d\})', part):
+   step = step.replace('\n', ' ').replace(r'\l',' ')
+   line = ''
+   for word in re.findall(r'(?:\{[^}]+\}|[^\s{}])+',step):
+    candidate = (line+' '+word).strip()
+    if line and dialog_width(candidate)>201:
+     lines.append(line)
+     line = word
+    else:
+     line = candidate
+   lines.append(line)
+  result.append(''.join(('' if not i else '\n' if i==1 or help_page and '{CIRCLE_' in part else r'\l')+line for i,line in enumerate(lines)))
+ return r'\p'.join(result)
+
 wrapped=0
 for row in rows.values():
  en,pt=row['en'],row['pt']
  if not row.get('reviewed'):pt=clean(pt,en)
- if en==pt:continue
+ if en==pt or en in dex_only:continue
  if en in direct_pt:continue
  try:
   en_bytes=encode(en)
-  if any(p.startswith('data/maps/') for p in row['sources']) and ('\n' in en or '\\l' in en or '\\p' in en):pt=wrap_dialog(pt);wrapped+=1
+  if any(p.startswith('data/maps/') for p in row['sources']) and (en in review107 or '\n' in en or '\\l' in en or '\\p' in en):pt=wrap_dialog(pt);wrapped+=1
+  elif en in review107:
+   if 'data/text/help_system.inc' in row['sources'] and r'\p' not in en:
+    pt=review_wrap(pt, help_page=True)
+   elif any(f.startswith(('data/scripts/', 'data/text/')) or f=='src/data/text/teachy_tv.h' for f in row['sources']):
+    if r'\p' in en or r'\l' in en or '\n' in en or dialog_width(pt)>204:
+     pt=review_wrap(pt)
   pt_bytes=encode(supported(pt))
   if len(pt_bytes)>900:raise ValueError('translation exceeds safe message budget')
   if collections.Counter(re.findall(r'\{[^}]+\}',en))!=collections.Counter(re.findall(r'\{[^}]+\}',pt)):raise ValueError('placeholder mismatch')
@@ -194,6 +238,26 @@ for dex_id, en in categories:
  dex_code.append(f'    [{dex_id}] = _("{label}"),')
 dex_code.append('};')
 output(root / 'games/super-fire-red/src/data/pokedex_categories_ptbr.h', '\n'.join(dex_code)+'\n')
-report={'status':'ptbr_beta_reviewed_gameplay_with_machine_draft_dialogue','catalog_strings':len(rows),'translated_entries':len(entries),'reviewed_overrides':sum(v[3] for v in accepted.values()),'reviewed_move_descriptions':len(moves),'reviewed_item_descriptions':len(item_texts),'protected_identifiers':len(protected),'wrapped_map_dialogues':wrapped,'fallback_unchanged':len(rows)-len(entries)-len(skipped),'skipped':skipped,'font_policy':'Unsupported accented glyphs (including a/o with tilde) are transliterated; supported accents, controls and placeholders preserved.','linguistic_review_complete':False}
+# Partition source keys so a rejected entry cannot be confused with a name,
+# an already localized string, or an indexed Pokédex label.
+compiled_keys = {v[1] for v in accepted.values()}
+skipped_keys = {v['en'] for v in skipped}
+unchanged = collections.Counter()
+for key in rows.keys() - compiled_keys - skipped_keys:
+ if key in protected: reason = 'protected'
+ elif key in dex_only: reason = 'indexed_dex_label'
+ elif key in direct_pt: reason = 'already_portuguese'
+ elif key in review107 or rows[key].get('reviewed'): reason = 'reviewed_unchanged'
+ elif not re.search('[a-zA-Z]',re.sub(r'\{[^}]+\}', '',key)): reason = 'symbols_or_non_latin'
+ elif any(p in ('src/berry.c','src/data/ingame_trades.h') for p in rows[key]['sources']): reason = 'names'
+ elif re.search('[\u3040-\u30ff]',key): reason = 'legacy_japanese'
+ elif key.startswith('\n') and 'src/strings.c' in rows[key]['sources']: reason = 'credits'
+ elif re.search(r'\{(?:COLOR|PAUSE|CLEAR|DYNAMIC|STR_VAR|FONT|B_)',key): reason = 'formatted_source'
+ elif any(p in ('src/keyboard_text.c','data/text/new_game_intro.inc') for p in rows[key]['sources']): reason = 'keyboard_or_name_selection'
+ elif any(p.startswith('data/maps/') for p in rows[key]['sources']): reason = 'regional_names_or_calls'
+ else: reason = 'retained_short_labels_and_calls'
+ unchanged[reason] += 1
+draft_count = sum(not row[3] for row in accepted.values())
+report={'status':'ptbr_catalog_reviewed_pending_context' if not draft_count else 'ptbr_beta_reviewed_gameplay_with_machine_draft_dialogue','unreviewed_substitutions':draft_count,'unchanged_by_reason':dict(sorted(unchanged.items())),'catalog_strings':len(rows),'translated_entries':len(entries),'reviewed_overrides':sum(v[3] for v in accepted.values()),'reviewed_move_descriptions':len(moves),'reviewed_item_descriptions':len(item_texts),'protected_identifiers':len(protected),'wrapped_map_dialogues':wrapped,'fallback_unchanged':len(rows)-len(entries)-len(skipped),'skipped':skipped,'font_policy':'Unsupported accented glyphs (including a/o with tilde) are transliterated; supported accents, controls and placeholders preserved.','linguistic_review_complete':False}
 output(folder/'coverage.json',json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-print('Generated',len(entries),'translated entries;',len(skipped),'fallback entries')
+print('Generated',len(entries),'substitutions;',sum(unchanged.values()),'unchanged;',len(skipped),'rejected;',draft_count,'unreviewed')
