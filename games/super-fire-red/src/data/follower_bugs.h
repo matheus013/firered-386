@@ -304,3 +304,60 @@ static const struct ObjectEventGraphicsInfo sWurmpleFamily[] = {
     [SPECIES_CASCOON - SPECIES_WURMPLE] = {.paletteTag = TAG_NONE, .images = sCascoonFollowerImages},
     [SPECIES_DUSTOX - SPECIES_WURMPLE] = {.paletteTag = TAG_NONE, .images = sDustoxFollowerImages},
 };
+
+static const u32 sLedybaFollowerTiles[3][32] = {
+    {
+        0x000ff000, 0x00ff0000, 0xfff00000, 0x777f0000, 0x7733f000, 0x7ff3f000, 0x7ff3f000, 0x723fff00,
+        0x000ff000, 0x0000ff00, 0x00000fff, 0x0000f777, 0x000f3377, 0x000f3ff7, 0x000f3ff7, 0x00fff327,
+        0x55f233f0, 0x54f233f0, 0x55feff00, 0x54fe23f0, 0xff00ff00, 0x0fee0000, 0x0e3e0000, 0x00e00000,
+        0x0f332f55, 0x0f332f45, 0x00ffef55, 0x0f32ef45, 0x00ff00ff, 0x0000eef0, 0x0000e3e0, 0x00000e00,
+    },
+    {
+        0x000ff000, 0x00ff0000, 0xfff00000, 0x777f0000, 0x7777f000, 0xfff6f000, 0xff77ff00, 0xff7677f0,
+        0x000ff000, 0x0000ff00, 0x00000fff, 0x0000f777, 0x000f7777, 0x000f6fff, 0x00ff66f6, 0x0f7766f6,
+        0xf67ff7f0, 0xf67ff6f0, 0xf6677f00, 0x6ff6f3f0, 0x666fff00, 0xfffe0000, 0x0e3e0000, 0x00e00000,
+        0x0f7ff66f, 0x0f6ff66f, 0x00f6666f, 0x0f3f6ff6, 0x00fff666, 0x0000efff, 0x0000e3e0, 0x00000e00,
+    },
+    {
+        0x00ff0000, 0xf00ff000, 0xfffff000, 0x77777f00, 0x377773f0, 0xf37773f0, 0xf37777f0, 0x36fff7f0,
+        0x00000ff0, 0x000000ff, 0x00000000, 0x00000fff, 0x0000ff63, 0x000f6f3f, 0x0f6fff3f, 0x0ff23f63,
+        0xff555f00, 0x4555ff00, 0xffff3f00, 0x45fff000, 0x5ee00000, 0xe3e00000, 0xee000000, 0x00000000,
+        0xf6f23ff6, 0xfffff7ff, 0xf23f6f55, 0xf23ff555, 0xeeeee554, 0xe23ee445, 0xe23eeeee, 0x0ee00000,
+    },
+};
+static const struct SpriteFrameImage sLedybaFollowerImages[] = {
+    {(const u8 *)sLedybaFollowerTiles[0], sizeof(sLedybaFollowerTiles[0])},
+    {(const u8 *)sLedybaFollowerTiles[1], sizeof(sLedybaFollowerTiles[1])},
+    {(const u8 *)sLedybaFollowerTiles[2], sizeof(sLedybaFollowerTiles[2])},
+};
+
+static const u32 sLedianFollowerTiles[3][32] = {
+    {
+        0x0000ff00, 0x000ff000, 0x0fff0000, 0xf77f0000, 0xf777f000, 0x7793f000, 0x7983f000, 0x799f0ff0,
+        0x00ff0000, 0x000ff000, 0x0000fff0, 0x0000f77f, 0x000f777f, 0x000f3977, 0x000f3897, 0x0ff0f997,
+        0x55f0f67f, 0x5f3ff67f, 0x5f23fff0, 0x4fffe000, 0xffe23e00, 0x0feee000, 0xe67e0000, 0x0ee00000,
+        0xf76f0f55, 0xf76ff3f5, 0x0fff32f5, 0x000efff4, 0x00e32eff, 0x000eeef0, 0x0000e76e, 0x00000ee0,
+    },
+    {
+        0x0000ff00, 0x000ff000, 0x0fff0000, 0xf77f0000, 0xf776f000, 0x7766f000, 0x666fff00, 0xfff677f0,
+        0x00ff0000, 0x000ff000, 0x0000fff0, 0x0000f77f, 0x000f677f, 0x000f6677, 0x00fff666, 0x0f776fff,
+        0x5f66ff7f, 0x5f66ff7f, 0x4f66667f, 0x4f7ffff0, 0xffe23e00, 0x0feee000, 0xe67e0000, 0x0ee00000,
+        0xf7ff66f5, 0xf7ff66f5, 0xf76666f4, 0x0ffff7f4, 0x00e32eff, 0x000eeef0, 0x0000e76e, 0x00000ee0,
+    },
+    {
+        0x00000ff0, 0xffff00f0, 0xfff7f0f0, 0xf7ff7ff0, 0x67ff77f0, 0x6777f1f0, 0x69377f3f, 0x6983773f,
+        0x0000000f, 0x0000000f, 0x00fff000, 0x0f677f00, 0xf66ff7ff, 0xf66ff7f6, 0xf666677f, 0x0ffff66f,
+        0x4998779f, 0xf49977f0, 0x5ff55f00, 0xf23ff000, 0xfee00000, 0xe0000000, 0x70000000, 0xe0000000,
+        0x00000fff, 0x0000f677, 0x00ff66ff, 0x0e66ee23, 0x0e66e3ee, 0x0e67e22e, 0x00ee0ee6, 0x0000000e,
+    },
+};
+static const struct SpriteFrameImage sLedianFollowerImages[] = {
+    {(const u8 *)sLedianFollowerTiles[0], sizeof(sLedianFollowerTiles[0])},
+    {(const u8 *)sLedianFollowerTiles[1], sizeof(sLedianFollowerTiles[1])},
+    {(const u8 *)sLedianFollowerTiles[2], sizeof(sLedianFollowerTiles[2])},
+};
+
+static const struct ObjectEventGraphicsInfo sLedybaFamily[] = {
+    [SPECIES_LEDYBA - SPECIES_LEDYBA] = {.paletteTag = TAG_NONE, .images = sLedybaFollowerImages},
+    [SPECIES_LEDIAN - SPECIES_LEDYBA] = {.paletteTag = TAG_NONE, .images = sLedianFollowerImages},
+};

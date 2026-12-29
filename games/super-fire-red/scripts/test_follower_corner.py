@@ -102,7 +102,8 @@ FAMILIES = 'togepi togetic pichu raichu cleffa clefable igglybuff eevee vaporeon
 ROUTE_FAMILIES = 'rattata raticate pidgeotto sentret furret poochyena mightyena zigzagoon linoone sandshrew sandslash persian'.split()
 GARDEN = 'oddish gloom vileplume bellossom bellsprout weepinbell victreebel hoppip skiploom jumpluff sunkern sunflora lotad lombre ludicolo seedot nuzleaf shiftry cacnea cacturne'.split()
 BUGS = 'caterpie metapod butterfree weedle kakuna beedrill wurmple silcoon beautifly cascoon dustox'.split()
-WINGED_BUGS = ["butterfree", "beedrill", "beautifly", "dustox"]
+LADYBUGS = ["ledyba", "ledian"]
+WINGED_BUGS = LADYBUGS + ["butterfree", "beedrill", "beautifly", "dustox"]
 TWIRL = [name for name in BUGS if name not in WINGED_BUGS] + GARDEN + ['cleffa', 'clefable', 'igglybuff', 'clefairy', 'jigglypuff', 'wigglytuff']
 SPAR = ['machop', 'machoke', 'poliwrath', 'cubone']
 WADDLERS = ["togepi", "psyduck", "slowpoke", "slowbro", "seel"]
@@ -160,7 +161,7 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     facing, dx, dy = DIRECTIONS[direction]
     steps.append((facing, 'POS', map_id, 5+dx, 7+dy, 0))
     species = 'SPECIES_MAGNEMITE' if hover else 'SPECIES_PLUSLE' if icon else 'SPECIES_PIKACHU'
-    batch = bank in ('new-starters', 'families', 'routes', 'garden', 'bugs')
+    batch = bank in ('new-starters', 'families', 'routes', 'garden', 'bugs', 'ladybugs')
     if bank:
         species = 'SPECIES_' + bank.upper()
     if bird:
@@ -168,7 +169,7 @@ def run(build, source, out, baseline=False, icon=False, greeting=False, idle=Fal
     if twirl or peek or spar or waddle or bound:
         species = 'SPECIES_' + (twirl or peek or spar or waddle or bound).upper()
     if batch:
-        names = {'families': FAMILIES, 'routes': ROUTE_FAMILIES, 'garden': GARDEN, 'bugs': BUGS,
+        names = {'families': FAMILIES, 'routes': ROUTE_FAMILIES, 'garden': GARDEN, 'bugs': BUGS, 'ladybugs': LADYBUGS,
                  'new-starters': [name for group in (GRASS, FIRE, WATER) for name in group[-6:]]}[bank]
         ids = ', '.join('SPECIES_' + name.upper() for name in names)
         species = 'sCornerRoster[gPilotCase - 1]'
@@ -417,7 +418,7 @@ if __name__ == '__main__':
     parser.add_argument('--bound', choices=HOPPERS + GLIDE + BIRDS)
     parser.add_argument('--direction', choices=DIRECTIONS, default='north')
     parser.add_argument('--glance', action='store_true', help='Verify the second 80 frames of --bound')
-    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS + WADDLERS + TWIRL + SPAR + STARTERS + ['new-starters', 'families', 'routes', 'garden', 'bugs'], help='Check directional movement into a bend')
+    parser.add_argument('--bank', choices=BIRDS + HOPPERS + GLIDE + POUNCERS + WADDLERS + TWIRL + SPAR + STARTERS + ['new-starters', 'families', 'routes', 'garden', 'bugs', 'ladybugs'], help='Check directional movement into a bend')
     args = parser.parse_args()
     if args.bank and any((args.bound, args.icon, args.idle, args.greeting, args.bird, args.hover,
                           args.twirl, args.peek, args.spar, args.waddle)):
