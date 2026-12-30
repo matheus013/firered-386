@@ -1765,6 +1765,7 @@ void ProcessEvents(void)
                         "1-9, 0    Speed / Velocidade 1x-10x\n"
                         "Space / Espaço    10x (hold / segure)\n"
                         "Ctrl + P    Pause / Pausa\n"
+                        "F11    Fullscreen / Tela cheia\n"
                         "F6    Filter / Filtro    1x, 2x, 4x\n"
 #ifdef _WIN32
                         "\nXbox (XInput)\n"
@@ -1783,6 +1784,11 @@ void ProcessEvents(void)
                 if (!event.key.repeat)
                     Platform_SetSetting(PLATFORM_SETTING_FAST_FORWARD,
                         event.key.keysym.sym == SDLK_0 ? 9 : event.key.keysym.sym - SDLK_1);
+                break;
+            case SDLK_F11:
+                if (!event.key.repeat)
+                    Platform_SetSetting(PLATFORM_SETTING_FULLSCREEN,
+                                        !Platform_GetSetting(PLATFORM_SETTING_FULLSCREEN));
                 break;
             case SDLK_F6:
                 if (!event.key.repeat && !SetFrameScale(sFrameScale == 4 ? 1 : sFrameScale * 2))

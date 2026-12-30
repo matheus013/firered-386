@@ -192,6 +192,10 @@ for label, symbol in (('faraway-clue', 'Faraway_Text_Clue'), ('faraway-copy', 'F
 SCENE_SETUP['faraway-copy'] = 'FlagSet(FLAG_SYS_GAME_CLEAR); VarSet(VAR_0x406D, 1);'
 SCENE_SETUP['faraway-map'] = SCENE_SETUP['faraway-copy'] + ' AddBagItem(ITEM_OLD_SEA_MAP, 1);'
 
+CASES.append(('union-rfu', 'VIRIDIAN_CITY_POKEMON_CENTER_2F', 6, 3,
+              'CableClub_Text_UnionRoomAdapterNotConnected', 0))
+SCENE_SETUP['union-rfu'] = 'FlagSet(FLAG_SYS_POKEDEX_GET);'
+
 BOOT = r'''
 #include "overworld.h"
 #include "load_save.h"
@@ -316,7 +320,7 @@ def prepare(platform, exe, game):
 
 # Consecutive interactions in one process. Each press closes a page or reopens
 # the conversation after release. Values are counts before the final capture.
-REVISITS = {'high': 3, 'low': 3, 'prize': 5, 'reporter': 2, 'ecruteak': 2, 'listener': 2, 'full': 2, 'balls-full': 2}
+REVISITS = {'high': 3, 'low': 3, 'prize': 5, 'reporter': 2, 'ecruteak': 2, 'listener': 2, 'full': 2, 'balls-full': 2, 'union-rfu': 4}
 
 
 def capture(exe, i, lang, page=1, revisit=False):

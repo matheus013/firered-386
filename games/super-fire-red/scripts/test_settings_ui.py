@@ -60,6 +60,16 @@ main=(test/'src/main.c').read_text();(test/'src/main.c').write_text(main.replace
 with (out/'build.log').open('w') as log:subprocess.run(['make','-j4'],cwd=test,stdout=log,stderr=subprocess.STDOUT,check=True)
 sym=symbols(test)
 with (out/'options.log').open('w') as log:subprocess.run([str(runner),str(test/'pokefirered.gba'),str(out/'menu'),'options',*[sym[s] for s in ['sOptionMenuPtr','gSettingsUiResult','gSaveBlock2Ptr']]],stdout=log,stderr=subprocess.STDOUT,check=True,timeout=90)
+if '--matrix' in sys.argv:
+ subprocess.run([str(runner),str(test/'pokefirered.gba'),str(out/'frames'),'option-matrix',*[sym[s] for s in ['sOptionMenuPtr','gSettingsUiResult','gSaveBlock2Ptr']]],check=True,timeout=150)
+ for lang in ('en','ptbr'):
+  values=[set(),set(),set()]
+  for speed,frame in product(range(3),range(10)):
+   with Image.open(out/f'frames-{lang}-{speed}-{frame}.png') as shot:
+    # Compare the visible glyphs and frame rail independently of the shadow baseline.
+    for index,box in enumerate(((145,60,210,70),(145,115,210,124),(8,48,16,157))):
+     values[index].add(shot.convert('RGB').crop(box).tobytes())
+  assert [len(v) for v in values]==[3,10,10],lang
 assert hashlib.sha256((root/'games/super-fire-red/output/firered-386-dev.gba').read_bytes()).hexdigest()==reference_sha
 (out/'results.json').write_text(json.dumps({'rom_sha256':reference_sha,'status':'passed','intro':'unmodified production ROM; real buttons; mode/randomizer choice flow','options':'disposable fixture opening native Options; real button language change and persistence'},indent=2)+'\n')
 print('PASS production new-game flow and native bilingual options',flush=True)

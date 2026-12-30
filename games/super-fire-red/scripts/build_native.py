@@ -1,6 +1,6 @@
 """Compile the shared game C sources for a 32-bit desktop host, without ARM emulation."""
 from pathlib import Path
-import argparse, concurrent.futures, hashlib, json, os, re, shutil, subprocess, sys
+import argparse, concurrent.futures, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT=Path(__file__).resolve().parents[3]
 parser=argparse.ArgumentParser();parser.add_argument('--platform',choices=['linux','windows'],default='linux');args=parser.parse_args()
@@ -149,7 +149,11 @@ try:run(link)
 except Exception as error:(logs/'link.log').write_text(str(error));print(str(error));raise SystemExit(1)
 if hashlib.sha256(rom.read_bytes()).hexdigest() != rom_hash:
     raise SystemExit('The GBA build changed during compilation. Rebuild the PC target.')
-shutil.copy2(cache/exe,out/exe)
+# Stage on the destination filesystem so a running Linux game keeps its inode.
+with tempfile.TemporaryDirectory(dir=out) as stage:
+    staged = Path(stage) / exe
+    shutil.copy2(cache/exe, staged)
+    staged.replace(out/exe)
 if windows:
     shutil.copy2(sdk/'bin/SDL2.dll',out/'SDL2.dll')
     shutil.copy2(ROOT/'games/super-fire-red/native/Jogar-LAN.cmd',out/'Jogar-LAN.cmd')

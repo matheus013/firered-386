@@ -33,6 +33,7 @@ EXIT = """
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('build', type=Path)
+    parser.add_argument('--ptbr', action='store_true')
     region = parser.add_mutually_exclusive_group()
     region.add_argument('--kanto', action='store_true')
     region.add_argument('--hoenn', action='store_true')
@@ -51,6 +52,8 @@ def main():
     if build == driver.GAME or not (build/'pokefirered.elf').exists() or driver.ACTIVE:
         parser.error('Use a disposable compiled copy with DEWFORD_ACTIVE unset')
     out = build / ('kanto-exit' if args.kanto else 'lodge-exit' if args.lodge else 'hoenn-exit' if args.hoenn else 'safari-exit')
+    if args.ptbr:
+        out = out.with_name(out.name + '-ptbr')
     out.mkdir(exist_ok=True)
     # Fuchsia has an additional attendant dialogue and automatic steps.
     key, target_y = ('DOWN', y+1) if args.kanto else ('UP', y-1)
@@ -72,11 +75,16 @@ def main():
     }
     if (!field && !gPaletteFade.active)
     {
+        if (sCoastFrames == 60 || sCoastFrames == 100 || sCoastFrames == 140 || sCoastFrames == 210)
+            gPilotShot = sCoastFrames;
         gPilotKeys = sCoastFrames % 8 < 3 ? A_BUTTON : 0;
         return;
     }
 ''' + anchor)
-    with patch.object(driver, 'HOOK', hook):
+    setup = '#include "game_settings.h"\n' + driver.replace_once(
+        driver.SETUP, '    WarpIntoMap();',
+        f'    GameSettings_SetLanguage({int(args.ptbr)});\n    WarpIntoMap();')
+    with patch.object(driver, 'HOOK', hook), patch.object(driver, 'SETUP', setup):
         driver.instrument(build, path, start)
     run_cases(build, out, 6)
     rows = re.findall(r'case=(\d+) stage=3 text=([0-9a-f]+)', (out/'emulator.log').read_text())

@@ -45,11 +45,14 @@ def main():
     if args.prepare:
         return
     save = args.save.resolve()
+    for module in ('rfu', 'save_recovery', 'option_matrix'):
+        check('_'+module, *target, '--en', save, '--ptbr', args.save_ptbr.resolve())
     check('_choices', *target)
     check('_names', *target)
     check('_bag_action', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())
     check('_field_bag', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())
     if args.platform == 'windows':
+        check('_filter_win')
         check('_pad_bag', '--en', save, '--ptbr', args.save_ptbr.resolve())
     check('_language_save', *target, '--en', save, '--ptbr', args.save_ptbr.resolve(), '--cancel')
     check('_language_save', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())

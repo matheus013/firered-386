@@ -80,6 +80,45 @@ int main(int argc,char **argv)
         Shot(argv[2],"controls-after-choices",pixels);
         puts("PASS production-ROM new game: mode review/back, randomizer back/off/on, hardcore selection and controls continuation");
     }
+    else if (!strcmp(argv[3],"option-matrix"))
+    {
+        assert(argc==7);
+        uint32_t menuPtr=strtoul(argv[4],0,0),result=strtoul(argv[5],0,0),savePtr=strtoul(argv[6],0,0);
+        Frames(240);
+        uint32_t menu=sCore->busRead32(sCore,menuPtr);
+        assert(menu);
+        unsigned initialSpeed=sCore->busRead16(sCore,menu);
+        unsigned initialFrame=sCore->busRead16(sCore,menu+10);
+        unsigned speed=0,frame=0;
+        for (unsigned pt=0;pt<2;pt++) {
+            if (pt) {
+                Key(64); Key(64); Key(16); Key(128); Key(128);
+            }
+            for (unsigned i=0;i<3;i++) {
+                speed=(initialSpeed+i)%3;
+                for (unsigned j=0;j<5;j++) Key(128);
+                for (unsigned j=0;j<10;j++) {
+                    frame=(initialFrame+j)%10;
+                    assert(sCore->busRead16(sCore,menu)==speed);
+                    assert(sCore->busRead16(sCore,menu+10)==frame);
+                    assert(sCore->busRead16(sCore,menu+12)==pt);
+                    char name[48];
+                    snprintf(name,sizeof name,"%s-%u-%u",pt?"ptbr":"en",speed,frame);
+                    Shot(argv[2],name,pixels);
+                    if (pt==1 && i==2 && j==9) break;
+                    Key(16);
+                }
+                if (pt==1 && i==2) break;
+                for (unsigned j=0;j<5;j++) Key(64);
+                Key(16);
+            }
+        }
+        Key(2); Frames(180);
+        assert(!sCore->busRead32(sCore,menuPtr) && sCore->busRead32(sCore,result)==1);
+        uint32_t save=sCore->busRead32(sCore,savePtr);
+        assert(sCore->busRead8(sCore,save+0x14)==(speed|(frame<<3)));
+        puts("PASS 60 options combinations, wrapping and exit persistence");
+    }
     else
     {
         assert(argc==7);
