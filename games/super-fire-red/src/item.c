@@ -612,9 +612,26 @@ u16 SanitizeItemId(u16 itemId)
 
 const u8 * ItemId_GetName(u16 itemId)
 {
+    static const u8 medicinePt[][13] = {
+        [ITEM_POTION - ITEM_POTION] = _("POÇÃO"),
+        [ITEM_ANTIDOTE - ITEM_POTION] = _("ANTÍDOTO"),
+        [ITEM_BURN_HEAL - ITEM_POTION] = _("ANTIQUEIMA"),
+        [ITEM_ICE_HEAL - ITEM_POTION] = _("DEGELO"),
+        [ITEM_AWAKENING - ITEM_POTION] = _("DESPERTADOR"),
+        [ITEM_PARALYZE_HEAL - ITEM_POTION] = _("ANTIPARAL."),
+        [ITEM_FULL_RESTORE - ITEM_POTION] = _("REST. TOTAL"),
+        [ITEM_MAX_POTION - ITEM_POTION] = _("POÇÃO MÁX."),
+        [ITEM_HYPER_POTION - ITEM_POTION] = _("HIPER POÇÃO"),
+        [ITEM_SUPER_POTION - ITEM_POTION] = _("SUPER POÇÃO"),
+        [ITEM_FULL_HEAL - ITEM_POTION] = _("CURA TOTAL"),
+        [ITEM_REVIVE - ITEM_POTION] = _("REVIVER"),
+        [ITEM_MAX_REVIVE - ITEM_POTION] = _("REVIVER MÁX.")
+    };
     static const u8 lootPt[][13] = {
         _("MENTA RAID"), _("TAMPA IV"), _("TAMPA OURO"), _("KIT EV"), _("CÁPS. HAB.")
     };
+    if (itemId >= ITEM_POTION && itemId <= ITEM_MAX_REVIVE && GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+        return medicinePt[itemId - ITEM_POTION];
     if (itemId >= ITEM_RAID_MINT && itemId <= ITEM_ABILITY_CAP && GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
         return lootPt[itemId - ITEM_RAID_MINT];
     if (itemId == ITEM_MAGMA_EMBLEM || itemId == ITEM_OLD_SEA_MAP)

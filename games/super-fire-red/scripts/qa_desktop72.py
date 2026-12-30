@@ -46,6 +46,9 @@ def main():
         return
     save = args.save.resolve()
     check('_names', *target)
+    check('_field_bag', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())
+    if args.platform == 'windows':
+        check('_pad_bag', '--en', save, '--ptbr', args.save_ptbr.resolve())
     check('_language_save', *target, '--en', save, '--ptbr', args.save_ptbr.resolve(), '--cancel')
     check('_language_save', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())
     check('_options', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())

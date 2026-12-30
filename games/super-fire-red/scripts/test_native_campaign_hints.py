@@ -129,6 +129,38 @@ SCENE_SETUP['birch-port'] = 'VarSet(VAR_HOENN_STORY, 6); FlagClear(FLAG_HIDE_HOE
 SCENE_SETUP['bell-air'] = 'VarSet(VAR_0x40D3, 1);'
 SCENE_SETUP['bell-return'] = 'VarSet(VAR_0x40D3, 2);'
 
+# Cianwood remedy, Olivine guide, rescue and lighthouse signal puzzle.
+for progress, (label, symbol) in enumerate([
+    ('herbs-tip', 'Johto_CianwoodCity_House2_Text_Tip'),
+    ('herbs-mix', 'BeaconCare_Text_Mix'),
+    ('herbs-carry', 'BeaconCare_Text_Carry'),
+    ('herbs-thanks', 'BeaconCare_Text_Thanks'),
+]):
+    CASES.append((label, 'JOHTO_CIANWOOD_CITY_HOUSE2', 4, 4, symbol, 0))
+    SCENE_SETUP[label] = f'VarSet(VAR_0x40F8, {progress});'
+
+for label, symbol, progress, fog, bulletin in [
+    ('ampharos-request', 'BeaconCare_Text_Request', 0, 0, 0),
+    ('ampharos-light', 'BeaconCare_Text_Light', 2, 0, 0),
+    ('ampharos-fog', 'BeaconFog_Text_Start', 3, 2, 0),
+    ('ampharos-quiz', 'Johto_OlivineCity_Lighthouse_3F_Text_Question', 3, 0, 0),
+    ('echo-short', 'LightEcho_Text_Retry', 3, 0, 2),
+    ('echo-long', 'LightEcho_Text_Confirm', 3, 0, 2),
+    ('echo-success', 'LightEcho_Text_Success', 3, 0, 2),
+    ('echo-full', 'LightEcho_Text_Full', 3, 0, 3),
+]:
+    CASES.append((label, 'JOHTO_OLIVINE_CITY_LIGHTHOUSE_3F', 6, 5, symbol, 0))
+    SCENE_SETUP[label] = (
+        f'VarSet(VAR_0x40F8, {progress}); VarSet(VAR_0x40FC, {fog}); '
+        f'VarSet(VAR_OLIVINE_BULLETIN, {bulletin});'
+    )
+SCENE_SETUP['echo-full'] += ' AddBagItem(ITEM_FULL_HEAL, 999);'
+CASES.append(('echo-code', 'JOHTO_OLIVINE_CITY_LIGHTHOUSE_2F', 10, 6, 'LightEcho_Text_Code', 0))
+SCENE_SETUP['echo-code'] = 'VarSet(VAR_OLIVINE_BULLETIN, 1);'
+
+# A accepts the short pulse (wrong). B rejects it, then A accepts two short ones.
+ANSWERS = {'echo-short': (1,), 'echo-long': (2,), 'echo-success': (2, 1)}
+
 BOOT = r'''
 #include "overworld.h"
 #include "load_save.h"
@@ -268,11 +300,12 @@ def capture(exe, i, lang, page=1, revisit=False):
         presses = REVISITS[scene] if revisit else page-1
         if revisit and lang and scene in ('ecruteak','listener'):
             presses += 1
+        actions = ANSWERS.get(scene, ()) + (1,) * presses
         keys.write_text('150 152 40\n175 178 1\n' + ''.join(
-            f'{t} {t+3} 1\n' for t in range(310,310+presses*115,115)))
+            f'{t} {t+3} {button:x}\n' for t, button in zip(range(310,310+len(actions)*115,115), actions)))
         bmp = Path(tmp)/'frame.bmp'
         env = dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_AUDIODRIVER='dummy',
-                   FIRERED_PC_TEST_FRAMES=str(300+presses*115), FIRERED_PC_TEST_FAST='1',
+                   FIRERED_PC_TEST_FRAMES=str(300+len(actions)*115), FIRERED_PC_TEST_FAST='1',
                    FIRERED_PC_TEST_INPUT=str(keys), HINT_SCENE=str(i), HINT_LANG=str(lang),
                    FIRERED_PC_SAVE_DIR=tmp, FIRERED_PC_SCREENSHOT=str(bmp))
         if revisit and scene in ('full', 'balls-full'):

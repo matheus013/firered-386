@@ -39,7 +39,7 @@ def verify_prompt(frame, language):
         raise ValueError(f'Unexpected prompt width for {language}')
 
 
-def run(exe, out, tmp, keys, frames, label):
+def run(exe, out, tmp, keys, frames, label, *, xinput=False):
     trace = tmp / 'keys.txt'
     trace.write_text(''.join(f'{t} {t+3} {key:x}\n' for t,key in keys), encoding='ascii')
     bmp = tmp / (label+'.bmp')
@@ -47,6 +47,10 @@ def run(exe, out, tmp, keys, frames, label):
                FIRERED_PC_SAVE_DIR=str(tmp), FIRERED_PC_TEST_FRAMES=str(frames),
                FIRERED_PC_TEST_FAST='1', FIRERED_PC_TEST_INPUT=str(trace),
                FIRERED_PC_SCREENSHOT=str(bmp))
+    if xinput:
+        env['FIRERED_PC_TEST_XINPUT'] = '1'
+    else:
+        env.pop('FIRERED_PC_TEST_XINPUT', None)
     proc = subprocess.run([exe], cwd=tmp, env=env, capture_output=True, timeout=90)
     log = (proc.stdout + proc.stderr).decode(errors='replace')
     (out / (label+'.log')).write_text(log, encoding='utf8')

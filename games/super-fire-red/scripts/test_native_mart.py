@@ -1,4 +1,4 @@
-"""Bilingual Viridian Mart purchases, refusals and exits in disposable builds."""
+"""Bilingual Viridian Mart purchases, sales, refusals and exits in disposable builds."""
 import argparse
 import json
 import os
@@ -34,6 +34,7 @@ static void ReportShop(void)
         (unsigned)GetMoney(&gSaveBlock1Ptr->money),
         (unsigned)BagGetQuantityByItemId(ITEM_POKE_BALL),
         ArePlayerFieldControlsLocked(), ScriptContext_IsEnabled());
+    printf("Potions=%u\n", (unsigned)BagGetQuantityByItemId(ITEM_POTION));
 }
 static void ShopBoot(void)
 {
@@ -43,9 +44,46 @@ static void ShopBoot(void)
     StringCopy(gSaveBlock1Ptr->rivalName, name);
     SetMainCallback2(CB2_NewGame);
 }
+static bool8 ValidMedicineName(const u8 *name)
+{
+    u16 i;
+    if (!name || name[0] == EOS)
+        return FALSE;
+    for (i = 1; i <= 12; i++)
+        if (name[i] == EOS)
+            return TRUE;
+    return FALSE;
+}
+static void ProbeMedicineNames(void)
+{
+    static const u8 enPotion[] = _("POTION");
+    static const u8 ptPotion[] = _("POÇÃO");
+    u16 item, checked = 0;
+    for (item = ITEM_POTION; item <= ITEM_MAX_REVIVE; item++)
+    {
+        u8 en[13], pt[13];
+        const u8 *name;
+        GameSettings_SetLanguage(GAME_LANGUAGE_EN);
+        name = ItemId_GetName(item);
+        if (!ValidMedicineName(name))
+            break;
+        CopyItemName(item, en);
+        GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);
+        name = ItemId_GetName(item);
+        if (!ValidMedicineName(name))
+            break;
+        CopyItemName(item, pt);
+        if (!StringCompare(en, pt) || (item == ITEM_POTION &&
+            (StringCompare(en, enPotion) || StringCompare(pt, ptPotion))))
+            break;
+        checked++;
+    }
+    printf("Medicine names checked=%u\n", (unsigned)checked);
+}
 void ProbeShopSetup(void)
 {
     Nuzlocke_ChooseMode(GAME_MODE_NORMAL);
+    ProbeMedicineNames();
     GameSettings_SetLanguage(getenv("MART_PT") ? GAME_LANGUAGE_PTBR : GAME_LANGUAGE_EN);
     FlagSet(FLAG_SYS_POKEDEX_GET);
     VarSet(VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 2);
@@ -53,6 +91,8 @@ void ProbeShopSetup(void)
     SetMoney(&gSaveBlock1Ptr->money, getenv("MART_FUNDS") ? 500 : 1);
     if (getenv("MART_FULL"))
         AddBagItem(ITEM_POKE_BALL, 999);
+    if (getenv("MART_SALE"))
+        AddBagItem(ITEM_POTION, 1);
     CreateMon(&gPlayerParty[0], SPECIES_BULBASAUR, 5, 15, TRUE, 11, OT_ID_PLAYER_ID, 0);
     CalculatePlayerPartyCount();
     SetWarpDestination(MAP_GROUP(MAP_VIRIDIAN_CITY_MART), MAP_NUM(MAP_VIRIDIAN_CITY_MART), -1, 4, 3);
@@ -80,6 +120,10 @@ def prepare(platform, exe, game):
         (work / 'src').mkdir()
         marker = 'static void InitMainCallbacks(void)\n{'
         files = {
+            'item_menu.c': [('    BagCreateYesNoMenuTopRight(taskId, &sYesNoMenu_Sell);',
+                             '    extern int printf(const char *, ...);\n'
+                             '    printf("Sale offer item=%u unit=%u\\n", (unsigned)gSpecialVar_ItemId, (unsigned)ItemId_GetPrice(gSpecialVar_ItemId) / 2);\n'
+                             '    BagCreateYesNoMenuTopRight(taskId, &sYesNoMenu_Sell);')],
             'main.c': [(marker, BOOT + marker),
                        ('SetMainCallback2(CB2_InitCopyrightScreenAfterBootup);', 'SetMainCallback2(ShopBoot);')],
             'overworld.c': [('    NewGameInitData();\n    ResetInitialPlayerAvatarState();',
@@ -111,18 +155,22 @@ def capture(exe, lang, name, frames, keys):
                    FIRERED_PC_TEST_FRAMES=str(frames), FIRERED_PC_TEST_FAST='1',
                    FIRERED_PC_TEST_INPUT=str(path), FIRERED_PC_SAVE_DIR=tmp,
                    FIRERED_PC_SCREENSHOT=str(bmp))
-        for key in ('MART_PT', 'MART_FUNDS', 'MART_FULL'):
+        for key in ('MART_PT', 'MART_FUNDS', 'MART_FULL', 'MART_SALE'):
             env.pop(key, None)
         if lang == 'ptbr':
             env['MART_PT'] = '1'
-        if name.startswith(('purchase', 'full', 'cancel')):
+        if name.startswith(('purchase', 'full', 'cancel', 'sale')):
             env['MART_FUNDS'] = '1'
+        if name.startswith('sale'):
+            env['MART_SALE'] = '1'
         if name.startswith('full'):
             env['MART_FULL'] = '1'
         proc = subprocess.run([exe], cwd=tmp, env=env, capture_output=True, timeout=90)
         log = (proc.stdout + proc.stderr).decode(errors='replace')
         (exe.parent/f'{name}-{lang}.log').write_text(log, encoding='utf8')
         proc.check_returncode()
+        if 'Medicine names checked=13' not in log:
+            raise ValueError(f'{name}-{lang}: invalid bilingual medicine names')
         with Image.open(bmp) as image:
             shot = image.convert('RGB')
         if shot.getcolors(15) is not None:
@@ -157,11 +205,29 @@ def verify(base, cancel_only):
         print('PASS', base.name, name, 'EN/PT-BR', expected)
 
 
+def verify_sales(base):
+    for name, locked, money, potions in [('sale-offer', 1, 500, 1), ('sale-receipt', 1, 650, 0),
+                                         ('sale-exit', 0, 650, 0), ('sale-cancel-exit', 0, 500, 1)]:
+        for lang in ('ptbr', 'en'):
+            log = (base/f'{name}-{lang}.log').read_text(encoding='utf8')
+            expected = f'Shop page=0 money={money} balls=0 locked={locked} script=0'
+            if (log.count('Sale offer item=13 unit=150') != 1 or expected not in log
+                    or f'Potions={potions}' not in log):
+                raise ValueError(f'{name}-{lang}: expected {expected} and {potions} Potions')
+        if locked:
+            with Image.open(base/f'{name}-en.png') as en, Image.open(base/f'{name}-ptbr.png') as pt:
+                if not ImageChops.difference(en, pt).crop((180, 498, 1080, 662)).getbbox():
+                    raise ValueError(f'{name}: expected distinct localized text')
+        print('PASS', base.name, name, 'EN/PT-BR', expected)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--platform', choices=['linux', 'windows'], required=True)
     parser.add_argument('--prepare', action='store_true')
-    parser.add_argument('--cancel-only', action='store_true', help='Test only cancellation at the final Yes/No prompt')
+    subset = parser.add_mutually_exclusive_group()
+    subset.add_argument('--cancel-only', action='store_true', help='Test only cancellation at the final Yes/No prompt')
+    subset.add_argument('--sale-only', action='store_true', help='Test sale and cancellation with one Potion')
     args = parser.parse_args()
     suffix = '.exe' if args.platform == 'windows' else ''
     base = GAME / 'output/native-mart' / args.platform
@@ -174,6 +240,17 @@ def main():
     if json.loads(exe.with_suffix('.json').read_text()) != [digest(game), digest(exe)]:
         raise ValueError('Probe or game changed')
     for lang in ('ptbr','en'):
+        if not args.cancel_only:
+            # Choose SELL, offer the only Potion, accept or decline, and return to the field.
+            offer = [(300, 0x20), (330, 1), (480, 0x80), (515, 1), (710, 1)]
+            sell = offer + [(870, 1)]
+            leave = [(1160, 2), (1440, 2), (1580, 2)]
+            capture(exe, lang, 'sale-offer', 845, offer)
+            capture(exe, lang, 'sale-receipt', 1020, sell)
+            capture(exe, lang, 'sale-exit', 1730, sell + [(1050, 2)] + leave)
+            capture(exe, lang, 'sale-cancel-exit', 1730, offer + [(870, 2)] + leave)
+        if args.sale_only:
+            continue
         start = [(300, 0x20), (330, 1), (480, 1), (660, 1)]
         # Accept quantity, decline the final Yes/No prompt with B, then exit.
         prompt = start + [(810, 1)]
@@ -197,7 +274,10 @@ def main():
         for case in ('purchase', 'full'):
             capture(exe, lang, case, 1070, confirm)
             capture(exe, lang, case+'-exit', 1740, leave)
-    verify(base, args.cancel_only)
+    if not args.sale_only:
+        verify(base, args.cancel_only)
+    if not args.cancel_only:
+        verify_sales(base)
 
 
 if __name__ == '__main__':
