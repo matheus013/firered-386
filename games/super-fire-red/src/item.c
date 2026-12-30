@@ -612,6 +612,27 @@ u16 SanitizeItemId(u16 itemId)
 
 const u8 * ItemId_GetName(u16 itemId)
 {
+    static const u8 ballsPt[][13] = {
+        [ITEM_MASTER_BALL - ITEM_MASTER_BALL] = _("BOLA MESTRA"),
+        [ITEM_ULTRA_BALL - ITEM_MASTER_BALL] = _("ULTRA BOLA"),
+        [ITEM_GREAT_BALL - ITEM_MASTER_BALL] = _("SUPER BOLA"),
+        [ITEM_POKE_BALL - ITEM_MASTER_BALL] = _("POKé BOLA"),
+        [ITEM_SAFARI_BALL - ITEM_MASTER_BALL] = _("BOLA SAFÁRI"),
+        [ITEM_NET_BALL - ITEM_MASTER_BALL] = _("BOLA REDE"),
+        [ITEM_DIVE_BALL - ITEM_MASTER_BALL] = _("BOLA SUB"),
+        [ITEM_NEST_BALL - ITEM_MASTER_BALL] = _("BOLA NINHO"),
+        [ITEM_REPEAT_BALL - ITEM_MASTER_BALL] = _("BOLA REPET."),
+        [ITEM_TIMER_BALL - ITEM_MASTER_BALL] = _("BOLA TEMPO"),
+        [ITEM_LUXURY_BALL - ITEM_MASTER_BALL] = _("BOLA LUXO"),
+        [ITEM_PREMIER_BALL - ITEM_MASTER_BALL] = _("BOLA PREMIER")
+    };
+    static const u8 sharePt[] = _("EXP. EQUIPE");
+    static const u8 mapPt[] = _("MAPA");
+    static const u8 bikePt[] = _("BICICLETA");
+    static const u8 voucherPt[] = _("VALE-BIKE");
+    static const u8 rodsPt[][13] = {
+        _("VARA VELHA"), _("VARA BOA"), _("SUPER VARA")
+    };
     static const u8 medicinePt[][13] = {
         [ITEM_POTION - ITEM_POTION] = _("POÇÃO"),
         [ITEM_ANTIDOTE - ITEM_POTION] = _("ANTÍDOTO"),
@@ -630,10 +651,25 @@ const u8 * ItemId_GetName(u16 itemId)
     static const u8 lootPt[][13] = {
         _("MENTA RAID"), _("TAMPA IV"), _("TAMPA OURO"), _("KIT EV"), _("CÁPS. HAB.")
     };
-    if (itemId >= ITEM_POTION && itemId <= ITEM_MAX_REVIVE && GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
-        return medicinePt[itemId - ITEM_POTION];
-    if (itemId >= ITEM_RAID_MINT && itemId <= ITEM_ABILITY_CAP && GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
-        return lootPt[itemId - ITEM_RAID_MINT];
+    if (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+    {
+        if (itemId == ITEM_TOWN_MAP)
+            return mapPt;
+        if (itemId == ITEM_BICYCLE)
+            return bikePt;
+        if (itemId == ITEM_BIKE_VOUCHER)
+            return voucherPt;
+        if (itemId >= ITEM_OLD_ROD && itemId <= ITEM_SUPER_ROD)
+            return rodsPt[itemId - ITEM_OLD_ROD];
+        if (itemId >= ITEM_MASTER_BALL && itemId <= ITEM_PREMIER_BALL)
+            return ballsPt[itemId - ITEM_MASTER_BALL];
+        if (itemId == ITEM_EXP_SHARE)
+            return sharePt;
+        if (itemId >= ITEM_POTION && itemId <= ITEM_MAX_REVIVE)
+            return medicinePt[itemId - ITEM_POTION];
+        if (itemId >= ITEM_RAID_MINT && itemId <= ITEM_ABILITY_CAP)
+            return lootPt[itemId - ITEM_RAID_MINT];
+    }
     if (itemId == ITEM_MAGMA_EMBLEM || itemId == ITEM_OLD_SEA_MAP)
         return L10n_GetText(gItems[itemId].name);
     return gItems[SanitizeItemId(itemId)].name;

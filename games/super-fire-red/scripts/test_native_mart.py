@@ -35,6 +35,7 @@ static void ReportShop(void)
         (unsigned)BagGetQuantityByItemId(ITEM_POKE_BALL),
         ArePlayerFieldControlsLocked(), ScriptContext_IsEnabled());
     printf("Potions=%u\n", (unsigned)BagGetQuantityByItemId(ITEM_POTION));
+    printf("Town maps=%u\n", (unsigned)BagGetQuantityByItemId(ITEM_TOWN_MAP));
 }
 static void ShopBoot(void)
 {
@@ -44,7 +45,7 @@ static void ShopBoot(void)
     StringCopy(gSaveBlock1Ptr->rivalName, name);
     SetMainCallback2(CB2_NewGame);
 }
-static bool8 ValidMedicineName(const u8 *name)
+static bool8 ValidItemName(const u8 *name)
 {
     u16 i;
     if (!name || name[0] == EOS)
@@ -54,7 +55,7 @@ static bool8 ValidMedicineName(const u8 *name)
             return TRUE;
     return FALSE;
 }
-static void ProbeMedicineNames(void)
+static void ProbeItemNames(void)
 {
     static const u8 enPotion[] = _("POTION");
     static const u8 ptPotion[] = _("POÇÃO");
@@ -65,12 +66,12 @@ static void ProbeMedicineNames(void)
         const u8 *name;
         GameSettings_SetLanguage(GAME_LANGUAGE_EN);
         name = ItemId_GetName(item);
-        if (!ValidMedicineName(name))
+        if (!ValidItemName(name))
             break;
         CopyItemName(item, en);
         GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);
         name = ItemId_GetName(item);
-        if (!ValidMedicineName(name))
+        if (!ValidItemName(name))
             break;
         CopyItemName(item, pt);
         if (!StringCompare(en, pt) || (item == ITEM_POTION &&
@@ -79,11 +80,50 @@ static void ProbeMedicineNames(void)
         checked++;
     }
     printf("Medicine names checked=%u\n", (unsigned)checked);
+    {
+        static const struct { u16 item; u8 en[13]; u8 pt[13]; } names[] = {
+            {ITEM_MASTER_BALL, _("MASTER BALL"), _("BOLA MESTRA")},
+            {ITEM_ULTRA_BALL, _("ULTRA BALL"), _("ULTRA BOLA")},
+            {ITEM_GREAT_BALL, _("GREAT BALL"), _("SUPER BOLA")},
+            {ITEM_POKE_BALL, _("POKé BALL"), _("POKé BOLA")},
+            {ITEM_SAFARI_BALL, _("SAFARI BALL"), _("BOLA SAFÁRI")},
+            {ITEM_NET_BALL, _("NET BALL"), _("BOLA REDE")},
+            {ITEM_DIVE_BALL, _("DIVE BALL"), _("BOLA SUB")},
+            {ITEM_NEST_BALL, _("NEST BALL"), _("BOLA NINHO")},
+            {ITEM_REPEAT_BALL, _("REPEAT BALL"), _("BOLA REPET.")},
+            {ITEM_TIMER_BALL, _("TIMER BALL"), _("BOLA TEMPO")},
+            {ITEM_LUXURY_BALL, _("LUXURY BALL"), _("BOLA LUXO")},
+            {ITEM_PREMIER_BALL, _("PREMIER BALL"), _("BOLA PREMIER")},
+            {ITEM_EXP_SHARE, _("EXP. SHARE"), _("EXP. EQUIPE")},
+            {ITEM_TOWN_MAP, _("TOWN MAP"), _("MAPA")},
+            {ITEM_BIKE_VOUCHER, _("BIKE VOUCHER"), _("VALE-BIKE")},
+            {ITEM_BICYCLE, _("BICYCLE"), _("BICICLETA")},
+            {ITEM_OLD_ROD, _("OLD ROD"), _("VARA VELHA")},
+            {ITEM_GOOD_ROD, _("GOOD ROD"), _("VARA BOA")},
+            {ITEM_SUPER_ROD, _("SUPER ROD"), _("SUPER VARA")}
+        };
+        for (checked = 0; checked < ARRAY_COUNT(names); checked++)
+        {
+            u8 en[13], pt[13];
+            item = names[checked].item;
+            GameSettings_SetLanguage(GAME_LANGUAGE_EN);
+            if (!ValidItemName(ItemId_GetName(item)))
+                break;
+            CopyItemName(item, en);
+            GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);
+            if (!ValidItemName(ItemId_GetName(item)))
+                break;
+            CopyItemName(item, pt);
+            if (StringCompare(en, names[checked].en) || StringCompare(pt, names[checked].pt))
+                break;
+        }
+        printf("Ball and key names checked=%u\n", (unsigned)checked);
+    }
 }
 void ProbeShopSetup(void)
 {
     Nuzlocke_ChooseMode(GAME_MODE_NORMAL);
-    ProbeMedicineNames();
+    ProbeItemNames();
     GameSettings_SetLanguage(getenv("MART_PT") ? GAME_LANGUAGE_PTBR : GAME_LANGUAGE_EN);
     FlagSet(FLAG_SYS_POKEDEX_GET);
     VarSet(VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 2);
@@ -93,6 +133,8 @@ void ProbeShopSetup(void)
         AddBagItem(ITEM_POKE_BALL, 999);
     if (getenv("MART_SALE"))
         AddBagItem(ITEM_POTION, 1);
+    if (getenv("MART_KEY"))
+        AddBagItem(ITEM_TOWN_MAP, 1);
     CreateMon(&gPlayerParty[0], SPECIES_BULBASAUR, 5, 15, TRUE, 11, OT_ID_PLAYER_ID, 0);
     CalculatePlayerPartyCount();
     SetWarpDestination(MAP_GROUP(MAP_VIRIDIAN_CITY_MART), MAP_NUM(MAP_VIRIDIAN_CITY_MART), -1, 4, 3);
@@ -123,7 +165,11 @@ def prepare(platform, exe, game):
             'item_menu.c': [('    BagCreateYesNoMenuTopRight(taskId, &sYesNoMenu_Sell);',
                              '    extern int printf(const char *, ...);\n'
                              '    printf("Sale offer item=%u unit=%u\\n", (unsigned)gSpecialVar_ItemId, (unsigned)ItemId_GetPrice(gSpecialVar_ItemId) / 2);\n'
-                             '    BagCreateYesNoMenuTopRight(taskId, &sYesNoMenu_Sell);')],
+                             '    BagCreateYesNoMenuTopRight(taskId, &sYesNoMenu_Sell);'),
+                            ('        StringExpandPlaceholders(gStringVar4, gText_OhNoICantBuyThat);',
+                             '        extern int printf(const char *, ...);\n'
+                             '        printf("Sale refused item=%u\\n", (unsigned)gSpecialVar_ItemId);\n'
+                             '        StringExpandPlaceholders(gStringVar4, gText_OhNoICantBuyThat);')],
             'main.c': [(marker, BOOT + marker),
                        ('SetMainCallback2(CB2_InitCopyrightScreenAfterBootup);', 'SetMainCallback2(ShopBoot);')],
             'overworld.c': [('    NewGameInitData();\n    ResetInitialPlayerAvatarState();',
@@ -155,7 +201,7 @@ def capture(exe, lang, name, frames, keys):
                    FIRERED_PC_TEST_FRAMES=str(frames), FIRERED_PC_TEST_FAST='1',
                    FIRERED_PC_TEST_INPUT=str(path), FIRERED_PC_SAVE_DIR=tmp,
                    FIRERED_PC_SCREENSHOT=str(bmp))
-        for key in ('MART_PT', 'MART_FUNDS', 'MART_FULL', 'MART_SALE'):
+        for key in ('MART_PT', 'MART_FUNDS', 'MART_FULL', 'MART_SALE', 'MART_KEY'):
             env.pop(key, None)
         if lang == 'ptbr':
             env['MART_PT'] = '1'
@@ -163,6 +209,8 @@ def capture(exe, lang, name, frames, keys):
             env['MART_FUNDS'] = '1'
         if name.startswith('sale'):
             env['MART_SALE'] = '1'
+        if name.startswith('sale-key'):
+            env['MART_KEY'] = '1'
         if name.startswith('full'):
             env['MART_FULL'] = '1'
         proc = subprocess.run([exe], cwd=tmp, env=env, capture_output=True, timeout=90)
@@ -171,6 +219,8 @@ def capture(exe, lang, name, frames, keys):
         proc.check_returncode()
         if 'Medicine names checked=13' not in log:
             raise ValueError(f'{name}-{lang}: invalid bilingual medicine names')
+        if 'Ball and key names checked=19' not in log:
+            raise ValueError(f'{name}-{lang}: invalid bilingual ball or key item names')
         with Image.open(bmp) as image:
             shot = image.convert('RGB')
         if shot.getcolors(15) is not None:
@@ -221,6 +271,20 @@ def verify_sales(base):
         print('PASS', base.name, name, 'EN/PT-BR', expected)
 
 
+def verify_refused_sale(base):
+    for name, locked in [('sale-key', 1), ('sale-key-exit', 0)]:
+        for lang in ('ptbr', 'en'):
+            log = (base/f'{name}-{lang}.log').read_text(encoding='utf8')
+            expected = f'Shop page=0 money=500 balls=0 locked={locked} script=0'
+            if (log.count('Sale refused item=361') != 1 or 'Sale offer item=' in log
+                    or expected not in log or 'Town maps=1' not in log or 'Potions=1' not in log):
+                raise ValueError(f'{name}-{lang}: expected Town Map rejection without changing inventory or money')
+        print('PASS', base.name, name, 'EN/PT-BR', expected)
+    with Image.open(base/'sale-key-en.png') as en, Image.open(base/'sale-key-ptbr.png') as pt:
+        if not ImageChops.difference(en, pt).crop((180, 498, 1080, 662)).getbbox():
+            raise ValueError('Missing translated key item rejection')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--platform', choices=['linux', 'windows'], required=True)
@@ -228,6 +292,7 @@ def main():
     subset = parser.add_mutually_exclusive_group()
     subset.add_argument('--cancel-only', action='store_true', help='Test only cancellation at the final Yes/No prompt')
     subset.add_argument('--sale-only', action='store_true', help='Test sale and cancellation with one Potion')
+    subset.add_argument('--key-only', action='store_true', help='Test rejection of an unsellable Town Map')
     args = parser.parse_args()
     suffix = '.exe' if args.platform == 'windows' else ''
     base = GAME / 'output/native-mart' / args.platform
@@ -240,6 +305,14 @@ def main():
     if json.loads(exe.with_suffix('.json').read_text()) != [digest(game), digest(exe)]:
         raise ValueError('Probe or game changed')
     for lang in ('ptbr','en'):
+        if not args.cancel_only and not args.sale_only:
+            # Switch from Items to Key Items, try to sell the Town Map, then leave via B.
+            key = [(300, 0x20), (330, 1), (480, 0x80), (515, 1), (710, 0x10), (820, 1)]
+            capture(exe, lang, 'sale-key', 970, key)
+            capture(exe, lang, 'sale-key-exit', 1690,
+                    key + [(1000, 2), (1120, 2), (1400, 2), (1550, 2)])
+        if args.key_only:
+            continue
         if not args.cancel_only:
             # Choose SELL, offer the only Potion, accept or decline, and return to the field.
             offer = [(300, 0x20), (330, 1), (480, 0x80), (515, 1), (710, 1)]
@@ -274,9 +347,11 @@ def main():
         for case in ('purchase', 'full'):
             capture(exe, lang, case, 1070, confirm)
             capture(exe, lang, case+'-exit', 1740, leave)
-    if not args.sale_only:
+    if not args.cancel_only and not args.sale_only:
+        verify_refused_sale(base)
+    if not args.sale_only and not args.key_only:
         verify(base, args.cancel_only)
-    if not args.cancel_only:
+    if not args.cancel_only and not args.key_only:
         verify_sales(base)
 
 

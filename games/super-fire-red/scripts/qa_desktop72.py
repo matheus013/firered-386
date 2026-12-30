@@ -46,6 +46,7 @@ def main():
         return
     save = args.save.resolve()
     check('_names', *target)
+    check('_bag_action', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())
     check('_field_bag', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())
     if args.platform == 'windows':
         check('_pad_bag', '--en', save, '--ptbr', args.save_ptbr.resolve())

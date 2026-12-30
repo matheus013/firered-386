@@ -181,13 +181,18 @@ static void Task_WaitFadeIn_CallItemUseOnFieldCB(u8 taskId)
         sItemUseOnFieldCB(taskId);
 }
 
-static void DisplayItemMessageInCurrentContext(u8 taskId, bool8 inField, u8 fontId, const u8 *str)
+static void DisplayExpandedItemMessage(u8 taskId, bool8 inField, u8 fontId)
 {
-    StringExpandPlaceholders(gStringVar4, str);
     if (inField == FALSE)
         DisplayItemMessageInBag(taskId, fontId, gStringVar4, Task_ReturnToBagFromContextMenu);
     else
         DisplayItemMessageOnField(taskId, fontId, gStringVar4, Task_ItemUse_CloseMessageBoxAndReturnToField);
+}
+
+static void DisplayItemMessageInCurrentContext(u8 taskId, bool8 inField, u8 fontId, const u8 *str)
+{
+    StringExpandPlaceholders(gStringVar4, str);
+    DisplayExpandedItemMessage(taskId, inField, fontId);
 }
 
 static void PrintNotTheTimeToUseThat(u8 taskId, bool8 inField)
@@ -246,6 +251,7 @@ void FieldUseFunc_Mail(u8 taskId)
 
 void FieldUseFunc_ExpShare(u8 taskId)
 {
+    static const u8 sWaitForInput[] = _("{PAUSE_UNTIL_PRESS}");
     static const u8 sText_On[] = _("EXP. SHARE is now ON.\nYour whole team can gain EXP.");
     static const u8 sText_Off[] = _("EXP. SHARE is now OFF.\nOnly participants gain EXP.");
     const u8 *message;
@@ -266,7 +272,9 @@ void FieldUseFunc_ExpShare(u8 taskId)
         FlagSet(FLAG_EXP_SHARE_DISABLED);
         message = sText_Off;
     }
-    DisplayItemMessageInCurrentContext(taskId, gTasks[taskId].data[3], FONT_NORMAL, message);
+    StringExpandPlaceholders(gStringVar4, message);
+    StringAppend(gStringVar4, sWaitForInput);
+    DisplayExpandedItemMessage(taskId, gTasks[taskId].data[3], FONT_NORMAL);
 }
 
 static void CB2_CheckMail(void)

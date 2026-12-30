@@ -161,6 +161,37 @@ SCENE_SETUP['echo-code'] = 'VarSet(VAR_OLIVINE_BULLETIN, 1);'
 # A accepts the short pulse (wrong). B rejects it, then A accepts two short ones.
 ANSWERS = {'echo-short': (1,), 'echo-long': (2,), 'echo-success': (2, 1)}
 
+# Test directions from both ends of the rail and ferry services.
+for label, town, x, y, suffix in (
+    ('rail-gate', 'JOHTO_GOLDENROD_CITY_TRAIN_STATION', 7, 2, 'Platform'),
+    ('rail-ferry', 'JOHTO_GOLDENROD_CITY_TRAIN_STATION', 9, 4, 'Ferry'),
+    ('rail-league', 'ROUTE5_SOUTH_ENTRANCE', 5, 7, 'League'),
+    ('rail-visit', 'ROUTE5_SOUTH_ENTRANCE', 5, 7, 'Visit'),
+    ('rail-return', 'ROUTE5_SOUTH_ENTRANCE', 5, 7, 'Return'),
+):
+    CASES.append((label, town, x, y, 'Johto_GoldenrodCity_TrainStation_Text_' + suffix, 0))
+SCENE_SETUP['rail-visit'] = 'FlagSet(FLAG_SYS_GAME_CLEAR);'
+SCENE_SETUP['rail-return'] = 'FlagSet(FLAG_SYS_GAME_CLEAR); FlagSet(FLAG_WORLD_MAP_GOLDENROD_CITY);'
+
+for step, (label, suffix) in enumerate((
+    ('aqua-cabin', 'First'), ('aqua-passenger', 'Second'), ('aqua-captain', 'Third'),
+    ('aqua-pearl', 'Thanks'), ('aqua-done', 'Epilogue'),
+), start=1):
+    CASES.append((label, 'JOHTO_OLIVINE_CITY_PORT_INSIDE', 5, 3, 'AquaPulse_' + suffix, 0))
+    SCENE_SETUP[label] = f'VarSet(VAR_0x40CB, {step});'
+CASES.append(('aqua-pier', 'JOHTO_SS_AQUA_1F_ROOM7', 4, 3, 'AquaPulse_1F_Room7', 0))
+
+for prefix, city in (('lily', 'Lilycove'), ('slate', 'Slateport')):
+    for state, suffix in (('closed', 'Closed'), ('boat', 'Board')):
+        CASES.append((f'{prefix}-{state}', f'HOENN_{city.upper()}_CITY_HARBOR', 8, 10,
+                      f'Hoenn_{city}City_Harbor_Text_{suffix}', 0))
+    SCENE_SETUP[f'{prefix}-boat'] = 'FlagSet(FLAG_SYS_GAME_CLEAR);'
+for label, symbol in (('faraway-clue', 'Faraway_Text_Clue'), ('faraway-copy', 'Faraway_Recall'),
+                      ('faraway-map', 'Faraway_Text_Sail')):
+    CASES.append((label, 'HOENN_SLATEPORT_CITY_HARBOR', 16, 11, symbol, 0))
+SCENE_SETUP['faraway-copy'] = 'FlagSet(FLAG_SYS_GAME_CLEAR); VarSet(VAR_0x406D, 1);'
+SCENE_SETUP['faraway-map'] = SCENE_SETUP['faraway-copy'] + ' AddBagItem(ITEM_OLD_SEA_MAP, 1);'
+
 BOOT = r'''
 #include "overworld.h"
 #include "load_save.h"

@@ -77,12 +77,12 @@
   "Oh, that's…\\pA BIKE VOUCHER!\\pOkay!\nHere you go!": "Ah, isso é…\\pUm VALE-BICICLETA!\\pPronto!\nAqui está sua bicicleta!",
   "{PLAYER} exchanged the\nBIKE VOUCHER for a BICYCLE.": "{PLAYER} trocou o vale\npor uma BICICLETA.",
   "How do you like your new BICYCLE?\nDo you like how it rides?\\pYou can take it out on CYCLING\nROAD and even into caves!": "Gostou da nova BICICLETA?\nÉ boa de pedalar?\\pDá para usá-la na ciclovia e\naté em cavernas!",
-  "You better make room for your\nBICYCLE!": "Abra espaço na mochila\npara a BICICLETA!",
+  "You better make room for your\nBICYCLE!": "Abra espaço na bolsa\npara a BICICLETA!",
   "A plain city bike is good enough\nfor me.\\pAfter all, you can't put a shopping\nbasket on a mountain bike.": "Uma bicicleta simples já me\nserve.\\pNão dá para pôr uma cesta de\ncompras numa bicicleta de trilha.",
   "These bikes are cool, but they're\nway expensive!": "Essas bicicletas são lindas,\nmas custam uma fortuna!",
   "Wow.\nYour BIKE is really cool!": "Nossa!\nQue BICICLETA legal!",
   "A shiny new BICYCLE!": "Uma BICICLETA novinha!",
   "{PLAYER} received a BIKE VOUCHER\nfrom the CHAIRMAN.": "{PLAYER} recebeu um vale de\nbicicleta do presidente.",
   "Take that BIKE VOUCHER to the\nBIKE SHOP in CERULEAN CITY.\\pExchange that for a BICYCLE\nfree of charge!\\pDon't worry, my favorite FEAROW\nwill FLY me anywhere I need to go.\\pSo, I have no need for a BICYCLE.\\pI hope you like cycling!": "Leve esse VALE-BICICLETA à\nbicicletaria de CERULEAN.\\pTroque o vale por uma\nBICICLETA de graça!\\pMeu FEAROW me leva aonde eu\nquiser voar.\\pPor isso eu não preciso de uma\nBICICLETA.\\pEspero que goste de pedalar!",
-  "IN BAG:{FONT_SMALL} {STR_VAR_1}": "MOCHILA:{FONT_SMALL} {STR_VAR_1}"
+  "IN BAG:{FONT_SMALL} {STR_VAR_1}": "BOLSA:{FONT_SMALL} {STR_VAR_1}"
 }
