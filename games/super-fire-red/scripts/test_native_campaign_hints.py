@@ -90,6 +90,45 @@ for label, symbol, johto, hoenn, reports, aired in [
         f'VarSet(VAR_HOENN_STORY, {hoenn}); VarSet(VAR_REGIONAL_REPORTS, {reports}); '
         f'VarSet(VAR_0x40D2, {aired});'
     )
+# Early Pallet branches and late-game NPCs with mutually exclusive hints.
+for label, variant, gender in [('boy', 'Boys', 0), ('girl', 'Girls', 1)]:
+    CASES.append(('mom-' + label, 'PALLET_TOWN_PLAYERS_HOUSE_1F', 8, 4,
+                  f'PalletTown_PlayersHouse_1F_Text_All{variant}LeaveOakLookingForYou', 0))
+    SCENE_SETUP['mom-' + label] = (
+        'FlagClear(FLAG_BEAT_RIVAL_IN_OAKS_LAB); '
+        f'gSaveBlock2Ptr->playerGender = {gender};'
+    )
+
+for label, symbol, progress, bulletin in [
+    ('keeper', 'Johto_OlivineCity_Lighthouse_1F_Text_Hint', 2, 0),
+    ('listen', 'LightEcho_Text_Listen', 3, 1),
+    ('upstairs', 'LightEcho_Text_Upstairs', 3, 2),
+    ('report', 'LightEcho_Text_Report', 3, 4),
+]:
+    label = 'olivine-' + label
+    CASES.append((label, 'JOHTO_OLIVINE_CITY_LIGHTHOUSE_1F', 3, 7, symbol, 0))
+    SCENE_SETUP[label] = (
+        f'VarSet(VAR_0x40F8, {progress}); VarSet(VAR_SLATEPORT_BULLETIN, 6); '
+        f'VarSet(VAR_OLIVINE_BULLETIN, {bulletin});'
+    )
+
+CASES.extend([
+    ('devon-lab', 'HOENN_RUSTBORO_CITY_HOUSE1', 7, 4, 'Hoenn_RustboroCity_House1_Text_Resident', 0),
+    ('birch-port', 'HOENN_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB', 6, 4, 'BirchPort_Text_Hint', 0),
+    ('bell', 'JOHTO_MT_SILVER_SNOW', 3, 12, 'SilverBellBeforeMsg', 0),
+    ('bell-air', 'JOHTO_GOLDENROD_CITY_DEPARTMENT_STORE_6F', 10, 4, 'TrailStoryMsg', 0),
+    ('bell-return', 'JOHTO_MT_SILVER_SNOW', 3, 12, 'SilverBellAfterMsg', 0),
+    ('ship-early', 'HOENN_ABANDONED_SHIP_CAPTAINS_OFFICE', 6, 4, 'SeaSignal_EarlyMsg', 0),
+    ('ship-log', 'HOENN_ABANDONED_SHIP_CAPTAINS_OFFICE', 6, 4, 'SeaSignal_WreckMsg', 1),
+    ('wire', 'HOENN_TERRA_CAVE_END', 13, 11, 'SeaSignal_TerraMsg', 3),
+    ('repair', 'HOENN_MARINE_CAVE_END', 16, 9, 'SeaSignal_MarineMsg', 4),
+    ('repair-return', 'HOENN_MARINE_CAVE_END', 16, 9, 'SeaSignal_FiveMsg', 5),
+    ('channel-clear', 'HOENN_NEW_MAUVILLE_INSIDE', 13, 13, 'SeaSignal_DoneMsg', 6),
+])
+SCENE_SETUP['birch-port'] = 'VarSet(VAR_HOENN_STORY, 6); FlagClear(FLAG_HIDE_HOENN_BIRCH_LAB_BIRCH);'
+SCENE_SETUP['bell-air'] = 'VarSet(VAR_0x40D3, 1);'
+SCENE_SETUP['bell-return'] = 'VarSet(VAR_0x40D3, 2);'
+
 BOOT = r'''
 #include "overworld.h"
 #include "load_save.h"
@@ -280,7 +319,8 @@ def capture(exe, i, lang, page=1, revisit=False):
 def run(exe, game, selected=None):
     if json.loads(exe.with_suffix('.json').read_text()) != [digest(game), digest(exe)]:
         raise ValueError('Native build changed')
-    scenes = [(i, case) for i, case in enumerate(CASES) if not selected or case[0] in selected]
+    # Exercise the newest branches first, including on short targeted runs.
+    scenes = [(i, case) for i, case in reversed(list(enumerate(CASES))) if not selected or case[0] in selected]
     with ThreadPoolExecutor(max_workers=3) as pool:
         jobs = {(i, lang): pool.submit(capture, exe, i, lang) for i, _ in scenes for lang in (0, 1)}
     for i, scene in scenes:
@@ -294,10 +334,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--platform',choices=['linux','windows'],required=True)
     parser.add_argument('--prepare',action='store_true')
+    parser.add_argument('--out', type=Path, default=GAME/'output/native-hints')
     parser.add_argument('--scenes', nargs='+', choices=[case[0] for case in CASES])
     parser.add_argument('--run',action='store_true')
     args = parser.parse_args()
-    folder = GAME/'output/native-hints'/args.platform
+    folder = args.out.resolve()/args.platform
     folder.mkdir(exist_ok=True,parents=True)
     suffix = '.exe' if args.platform == 'windows' else ''
     probe = folder/('hints'+suffix)

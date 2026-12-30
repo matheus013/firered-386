@@ -45,6 +45,19 @@ class RadioHandoff(unittest.TestCase):
             self.assertIn(f'goto_if_eq VAR_REGIONAL_REPORTS, {state}, OlivineSailor_{label}', sailor)
             self.assertIn(f'OlivineSailor_{label}:\n\tmsgbox Homecoming_Text_{text}, MSGBOX_NPC\n\tend', sailor)
 
+    def test_portuguese_floor_directions(self):
+        """Floor labels in regional dialogue must be readable in Portuguese."""
+        folder = GAME / 'hack-data/localization'
+        for name in ('region_pilot_ptbr.json', 'regional_events_ptbr.json'):
+            translations = json.loads((folder/name).read_text(encoding='utf-8'))
+            for source, text in translations.items():
+                with self.subTest(file=name, source=source):
+                    self.assertNotRegex(text, r'\b\d+F\b')
+                    for number in re.findall(r'\b(\d+)F\b', source):
+                        word = {'1':'térreo|primeiro', '2':'segundo', '3':'terceiro',
+                                '4':'quarto', '5':'quinto', '6':'sexto'}[number]
+                        self.assertRegex(text, rf'\b(?:{number}º|{word})\b')
+
     def test_portuguese_hints(self):
         translations = json.loads((GAME / 'hack-data/localization/region_pilot_ptbr.json').read_text(encoding='utf-8'))
         for name, labels in (

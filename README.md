@@ -124,6 +124,8 @@ Nas hordas, dois guardas precedem o líder capturável. As raids são individuai
 
 **Multiplayer experimental no PC** · Abra `Jogar-LAN.cmd` em dois PCs na mesma rede privada. F8 abre Pokémon Jump, F9 abre Dodrio Berry Picking e F10 abre Berry Crush. [Preparação e limites](docs/LINK_72.md#lan).
 
+[Revisão 135](docs/QA_135.md) · 95 falas regionais ajustadas. Testes de diálogos no GBA e PC, cancelamento de compras e de gravação do idioma.
+
 [Revisão 134](docs/QA_134.md) · Dez falas revisadas. Cobertura de 50 cenários, compras e erros da loja, nomes com acentos e persistência do idioma ao reabrir o jogo.
 
 [Revisão 133](docs/QA_133.md) · Em PT-BR, segure A sobre uma vogal ou C para escolher o acento ou a cedilha. Novos testes de nomes, opções, compras recusadas e diálogos.

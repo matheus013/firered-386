@@ -84,7 +84,9 @@ def prepare(platform, exe, game):
                        ('SetMainCallback2(CB2_InitCopyrightScreenAfterBootup);', 'SetMainCallback2(ShopBoot);')],
             'overworld.c': [('    NewGameInitData();\n    ResetInitialPlayerAvatarState();',
                              '    extern void ProbeShopSetup(void);\n    NewGameInitData();\n    ProbeShopSetup();\n    ResetInitialPlayerAvatarState();')],
-            'shop.c': [('                BuyMenuDisplayMessage(taskId, gText_YouDontHaveMoney, BuyMenuReturnToItemList);',
+            'shop.c': [('    BuyMenuConfirmPurchase(taskId, sShopMenuActions_BuyQuit);',
+                        '    extern int printf(const char *, ...);\n    printf("Confirm total=%u\\n", (unsigned)sShopData.itemPrice);\n    BuyMenuConfirmPurchase(taskId, sShopMenuActions_BuyQuit);'),
+                       ('                BuyMenuDisplayMessage(taskId, gText_YouDontHaveMoney, BuyMenuReturnToItemList);',
                         '                extern int printf(const char *, ...);\n                printf("Rejected item=%u price=%u\\n", (unsigned)itemId, (unsigned)sShopData.itemPrice);\n                BuyMenuDisplayMessage(taskId, gText_YouDontHaveMoney, BuyMenuReturnToItemList);'),
                        ('        BuyMenuDisplayMessage(taskId, gText_NoMoreRoomForThis, BuyMenuReturnToItemList);',
                         '        extern int printf(const char *, ...);\n        printf("Full stack item=%u\\n", (unsigned)tItemId);\n        BuyMenuDisplayMessage(taskId, gText_NoMoreRoomForThis, BuyMenuReturnToItemList);')],
@@ -113,7 +115,7 @@ def capture(exe, lang, name, frames, keys):
             env.pop(key, None)
         if lang == 'ptbr':
             env['MART_PT'] = '1'
-        if name.startswith(('purchase', 'full')):
+        if name.startswith(('purchase', 'full', 'cancel')):
             env['MART_FUNDS'] = '1'
         if name.startswith('full'):
             env['MART_FULL'] = '1'
@@ -128,20 +130,24 @@ def capture(exe, lang, name, frames, keys):
         shot.save(exe.parent/f'{name}-{lang}.png')
 
 
-def verify(base):
+def verify(base, cancel_only):
     # The real clerk sells a Poké Ball (item 4) for 200. An attempted
     # purchase with 1 must reach the denial branch exactly once.
-    for name, page, locked in [('refusal', 0, 1), ('list', 2, 1), ('menu', 1, 1), ('exit', 0, 0),
-                               ('purchase', 3, 1), ('purchase-exit', 0, 0),
-                               ('full', 0, 1), ('full-exit', 0, 0)]:
-        success = name.startswith('purchase')
-        full = name.startswith('full')
-        money, balls = (300, 1) if success else (500, 999) if full else (1, 0)
+    # name, page, locked, money, balls
+    cases = [('cancel-prompt', 0, 1, 500, 0), ('cancel-list', 2, 1, 500, 0),
+             ('cancel-exit', 0, 0, 500, 0)]
+    if not cancel_only:
+        cases.extend([('refusal', 0, 1, 1, 0), ('list', 2, 1, 1, 0),
+                      ('menu', 1, 1, 1, 0), ('exit', 0, 0, 1, 0),
+                      ('purchase', 3, 1, 300, 1), ('purchase-exit', 0, 0, 300, 1),
+                      ('full', 0, 1, 500, 999), ('full-exit', 0, 0, 500, 999)])
+    for name, page, locked, money, balls in cases:
         for lang in ('ptbr', 'en'):
             log = (base/f'{name}-{lang}.log').read_text(encoding='utf8')
             expected = f'Shop page={page} money={money} balls={balls} locked={locked} script=0'
-            if (log.count('Rejected item=4 price=200') != int(not success and not full)
-                    or log.count('Full stack item=4') != int(full) or expected not in log):
+            if (log.count('Rejected item=4 price=200') != int(money == 1)
+                    or log.count('Confirm total=200') != int(money != 1)
+                    or log.count('Full stack item=4') != int(balls == 999) or expected not in log):
                 raise ValueError(f'{name}-{lang}: expected {expected}')
         if not name.endswith('exit'):
             # Compare the dialog itself, ignoring the top money label.
@@ -155,6 +161,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--platform', choices=['linux', 'windows'], required=True)
     parser.add_argument('--prepare', action='store_true')
+    parser.add_argument('--cancel-only', action='store_true', help='Test only cancellation at the final Yes/No prompt')
     args = parser.parse_args()
     suffix = '.exe' if args.platform == 'windows' else ''
     base = GAME / 'output/native-mart' / args.platform
@@ -168,6 +175,14 @@ def main():
         raise ValueError('Probe or game changed')
     for lang in ('ptbr','en'):
         start = [(300, 0x20), (330, 1), (480, 1), (660, 1)]
+        # Accept quantity, decline the final Yes/No prompt with B, then exit.
+        prompt = start + [(810, 1)]
+        cancel = prompt + [(950, 2)]
+        capture(exe, lang, 'cancel-prompt', 930, prompt)
+        capture(exe, lang, 'cancel-list', 1030, cancel)
+        capture(exe, lang, 'cancel-exit', 1550, cancel + [(1050, 2), (1320, 2), (1450, 2)])
+        if args.cancel_only:
+            continue
         keys = list(start)
         capture(exe, lang, 'refusal', 780, keys)
         keys.extend([(810, 2)])
@@ -177,12 +192,12 @@ def main():
         keys.extend([(1180, 2), (1300, 2)])
         capture(exe, lang, 'exit', 1430, keys)
         # Accept the default quantity and confirm, then leave through B.
-        confirm = start + [(810, 1), (950, 1)]
+        confirm = prompt + [(950, 1)]
         leave = confirm + [(1100, 2), (1200, 2), (1470, 2), (1600, 2)]
         for case in ('purchase', 'full'):
             capture(exe, lang, case, 1070, confirm)
             capture(exe, lang, case+'-exit', 1740, leave)
-    verify(base)
+    verify(base, args.cancel_only)
 
 
 if __name__ == '__main__':
