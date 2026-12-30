@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game_settings.h"
 #include "gflib.h"
 #include "data.h"
 #include "keyboard_text.h"
@@ -168,6 +169,7 @@ struct NamingScreenData
     /*0x1E23*/ u8 cursorSpriteId;
     /*0x1E24*/ u8 swapBtnFrameSpriteId;
     /*0x1E25*/ u8 keyRepeatStartDelayCopy;
+    u8 accentTimer;
     /*0x1E28*/ const struct NamingScreenTemplate *template;
     /*0x1E2C*/ u8 templateNum;
     /*0x1E30*/ u8 *destBuffer;
@@ -243,6 +245,7 @@ static bool8 SwapKeyboardPage(void);
 static u8 GetInputEvent(void);
 static void SetInputState(u8);
 static void Task_HandleInput(u8);
+static void CycleHeldAccent(void);
 static void Input_Disabled(struct Task *);
 static void Input_Enabled(struct Task *);
 static void HandleDpadMovement(struct Task *);
@@ -492,6 +495,7 @@ static void NamingScreen_Init(void)
     sNamingScreen->currentPage = sNamingScreen->template->initialPage;
     sNamingScreen->inputCharBaseXPos = (DISPLAY_WIDTH - sNamingScreen->template->maxChars * 8) / 2 + 6;
     sNamingScreen->keyRepeatStartDelayCopy = gKeyRepeatStartDelay;
+    sNamingScreen->accentTimer = 0;
     memset(sNamingScreen->textBuffer, EOS, sizeof(sNamingScreen->textBuffer));
     if (sNamingScreen->template->copyExistingString)
         StringCopy(sNamingScreen->textBuffer, sNamingScreen->destBuffer);
@@ -1582,6 +1586,8 @@ static void SetInputState(u8 state)
 
 static void Task_HandleInput(u8 taskId)
 {
+    if (sNamingScreen != NULL && sNamingScreen->accentTimer)
+        CycleHeldAccent();
     sInputFuncs[gTasks[taskId].tState](&gTasks[taskId]);
 }
 
@@ -1826,6 +1832,42 @@ static void DeleteTextCharacter(void)
 }
 
 // Returns TRUE if the text entry is now full
+// The last slot moves the cursor to OK. Cycle the inserted letter, not the cursor.
+static const u8 sAccentRows[][6] = {
+    _("AÁÃÂÀ"), _("EÉÊ"), _("IÍ"), _("OÓÕÔ"), _("UÚ"), _("CÇ"),
+    _("aáãâà"), _("eéê"), _("ií"), _("oóõô"), _("uú"), _("cç"),
+};
+
+static void CycleHeldAccent(void)
+{
+    u8 i, j;
+    u8 *letter;
+    if (!JOY_HELD(A_BUTTON) || gMain.newKeys)
+    {
+        sNamingScreen->accentTimer = 0;
+        return;
+    }
+    if (--sNamingScreen->accentTimer)
+        return;
+
+    letter = &sNamingScreen->textBuffer[GetPreviousTextCaretPosition()];
+    for (i = 0; i < ARRAY_COUNT(sAccentRows); i++)
+    {
+        const u8 *row = sAccentRows[i];
+        for (j = 0; row[j] != EOS; j++)
+        {
+            if (row[j] == *letter)
+            {
+                *letter = row[j + 1] == EOS ? row[0] : row[j + 1];
+                DrawTextEntry();
+                PlaySE(SE_SELECT);
+                sNamingScreen->accentTimer = 30;
+                return;
+            }
+        }
+    }
+}
+
 static bool8 AddTextCharacter(void)
 {
     s16 x;
@@ -1833,6 +1875,8 @@ static bool8 AddTextCharacter(void)
 
     GetCursorPos(&x, &y);
     BufferCharacter(GetCharAtKeyboardPos(x, y));
+    if (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+        sNamingScreen->accentTimer = 30;
     DrawTextEntry();
     CopyBgTilemapBufferToVram(3);
     PlaySE(SE_SELECT);
@@ -1998,9 +2042,12 @@ static void DrawKeyboardPageOnDeck(void)
 static void PrintControls(void)
 {
     const u8 color[3] = { TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY };
+    static const u8 hint[] = _("Segure A: acentos");
     int strwidth = GetStringWidth(FONT_SMALL, gText_MoveOkBack, 0);
 
     FillWindowPixelBuffer(sNamingScreen->windows[WIN_BANNER], PIXEL_FILL(15));
+    if (GameSettings_GetLanguage() == GAME_LANGUAGE_PTBR)
+        AddTextPrinterParameterized3(sNamingScreen->windows[WIN_BANNER], FONT_SMALL, 4, 0, color, 0, hint);
     AddTextPrinterParameterized3(sNamingScreen->windows[WIN_BANNER], FONT_SMALL, DISPLAY_WIDTH - 4 - strwidth, 0, color, 0, gText_MoveOkBack);
     PutWindowTilemap(sNamingScreen->windows[WIN_BANNER]);
     CopyWindowToVram(sNamingScreen->windows[WIN_BANNER], COPYWIN_FULL);

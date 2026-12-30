@@ -21,7 +21,22 @@ BOOT_NATIVE = """
 #include "platform.h"
 extern int atoi(const char *);
 extern void exit(int);
-""" + BOOT.replace("gMain.heldKeys", 'atoi(getenv("UI_BUTTONS"))').replace(
+""" + BOOT.replace("static void AuditReturn(void) {}", """
+static void AuditReturn(void)
+{
+    const char *expected = getenv("UI_NAME_HEX");
+    int i;
+    if (!expected) return;
+    for (i = 0; i <= PLAYER_NAME_LENGTH; i++)
+    {
+        const char *digits = "0123456789abcdef";
+        u8 ch = gSaveBlock2Ptr->playerName[i];
+        if (*expected++ != digits[ch >> 4] || *expected++ != digits[ch & 15]) exit(7);
+        if (ch == 255) exit(*expected ? 8 : 9);
+    }
+    exit(10);
+}
+""").replace("gMain.heldKeys", 'atoi(getenv("UI_BUTTONS"))').replace(
     "    if (!(atoi", """    if (getenv("UI_RELOAD"))
     {
         SetSaveBlocksPointers();

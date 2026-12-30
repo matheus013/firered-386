@@ -119,6 +119,21 @@ int main(int argc, char **argv) {
     mLogSetDefaultLogger(&logger);
     core->reset(core);
     int button = atoi(argv[3]);
+    if (button == 64) {
+        core->setKeys(core, 4 | button | (atoi(argv[4]) ? 16 : 0));
+        for (int n=0; n<220; n++) core->runFrame(core);
+        core->setKeys(core, 0);
+        for (int n=0; n<40; n++) core->runFrame(core);
+        Shot(argv[2],"0",pixels);
+        core->setKeys(core, 1);
+        for (int n=1; n<=70; n++) {
+            core->runFrame(core);
+            if (n==10) Shot(argv[2],"1",pixels);
+            if (n==40) Shot(argv[2],"2",pixels);
+            if (n==70) Shot(argv[2],"3",pixels);
+        }
+        return 0;
+    }
     int chat = button == 128;
     int keys[] = {4 | button | (atoi(argv[4]) ? 16 : 0),
                   chat ? 1 : 512, 1, 128, 2, 2, 2};
@@ -165,11 +180,19 @@ def main():
             for j,language in enumerate(("en","ptbr")):
                 subprocess.run(["./probe","pokefirered.gba",OUT/f"{screen}-{language}",str(i),str(j)],
                                cwd=work,timeout=40,check=True)
-                for step in range({"help":5,"chat":7}.get(screen,1)):
+                for step in range({"help":5,"chat":7,"name":4}.get(screen,1)):
                     path = OUT/f"{screen}-{language}-{step}.png"
                     pixels = read_png(path)
                     if len({pixel for row in pixels for pixel in row}) < 4:
                         raise ValueError(f"Blank frame: {path}")
+            if screen == "name":
+                for lang, expected in (("en",1),("ptbr",3)):
+                    glyphs = set()
+                    for step in (1,2,3):
+                        rows = read_png(OUT/f"name-{lang}-{step}.png")
+                        glyphs.add(tuple(tuple(row[96:105]) for row in rows[39:55]))
+                    if len(glyphs) != expected:
+                        raise ValueError((lang, len(glyphs)))
             if screen in ("help","chat"):
                 def frame(lang, step):
                     return read_png(OUT/f"{screen}-{lang}-{step}.png")

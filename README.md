@@ -124,6 +124,8 @@ Nas hordas, dois guardas precedem o líder capturável. As raids são individuai
 
 **Multiplayer experimental no PC** · Abra `Jogar-LAN.cmd` em dois PCs na mesma rede privada. F8 abre Pokémon Jump, F9 abre Dodrio Berry Picking e F10 abre Berry Crush. [Preparação e limites](docs/LINK_72.md#lan).
 
+[Revisão 133](docs/QA_133.md) · Em PT-BR, segure A sobre uma vogal ou C para escolher o acento ou a cedilha. Novos testes de nomes, opções, compras recusadas e diálogos.
+
 [Revisão 132](docs/QA_132.md) · A fonte agora exibe Ã, Õ, ã e õ. A tela de exclusão avisa que a ação é irreversível e mantém a opção NÃO selecionada. Novos testes cobrem armazenamento, cancelamento da exclusão e revisitas.
 
 [Revisão 131](docs/QA_131.md) · Troca em batalha, cura e consumo de Poções verificados. Foram testadas 28 interações com NPCs e três minijogos entre Windows e Linux. No controle Xbox, B e X permitem voltar.

@@ -29,6 +29,36 @@ REPORTER_SETUP = {
     'prize': 'VarSet(VAR_HOENN_STORY, 19); VarSet(VAR_REGIONAL_REPORTS, 4); VarSet(VAR_0x40CB, 5); VarSet(VAR_0x40E3, 4); VarSet(VAR_0x40D1, 3);',
 }
 REPORTER_SETUP['replay'] = REPORTER_SETUP['prize'] + ' VarSet(VAR_0x40D2, 1);'
+# Seed the last unmet prerequisite. The actual map scripts select the message.
+BLOCKERS = {
+    'elm': ('DispatchJohto0Msg', 'VarSet(VAR_JOHTO_STORY, 2);'),
+    'basement': ('DispatchJohto1Msg', 'VarSet(VAR_0x402D, 0);'),
+    'frequency': ('ElmTech_Text_Hint', 'VarSet(VAR_0x402D, 1);'),
+    'dj': ('ElmRadio_Text_Hint', 'VarSet(VAR_0x402D, 2);'),
+    'scout': ('DispatchJohtoScoutMsg', 'FlagClear(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_SCOUT));'),
+    'admin': ('DispatchJohtoAdminMsg', 'FlagClear(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));'),
+    'medicine': ('DispatchJohto2Msg', 'VarSet(VAR_0x40F8, 2);'),
+    'relay': ('DispatchJohto3Msg', 'VarSet(VAR_0x40FD, 2);'),
+    'badges': ('DispatchJohto4Msg', 'VarSet(VAR_JOHTO_STORY, 3);'),
+}
+for label, (symbol, setup) in BLOCKERS.items():
+    CASES.append((label, 'JOHTO_ECRUTEAK_CITY_BATTLE_TOWER_LOBBY', 9, 6, symbol, 0))
+    REPORTER_SETUP[label] = setup
+
+for label, symbol, state, setup in [
+    ('silver', 'DispatchDesk0Msg', 0, 'VarSet(VAR_JOHTO_STORY, 3);'),
+    ('league', 'DispatchDesk1Msg', 0, 'VarSet(VAR_HOENN_STORY, 18);'),
+    ('reports', 'DispatchDesk2Msg', 0, 'VarSet(VAR_REGIONAL_REPORTS, 3);'),
+    ('ash', 'DispatchDesk4Msg', 0, 'VarSet(VAR_0x40E3, 3);'),
+    ('signal', 'DispatchDesk5Msg', 5, ''),
+    ('dive', 'DispatchDesk6Msg', 6, 'VarSet(VAR_0x40D1, 2);'),
+    ('full', 'DispatchFullMsg', 6, 'AddBagItem(ITEM_RARE_CANDY, 999);'),
+]:
+    CASES.append((label, 'JOHTO_GOLDENROD_CITY_DEPARTMENT_STORE_6F', 10, 4, symbol, state))
+    REPORTER_SETUP[label] = REPORTER_SETUP['prize'] + ' ' + setup
+
+CASES.append(('balls-full', 'HOENN_NEW_MAUVILLE_INSIDE', 13, 13, 'SeaSignal_NoSpaceMsg', 5))
+REPORTER_SETUP['balls-full'] = 'AddBagItem(ITEM_DIVE_BALL, 999);'
 BOOT = r'''
 #include "overworld.h"
 #include "load_save.h"
@@ -48,7 +78,25 @@ const u8 *gExpectedHint;
 void HintLogState(void)
 {
     extern int printf(const char *, ...);
-    printf("HintState %u %u %u\n", VarGet(VAR_0x40CC), VarGet(VAR_0x40D2), BagGetQuantityByItemId(ITEM_RARE_CANDY));
+    extern const u8 DispatchFullMsg[], DispatchPrize[], SeaSignal_NoSpaceMsg[], SeaSignal_RewardMsg[];
+    u16 item = (gExpectedHint == SeaSignal_NoSpaceMsg || gExpectedHint == SeaSignal_RewardMsg)
+        ? ITEM_DIVE_BALL : ITEM_RARE_CANDY;
+    printf("HintState %u %u %u\n", VarGet(VAR_0x40CC), VarGet(VAR_0x40D2), BagGetQuantityByItemId(item));
+    // In retry fixtures only, simulate freeing exactly one reward's worth of
+    // space after the game has already refused the first payment.
+    if (getenv("HINT_FREE_SPACE") && BagGetQuantityByItemId(item) == 999)
+    {
+        if (gExpectedHint == DispatchFullMsg)
+        {
+            RemoveBagItem(item, 3);
+            gExpectedHint = DispatchPrize;
+        }
+        else if (gExpectedHint == SeaSignal_NoSpaceMsg)
+        {
+            RemoveBagItem(item, 5);
+            gExpectedHint = SeaSignal_RewardMsg;
+        }
+    }
 }
 static void HintBoot(void)
 {
@@ -60,12 +108,6 @@ static void HintBoot(void)
 }
 void HintSetup(void)
 {
-    switch(atoi(getenv("HINT_SCENE")))
-    {
-        SCENES
-    }
-    SetLastHealLocationWarp(HEAL_LOCATION_PALLET_TOWN);
-    WarpIntoMap();
     CreateMon(&gPlayerParty[0], SPECIES_BULBASAUR, 5, 31, FALSE, 0, OT_ID_PLAYER_ID, 0);
     CalculatePlayerPartyCount();
     FlagSet(FLAG_SYS_POKEMON_GET);
@@ -76,6 +118,12 @@ void HintSetup(void)
     VarSet(VAR_0x40FD, 3);
     FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_SCOUT));
     FlagSet(GetTrainerFlagId(TRAINER_JOHTO_ROCKET_ADMIN));
+    switch(atoi(getenv("HINT_SCENE")))
+    {
+        SCENES
+    }
+    SetLastHealLocationWarp(HEAL_LOCATION_PALLET_TOWN);
+    WarpIntoMap();
     GameSettings_SetLanguage(atoi(getenv("HINT_LANG")));
     gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
 }
@@ -87,10 +135,10 @@ CHECK = r'''
         extern int printf(const char *, ...);
         extern void HintLogState(void);
         int i;
-        HintLogState();
         printf("HintDialog %d ", str == gExpectedHint);
         for(i=0; i<512 && gStringVar4[i]!=EOS; i++) printf("%02x",gStringVar4[i]);
         printf("\n");
+        HintLogState();
     }
 '''
 
@@ -135,7 +183,7 @@ def prepare(platform, exe, game):
 
 # Consecutive interactions in one process. Each press closes a page or reopens
 # the conversation after release. Values are counts before the final capture.
-REVISITS = {'high': 3, 'low': 3, 'prize': 5, 'reporter': 2, 'ecruteak': 2, 'listener': 2}
+REVISITS = {'high': 3, 'low': 3, 'prize': 5, 'reporter': 2, 'ecruteak': 2, 'listener': 2, 'full': 2, 'balls-full': 2}
 
 
 def capture(exe, i, lang, page=1, revisit=False):
@@ -157,6 +205,8 @@ def capture(exe, i, lang, page=1, revisit=False):
                    FIRERED_PC_TEST_FRAMES=str(300+presses*115), FIRERED_PC_TEST_FAST='1',
                    FIRERED_PC_TEST_INPUT=str(keys), HINT_SCENE=str(i), HINT_LANG=str(lang),
                    FIRERED_PC_SAVE_DIR=tmp, FIRERED_PC_SCREENSHOT=str(bmp))
+        if revisit and scene in ('full', 'balls-full'):
+            env['HINT_FREE_SPACE'] = '1'
         p = subprocess.run([exe], env=env, cwd=tmp, timeout=60, capture_output=True, check=True)
         with Image.open(bmp) as image:
             if image.convert('RGB').getcolors(15) is not None:
@@ -175,13 +225,19 @@ def capture(exe, i, lang, page=1, revisit=False):
             if scene in ('high', 'low'):
                 if states != ['2 0 0', '3 0 0', '3 0 0'] or lines[-2] != lines[-1]:
                     raise ValueError('Shoal hint did not persist: '+label)
+            elif scene in ('full', 'balls-full'):
+                expected = ['6 0 999', '6 1 999'] if scene == 'full' else ['5 0 999', '5 0 994']
+                if states != expected or len(result) != 2 or result[0] == result[1]:
+                    raise ValueError('Reward retry did not reach the expected dialogue: '+label)
             elif scene == 'prize':
                 if states != ['6 1 3'] * 3 or lines[-2] != lines[-1]:
                     raise ValueError('Unexpected reward replay: '+label)
             elif len(result) != 2 or result[0] != result[1]:
                 raise ValueError('Missing or inconsistent repeat: '+label)
         elif page == 1:
-            for n in range(2,result[0].count(0xfb)+2):
+            # Both scroll (0xfa) and new paragraph (0xfb) wait for input.
+            waits = result[0].count(0xfa) + result[0].count(0xfb)
+            for n in range(2, waits+2):
                 capture(exe, i, lang, n)
                 if digest(exe.parent/(label+'.png')) == digest(exe.parent/(label+f'-page{n}.png')):
                     raise ValueError('Page did not advance: '+label)

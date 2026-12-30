@@ -9,6 +9,7 @@ GAME = Path(__file__).resolve().parents[1]
 PROBES = (
     ('dex', (), True),
     ('ui', (), False),
+    ('mart', (), False),
     ('deposit', (), False),
     ('campaign_hints', (), True),
     ('wild', ('--stage','after'), True),
@@ -44,6 +45,8 @@ def main():
     if args.prepare:
         return
     save = args.save.resolve()
+    check('_names', *target)
+    check('_options', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())
     check('_cancel_save', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())
     check('', *target, '--save',save,'--check-gba',GAME/'output/pokemon-g-world-dev.gba')
     binary = GAME/'output/pc'/args.platform/('pokemon-g-world.exe' if args.platform=='windows' else 'pokemon-g-world')
