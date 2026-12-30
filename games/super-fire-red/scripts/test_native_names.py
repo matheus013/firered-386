@@ -26,6 +26,13 @@ def main():
         'erase': ([(1,70),(2,3),(1,3)], 'bb'),
         'full': ([(1,3)]*6+[(1,70)], 'bb'*6+'38'),
     }
+    # A, C, E, I, O, O, U. Check both keyboard pages with a full name.
+    right, left, down = (16,3), (32,3), (128,3)
+    hold = (1,40)
+    route = [hold, right, right, hold, right, right, hold, left, left, down,
+             hold, down, hold, (1,70), down, left, hold]
+    cases.update(upper=(route,'0204065a0e3912'),
+                 lower=([(4,3),(0,45)]+route,'17191b6f233b27'))
     for lang in ('en','ptbr'):
         for case, (events, expected) in cases.items():
             with tempfile.TemporaryDirectory() as tmp:
@@ -45,10 +52,11 @@ def main():
                                timeout=30, check=True)
                 with Image.open(bmp) as im:
                     im.save(exe.parent/f'name-{lang}-{case}.png')
-                if case != 'full':
+                if len(expected) < 14:
                     trace += f'{frame} {frame+3} 8\n'
                 keys.write_text(trace+f'{frame+40} {frame+43} 1\n')
-                target = expected if lang=='ptbr' else 'bb'*(len(expected)//2)
+                plain = {'upper':'bbbdbfc3c9c9cf', 'lower':'d5d7d9dde3e3e9'}
+                target = expected if lang=='ptbr' else plain.get(case, 'bb'*(len(expected)//2))
                 env.update(UI_NAME_HEX=target+'ff', FIRERED_PC_TEST_FRAMES=str(frame+170))
                 result = subprocess.run([exe], cwd=tmp, env=env, timeout=30)
                 if result.returncode != 9:

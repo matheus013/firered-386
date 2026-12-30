@@ -1,4 +1,4 @@
-"""Bilingual Viridian Mart refusal and cancellation, using native disposable builds."""
+"""Bilingual Viridian Mart purchases, refusals and exits in disposable builds."""
 import argparse
 import json
 import os
@@ -50,7 +50,9 @@ void ProbeShopSetup(void)
     FlagSet(FLAG_SYS_POKEDEX_GET);
     VarSet(VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 2);
     gSaveBlock2Ptr->optionsTextSpeed = 2;
-    SetMoney(&gSaveBlock1Ptr->money, 1);
+    SetMoney(&gSaveBlock1Ptr->money, getenv("MART_FUNDS") ? 500 : 1);
+    if (getenv("MART_FULL"))
+        AddBagItem(ITEM_POKE_BALL, 999);
     CreateMon(&gPlayerParty[0], SPECIES_BULBASAUR, 5, 15, TRUE, 11, OT_ID_PLAYER_ID, 0);
     CalculatePlayerPartyCount();
     SetWarpDestination(MAP_GROUP(MAP_VIRIDIAN_CITY_MART), MAP_NUM(MAP_VIRIDIAN_CITY_MART), -1, 4, 3);
@@ -63,6 +65,7 @@ int ShopPage(void)
 {
     if (FuncIsActiveTask(Task_ShopMenu)) return 1;
     if (FuncIsActiveTask(Task_BuyMenu)) return 2;
+    if (FuncIsActiveTask(Task_ReturnToItemListAfterItemPurchase)) return 3;
     return 0;
 }
 """
@@ -82,7 +85,9 @@ def prepare(platform, exe, game):
             'overworld.c': [('    NewGameInitData();\n    ResetInitialPlayerAvatarState();',
                              '    extern void ProbeShopSetup(void);\n    NewGameInitData();\n    ProbeShopSetup();\n    ResetInitialPlayerAvatarState();')],
             'shop.c': [('                BuyMenuDisplayMessage(taskId, gText_YouDontHaveMoney, BuyMenuReturnToItemList);',
-                        '                extern int printf(const char *, ...);\n                printf("Rejected item=%u price=%u\\n", (unsigned)itemId, (unsigned)sShopData.itemPrice);\n                BuyMenuDisplayMessage(taskId, gText_YouDontHaveMoney, BuyMenuReturnToItemList);')],
+                        '                extern int printf(const char *, ...);\n                printf("Rejected item=%u price=%u\\n", (unsigned)itemId, (unsigned)sShopData.itemPrice);\n                BuyMenuDisplayMessage(taskId, gText_YouDontHaveMoney, BuyMenuReturnToItemList);'),
+                       ('        BuyMenuDisplayMessage(taskId, gText_NoMoreRoomForThis, BuyMenuReturnToItemList);',
+                        '        extern int printf(const char *, ...);\n        printf("Full stack item=%u\\n", (unsigned)tItemId);\n        BuyMenuDisplayMessage(taskId, gText_NoMoreRoomForThis, BuyMenuReturnToItemList);')],
         }
         for name, edits in files.items():
             code = (src/'src'/name).read_text()
@@ -104,9 +109,14 @@ def capture(exe, lang, name, frames, keys):
                    FIRERED_PC_TEST_FRAMES=str(frames), FIRERED_PC_TEST_FAST='1',
                    FIRERED_PC_TEST_INPUT=str(path), FIRERED_PC_SAVE_DIR=tmp,
                    FIRERED_PC_SCREENSHOT=str(bmp))
-        env.pop('MART_PT', None)
+        for key in ('MART_PT', 'MART_FUNDS', 'MART_FULL'):
+            env.pop(key, None)
         if lang == 'ptbr':
             env['MART_PT'] = '1'
+        if name.startswith(('purchase', 'full')):
+            env['MART_FUNDS'] = '1'
+        if name.startswith('full'):
+            env['MART_FULL'] = '1'
         proc = subprocess.run([exe], cwd=tmp, env=env, capture_output=True, timeout=90)
         log = (proc.stdout + proc.stderr).decode(errors='replace')
         (exe.parent/f'{name}-{lang}.log').write_text(log, encoding='utf8')
@@ -121,13 +131,19 @@ def capture(exe, lang, name, frames, keys):
 def verify(base):
     # The real clerk sells a Poké Ball (item 4) for 200. An attempted
     # purchase with 1 must reach the denial branch exactly once.
-    for name, page, locked in [('refusal', 0, 1), ('list', 2, 1), ('menu', 1, 1), ('exit', 0, 0)]:
+    for name, page, locked in [('refusal', 0, 1), ('list', 2, 1), ('menu', 1, 1), ('exit', 0, 0),
+                               ('purchase', 3, 1), ('purchase-exit', 0, 0),
+                               ('full', 0, 1), ('full-exit', 0, 0)]:
+        success = name.startswith('purchase')
+        full = name.startswith('full')
+        money, balls = (300, 1) if success else (500, 999) if full else (1, 0)
         for lang in ('ptbr', 'en'):
             log = (base/f'{name}-{lang}.log').read_text(encoding='utf8')
-            expected = f'Shop page={page} money=1 balls=0 locked={locked} script=0'
-            if log.count('Rejected item=4 price=200') != 1 or expected not in log:
-                raise ValueError(f'{name}-{lang} did not preserve the balance, stock or expected shop state')
-        if name != 'exit':
+            expected = f'Shop page={page} money={money} balls={balls} locked={locked} script=0'
+            if (log.count('Rejected item=4 price=200') != int(not success and not full)
+                    or log.count('Full stack item=4') != int(full) or expected not in log):
+                raise ValueError(f'{name}-{lang}: expected {expected}')
+        if not name.endswith('exit'):
             # Compare the dialog itself, ignoring the top money label.
             with Image.open(base/f'{name}-en.png') as en, Image.open(base/f'{name}-ptbr.png') as pt:
                 if not ImageChops.difference(en, pt).crop((180, 498, 1080, 662)).getbbox():
@@ -151,7 +167,8 @@ def main():
     if json.loads(exe.with_suffix('.json').read_text()) != [digest(game), digest(exe)]:
         raise ValueError('Probe or game changed')
     for lang in ('ptbr','en'):
-        keys = [(300, 0x20), (330, 1), (480, 1), (660, 1)]
+        start = [(300, 0x20), (330, 1), (480, 1), (660, 1)]
+        keys = list(start)
         capture(exe, lang, 'refusal', 780, keys)
         keys.extend([(810, 2)])
         capture(exe, lang, 'list', 890, keys)
@@ -159,6 +176,12 @@ def main():
         capture(exe, lang, 'menu', 1160, keys)
         keys.extend([(1180, 2), (1300, 2)])
         capture(exe, lang, 'exit', 1430, keys)
+        # Accept the default quantity and confirm, then leave through B.
+        confirm = start + [(810, 1), (950, 1)]
+        leave = confirm + [(1100, 2), (1200, 2), (1470, 2), (1600, 2)]
+        for case in ('purchase', 'full'):
+            capture(exe, lang, case, 1070, confirm)
+            capture(exe, lang, case+'-exit', 1740, leave)
     verify(base)
 
 

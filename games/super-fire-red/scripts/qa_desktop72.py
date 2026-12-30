@@ -46,6 +46,7 @@ def main():
         return
     save = args.save.resolve()
     check('_names', *target)
+    check('_language_save', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())
     check('_options', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())
     check('_cancel_save', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())
     check('', *target, '--save',save,'--check-gba',GAME/'output/pokemon-g-world-dev.gba')

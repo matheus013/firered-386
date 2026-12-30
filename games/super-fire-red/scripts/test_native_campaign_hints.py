@@ -24,11 +24,11 @@ CASES = [
     ('replay', 'JOHTO_GOLDENROD_CITY_DEPARTMENT_STORE_6F', 10, 4, 'DispatchReplayMsg', 6),
     ('engineer-return', 'HOENN_NEW_MAUVILLE_INSIDE', 13, 13, 'SeaSignal_ThreeMsg', 3),
 ]
-REPORTER_SETUP = {
+SCENE_SETUP = {
     'reporter': 'VarSet(VAR_HOENN_STORY, 19); VarSet(VAR_REGIONAL_REPORTS, 4);',
     'prize': 'VarSet(VAR_HOENN_STORY, 19); VarSet(VAR_REGIONAL_REPORTS, 4); VarSet(VAR_0x40CB, 5); VarSet(VAR_0x40E3, 4); VarSet(VAR_0x40D1, 3);',
 }
-REPORTER_SETUP['replay'] = REPORTER_SETUP['prize'] + ' VarSet(VAR_0x40D2, 1);'
+SCENE_SETUP['replay'] = SCENE_SETUP['prize'] + ' VarSet(VAR_0x40D2, 1);'
 # Seed the last unmet prerequisite. The actual map scripts select the message.
 BLOCKERS = {
     'elm': ('DispatchJohto0Msg', 'VarSet(VAR_JOHTO_STORY, 2);'),
@@ -43,7 +43,7 @@ BLOCKERS = {
 }
 for label, (symbol, setup) in BLOCKERS.items():
     CASES.append((label, 'JOHTO_ECRUTEAK_CITY_BATTLE_TOWER_LOBBY', 9, 6, symbol, 0))
-    REPORTER_SETUP[label] = setup
+    SCENE_SETUP[label] = setup
 
 for label, symbol, state, setup in [
     ('silver', 'DispatchDesk0Msg', 0, 'VarSet(VAR_JOHTO_STORY, 3);'),
@@ -55,10 +55,41 @@ for label, symbol, state, setup in [
     ('full', 'DispatchFullMsg', 6, 'AddBagItem(ITEM_RARE_CANDY, 999);'),
 ]:
     CASES.append((label, 'JOHTO_GOLDENROD_CITY_DEPARTMENT_STORE_6F', 10, 4, symbol, state))
-    REPORTER_SETUP[label] = REPORTER_SETUP['prize'] + ' ' + setup
+    SCENE_SETUP[label] = SCENE_SETUP['prize'] + ' ' + setup
 
 CASES.append(('balls-full', 'HOENN_NEW_MAUVILLE_INSIDE', 13, 13, 'SeaSignal_NoSpaceMsg', 5))
-REPORTER_SETUP['balls-full'] = 'AddBagItem(ITEM_DIVE_BALL, 999);'
+SCENE_SETUP['balls-full'] = 'AddBagItem(ITEM_DIVE_BALL, 999);'
+# The same upstairs travel desk is shared across Hoenn. Test the final
+# stage before each change in advice and the final handoff to Goldenrod.
+for index, progress in enumerate((3, 5, 9, 10, 14, 16, 17, 18, 19)):
+    label = f'slateport-{progress}'
+    symbol = 'DispatchNextMsg' if progress == 19 else f'DispatchTravel{index}Msg'
+    CASES.append((label, 'HOENN_SLATEPORT_CITY_POKEMON_CENTER_2F', 12, 5, symbol, 0))
+    SCENE_SETUP[label] = f'VarSet(VAR_HOENN_STORY, {progress});'
+
+# Each TV broadcast uses an independent post-League save state.
+for label, symbol, johto, hoenn, reports, aired in [
+    ('ferry', 'PalletNews_Ferry', 0, 0, 0, 0),
+    ('guides', 'PalletNews_Guides', 1, 0, 0, 0),
+    ('studio', 'PalletNews_Studio', 0, 18, 0, 0),
+    ('johto', 'PalletNews_JohtoLead', 0, 19, 0, 0),
+    ('hoenn', 'PalletNews_HoennLead', 4, 0, 0, 0),
+    ('coach', 'PalletNews_Coach', 4, 1, 0, 0),
+    ('labs', 'PalletNews_Labs', 4, 19, 0, 0),
+    ('birch', 'Homecoming_Text_NeedBirch', 4, 19, 1, 0),
+    ('elm', 'Homecoming_Text_NeedElm', 4, 19, 2, 0),
+    ('hall', 'PalletNews_Return', 4, 19, 3, 0),
+    ('reporter', 'PalletNews_Reporter', 4, 19, 4, 0),
+    ('light', 'PalletNews_Light', 4, 19, 4, 1),
+    ('sailors', 'PalletNews_Sea', 4, 19, 5, 1),
+]:
+    label = 'tv-' + label
+    CASES.append((label, 'PALLET_TOWN_PLAYERS_HOUSE_1F', 6, 1, symbol, 0))
+    SCENE_SETUP[label] = (
+        f'FlagSet(FLAG_SYS_GAME_CLEAR); VarSet(VAR_JOHTO_STORY, {johto}); '
+        f'VarSet(VAR_HOENN_STORY, {hoenn}); VarSet(VAR_REGIONAL_REPORTS, {reports}); '
+        f'VarSet(VAR_0x40D2, {aired});'
+    )
 BOOT = r'''
 #include "overworld.h"
 #include "load_save.h"
@@ -154,7 +185,7 @@ def prepare(platform, exe, game):
             gExpectedHint = {symbol};
             SetWarpDestination(MAP_GROUP(MAP_{region}), MAP_NUM(MAP_{region}), -1, {x}, {y+1});
             VarSet(VAR_0x40CC, {state});
-            {REPORTER_SETUP.get(label, '')}
+            {SCENE_SETUP.get(label, '')}
             break;
         }}""")
     with tempfile.TemporaryDirectory() as tmp:
@@ -246,12 +277,13 @@ def capture(exe, i, lang, page=1, revisit=False):
         return result[0]
 
 
-def run(exe, game):
+def run(exe, game, selected=None):
     if json.loads(exe.with_suffix('.json').read_text()) != [digest(game), digest(exe)]:
         raise ValueError('Native build changed')
+    scenes = [(i, case) for i, case in enumerate(CASES) if not selected or case[0] in selected]
     with ThreadPoolExecutor(max_workers=3) as pool:
-        jobs = {(i, lang): pool.submit(capture, exe, i, lang) for i in range(len(CASES)) for lang in (0, 1)}
-    for i, scene in enumerate(CASES):
+        jobs = {(i, lang): pool.submit(capture, exe, i, lang) for i, _ in scenes for lang in (0, 1)}
+    for i, scene in scenes:
         rows = [jobs[i, lang].result() for lang in (0, 1)]
         if rows[0] == rows[1]:
             raise ValueError(scene[0])
@@ -262,6 +294,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--platform',choices=['linux','windows'],required=True)
     parser.add_argument('--prepare',action='store_true')
+    parser.add_argument('--scenes', nargs='+', choices=[case[0] for case in CASES])
     parser.add_argument('--run',action='store_true')
     args = parser.parse_args()
     folder = GAME/'output/native-hints'/args.platform
@@ -272,4 +305,4 @@ if __name__ == '__main__':
     if args.prepare:
         prepare(args.platform,probe,binary)
     if args.run:
-        run(probe,binary)
+        run(probe,binary,args.scenes)
