@@ -2,7 +2,7 @@
 
 Explore Kanto, Johto e Hoenn no mesmo save de FireRed. Monte uma equipe entre 386 espécies, enfrente treinadores em duplas e viaje entre regiões para resolver investigações, buscar Alphas e disputar raids.
 
-**Desenvolvimento na `main` · etapa 112 · GBA e PC nativo.** Comece um jogo novo. Saves e estados de emulador de versões anteriores são incompatíveis. A [v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) é a última versão da série anterior. As mudanças abaixo descrevem o código atual.
+**Desenvolvimento na `main` · revisão 138 · GBA e PC nativo.** Comece um jogo novo. Saves e estados de emulador de versões anteriores são incompatíveis. A [v0.6.0](https://github.com/matheus013/pokemon-g-world/releases/tag/v0.6.0) é a última versão da série anterior. As mudanças abaixo descrevem o código atual.
 
 [Progresso](#progresso-por-área) · [Mudanças da ROM](#mudanças-da-rom) · [Roadmap](#roadmap) · [Documentação](docs/INDEX.md) · [Histórico](docs/CHANGELOG.md) · [Issues](https://github.com/matheus013/pokemon-g-world/issues)
 
@@ -124,7 +124,9 @@ Nas hordas, dois guardas precedem o líder capturável. As raids são individuai
 
 **Multiplayer experimental no PC** · Abra `Jogar-LAN.cmd` em dois PCs na mesma rede privada. F8 abre Pokémon Jump, F9 abre Dodrio Berry Picking e F10 abre Berry Crush. [Preparação e limites](docs/LINK_72.md#lan).
 
-[Revisão 137](docs/QA_137.md) · EXP. EQUIPE aguarda confirmação, nomes de 19 itens em português e instruções de viagem revisadas. Acompanhe os [20 grupos da interface](docs/UI_72.md).
+[Revisão 138](docs/QA_138.md) · Os nomes de itens e golpes ficam em inglês nos dois idiomas. O guia inicial foi corrigido e as oito combinações de novo jogo passaram no GBA, Windows e Linux. [Acompanhe os 20 módulos](docs/UI_72.md).
+
+[Histórico da revisão 137](docs/QA_137.md) · EXP. EQUIPE aguarda confirmação, tradução de nomes revertida na 138 e instruções de viagem revisadas. Acompanhe os [20 grupos da interface](docs/UI_72.md).
 
 [Revisão 136](docs/QA_136.md) · Nomes de 13 medicamentos em português, orientações de Ampharos e do resgate marítimo, vendas e navegação da Bolsa por XInput simulado.
 

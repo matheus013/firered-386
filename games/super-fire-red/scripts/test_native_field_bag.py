@@ -96,8 +96,17 @@ def main():
         result = {lang: job.result() for lang, job in jobs.items()}
     for name in ('items', 'key-items', 'balls'):
         with Image.open(out/'en'/(name+'.png')) as en, Image.open(out/'ptbr'/(name+'.png')) as pt:
-            if en.crop(HEADER).tobytes() == pt.crop(HEADER).tobytes():
-                raise ValueError(f'Identical EN/PT-BR titles for {name}')
+            same_header = en.crop(HEADER).tobytes() == pt.crop(HEADER).tobytes()
+            # POKé BALLS is shared with the original item name.
+            if same_header != (name == 'balls'):
+                raise ValueError(f'Unexpected EN/PT-BR pocket title for {name}')
+            if name in ('balls', 'key-items'):
+                label = (545, 80, 850, 140)
+                if en.crop(label).tobytes() != pt.crop(label).tobytes():
+                    raise ValueError(f'Item label differs in {name}')
+                description = (330, 510, 1100, 660)
+                if en.crop(description).tobytes() == pt.crop(description).tobytes():
+                    raise ValueError(f'Missing translated description for {name}')
     if sha256(exe.read_bytes()).hexdigest() != digest:
         raise ValueError('Executable changed during run')
     (out/'results.json').write_text(json.dumps({'sha256': digest, 'cases': result}, indent=2))

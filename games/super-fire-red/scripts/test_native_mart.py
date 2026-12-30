@@ -50,75 +50,37 @@ static bool8 ValidItemName(const u8 *name)
     u16 i;
     if (!name || name[0] == EOS)
         return FALSE;
-    for (i = 1; i <= 12; i++)
+    for (i = 1; i < ITEM_NAME_LENGTH; i++)
         if (name[i] == EOS)
             return TRUE;
     return FALSE;
 }
 static void ProbeItemNames(void)
 {
-    static const u8 enPotion[] = _("POTION");
-    static const u8 ptPotion[] = _("POÇÃO");
-    u16 item, checked = 0;
-    for (item = ITEM_POTION; item <= ITEM_MAX_REVIVE; item++)
+    u16 item;
+    // Include ITEM_NONE and unused slots, retaining the catalog's fallback names.
+    for (item = 0; item < ITEMS_COUNT; item++)
     {
-        u8 en[13], pt[13];
-        const u8 *name;
+        const u8 *original = gItems[item].name;
+        u8 en[ITEM_NAME_LENGTH * 2], pt[ITEM_NAME_LENGTH * 2];
+        if (!ValidItemName(original))
+            break;
         GameSettings_SetLanguage(GAME_LANGUAGE_EN);
-        name = ItemId_GetName(item);
-        if (!ValidItemName(name))
+        if (StringCompare(ItemId_GetName(item), original))
             break;
         CopyItemName(item, en);
         GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);
-        name = ItemId_GetName(item);
-        if (!ValidItemName(name))
+        if (StringCompare(ItemId_GetName(item), original))
             break;
         CopyItemName(item, pt);
-        if (!StringCompare(en, pt) || (item == ITEM_POTION &&
-            (StringCompare(en, enPotion) || StringCompare(pt, ptPotion))))
+        // CopyItemName composes the event berry's dynamic name separately.
+        if (StringCompare(en, pt) || (item != ITEM_ENIGMA_BERRY && StringCompare(en, original)))
             break;
-        checked++;
     }
-    printf("Medicine names checked=%u\n", (unsigned)checked);
-    {
-        static const struct { u16 item; u8 en[13]; u8 pt[13]; } names[] = {
-            {ITEM_MASTER_BALL, _("MASTER BALL"), _("BOLA MESTRA")},
-            {ITEM_ULTRA_BALL, _("ULTRA BALL"), _("ULTRA BOLA")},
-            {ITEM_GREAT_BALL, _("GREAT BALL"), _("SUPER BOLA")},
-            {ITEM_POKE_BALL, _("POKé BALL"), _("POKé BOLA")},
-            {ITEM_SAFARI_BALL, _("SAFARI BALL"), _("BOLA SAFÁRI")},
-            {ITEM_NET_BALL, _("NET BALL"), _("BOLA REDE")},
-            {ITEM_DIVE_BALL, _("DIVE BALL"), _("BOLA SUB")},
-            {ITEM_NEST_BALL, _("NEST BALL"), _("BOLA NINHO")},
-            {ITEM_REPEAT_BALL, _("REPEAT BALL"), _("BOLA REPET.")},
-            {ITEM_TIMER_BALL, _("TIMER BALL"), _("BOLA TEMPO")},
-            {ITEM_LUXURY_BALL, _("LUXURY BALL"), _("BOLA LUXO")},
-            {ITEM_PREMIER_BALL, _("PREMIER BALL"), _("BOLA PREMIER")},
-            {ITEM_EXP_SHARE, _("EXP. SHARE"), _("EXP. EQUIPE")},
-            {ITEM_TOWN_MAP, _("TOWN MAP"), _("MAPA")},
-            {ITEM_BIKE_VOUCHER, _("BIKE VOUCHER"), _("VALE-BIKE")},
-            {ITEM_BICYCLE, _("BICYCLE"), _("BICICLETA")},
-            {ITEM_OLD_ROD, _("OLD ROD"), _("VARA VELHA")},
-            {ITEM_GOOD_ROD, _("GOOD ROD"), _("VARA BOA")},
-            {ITEM_SUPER_ROD, _("SUPER ROD"), _("SUPER VARA")}
-        };
-        for (checked = 0; checked < ARRAY_COUNT(names); checked++)
-        {
-            u8 en[13], pt[13];
-            item = names[checked].item;
-            GameSettings_SetLanguage(GAME_LANGUAGE_EN);
-            if (!ValidItemName(ItemId_GetName(item)))
-                break;
-            CopyItemName(item, en);
-            GameSettings_SetLanguage(GAME_LANGUAGE_PTBR);
-            if (!ValidItemName(ItemId_GetName(item)))
-                break;
-            CopyItemName(item, pt);
-            if (StringCompare(en, names[checked].en) || StringCompare(pt, names[checked].pt))
-                break;
-        }
-        printf("Ball and key names checked=%u\n", (unsigned)checked);
-    }
+    if (item == ITEMS_COUNT)
+        printf("PASS original item names EN/PT-BR count=%u\n", (unsigned)item);
+    else
+        printf("FAIL original item name id=%u\n", (unsigned)item);
 }
 void ProbeShopSetup(void)
 {
@@ -217,10 +179,9 @@ def capture(exe, lang, name, frames, keys):
         log = (proc.stdout + proc.stderr).decode(errors='replace')
         (exe.parent/f'{name}-{lang}.log').write_text(log, encoding='utf8')
         proc.check_returncode()
-        if 'Medicine names checked=13' not in log:
-            raise ValueError(f'{name}-{lang}: invalid bilingual medicine names')
-        if 'Ball and key names checked=19' not in log:
-            raise ValueError(f'{name}-{lang}: invalid bilingual ball or key item names')
+        if 'PASS original item names EN/PT-BR count=' not in log:
+            failure = next((line for line in log.splitlines() if line.startswith('FAIL original')), 'missing item report')
+            raise ValueError(f'{name}-{lang}: {failure}')
         with Image.open(bmp) as image:
             shot = image.convert('RGB')
         if shot.getcolors(15) is not None:

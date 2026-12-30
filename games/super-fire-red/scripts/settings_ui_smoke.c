@@ -13,11 +13,56 @@ int main(int argc,char **argv)
     sCore->reset(sCore);
     if(!strcmp(argv[3],"intro"))
     {
-        assert(argc==9);
+        assert(argc==9 || argc==13);
         uint32_t tasks=strtoul(argv[4],0,0),choose=strtoul(argv[5],0,0),review=strtoul(argv[6],0,0),randomizer=strtoul(argv[7],0,0),savePtr=strtoul(argv[8],0,0);
         for(unsigned frame=0;frame<3600 && !TaskExists(sCore,tasks,choose);frame++)
         {sCore->setKeys(sCore,frame%60==0?8:frame%60==30?1:0);sCore->runFrame(sCore);}
         sCore->setKeys(sCore,0);Frames(90);assert(TaskExists(sCore,tasks,choose));
+        if (argc == 13) {
+            int pt = atoi(argv[9]), hard = atoi(argv[10]), random = atoi(argv[11]);
+            uint32_t guide = strtoul(argv[12],0,0);
+            if (hard) Key(128);
+            if (pt) Key(16);
+            Shot(argv[2],"mode",pixels);
+            for (int attempt = 0; attempt < 3; attempt++) {
+                if (attempt && hard) Key(128);
+                Key(1);
+                assert(TaskExists(sCore,tasks,review));
+                if (!attempt) {
+                    Shot(argv[2],"review",pixels);
+                    Key(2);
+                    assert(TaskExists(sCore,tasks,choose));
+                    continue;
+                }
+                Key(1);
+                assert(TaskExists(sCore,tasks,randomizer));
+                if (random) Key(128);
+                if (attempt == 1) {
+                    Shot(argv[2],"randomizer",pixels);
+                    Key(2);
+                    assert(TaskExists(sCore,tasks,choose));
+                }
+            }
+            Key(1); Frames(90);
+            uint32_t save = sCore->busRead32(sCore,savePtr);
+            assert(sCore->busRead8(sCore,save+0xB24)==hard);
+            assert(sCore->busRead8(sCore,save+0xB74)==pt);
+            assert(sCore->busRead8(sCore,save+0xB75)==random);
+            assert(TaskExists(sCore,tasks,guide));
+            Shot(argv[2],"guide1",pixels);
+            Key(1); Frames(75);
+            assert(TaskExists(sCore,tasks,guide));
+            Shot(argv[2],"guide2",pixels);
+            Key(2); Frames(75);
+            assert(TaskExists(sCore,tasks,guide));
+            Shot(argv[2],"back",pixels);
+            Key(1); Frames(75); Key(1); Frames(75);
+            assert(TaskExists(sCore,tasks,guide));
+            Shot(argv[2],"guide3",pixels);
+            Key(1); Frames(90);
+            assert(!TaskExists(sCore,tasks,guide));
+            return 0;
+        }
         Shot(argv[2],"mode-en",pixels);Key(1);assert(TaskExists(sCore,tasks,review));
         Key(1);Frames(60);assert(TaskExists(sCore,tasks,randomizer));Shot(argv[2],"randomizer-off-en",pixels);
         Key(2);assert(TaskExists(sCore,tasks,choose));

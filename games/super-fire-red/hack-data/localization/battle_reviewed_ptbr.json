@@ -1,5 +1,5 @@
 {
-  "{HIGHLIGHT 2}SAFARI BALLS": "{HIGHLIGHT 2}BOLAS SAFARI",
+  "{HIGHLIGHT 2}SAFARI BALLS": "{HIGHLIGHT 2}SAFARI BALLS",
   "{HIGHLIGHT 2}Left: ": "{HIGHLIGHT 2}Restam ",
   "{B_TRAINER1_CLASS} {B_TRAINER1_NAME} sent\nout {B_OPPONENT_MON1_NAME}!{PAUSE 60}": "{B_TRAINER1_CLASS} {B_TRAINER1_NAME} enviou\n{B_OPPONENT_MON1_NAME}!{PAUSE 60}",
   "{B_TRAINER1_CLASS} {B_TRAINER1_NAME} sent\nout {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME}!{PAUSE 60}": "{B_TRAINER1_CLASS} {B_TRAINER1_NAME} enviou\n{B_OPPONENT_MON1_NAME} e {B_OPPONENT_MON2_NAME}!{PAUSE 60}",
@@ -142,9 +142,9 @@
   "There's no PP left for\nthis move!\\p": "Não há mais PP para\neste golpe!\\p",
   "But there was no PP left\nfor the move!": "Mas o golpe estava\nsem PP!",
   "No! There's no running\nfrom a TRAINER battle!\\p": "Você não pode fugir de uma\nbatalha contra um treinador!\\p",
-  "The TRAINER blocked the BALL!": "O treinador bloqueou\na Poké Bola!",
+  "The TRAINER blocked the BALL!": "O treinador bloqueou\na POKé BALL!",
   "Don't be a thief!": "Não roube Pokémon!",
-  "It dodged the thrown BALL!\nThis POKéMON can't be caught!": "Ele desviou da Poké Bola!\nNão dá para capturá-lo!",
+  "It dodged the thrown BALL!\nThis POKéMON can't be caught!": "Ele desviou da POKé BALL!\nNão dá para capturá-lo!",
   "You missed the POKéMON!": "Você errou o Pokémon!",
   "Oh, no!\nThe POKéMON broke free!": "Ah, não!\nO Pokémon escapou!",
   "Aww!\nIt appeared to be caught!": "Poxa! Achei que tinha\nconseguido!",

@@ -94,6 +94,13 @@ assert set(moves)==set(descriptions),'All implemented move descriptions must be 
 for name,pt in moves.items():overrides[descriptions[name]]=pt
 item_texts=json.loads((folder/'item_descriptions_ptbr.json').read_text(encoding='utf-8'))
 items=json.loads((root/'games/super-fire-red/src/data/items.json').read_text(encoding='utf-8'))['items']
+# The lookup is content based. Even a name copied into a UI buffer must
+# stay in the original language, including special items and TM labels.
+move_names_source=(root/'games/super-fire-red/src/data/text/move_names.h').read_text(encoding='utf-8')
+original_names={item['english'] for item in items}
+original_names.update(re.findall(r'_\("([^"]+)"\)',move_names_source))
+original_bytes={encode(name) for name in original_names}
+protected.update(original_names)
 def wrap_description(text):
  lines=[];line=''
  for word in text.split():
@@ -190,6 +197,14 @@ def review_wrap(text, help_page=False):
   result.append(''.join(('' if not i else '\n' if i==1 or help_page and '{CIRCLE_' in part else r'\l')+line for i,line in enumerate(lines)))
  return r'\p'.join(result)
 
+# The controls guide reserves 54 pixels for button icons. Keep its
+# manually reviewed line breaks instead of using the full dialogue width.
+guide_source = (root/'games/super-fire-red/data/text/new_game_intro.inc').read_text(encoding='utf-8')
+guide_labels = {
+ ''.join(re.findall(r'\.string "([^"]*)"', block)).rstrip('$').replace(r'\n','\n')
+ for block in re.findall(r'gControlsGuide_Text_(?!Intro)\w+::\s*((?:\.string "[^"]*"\s*)+)',guide_source)
+}
+if len(guide_labels) != 6:raise ValueError('Unexpected controls guide layout')
 wrapped=0
 for row in rows.values():
  en,pt=row['en'],row['pt']
@@ -198,9 +213,13 @@ for row in rows.values():
  if en in direct_pt:continue
  try:
   en_bytes=encode(en)
+  if en_bytes in original_bytes:continue
   if any(p.startswith('data/maps/') for p in row['sources']) and (en in review107 or '\n' in en or '\\l' in en or '\\p' in en):pt=wrap_dialog(pt);wrapped+=1
   elif en in review107:
-   if 'data/text/help_system.inc' in row['sources'] and r'\p' not in en:
+   if en in guide_labels:
+    if len(pt.splitlines()) > 3 or any(dialog_width(line)>180 for line in pt.splitlines()):
+     raise ValueError('Controls guide label exceeds icon column')
+   elif 'data/text/help_system.inc' in row['sources'] and r'\p' not in en:
     pt=review_wrap(pt, help_page=True)
    elif any(f.startswith(('data/scripts/', 'data/text/')) or f=='src/data/text/teachy_tv.h' for f in row['sources']):
     if r'\p' in en or r'\l' in en or '\n' in en or dialog_width(pt)>204:

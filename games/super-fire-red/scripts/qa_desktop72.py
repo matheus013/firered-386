@@ -45,6 +45,7 @@ def main():
     if args.prepare:
         return
     save = args.save.resolve()
+    check('_choices', *target)
     check('_names', *target)
     check('_bag_action', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())
     check('_field_bag', *target, '--en', save, '--ptbr', args.save_ptbr.resolve())

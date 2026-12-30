@@ -36,8 +36,9 @@ for file in ('ui_reviewed_ptbr.json','ability_descriptions_ptbr.json','story_rev
   assert collections.Counter(re.findall(r'\{[^}]+\}',en))==collections.Counter(re.findall(r'\{[^}]+\}',pt)),en
   key=encode(en)
   # More specific review files intentionally override earlier wording.
-  assert key in accepted or en==pt or en in locale['direct_pt'],en
+  assert key in accepted or en==pt or en in locale['direct_pt'] or key in locale['original_bytes'],en
   checks+=1
+assert not locale['original_bytes'].intersection(accepted), 'An item or move name was localized'
 for key,(pt,en,text,reviewed) in accepted.items():
  assert b'\xff' not in key[:-1] and b'\xff' not in pt[:-1]
  assert '▁' not in text
